@@ -127,5 +127,16 @@ Paired.Simplex.doubled : ∀ (d : ℕ),
                   Paired.Compensation (Paired.dist2 Paired.Simplex.X) (Paired.Simplex.p d)
 'Paired.Simplex.doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Paired.Simplex.within' depends on axioms: [propext, Classical.choice, Quot.sound]
-OK Swap Split Outer Score Anchors Counting GcdCore Threshold Public Audit Rank Grid Sharp Center Geometry Plane Examples Six Axial Directions Higher Simplex
-Mon Dec 28 23:39:12 UTC 2026
+66cfc174169aedc180daf1ab0be50728ec3446345b3cbbbcb14c94a026ec6505  Cost.lean
+@Paired.Cost.quadratic : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : LinearOrder I],
+  4 ≤ Fintype.card I →
+    ∀ (e : I ≃ J) {T : Paired.Tab I} {U : Paired.Tab J},
+      Paired.Good T →
+        Paired.Good U →
+          ∀ (g : Equiv.Perm I) (h : Equiv.Perm J),
+            ((Paired.Cost.test T U g h).1 ↔ Paired.Preserves T U g h) ∧
+              (Paired.Cost.test T U g h).2 ≤ 32 * Fintype.card I ^ 2
+'Paired.Cost.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.Cost.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Swap Split Outer Score Anchors Counting GcdCore Threshold Public Audit Rank Grid Sharp Center Geometry Plane Examples Six Axial Directions Higher Simplex Cost
+Mon Dec 28 23:40:56 UTC 2026
