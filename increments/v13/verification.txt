@@ -9,7 +9,12 @@ bf56800f519d6d59ed0fd8c7de21f96aab0a9cc938d105b4b4142dce5aa0a723  Blocking.lean
 9939f36ae525ef285749d498f2349fd2b0af97a133aaf9eacfd14ff6e4db63d8  Simultaneous.lean
 df1f603bbf4c31f6906107593fce3af2fbdec838a0217674428378fe77fdace5  Main.lean
 64ade6f93710f5f1a2fb17fc821db5f0b099374912342ec052a5b12dd677f22f  Cuts.lean
-676ed066f64ca6118e2736b6c3e817f5be0472bd307b970eeb9dad337b0f8973  Audit.lean
+ececd1e0ee0663694513c9175d190bf1c906ca1ed3b7dab718553bc1aa30e682  Support.lean
+2707c98a8615ea8f48e93de3f6e8b2718aacc5f512f7f4f86684b43fd8ed38ce  Chain.lean
+a6f09b286329c3009bebaf3808089d49d935a1238de1cae9a531e4c69d3c5607  Reach.lean
+238e73243d1eba65b20def320a6a4e0780e99ad3417a907a7b44c4fe2a942a96  Coefficients.lean
+e91a4e80b9054fcaf327286999b65b283d91d0a076bf51e6a13aa272af1fdb5f  Section.lean
+de7c7ebbd846cfba3f070d746e71492ce08b4032bb5926aa774b043331fdffcb  Audit.lean
 structure V13.Shape {ι : Type} (v : ι → E) : Prop
 number of parameters: 2
 fields:
@@ -67,4 +72,26 @@ V13.excludeThrough13 :
 'V13.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.atMost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.excludeThrough13' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed Boundary Tiles Cover Moment Blocking Simultaneous Main Cuts Audit
+def V13.wide : Set E → E → ℝ → Prop :=
+fun K r q => ∃ C ∈ K, inner ℝ (r - centroid K) (C - centroid K) = 0 ∧ q * ‖r - centroid K‖ ≤ ‖C - centroid K‖
+def V13.pathRoot : Fin 7 → Fin 13 :=
+fun k => ⟨↑k, ⋯⟩
+def V13.toward : Fin 7 → Fin 13 → Fin 13 :=
+fun k j => if h : ↑j < ↑k then ⟨↑j + 1, ⋯⟩ else ⟨↑j - 1, ⋯⟩
+def V13.sectionRatio : Fin 7 → ℝ :=
+fun k => ![3695, 3730, 3772, 3825, 3893, 3981, 4104] k / 10000
+V13.pathRadius {v : Fin 13 → E} (h : Shape v) (k : Fin 7)
+  (edges : ∀ (i : Fin 13), i ≠ pathRoot k → 0 ≤ inner ℝ (v i - centroid (hull v)) (v (toward k i) - v i)) :
+  wide (hull v) (v (pathRoot k)) (sectionRatio k)
+V13.thirteen {ι : Type} [Fintype ι] {v : ι → E} {r : ι} (h : Shape v) (size : Fintype.card ι ≤ 13)
+  (m : monoAt (hull v) (v r)) : wide (hull v) (v r) (3695 / 10000)
+'V13.onePoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.rootWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.sectionBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.pathSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.pathRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Boundary Tiles Cover Moment Blocking Simultaneous Main Cuts Support Chain Reach Coefficients Section Audit

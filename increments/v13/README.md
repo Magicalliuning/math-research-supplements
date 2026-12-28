@@ -38,6 +38,28 @@ For the forward implication, choose the packing that recovers the true graph. Ea
 
 This reduces the lower-bound problem without relying on the proposed twelve-vertex exclusions. It does not exhibit the required packings for all lists.
 
+## Uniform central-section bounds
+
+Let $r$ be the unique unstable vertex and $G$ the volume centroid. The central plane through $G$ perpendicular to $r-G$ must contain a point of $K$ at distance at least $0.3695\,\|r-G\|$ from $G$ whenever there are at most thirteen vertices. This is [V13.thirteen](Section.lean), with no tree assumption. The name refers to the size cap.
+
+For an actual weak blocking path with all thirteen vertices, index along the path from the nearer end and let $k$ be the distance of the root from that end. [V13.pathRadius](Section.lean) gives the following lower bounds on the same radius divided by $\|r-G\|$. The decimals are exact rationals.
+
+| $k$ | Maximum depth | Lower bound |
+| --- | --- | --- |
+| 0 | 12 | 0.3695 |
+| 1 | 11 | 0.3730 |
+| 2 | 10 | 0.3772 |
+| 3 | 9 | 0.3825 |
+| 4 | 8 | 0.3893 |
+| 5 | 7 | 0.3981 |
+| 6 | 6 | 0.4104 |
+
+The same bounds apply to branching trees with the indicated height cap by V13.fromHeight. They exclude a family of narrow sections at every path placement. They do not exclude all realizations of any of the seven paths.
+
+[Support](Support.lean) obtains the dimension-three centroid support bound by letting the scale of a single copy tend to one. With $G$ as origin, this gives a vertex $y$ with $r\cdot y\le-\|r\|^2/3$. The first step out of the root has nonnegative axial projection. At a crossing into the negative half-space, the edge segment meets the central plane at a point $C$ which can replace the predecessor in the blocking inequality. [Chain](Chain.lean) gives a walk from $C$ to $y$ of length at most the height minus one, allowing repeated steps.
+
+[Reach](Reach.lean) uses completion of squares to propagate quadratic upper bounds on $-r\cdot y$ backward. [Coefficients](Coefficients.lean) supplies the rational multipliers and proves the inequalities directly in Lean. The underlying support idea is related to earlier path estimates in [0thomas's interval proposal](https://github.com/lefttosolve2/open-math-agents/pull/375363). This calculation uses no numerical optimizer or excluded-tree list as a premise.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -48,6 +70,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all nine local modules in order into an empty output directory. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all fourteen local modules in order into an empty output directory. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.

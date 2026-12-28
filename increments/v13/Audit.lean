@@ -1,4 +1,4 @@
-import Cuts
+import Section
 open V13
 #print V13.Shape
 #print V13.unstable
@@ -30,3 +30,18 @@ example : attainable 13 ↔ ∃ v : Fin 13 → EuclideanSpace ℝ (Fin 3), Shape
 #print axioms V13.strip
 #print axioms V13.atMost
 #print axioms V13.excludeThrough13
+#print V13.wide
+#print V13.pathRoot
+#print V13.toward
+#print V13.sectionRatio
+#check V13.pathRadius
+#check V13.thirteen
+#print axioms V13.onePoint
+#print axioms V13.opposite
+#print axioms V13.central
+#print axioms V13.rootWalk
+#print axioms V13.sectionBound
+#print axioms V13.seven
+#print axioms V13.pathSection
+#print axioms V13.pathRadius
+#print axioms V13.thirteen
