@@ -7,7 +7,7 @@ import Mathlib.Tactic.Positivity
 /-! Separation of nondegenerate dyadic points on the double-copy conic. -/
 namespace OMA.S_half_connected_spanning_subgraphs.Join
 
-private lemma remove_odd (h : ℕ) (a b : ℤ) (ha : a % 2 = 1)
+lemma remove_odd (h : ℕ) (a b : ℤ) (ha : a % 2 = 1)
     (hd : (2:ℤ)^h ∣ a*b) : (2:ℤ)^h ∣ b := by
   have ho : Odd a.natAbs := by
     refine ⟨a.natAbs/2, ?_⟩
@@ -16,7 +16,7 @@ private lemma remove_odd (h : ℕ) (a b : ℤ) (ha : a % 2 = 1)
   rw [← Int.natAbs_dvd_natAbs, Int.natAbs_pow]
   exact ((Nat.coprime_two_left.mpr ho).pow_left h).dvd_of_dvd_mul_left hd
 
-private theorem sign_choice (h : ℕ) (p q : ℤ) (hp : p % 2 = 1) (hq : q % 2 = 1)
+theorem sign_choice (h : ℕ) (p q : ℤ) (hp : p % 2 = 1) (hq : q % 2 = 1)
     (hd : 4 * ((2:ℤ)^h)^2 ∣ (p-q)*(p+q)) :
     2 * ((2:ℤ)^h)^2 ∣ p-q ∨ 2 * ((2:ℤ)^h)^2 ∣ p+q := by
   have hu : 2 * ((2:ℤ)^h)^2 = 2^(h*2+1) := by rw [pow_succ' (2:ℤ) (h*2),pow_mul]

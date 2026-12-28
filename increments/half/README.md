@@ -1,6 +1,6 @@
 # Double-copy constructions for half-connected graphs
 
-Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical development, Lean code and checking. Research increment 2, 29 December 2026 (UTC+8).
+Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical development, Lean code and checking. Research increment 3, 29 December 2026 (UTC+8).
 
 [Philip Weiss, MathOverflow 516850](https://mathoverflow.net/questions/516850) asks for infinitely many distinct orders of finite simple graphs with exactly half their spanning subgraphs connected. **The unbounded-order question remains open here.** The fixed graph and the idea of using two copies are due to [yuka30240, Left to Solve note 3296440](https://lefttosolve.com/api/desk/board?problem=half-connected-spanning-subgraphs&since=3296439). That note supplies the conic and discusses approximation. This increment gives a checked construction, an obstruction in the interior of the graph, and a spacing theorem for the arithmetic candidates.
 
@@ -31,10 +31,34 @@ The positive norm-one units with dyadic coefficients have a dense group of logar
 
 [Realization](Realization.lean) supplies the finite anchor witness and proves the desired infinitude conditional on **one** remaining sufficient condition. Every dyadic point in the displayed range for some fixed threshold M must have its two coordinates realized simultaneously as Y/T and B/T on a simple piece with no terminal edge. Realization remains open. The proof uses the positive lower bound on a nonzero split probability at bounded graph order. A weaker existence result along a subsequence would also be useful. These are author-side Lean checks, separate from the upstream review of the reduction or any later step submissions.
 
+## Repeating a successful extension
+
+[ProductGap](ProductGap.lean) and [Nested](Nested.lean) prove a growth restriction specific to the double-copy construction. Write the two probabilities on a piece H as
+
+    Y/T = 2a / 2^h,    B/T = b / 2^h,
+
+where a and b are odd. For a successful H with at least one internal vertex, the reduction to this form, the strict bounds in the spacing theorem, and uniqueness of h are all checked. The exponent h is the reduced denominator exponent of B/T.
+
+Add a piece K in parallel across the same terminals, with disjoint interiors. Both H and K have at least one internal vertex and no terminal edge. Suppose both the original and the enlarged piece succeed in the double-copy construction. If the new height is h+j, then
+
+    4h − 1 ≤ j ≤ number of edges of K.
+
+Thus the next height is at least **5h − 1**. K can change at every step. This bound concerns consecutive successes on this branch and leaves open isolated hits and extensions with sufficiently fast growth.
+
+For the key divisibility calculation, put U = 2^(2h), p = 17a² and q = b². Then p = 4U+q. Write the multiplier probabilities as y/2^j and z/2^j, with odd numerators. The two norm equations give
+
+    p y² = 4U (2^j)² + q z².
+
+One of y ± z is divisible by 2U, since their product is divisible by 4U and one of them has precisely one factor of 2. Also z < y < 2^j, giving 2h+1 ≤ j. Choose v = ±z so y − v = 2U d, and write 2^j = U r. Substitution gives
+
+    p U d² + p d v + v² = U² r².
+
+Since v is odd, v + p d = U w for an integer w, forcing d odd. Substitute once more to obtain U w² − p d w + p d² = U r², so U divides w − d. Consequently U² divides y + (U+q)d. This positive number is below 4·2^j because U d ≤ y and 4q < U. This proves the claimed bound.
+
 ## Reproduction
 
 Use Lean 4.33.1 and a built [Mathlib checkout](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies. From that checkout run the following command with this directory's absolute path.
 
     lake env bash /path/to/increments/half/replay.sh
 
-The script uses an empty output directory and the inherited Mathlib path. The twelve modules were rebuilt from sources with Lean 4.33.1 in an empty output directory. [Verify](Verify.lean) checks the original definitions and conclusion and prints theorem types and axiom dependencies. [Verification output](verification.txt) comes from the author build. No independent review or platform approval is claimed. [SHA256SUMS](SHA256SUMS) records the Lean files. Core and Root adapt earlier [graph-counting work](../../half-connected/lean) and the split-count product proof. The graph definitions match OMA blob 3c982dedacf0ffc86fb17e18a5a062cddb4b3b30. No OMA conjecture theorem is imported.
+The script uses an empty output directory and the inherited Mathlib path. The fourteen modules were rebuilt from sources with Lean 4.33.1 in an empty output directory. [Verify](Verify.lean) checks the original definitions and conclusion and prints theorem types and axiom dependencies. [Verification output](verification.txt) comes from the author build. No independent review or platform approval is claimed. [SHA256SUMS](SHA256SUMS) records the Lean files. Core and Root adapt earlier [graph-counting work](../../half-connected/lean) and the split-count product proof. The graph definitions match OMA blob 3c982dedacf0ffc86fb17e18a5a062cddb4b3b30. No OMA conjecture theorem is imported.

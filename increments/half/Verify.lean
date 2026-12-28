@@ -1,3 +1,4 @@
+import Nested
 import Realization
 import Necessary
 import Separation
@@ -34,3 +35,8 @@ end OMA.S_half_connected_spanning_subgraphs
 #check OMA.S_half_connected_spanning_subgraphs.Join.realization_suffices
 #print axioms OMA.S_half_connected_spanning_subgraphs.Join.realization_suffices
 #print axioms OMA.S_half_connected_spanning_subgraphs.Join.anchor_witness
+
+#check OMA.S_half_connected_spanning_subgraphs.Join.nested_growth
+#print axioms OMA.S_half_connected_spanning_subgraphs.Join.has_height
+#print axioms OMA.S_half_connected_spanning_subgraphs.Join.height_unique
+#print axioms OMA.S_half_connected_spanning_subgraphs.Join.nested_growth

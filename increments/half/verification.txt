@@ -34,5 +34,24 @@ OMA.S_half_connected_spanning_subgraphs.Join.realization_suffices
  Classical.choice,
  Quot.sound]
 'OMA.S_half_connected_spanning_subgraphs.Join.anchor_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
-2026-12-28T23:35:49Z
+OMA.S_half_connected_spanning_subgraphs.Join.nested_growth {k l : ℕ}
+  (H : OMA.S_half_connected_spanning_subgraphs.Join.Piece k) (K : OMA.S_half_connected_spanning_subgraphs.Join.Piece l)
+  (hk : 0 < k) (hl : 0 < l) (hf : OMA.S_half_connected_spanning_subgraphs.Join.Free H)
+  (kf : OMA.S_half_connected_spanning_subgraphs.Join.Free K)
+  (h1 :
+    OMA.S_half_connected_spanning_subgraphs.IsHalfConnected
+      (OMA.S_half_connected_spanning_subgraphs.Join.doubleGraph H))
+  (h2 :
+    OMA.S_half_connected_spanning_subgraphs.IsHalfConnected
+      (OMA.S_half_connected_spanning_subgraphs.Join.doubleGraph
+        (OMA.S_half_connected_spanning_subgraphs.Join.glueTwo H K))) :
+  ∃ h j,
+    OMA.S_half_connected_spanning_subgraphs.Join.HasHeight H h ∧
+      OMA.S_half_connected_spanning_subgraphs.Join.HasHeight (OMA.S_half_connected_spanning_subgraphs.Join.glueTwo H K)
+          (h + j) ∧
+        4 * h ≤ j + 1 ∧ j ≤ (SimpleGraph.edgeSet K).ncard
+'OMA.S_half_connected_spanning_subgraphs.Join.has_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.height_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.nested_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-28T23:45:00Z
 exit 0
