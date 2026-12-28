@@ -4,7 +4,7 @@ Liuning Peng · [ORCID](https://orcid.org/0009-0004-2819-1782) · 28 December 20
 
 This collection pairs research notes with their proofs, numerical certificates and verification limits. The first table links to material included here. The second points to companion repositories so that shared proofs can be cited at their original locations.
 
-[29 December working papers and checks](research-20261229) · [Ongoing Lean results](increments)
+[Four partial formalizations](partial-results-20261228) · [29 December working papers and checks](research-20261229) · [Ongoing Lean results](increments)
 
 ## New material in this collection
 
