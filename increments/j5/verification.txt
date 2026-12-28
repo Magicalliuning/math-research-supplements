@@ -62,6 +62,10 @@ Building Purity
 'Qutrit.ball' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.hard_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Contact
+'Qutrit.peak_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.fill_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.contact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Qutrit
 replaying Qutrit
 Replaying Faces
@@ -90,4 +94,6 @@ Replaying Slices
 replaying Slices
 Replaying Purity
 replaying Purity
+Replaying Contact
+replaying Contact
 clean replay passed
