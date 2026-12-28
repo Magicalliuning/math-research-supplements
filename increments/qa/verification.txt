@@ -86,5 +86,19 @@ ef6c14c94f3270c25a8bfaf39aab20b1a288b01fb99e0516b1163ec62551344e  Plane.lean
 'Paired.theorem4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Paired.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Paired.gram_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-OK Swap Split Outer Score Anchors Counting GcdCore Threshold Public Audit Rank Grid Sharp Center Geometry Plane
-Mon Dec 28 23:29:14 UTC 2026
+96a30f4296aeb051f03d2c46716e14251b6782d419176316a9e1ad2490856357  Examples.lean
+2561a8cb2a182eb90103fcb84232e3c2566bbdece6a065efcd9a2db11fcfff3f  Six.lean
+Paired.Six.gcdSix :
+  Function.Injective Paired.Six.hex ∧
+    ¬Paired.AddTable Paired.Six.H ∧
+      (∀ (i : Fin 6), Paired.row Paired.Six.H i = 12) ∧
+        Paired.Preserves Paired.Six.G Paired.Six.H Paired.Six.swapG (Equiv.refl (Fin 6)) ∧
+          ¬Paired.FixGcd Paired.Six.swapG
+Paired.Six.planarSix :
+  Function.Injective Paired.Six.layers ∧
+    ¬Paired.AddTable Paired.Six.T ∧
+      Paired.Uneven Paired.Six.T ∧ Paired.varied Paired.Six.layers ∧ Paired.Compensation Paired.Six.T Paired.Six.swapT
+'Paired.Six.gcdSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.Six.planarSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Swap Split Outer Score Anchors Counting GcdCore Threshold Public Audit Rank Grid Sharp Center Geometry Plane Examples Six
+Mon Dec 28 23:32:36 UTC 2026

@@ -38,3 +38,12 @@ Use Lean 4.33.1 with a prepared matching Mathlib environment (source archive com
 The second inequality holds with the span of differences from any point in Z. [Center](Center.lean) identifies the zero row effects with Z. [Sharp](Sharp.lean) uses the difference of two inner products on the direct sum of two copies of the space. After anchoring at a point of Z, the pairing is diagonal. The nonzero part is linearly independent, and the zero part spans a totally isotropic subspace. A copy of its first projection with zero second coordinate is disjoint from their combined span, accounting for the second copy of s in the bound.
 
 [Paired.plane](Plane.lean) gives the full equivalence with separate preservation for d = 2 and N ≥ 7. Three distinct points at the same radius already have affine dimension two. There is no assumption about spanning after deleting points. Sharpness constructions are separate.
+
+## Both six-site counterexamples
+
+[Six](Six.lean) verifies both examples with actual coordinates in the real Euclidean plane. [Examples](Examples.lean) reduces the universal quantifier over layouts to exact table and row identities.
+
+* Paired.Six.gcdSix uses the unit regular hexagon. Every row sums to 12. With ordinary gcd weights, (1 2)(3 6)(4 5) on the labels and the identity on the sites preserve Q for all layouts, while changing an off-diagonal gcd.
+* Paired.Six.planarSix uses two concentric aligned equilateral triangles of radii 1 and 2. Both tables equal the matrix of squared distances. Their row sums are 21 and 39 in the two layers. Swapping corresponding vertices on both sides preserves Q for all layouts. Either one-sided swap fails, and the distance matrix changes.
+
+These show sharpness of the respective uniform thresholds. The six sites here are unrelated to a six-by-six grid.
