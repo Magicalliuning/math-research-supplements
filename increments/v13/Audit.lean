@@ -1,4 +1,4 @@
-import Section
+import Six
 open V13
 #print V13.Shape
 #print V13.unstable
@@ -45,3 +45,13 @@ example : attainable 13 ↔ ∃ v : Fin 13 → EuclideanSpace ℝ (Fin 3), Shape
 #print axioms V13.pathSection
 #print axioms V13.pathRadius
 #print axioms V13.thirteen
+#check V13.noShortCover
+#check V13.sevenLower
+#check V13.lower
+#print axioms V13.noShortCover
+#print axioms V13.fourEdges
+#print axioms V13.sevenLower
+#print axioms V13.lower
+example (n : ℕ) (v : Fin n → EuclideanSpace ℝ (Fin 3)) (hv : Shape v)
+    (hm : ∃! x, unstable (hull v) (centroid (hull v)) x) : 7 ≤ n :=
+  lower ⟨v,hv,hv.body.inside,hm⟩

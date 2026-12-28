@@ -14,7 +14,9 @@ ececd1e0ee0663694513c9175d190bf1c906ca1ed3b7dab718553bc1aa30e682  Support.lean
 a6f09b286329c3009bebaf3808089d49d935a1238de1cae9a531e4c69d3c5607  Reach.lean
 238e73243d1eba65b20def320a6a4e0780e99ad3417a907a7b44c4fe2a942a96  Coefficients.lean
 e91a4e80b9054fcaf327286999b65b283d91d0a076bf51e6a13aa272af1fdb5f  Section.lean
-de7c7ebbd846cfba3f070d746e71492ce08b4032bb5926aa774b043331fdffcb  Audit.lean
+c674dbb7501ed80396c5bba2a72915e90efaf0e1deae2be390bba54a8cd0f9f9  Short.lean
+5b6eea095d7d5cf469dfcaeb44b4b89652cd0453d25f1dc06a27af58addb79e2  Six.lean
+89e6ae0002580a027fc2c12faface476cd2844afff4e9ce78a4c93f92beae099  Audit.lean
 structure V13.Shape {ι : Type} (v : ι → E) : Prop
 number of parameters: 2
 fields:
@@ -94,4 +96,17 @@ V13.thirteen {ι : Type} [Fintype ι] {v : ι → E} {r : ι} (h : Shape v) (siz
 'V13.pathSection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.pathRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed Boundary Tiles Cover Moment Blocking Simultaneous Main Cuts Support Chain Reach Coefficients Section Audit
+V13.noShortCover {ι : Type} [Fintype ι] {v : ι → E} (h : Body (hull v)) (r a b : ι) (nr : v r ≠ centroid (hull v))
+  (nb : v b ≠ centroid (hull v)) (p : canStep (v r - centroid (hull v)) (v a - centroid (hull v)))
+  (e : canStep (v a - centroid (hull v)) (v b - centroid (hull v)))
+  (all :
+    ∀ (i : ι),
+      groups (v r - centroid (hull v)) (v a - centroid (hull v)) (v b - centroid (hull v)) (v i - centroid (hull v))) :
+  False
+V13.sevenLower {ι : Type} {v : ι → E} [Fintype ι] {r : ι} (h : Shape v) (m : monoAt (hull v) (v r)) : 7 ≤ Fintype.card ι
+V13.lower {n : ℕ} (h : attainable n) : 7 ≤ n
+'V13.noShortCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.fourEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.sevenLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Boundary Tiles Cover Moment Blocking Simultaneous Main Cuts Support Chain Reach Coefficients Section Short Six Audit

@@ -60,6 +60,22 @@ The same bounds apply to branching trees with the indicated height cap by V13.fr
 
 [Reach](Reach.lean) uses completion of squares to propagate quadratic upper bounds on $-r\cdot y$ backward. [Coefficients](Coefficients.lean) supplies the rational multipliers and proves the inequalities directly in Lean. The underlying support idea is related to earlier path estimates in [0thomas's interval proposal](https://github.com/lefttosolve2/open-math-agents/pull/375363). This calculation uses no numerical optimizer or excluded-tree list as a premise.
 
+## A direct Lean proof of the known lower bound seven
+
+[Six.lean](Six.lean) proves `V13.lower {n : ℕ} (h : attainable n) : 7 ≤ n`. This recovers the numerical lower bound of [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) by a short-tree argument. It uses neither a face-lattice classification nor an external certificate verifier. Stronger numerical bounds have been proposed, including by [Peng](https://hexagonmath.org/abs/2612.01593) and [0thomas](https://github.com/lefttosolve2/open-math-agents/pull/375363).
+
+Here is the geometric obstruction in [Short.lean](Short.lean). Use centroid-relative coordinates. Write $A \to B$ if $A\cdot B\ge\|B\|^2$. A walk of length at most three from $B$ to $T$ satisfies both bounds
+
+$$
+-u\cdot T \le a\|B\|^2-b u\cdot B+c\|u\|^2,
+\qquad
+(a,b,c) \in \{(21/40,3/4,21/40),(45/64,3/8,1/5)\}.
+$$
+
+Take $R\to A\to B$ with $R,B$ nonzero. The vertices cannot all be covered by $R$, direct children of $A$ and walks of at most three steps from $B$. Indeed, seek an opposite vertex for $B$, with projection on $B$ at most $-\|B\|^2/3$. The first bound rules out the three-step group. A direct child would force $25\|B\|^2\le9\|A\|^2$ by completing the square, and the second bound then rules out an opposite vertex for $A$. If $R$ is opposite, use $u=R+B$. The two steps imply $35\|B\|^2-9\|R\|^2\le42R\cdot B$. The second bound now rules out the opposite projection required by the vertex $R$ in direction $u$.
+
+The first three-step bound requires a chain of four strict radius drops from some vertex $a$ through $b,c,d$ to $e$. Use the obstruction with $R=A=a$ and $B=b$. There must be an extra vertex $f$ outside the three groups. If at most six vertices exist, it is the only spare vertex. If $f$ is the root, the parent of $a$ has to be $f$ and the triple $(f,a,b)$ covers everything. Otherwise only $e$ can be its parent and $(a,b,c)$ covers everything. Each case contradicts the obstruction.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -70,6 +86,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all fourteen local modules in order into an empty output directory. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all sixteen local modules in order into an empty output directory. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.
