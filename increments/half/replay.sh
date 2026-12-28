@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+src=$(cd "$(dirname "$0")" && pwd)
+out=$(mktemp -d)
+echo "Build directory $out"
+export LEAN_PATH="$out${LEAN_PATH:+:$LEAN_PATH}"
+lean --version
+for module in Core Assembly Prune Root Anchor Double Necessary Separation Verify; do
+  lean -j1 -R "$src" -o "$out/$module.olean" "$src/$module.lean"
+done

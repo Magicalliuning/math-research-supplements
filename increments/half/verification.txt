@@ -1,0 +1,29 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+def OMA.S_half_connected_spanning_subgraphs.connectingCount : {n : ℕ} → SimpleGraph (Fin n) → ℕ :=
+fun {n} G => {H | H ≤ G ∧ H.Connected}.ncard
+def OMA.S_half_connected_spanning_subgraphs.IsHalfConnected : {n : ℕ} → SimpleGraph (Fin n) → Prop :=
+fun {n} G => 2 * connectingCount G = 2 ^ G.edgeSet.ncard
+OMA.S_half_connected_spanning_subgraphs.Join.exact_double {k : ℕ} (H : Piece k) (hf : Free H) :
+  IsHalfConnected (doubleGraph H) ↔ NormHit H
+OMA.S_half_connected_spanning_subgraphs.Join.unbounded_double (h : ∀ (N : ℕ), ∃ k, N ≤ k ∧ ∃ H, Free H ∧ NormHit H) :
+  {n | ∃ G, IsHalfConnected G}.Infinite
+OMA.S_half_connected_spanning_subgraphs.Join.exclusive_contact {k : ℕ} {H : Piece k} (he : NormHit H)
+  (P : Fin (k + 2) → Prop) (hs : ¬P (s k)) (ht : ¬P (t k)) (hp : ∃ i, P i)
+  (hc : ∀ (i j : Fin (k + 2)), P i → ¬P j → H.Adj i j → j = s k ∨ j = t k) : ∃ i, P i ∧ ¬(H.Adj (s k) i ↔ H.Adj (t k) i)
+OMA.S_half_connected_spanning_subgraphs.Join.no_twin_double {k : ℕ} (H : Piece k) (hf : Free H) (hk : 0 < k)
+  (hsym : ∀ (i : Fin (k + 2)), i ≠ s k → i ≠ t k → (H.Adj (s k) i ↔ H.Adj (t k) i)) : ¬IsHalfConnected (doubleGraph H)
+OMA.S_half_connected_spanning_subgraphs.Join.separation {h j : ℕ} {a b c e : ℤ} (h1 : Point (2 ^ h) a b)
+  (h2 : Point (2 ^ (h + j)) c e) (hj : j ≤ 6) : j = 0 ∧ a = c ∧ b = e
+'OMA.S_half_connected_spanning_subgraphs.Join.anchor_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.exact_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.unbounded_double' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.paired_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.exclusive_contact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.no_twin_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-28T23:17:36Z
+exit 0
