@@ -23,7 +23,9 @@ d857dc41bfc0324fa0329b2a00f005efc0a960e14639b8aff1fdf61294d75291  FanCheck.lean
 d383e833f1a2b9d51d4126d6efb903494aa495665b954cac1551a514fb011b35  Exact.lean
 b61d26b850dfdf982c166c4980f91ce3706f7530a3cc362497df5d7c208e2826  Mattioni.lean
 b4be6ea8d51e9bb4cd7fe102a958e379339f1c52b4476d5d9dba55f7c2389aa9  Minimum.lean
-c4443a1b9dfd050a48c79b66c59e96f2f6ca0da891000b1e255736ac961191ef  Audit.lean
+c663a85129f97a436e45ed1ad0cbccfeee7212efcf3283c8f65a2fc1af1dd5ae  Escape.lean
+13835c0df2bbe331f5ec6947b4b22adda3e9a65d3fd63f10a077cd8a19ecd552  Deep.lean
+bbf40cf6002878d3278d8d16f423be2ac209b78aa2583da88fac0f06e7d6d858  Audit.lean
 structure V13.Shape {ι : Type} (v : ι → E) : Prop
 number of parameters: 2
 fields:
@@ -147,4 +149,13 @@ V13.fourteen_iff : minimum = 14 ↔ obstruction 13
 'V13.obstruction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.thirteen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.fourteen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed Boundary Tiles Cover Moment Blocking Simultaneous Main Cuts Support Chain Reach Coefficients Section Short Six Reference Fan Facet FanCheck Exact Mattioni Minimum Audit
+V13.escape {ι : Type} [Fintype ι] {v : ι → E} (h : Body (hull v)) {a b : ι} (ne : v a ≠ centroid (hull v))
+  (edge : edge v a b) :
+  ∃ i, ¬Walk (hull v) (centroid (hull v)) 3 (v a) (v i) ∧ ¬Walk (hull v) (centroid (hull v)) 3 (v b) (v i)
+V13.depthFive {ι : Type} {v : ι → E} [Fintype ι] {r : ι} (h : Shape v) (size : Fintype.card ι ≤ 8)
+  (m : monoAt (hull v) (v r)) : ∃ i, ¬within v r i 4
+def V13.within : {ι : Type} → (ι → E) → ι → ι → ℕ → Prop :=
+fun {ι} v r i n => Nat.brecOn (motive := fun n => ι → Prop) n (within._f v i) r
+'V13.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.depthFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Boundary Tiles Cover Moment Blocking Simultaneous Main Cuts Support Chain Reach Coefficients Section Short Six Reference Fan Facet FanCheck Exact Mattioni Minimum Escape Deep Audit

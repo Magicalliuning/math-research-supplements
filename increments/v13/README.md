@@ -90,6 +90,12 @@ Take $R\to A\to B$ with $R,B$ nonzero. The vertices cannot all be covered by $R$
 
 The first three-step bound requires a chain of four strict radius drops from some vertex $a$ through $b,c,d$ to $e$. Use the obstruction with $R=A=a$ and $B=b$. There must be an extra vertex $f$ outside the three groups. If at most six vertices exist, it is the only spare vertex. If $f$ is the root, the parent of $a$ has to be $f$ and the triple $(f,a,b)$ covers everything. Otherwise only $e$ can be its parent and $(a,b,c)$ covers everything. Each case contradicts the obstruction.
 
+## Two overlapping three-step neighborhoods
+
+[Escape.lean](Escape.lean) proves that for any two marked generators $A,B$ of a full-dimensional hull, with volume centroid taken as the origin, $A$ nonzero and $A\cdot B\ge \|B\|^2$, some generator lies outside the union of the two sets reachable in at most three steps from the marks. This holds with arbitrary intermediate points of the solid. Apply the opposite-projection inequality to $A$ in direction $A+B/4$ and use two quadratic certificates, one per mark.
+
+[Deep.lean](Deep.lean) deduces that a mono-unstable solid with at most eight vertices must have a vertex unreachable within four weak steps from the root using vertices. Otherwise there is a shortest four-step path. Using its first two points as the marks forces a second shortest four-step path. A shared non-root vertex would give a shortcut or put the second endpoint within three steps of the first child. The two paths would require at least nine vertices. This is a formal partial result. Earlier work, including [PR 351492](https://github.com/lefttosolve2/open-math-agents/pull/351492), proposes more general height exclusions.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -100,6 +106,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all twenty-three local modules in order into an empty output directory. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all twenty-five local modules in order into an empty output directory. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.

@@ -1,4 +1,5 @@
 import Minimum
+import Deep
 open V13
 #print V13.Shape
 #print V13.unstable
@@ -89,3 +90,8 @@ example : ∃ v : Fin 14 → EuclideanSpace ℝ (Fin 3), Function.Injective v �
       ∀ y ∈ frontier K, y ≠ x → dist y x < ε → ‖y-G‖ < ‖x-G‖ := by
   obtain ⟨v,h,c,m⟩ := V13.Tet.Example14.upper
   exact ⟨v,h.inj,h.exactVertices,h.full,c,m⟩
+#check V13.escape
+#check V13.depthFive
+#print V13.within
+#print axioms V13.escape
+#print axioms V13.depthFive
