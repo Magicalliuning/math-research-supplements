@@ -16,7 +16,7 @@ For a bijection p from labels to sites, Q(p) is the sum over i < j of A(i,j) B(p
 
 ## Scope and sources
 
-These results concern the score function, leaving the maxima of [OEIS A261177](https://oeis.org/A261177) outside their scope. Our [earlier all-orders square-grid theorem](../../delacorte) used a different geometric argument. [Swap](Swap.lean) adapts its exchange identities. The seven-by-seven label calculation by [JinkaiLiu](https://github.com/JinkaiLiu/delacorte-seven/blob/main/research/LabelSymmetry.lean) concerns 49 labels. Background includes [Kondor, Proposition 3.2](https://people.cs.uchicago.edu/~risi/papers/KondorSODA10.pdf) and the Bookhold criterion in [Punnen and Kabadi, Theorems 13–14](https://optimization-online.org/wp-content/uploads/2011/11/3255.pdf). No priority claim is made. This increment covers the three displayed equivalences. Sharpness examples and the geometric theorem are separate.
+These results concern the score function, leaving the maxima of [OEIS A261177](https://oeis.org/A261177) outside their scope. Our [earlier all-orders square-grid theorem](../../delacorte) used a different geometric argument. [Swap](Swap.lean) adapts its exchange identities. The seven-by-seven label calculation by [JinkaiLiu](https://github.com/JinkaiLiu/delacorte-seven/blob/main/research/LabelSymmetry.lean) concerns 49 labels. Background includes [Kondor, Proposition 3.2](https://people.cs.uchicago.edu/~risi/papers/KondorSODA10.pdf) and the Bookhold criterion in [Punnen and Kabadi, Theorems 13–14](https://optimization-online.org/wp-content/uploads/2011/11/3255.pdf). No priority claim is made. The three equivalences are extended below.
 
 ## Replay
 
@@ -27,3 +27,14 @@ Use Lean 4.33.1 with a prepared matching Mathlib environment (source archive com
 [Rank](Rank.lean) proves that N distinct points in a d-dimensional real inner product space have nonadditive squared distances if N > d + 2. Two extra scalar coordinates turn an additive representation into a family with a diagonal pairing. At most one diagonal coefficient can be zero. The constant coordinate handles that case. The same lifting also gives a bound for signed sums of two squared distance tables.
 
 [Grid](Grid.lean) instantiates Theorem 3 for those sites (Paired.euclidean), then proves GridR1.allOrders directly. It reproduces the original [R1 definitions](../../delacorte/src/R1Defs.lean) under a fresh namespace, matches the integer sum on i < j by a real cast and derives the all-orders theorem without importing its earlier proof. The site count on an n by n grid is N = n². The threshold in Theorem 3 counts individual sites.
+
+## Theorem 4 and planar rigidity
+
+[Paired.theorem4](Geometry.lean) assumes N ≥ 2d + 3, an arbitrary symmetric nonadditive zero-diagonal label table with unequal row sums, and N distinct points in a real inner product space of dimension d whose distances to their arithmetic centroid are not all equal. The site table is their squared distance matrix. Write Z for the sites whose **squared** radius is the mean of the squared radii. If a pair preserves every layout score without preserving both tables separately, then
+
+- |Z| ≥ N − 2d,
+- N − |Z| ≤ 2(d − s), where s is the affine dimension of the points of Z.
+
+The second inequality holds with the span of differences from any point in Z. [Center](Center.lean) identifies the zero row effects with Z. [Sharp](Sharp.lean) uses the difference of two inner products on the direct sum of two copies of the space. After anchoring at a point of Z, the pairing is diagonal. The nonzero part is linearly independent, and the zero part spans a totally isotropic subspace. A copy of its first projection with zero second coordinate is disjoint from their combined span, accounting for the second copy of s in the bound.
+
+[Paired.plane](Plane.lean) gives the full equivalence with separate preservation for d = 2 and N ≥ 7. Three distinct points at the same radius already have affine dimension two. There is no assumption about spanning after deleting points. Sharpness constructions are separate.

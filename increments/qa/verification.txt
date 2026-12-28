@@ -55,5 +55,36 @@ GridR1.via_gcd : ∀ (n : ℕ),
 'Paired.euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GridR1.allOrders' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Paired.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-OK Swap Split Outer Score Anchors Counting GcdCore Threshold Public Audit Rank Grid
-Mon Dec 28 23:22:42 UTC 2026
+39abd9762aef4cb471907d5ab6ef24c59eb3dee986285b8b1376166d79a1d127  Sharp.lean
+572bdef32958682af508393ce9fc8038167feac71fca0c70eb8055bce7e54ea9  Center.lean
+01aee364950ea91547ad07d9e86cad394e1eec4decb4747823db3ebb04432812  Geometry.lean
+ef6c14c94f3270c25a8bfaf39aab20b1a288b01fb99e0516b1163ec62551344e  Plane.lean
+@Paired.theorem4 : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {A : Paired.Tab I} {g : Equiv.Perm I}
+  {h : Equiv.Perm J} {E : Type} [inst_2 : NormedAddCommGroup E] [inst_3 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {x : J → E} [inst_5 : LinearOrder I],
+  2 * Module.finrank ℝ E + 3 ≤ Fintype.card J →
+    ∀ (e : I ≃ J),
+      Paired.Good A →
+        ¬Paired.AddTable A →
+          Paired.Uneven A →
+            Function.Injective x →
+              Paired.varied x →
+                Paired.Preserves A (Paired.dist2 x) g h →
+                  ¬(Paired.Fix A g ∧ Paired.Fix (Paired.dist2 x) h) → Paired.Restriction x
+@Paired.plane : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {A : Paired.Tab I} {E : Type}
+  [inst_2 : NormedAddCommGroup E] [inst_3 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {x : J → E},
+  Module.finrank ℝ E = 2 →
+    7 ≤ Fintype.card J →
+      ∀ (e : I ≃ J) [inst_5 : LinearOrder I],
+        Paired.Good A →
+          ¬Paired.AddTable A →
+            Paired.Uneven A →
+              Function.Injective x →
+                Paired.varied x →
+                  ∀ (g : Equiv.Perm I) (h : Equiv.Perm J),
+                    Paired.Preserves A (Paired.dist2 x) g h ↔ Paired.Fix A g ∧ Paired.Fix (Paired.dist2 x) h
+'Paired.theorem4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.gram_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Swap Split Outer Score Anchors Counting GcdCore Threshold Public Audit Rank Grid Sharp Center Geometry Plane
+Mon Dec 28 23:29:14 UTC 2026
