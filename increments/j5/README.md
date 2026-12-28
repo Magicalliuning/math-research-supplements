@@ -80,6 +80,16 @@ The existence of a certified contact is equivalent to failure of the problem. Th
 
 This is an existence reduction with finite tests at fixed parameters. There is no enumeration of all real inputs here. The mesh does not implement or certify the large numerical archive of Li and Wang.
 
+## Positive projector rays and exclusions
+
+[PhasePairs.lean](PhasePairs.lean), [Orthogonal.lean](Orthogonal.lean) and [PositiveRay.lean](PositiveRay.lean) give a finite construction in the setting of [Vidal and Tarrach, Eq. (41)](https://arxiv.org/abs/quant-ph/9806094). For a unit vector with squared Schmidt coefficients pᵢ the sufficient condition for I + t vv† is t ≥ 0 and t²pᵢpⱼ ≤ 1 whenever i ≠ j. Averaging over two independent fourth roots of unity produces 16 product terms, with a separate positive residual. Scaling by the square roots of max(1, t pᵢ) avoids division by zero for missing Schmidt components. The uniform choice t = 2 always works.
+
+[Inner.lean](Inner.lean) gives −1/2 ≤ wᵢ ≤ 1 for a trace-one block-positive witness, handles a single upward spike, and combines individual bounds. [Gershgorin.lean](Gershgorin.lean) includes the two-qutrit specialization of [Tran's Theorem C](https://arxiv.org/abs/2611.01492). It also supplies an explicit sufficient condition from separate prefix bounds. For gaps gᵢ = λᵢ − λᵢ₊₁ it suffices that λ₉ ≥ Σ cᵢ gᵢ, with
+
+    c = (1/2, 954/1000, 1, 962/1000, 850/1000, 2/3, 399/1000, 0).
+
+[Clipped.lean](Clipped.lean) optimizes a single ray against the ball. Put S = Σλᵢ, E = 8Σλᵢ² − S² and L = 16λ₁ − 3S. Subtract r times (3,1,…,1). The new excess is E − 2Lr + 15r². If L ≥ 0, 11λ₁ < 3S and 15E ≤ L², the choice r = L/15 leaves positive trace and nonpositive excess. The witness argument does not require a separate ordering hypothesis on this remainder. Theorem outside_grid keeps only potential counterexamples failing these tests. The reduction still requires the grid and normal constraints, and does not rule out all contacts.
+
 ## Reproduction
 
 Use Lean 4.33.1 and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies on LEAN_PATH. Run `bash replay.sh` in this directory. The script builds each module in a fresh output tree and runs leanchecker on each one. [Verification output](verification.txt) records the type and axiom reports from the successful author run. This is neither an upstream verdict nor an external review.

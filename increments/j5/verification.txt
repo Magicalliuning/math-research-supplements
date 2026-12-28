@@ -86,6 +86,25 @@ Qutrit.grid_contact_iff : ¬Problem ↔ ∃ V w x, GridContact V w x
 'Qutrit.mesh_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.grid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.grid_contact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building PhasePairs
+'Qutrit.phase_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Orthogonal
+'Qutrit.rows_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.orth_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building PositiveRay
+'Qutrit.positive_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.positive_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Inner
+'Qutrit.price_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.basic_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.spike' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Gershgorin
+'Qutrit.fees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.budget_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.gershgorin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Clipped
+'Qutrit.clipped_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.outside_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Qutrit
 replaying Qutrit
 Replaying Faces
@@ -130,4 +149,16 @@ Replaying Interpolate
 replaying Interpolate
 Replaying Grid
 replaying Grid
+Replaying PhasePairs
+replaying PhasePairs
+Replaying Orthogonal
+replaying Orthogonal
+Replaying PositiveRay
+replaying PositiveRay
+Replaying Inner
+replaying Inner
+Replaying Gershgorin
+replaying Gershgorin
+Replaying Clipped
+replaying Clipped
 clean replay passed
