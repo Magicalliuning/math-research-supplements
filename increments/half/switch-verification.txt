@@ -1,0 +1,48 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+OMA.S_half_connected_spanning_subgraphs.Join.Switch.split_transfer {n : ℕ} {a b : Fin n} {H : SimpleGraph (Fin n)}
+  {X : Set (Fin n)} (hab : a ≠ b) (hd : Compressed a b H) (hx : Clean a b X) :
+  (splitSet (move a b X H) a b).ncard + (cuts a b H X).ncard = (splitSet H a b).ncard
+OMA.S_half_connected_spanning_subgraphs.Join.Switch.assignment_count {n : ℕ} {a b : Fin n} {H : SimpleGraph (Fin n)}
+  {X : Set (Fin n)} (hab : a ≠ b) (hd : Compressed a b H) (hx : Clean a b X) :
+  connectingCount (move a b X H) = connectingCount H + (cuts a b H X).ncard
+OMA.S_half_connected_spanning_subgraphs.Join.Switch.infinite_iff :
+  {n | ∃ G, IsHalfConnected G}.Infinite ↔
+    ∀ (N : ℕ),
+      ∃ k,
+        N ≤ k ∧
+          ∃ H X,
+            Compressed (s k) (t k) H ∧
+              Clean (s k) (t k) X ∧ 2 * (connectingCount H + (cuts (s k) (t k) H X).ncard) = T H
+OMA.S_half_connected_spanning_subgraphs.Join.Switch.profile_iff (k q x y : ℕ) :
+  (∃ G, Free G ∧ q * Y G = x * T G ∧ q * B G = y * T G) ↔
+    ∃ H X,
+      Compressed (s k) (t k) H ∧
+        Clean (s k) (t k) X ∧ Free H ∧ q * Y H = x * T H ∧ q * B H = y * T H + q * (cuts (s k) (t k) H X).ncard
+OMA.S_half_connected_spanning_subgraphs.Join.Switch.strict_xor {n : ℕ} {a b : Fin n} {H : SimpleGraph (Fin n)}
+  {X Z : Set (Fin n)} (hab : a ≠ b) (hd : Compressed a b H) (hx : Clean a b X) (hz : Clean a b Z)
+  (gx : connectingCount H < connectingCount (move a b X H)) (gz : connectingCount H < connectingCount (move a b Z H)) :
+  connectingCount (move a b (xorSet X Z) H) + connectingCount H <
+    connectingCount (move a b X H) + connectingCount (move a b Z H)
+'OMA.S_half_connected_spanning_subgraphs.Join.Switch.same_totals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.Switch.split_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.Switch.assignment_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.Switch.half_iff_cut_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.Switch.infinite_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.Switch.profile_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.Switch.strict_xor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+2026-12-28T23:54:02Z
+exit 0

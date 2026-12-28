@@ -1,0 +1,31 @@
+# Splitting terminal contacts and exact cut weights
+
+Liuning Peng, with OpenAI Codex assistance. This part applies to the original simple-graph question on **every** order at least two. Both shared neighbors and a terminal edge are allowed. The unbounded-order question remains unresolved.
+
+The known compression operation concentrates private neighbors at one terminal. Its monotonicity for all-terminal reliability is classical. See [Kahl, Extremal graphs for the Tutte polynomial](https://doi.org/10.1016/j.jctb.2021.09.004) for related work. Here the focus is simultaneous counting for every reverse assignment and a strict symmetric-difference inequality. No priority claim is made.
+
+## A single family of states for all assignments
+
+Fix two distinct vertices a,b. A compressed host H is a simple graph in which each neighbor of b other than a is also a neighbor of a. Given any set X avoiding a,b, exchange the two terminal incidences at each vertex in X to obtain H(X). In the host only the private neighbors of a can change. Every simple graph can be written in this form for any prescribed a,b by first moving all private neighbors of b to a.
+
+Use all spanning subgraphs F of **the one fixed host H** having exactly two components, separating a from b. For each F:
+
+1. Remove the terminals and examine the components of the remaining subgraph of F.
+2. In each such component mark the vertices whose host has exactly one terminal edge there and whose edge was retained in F.
+3. Count F once if some component contains a marked vertex in X and a marked vertex outside X. Multiple witnesses still contribute one.
+
+Let W(X) be this count, C the number of connected spanning subgraphs, and T the number of all spanning subgraphs. Then
+
+    C(H(X)) = C(H) + W(X)
+    B(H(X)) = B(H) − W(X)
+    Y(H(X)) = Y(H),   T(H(X)) = T(H).
+
+[Switch](Switch.lean), [Contact](Contact.lean) and [Assignment](Assignment.lean) prove the identities. To see the bijection behind the second equality, take a separated state in which no marked component is split by X. Exchange all terminal incidences in every internal component having a marked vertex in X. This moves the required private edges. Shared contacts may also move because both edges are available in the host. The internal graph and the marked set stay the same, so the same rule inverts the operation. Conversely, a separated state on H(X) cannot have mutually inconsistent marked contacts in a single internal component. This accounts for all separated states exactly once.
+
+## Consequences and limitations
+
+* The theorem infinite_iff is an equivalence with [Weiss's original question](https://mathoverflow.net/questions/516850). For unbounded k one needs a compressed host on k+2 vertices and a set X with 2(C(H)+W(X)) = T(H). Moving the contacts gives the witness on the same order. An upper bound on the orders admitting that cut weight would give a global upper bound. No such bound or unbounded realization is proved.
+* For the separate exact realization step of the double-copy route, [profile_iff](Assignment.lean) keeps the terminal edge absent and separates the tasks. First obtain qY(H)=xT(H), which does not depend on X. Then find X satisfying qB(H)=yT(H)+qW(X). This is necessary and sufficient for realizing (x/q,y/q) on that order when q is positive.
+* [strict_xor](Xor.lean) proves W(X △ Z) < W(X)+W(Z) whenever both gains are positive. For each separated state the consistent assignments are closed under symmetric difference. This gives inclusion in the union of the two sets of counted states. The two sets have a common witness whenever both are nonempty. Keep all host edges except those incident to b. Compression ensures that the remaining vertices can still reach a. This witness includes all available interior paths and private contacts.
+
+[VerifySwitch](VerifySwitch.lean) checks the left side of the unbounded equivalence against the expanded OMA definition. See [the Lean output](switch-verification.txt). No statement here assumes a graph exists for arbitrary integer counts.
