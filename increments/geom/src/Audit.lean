@@ -1,5 +1,5 @@
 import Curved
-import Reduction
+import FullContact
 
 #print axioms Wang.fiber_lift
 #print axioms Wang.joint_fibers
@@ -64,4 +64,14 @@ import Reduction
 #print axioms Wang.from_critical
 #print axioms Wang.reduction
 #print axioms Wang.split_at
+#print axioms Wang.finite_interior_hull
+#print axioms Wang.avoid_frontiers
+#print axioms Wang.open_simplex
+#print axioms Wang.center_interior
+#print axioms Wang.interior_contacts
+#print axioms Wang.Gap.full
+#print axioms Wang.interior_residual_iff
+#print axioms Wang.interior_reduction
+#print axioms Wang.Scarce.small_pairs
+#print axioms Wang.full_only
 

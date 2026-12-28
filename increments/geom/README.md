@@ -27,13 +27,19 @@ The restriction [Scarce](src/Packing.lean) asks for an open neighbourhood $U$ of
 
 The cross-dimensional projection argument uses a cylinder in dimension $n-1$, as in [the earlier reduction](https://github.com/lefttosolve2/open-math-agents/pull/396694) and JasonZhu314's [board note 3240646](https://lefttosolve.com/api/desk/board?problem=finance-convex-body-complete-mixability&since=3240645). The separate lemma `split_at` takes a high-dimensional theorem as an explicit hypothesis. The unconditional equivalence uses no such input.
 
+## Strengthening after the two-step reduction
+
+[Wang.interior_reduction and Wang.full_only](src/FullContact.lean) let us restrict to **exactly** $d+1$ affinely independent points, all in the interior of $K$, with $c$ strictly inside their convex hull. The first theorem uses the packing restriction. The second theorem works at any fixed count $n=k+2$ with just the single-intersection tests $n|K\cap(s-K)|<2|K|$ for all prefixes in $A^k$. Thus the full-dimensional step H2 in [the submitted reduction](https://github.com/lefttosolve2/open-math-agents/pull/399162) would suffice by itself. Neither that step nor the full conjecture has been proved.
+
+Here is why one can drop the lower-dimensional case. A separating test obtained earlier vanishes around its contact set. The centroid is interior to $K$. Move the points a short common fraction towards it, keeping them in the zero region. The resulting open region inside $K$ has the centroid in its convex hull. [Wang.open_simplex](src/OpenSimplex.lean) finds a finite subset of that region whose hull contains a neighbourhood of the centroid. Perturb the centroid to miss the boundaries of the finitely many sub-hulls, take a minimal simplex there, then translate its vertices back. Every vertex stays inside the open region. The separating test remains unchanged throughout.
+
 ## Provenance and verification
 
 The project was developed with OpenAI Codex, which contributed mathematical arguments, Lean code and testing. No priority claim is made. Relevant prior work includes [Kulhia on explicit joint mixes and convex bodies](https://zenodo.org/records/25421222), [Shmalo on a linear bound](https://zenodo.org/records/25308811), [Grunspan on quadrilaterals](https://zenodo.org/records/25563853), and [Fang and Wu on high dimensions](https://zenodo.org/records/25495153). Their results are not assumed in these proofs.
 
 The first twelve modules in [build order](modules.txt) reproduce dependencies from [Peng's simplex-cone development](https://github.com/Magicalliuning/convex-body-complete-mixability-bounds/tree/c78a11b3a7e0f7b791958259a5fac28674249b93/formalization/src/simplex-cone). The [statement definitions](src/Original.lean) and [ConeBase](src/ConeBase.lean) retain the three definitions from the statement credited to @nlhoahiep, blob `fb61d0ccf836f8178ab660908eee1d3d68f49f6c`. The expectation argument is from Peng's earlier Quadrature development. No unfinished upstream theorem is imported.
 
-All 36 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 63 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
+All 38 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 73 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
 
 With that Lean version and a prepared checkout of the pinned Mathlib and its compiled dependencies, run the following from this directory. Use absolute library paths.
 
