@@ -100,5 +100,19 @@ Paired.Six.planarSix :
       Paired.Uneven Paired.Six.T ∧ Paired.varied Paired.Six.layers ∧ Paired.Compensation Paired.Six.T Paired.Six.swapT
 'Paired.Six.gcdSix' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Paired.Six.planarSix' depends on axioms: [propext, Classical.choice, Quot.sound]
-OK Swap Split Outer Score Anchors Counting GcdCore Threshold Public Audit Rank Grid Sharp Center Geometry Plane Examples Six
-Mon Dec 28 23:32:36 UTC 2026
+989731ad40f338882fbefcfb30e49685da88083f858723fa63e14e56d2952cf4  Axial.lean
+dce06735e72df3d07438034e90c9d8f0657760692de4d7a68b4e50b0ae545499  Directions.lean
+1ca46bdeecb6755c8f60c27e02bb40ed53c7fa15953f318b9c2b07479471a781  Higher.lean
+@Paired.High.family : ∀ {d m : ℕ} {a b : Fin d},
+  a ≠ b →
+    2 ≤ d →
+      2 ≤ m →
+        ∀ [inst : LinearOrder (Paired.High.Sites (Paired.High.Floor d m))],
+          Paired.High.Exception (Paired.High.points (Paired.High.ground a b) (Paired.High.axis d))
+            (Paired.High.swap (Paired.High.Floor d m))
+Paired.High.unbounded : ∀ (D K : ℕ),
+  3 ≤ D → ∃ I x x_1 x_2 g, K ≤ Fintype.card I ∧ 2 * D + 3 ≤ Fintype.card I ∧ Paired.High.Exception x_2 g
+'Paired.High.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.High.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Swap Split Outer Score Anchors Counting GcdCore Threshold Public Audit Rank Grid Sharp Center Geometry Plane Examples Six Axial Directions Higher
+Mon Dec 28 23:36:51 UTC 2026

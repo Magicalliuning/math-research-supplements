@@ -47,3 +47,9 @@ The second inequality holds with the span of differences from any point in Z. [C
 * Paired.Six.planarSix uses two concentric aligned equilateral triangles of radii 1 and 2. Both tables equal the matrix of squared distances. Their row sums are 21 and 39 in the two layers. Swapping corresponding vertices on both sides preserves Q for all layouts. Either one-sided swap fails, and the distance matrix changes.
 
 These show sharpness of the respective uniform thresholds. The six sites here are unrelated to a six-by-six grid.
+
+## Arbitrarily large sharp examples in each dimension D ≥ 3
+
+[Paired.High.unbounded](Higher.lean) quantifies over D and an arbitrary size lower bound K. It constructs at least max(K, 2D + 3) distinct Euclidean sites. The same squared distance table serves as both weights and distances. It is nonadditive, has unequal row sums and gives genuine compensation. Both one-sided versions fail. Exactly two sites lie outside Z and the affine dimension of Z is D − 1, attaining the second inequality in Theorem 4.
+
+[Directions](Directions.lean) takes antipodal pairs along all coordinate directions in a hyperplane and arbitrarily many additional directions with distinct positive integer slopes in the first two of those coordinates. The radius is chosen after the number N of points is fixed. [Axial](Axial.lean) proves the identities for a centered base of squared radius 5/2 − 9/N and two points v and 2v on a perpendicular unit axis. The permutation exchanges only those last two points.
