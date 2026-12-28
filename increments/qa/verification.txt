@@ -1,0 +1,38 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+518908c32ef2b7df67bf0aeaa272252a025caf172e55ade829eee73df66d2418  Swap.lean
+76c8b69923007cd11871a81a86a008d8becf093b9495d78f8b2553116fce9995  Split.lean
+3a79b0e89e2f47ab4b1597b6672e6b457dab9e92cdf594c1dc72515b36a0fa3c  Outer.lean
+d494a35a4c74eaf5e05456e16bdcb4b708cde3d2e7915e5d3a2df3dc6f7f49d3  Score.lean
+0a1ca1887acd89e1b4b1c09336bacc13a656db21599579feeb330d2ad6c97f58  Anchors.lean
+d85dc64725b44318823e94e21d668f045c9f27541a9898e884530339cca4b517  Counting.lean
+6f89d0db009b86e77dce0d220192d767cb45455d9cad60753c6e3c1983e93d52  GcdCore.lean
+5a2b9f02cc71e444addaa29a7a71950a0c6c7ac42dceb8624196fb8f6f5f6070  Threshold.lean
+7d25ce1ef1145315ff985589127549d6a371d37a42826c7acd6e7cd924f9bfc7  Public.lean
+52863e7e21a92101cac34df57e20860a4f0fa066cd8b948e5082cbbfb343f83c  Audit.lean
+@theorem1 : ∀ {I J : Type} [inst : Fintype I] [inst_1 : LinearOrder I] {A : Tab I} {B : Tab J} [inst_2 : Fintype J],
+  4 ≤ Fintype.card I →
+    ∀ (e : I ≃ J),
+      Good A →
+        Good B →
+          ∀ (g : Equiv.Perm I) (h : Equiv.Perm J),
+            Preserves A B g h ↔ Signs (eff A) (eff B) g h ∧ Signs (flat (res A)) (flat (res B)) (both g) (both h)
+@theorem2 : ∀ {I J : Type} [inst : Fintype I] [inst_1 : LinearOrder I] {A : Tab I} {B : Tab J} [Fintype J],
+  4 ≤ Fintype.card I →
+    ∀ (e : I ≃ J) {u v : I},
+      Anchored A u v →
+        Good B →
+          ¬AddTable B → Largest A → ∀ (g : Equiv.Perm I) (h : Equiv.Perm J), Preserves A B g h ↔ Fix A g ∧ Fix B h
+@theorem3 : ∀ {J : Type} {B : Tab J} [Fintype J] {N : ℕ} {f : ℕ → ℝ},
+  N = 5 ∨ 7 ≤ N →
+    ∀ (e : Fin N ≃ J),
+      Distinct N f →
+        Extreme N f →
+          Good B →
+            ¬AddTable B →
+              ∀ (g : Equiv.Perm (Fin N)) (h : Equiv.Perm J), Preserves (gcdTable N f) B g h ↔ FixGcd g ∧ Fix B h
+'Paired.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.theorem3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Swap Split Outer Score Anchors Counting GcdCore Threshold Public Audit
+Mon Dec 28 23:18:38 UTC 2026
