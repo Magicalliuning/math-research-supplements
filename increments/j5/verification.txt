@@ -32,6 +32,13 @@ Building Singular
 'Qutrit.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.singular' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.residual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Hull
+'Qutrit.compact_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.tr_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.sep_iff_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Dual
+'Qutrit.dual_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.price_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Qutrit
 replaying Qutrit
 Replaying Faces
@@ -48,4 +55,8 @@ Replaying Design
 replaying Design
 Replaying Singular
 replaying Singular
+Replaying Hull
+replaying Hull
+Replaying Dual
+replaying Dual
 clean replay passed

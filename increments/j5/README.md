@@ -32,6 +32,12 @@ The eight families, the invariant 1,8 segment and the rank argument come from Pe
 
 The singular case is known, including results in all bipartite dimensions by [Kuprel](https://isitsolved.com/journal/2612.01686/absolute-separability-for-singular-spectra-and-a-sharp-two) and [Romain Kocupyr](https://hexagonmath.org/2612.02322v2). See also Li–Wang, Supplement §S1. This construction supplies a direct finite decomposition in the same Lean definitions used for the eight tests. No optimal length is claimed.
 
+## Finite mixtures and ordered witness diagonals
+
+[Hull.lean](Hull.lean) proves compactness of the convex hull of the unit product projectors by expressing it as a finite union of images of compact sets, using Carathéodory's bound. For a matrix A of real trace one outside Sep, geometric Hahn–Banach separation gives f(A) < u < f(M) on every unit product projector M. Subtracting u times the real trace gives a linear functional positive on every unit product projector. Evaluation on the nine coordinate product projectors proves its value on the identity is strictly positive. Normalizing gives the exact criterion sep_iff_dual.
+
+[Dual.lean](Dual.lean) proves price_iff. Write pᵢ = F(vᵢvᵢ†) for the diagonal of such a real linear functional F in an orthonormal frame. The remaining test is Σλᵢpᵢ ≥ 0 on Residual for all F nonnegative on complex product projectors and normalized by F(I) = 1. It suffices to take increasing diagonals with sum one, p₁ < 0 and pᵢ ≤ 1. Column permutation and rearrangement justify the ordering. These diagonals are allowed in arbitrary frames. They need not be eigenvalues, and the listed scalar restrictions alone do not characterize them.
+
 ## Reproduction
 
 Use Lean 4.33.1 and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies on LEAN_PATH. Run `bash replay.sh` in this directory. The script builds each module in a fresh output tree and runs leanchecker on each one. [Verification output](verification.txt) records the type and axiom reports from the successful author run. This is neither an upstream verdict nor an external review.
