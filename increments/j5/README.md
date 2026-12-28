@@ -38,6 +38,16 @@ The singular case is known, including results in all bipartite dimensions by [Ku
 
 [Dual.lean](Dual.lean) proves price_iff. Write pᵢ = F(vᵢvᵢ†) for the diagonal of such a real linear functional F in an orthonormal frame. The remaining test is Σλᵢpᵢ ≥ 0 on Residual for all F nonnegative on complex product projectors and normalized by F(I) = 1. It suffices to take increasing diagonals with sum one, p₁ < 0 and pᵢ ≤ 1. Column permutation and rearrangement justify the ordering. These diagonals are allowed in arbitrary frames. They need not be eigenvalues, and the listed scalar restrictions alone do not characterize them.
 
+## Exact eigenvalue test
+
+[Witness.lean](Witness.lean) constructs a Hermitian representative for every real linear functional on complex matrices, agreeing on the Hermitian subspace. Diagonalization supplies an increasing spectrum w and a unitary frame V. The overlaps between V and any other frame yield a doubly stochastic matrix.
+
+[Spectral.lean](Spectral.lean) then uses Birkhoff's theorem and rearrangement to prove the lower bound on the pairing for every frame and equality in V. The theorem **spectral_eight** proves the spectral version of the Li–Wang eight-test reduction. Test Σλᵢwᵢ ≥ 0 on the eight families for increasing w of sum one, requiring a unitary V with
+
+    Σₖ wₖ |⟨Vₖ, a ⊗ b⟩|² ≥ 0 for every pair of complex three-vectors a and b.
+
+Here Vₖ is column k. The theorem spectral_residual additionally applies the cap, ties and kernel conditions. A negative test would give entanglement in V itself by returns_bad. The converse constructs a negative test from any failure of separability. These are existential implications over real spectra, without a claim to have found a rational counterexample. The remaining eight inequalities are unproved here.
+
 ## Reproduction
 
 Use Lean 4.33.1 and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies on LEAN_PATH. Run `bash replay.sh` in this directory. The script builds each module in a fresh output tree and runs leanchecker on each one. [Verification output](verification.txt) records the type and axiom reports from the successful author run. This is neither an upstream verdict nor an external review.

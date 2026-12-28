@@ -39,6 +39,21 @@ Building Hull
 Building Dual
 'Qutrit.dual_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.price_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Witness
+'Qutrit.herm_repr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.doubly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Spectral
+Qutrit.spectral_eight :
+  Problem ↔
+    ∀ (x : Spec),
+      Feasible x →
+        Eight x → ∀ (V : Frame) (w : Spec), Unitary V → Monotone w → ∑ i, w i = 1 → Block V w → 0 ≤ ∑ i, x i * w i
+'Qutrit.spectral_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.spectral_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.returns_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.spectral_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.spectral_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Qutrit
 replaying Qutrit
 Replaying Faces
@@ -59,4 +74,8 @@ Replaying Hull
 replaying Hull
 Replaying Dual
 replaying Dual
+Replaying Witness
+replaying Witness
+Replaying Spectral
+replaying Spectral
 clean replay passed

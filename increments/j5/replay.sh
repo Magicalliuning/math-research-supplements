@@ -7,7 +7,7 @@ trap 'rm -rf -- "$out"' EXIT
 export LEAN_PATH="$out:${LEAN_PATH:?Set LEAN_PATH to Mathlib and its dependencies}"
 export LEAN_NUM_THREADS=1
 lean --version
-modules=(Qutrit Faces Pencil Directions Rank Eight Design Singular Hull Dual)
+modules=(Qutrit Faces Pencil Directions Rank Eight Design Singular Hull Dual Witness Spectral)
 for name in "${modules[@]}"; do
   echo "Building $name"
   lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$out/$name.olean" "$name.lean"
