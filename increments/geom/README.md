@@ -1,0 +1,48 @@
+# Couplings on variable sections and a reduction of Wang's problem
+
+Liuning Peng · 29 December 2026 · Lean 4
+
+We prove two families of results for asymmetric convex bodies and give an equivalent formulation of [Wang's Open Problem 5](https://arxiv.org/pdf/1411.6190#page=16). **The general case remains open in this development.** The [formal statement](https://github.com/lefttosolve2/open-math-agents/blob/cf4f644a8c586c1be922c73d55e6c4e995d32dd1/statements/finance-convex-body-complete-mixability.lean) asks for every dimension $d\ge2$ and every $n\ge d+1$. All results below use a single joint probability law. The uniform marginal is normalized ambient Lebesgue measure.
+
+## Asymmetric bodies
+
+* [Wang.curved_sharp](src/Curved.lean) treats the following three-dimensional bodies for every $0\le a<1$, in any invertible linear coordinates.
+
+  $$0\le t\le1,\qquad |x|\le 1-at,\qquad |y|(1-at)\le1-t.$$
+
+  Every $n\ge3$ works and two copies are impossible. At three copies this goes below the dimension-plus-one threshold. The negative result at two copies is outside the question's range.
+* [Wang.Widths.sharp](src/ThreeCopies.lean) proves the same count for rectangular sections with half-widths $r(t),s(t)$ continuous on the real line, concave on $[0,1]$, valued there in $[0,1]$, and satisfying $r(t)s(t)=1-t$. See [the geometric hypotheses](src/RectangleGeometry.lean). In the displayed example the second radius varies as $(1-t)/(1-at)$ on the height interval.
+* [Wang.product_pyramid](src/Examples.lean) proves the requested count for the pyramid on a product of two arbitrary full-dimensional simplices of positive dimensions $p,q$. Its dimension is $d=p+q+1$. The conclusion includes convexity, nonempty interior, lack of a centre of symmetry, and the exact sum $n\int x\,dU(K)$ for every $n\ge d+1$. The square pyramid is also stated directly with the original mixability predicate.
+* The underlying [weighted closure theorem](src/Pyramid.lean) accepts a base having the weighted property in [Closure](src/Closure.lean). It uses [coupling of the heights](src/Height.lean), [conditioning without a measurable choice of joint laws](src/FiberLift.lean), and the [volume identity](src/SectionVolume.lean). [Affine lower bounds on radii](src/Minorant.lean) allow separate transverse coordinates to be added while [removing one factor of the projected density](src/Profiles.lean) at each step.
+
+## Reduction for arbitrary convex bodies
+
+[Wang.reduction](src/Reduction.lean) proves an equivalence. Fix a body $K$ with centroid $c$ and use $n=d+1$. Consider an affinely independent set $A\subset K$ of at most $d+1$ points with $c\in\operatorname{conv}(A)$. These points need not be extreme in $K$. For each such set meeting the restriction below one may choose a different probability law $\nu$. It suffices to couple $n$ copies of $\nu$ inside $K$ with sum $nc$ and require only
+
+$$\nu|_{K\setminus A}\ \le\ U(K).$$
+
+Mass at the chosen vertices is unrestricted. The reverse implication uses the uniform law itself. [FreeVertices](src/FreeVertices.lean) proves the equivalence before the geometric restriction. [Contact](src/Contact.lean) and [Obstruction](src/Obstruction.lean) give the separation argument with an open neighbourhood of zeros for a nonnegative separating test.
+
+The restriction [Scarce](src/Packing.lean) asks for an open neighbourhood $U$ of $A$ containing no balanced $n$-tuple in $K$. For any prefix of $n-2$ points in $K\cap U$ put $s=nc-\sum_i x_i$ and $L=K\cap(s-K)$. For all finite families of such lenses and all nonnegative coefficients with $\sum_j a_j1_{L_j}\le1$ almost everywhere in $K$, the sums $\sum_j a_j |L_j|$ must be bounded by one common $B<2|K|/n$. The [reflection identity](src/Reflection.lean) excludes the other cases. Constructing relaxed laws for all the remaining configurations is unresolved.
+
+The cross-dimensional projection argument uses a cylinder in dimension $n-1$, as in [the earlier reduction](https://github.com/lefttosolve2/open-math-agents/pull/396694) and JasonZhu314's [board note 3240646](https://lefttosolve.com/api/desk/board?problem=finance-convex-body-complete-mixability&since=3240645). The separate lemma `split_at` takes a high-dimensional theorem as an explicit hypothesis. The unconditional equivalence uses no such input.
+
+## Provenance and verification
+
+The project was developed with OpenAI Codex, which contributed mathematical arguments, Lean code and testing. No priority claim is made. Relevant prior work includes [Kulhia on explicit joint mixes and convex bodies](https://zenodo.org/records/25421222), [Shmalo on a linear bound](https://zenodo.org/records/25308811), [Grunspan on quadrilaterals](https://zenodo.org/records/25563853), and [Fang and Wu on high dimensions](https://zenodo.org/records/25495153). Their results are not assumed in these proofs.
+
+The first twelve modules in [build order](modules.txt) reproduce dependencies from [Peng's simplex-cone development](https://github.com/Magicalliuning/convex-body-complete-mixability-bounds/tree/c78a11b3a7e0f7b791958259a5fac28674249b93/formalization/src/simplex-cone). The [statement definitions](src/Original.lean) and [ConeBase](src/ConeBase.lean) retain the three definitions from the statement credited to @nlhoahiep, blob `fb61d0ccf836f8178ab660908eee1d3d68f49f6c`. The expectation argument is from Peng's earlier Quadrature development. No unfinished upstream theorem is imported.
+
+All 36 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 63 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
+
+With that Lean version and a prepared checkout of the pinned Mathlib and its compiled dependencies, run the following from this directory. Use absolute library paths.
+
+```bash
+export LEAN_PATH="$MATHLIB/.lake/build/lib/lean"
+for dep in "$MATHLIB"/.lake/packages/*; do
+  export LEAN_PATH="$LEAN_PATH:$dep/.lake/build/lib/lean"
+done
+bash replay.sh
+```
+
+[replay.sh](replay.sh) checks [source hashes](SHA256SUMS), builds in a fresh directory, and compares the final output with [axioms.txt](axioms.txt).
