@@ -58,6 +58,18 @@ Here Vₖ is column k. The theorem spectral_residual additionally applies the ca
 
 [Contact.lean](Contact.lean) proves contact_iff, a primal-to-dual reduction using the scalar identity shift in Li–Wang §4. If a test is negative, minimize its value divided by the spectral sum on the compact feasible section λ₁ = 1. Shift the witness by minus this minimum times the identity and normalize its trace. The resulting operator has a uniform positive margin on unit product vectors, pairs nonnegatively with the full feasible cone and has a zero there. Maximizing the squared norm among its zeros on the section gives a rigid zero. The converse subtracts the positive margin to produce a negative test. Unlike a contact on a single restricted face, this contact supports the full cone. No extremum at a vertex of a polytope is assumed.
 
+## A finite test for the supporting functional
+
+[Prefix.lean](Prefix.lean) proves normal_certificate_iff and certified_iff. They replace global nonnegativity on the feasible cone and the zero pairing at x by the following conditions on two active kernel forms A and B. A form may be used twice when there is only one active pencil. For a kernel vector p with first coordinate one and the corresponding doubled Hildebrand matrix H, use
+
+    A(d) = pᵀ H(d) p / (2 pᵀp).
+
+For some t in [0,1] let R(d) = Σ dᵢwᵢ − (1−t) A(d) − t B(d). The tests are R(1) = 0, R(headᵢ) ≥ 0 and (xᵢ − xᵢ₊₁) R(headᵢ) = 0 for each of the eight proper initial segments. Each head is the indicator of that segment. Thus a strict gap forces equality. The nonnegative prefix conditions also cover directions that open an existing tie.
+
+[Tangent.lean](Tangent.lean) proves local feasibility of a strict inward direction by compactness on the part of the unit sphere where the perturbation is nonpositive. [Interval.lean](Interval.lean) chooses a common mixing coefficient by intersecting scalar bounds. [Normals.lean](Normals.lean) derives the two forms and the directional inequality at a contact. These results implement the normal argument of Li–Wang §4 and Supplement §S3 for the global contact, without an assumed SDP duality theorem.
+
+This is a finite replacement for the supporting condition only. The strict block-positivity condition still quantifies over product vectors. The existence of a certified contact is equivalent to failure of the problem. No such contact is exhibited.
+
 ## Reproduction
 
 Use Lean 4.33.1 and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies on LEAN_PATH. Run `bash replay.sh` in this directory. The script builds each module in a fresh output tree and runs leanchecker on each one. [Verification output](verification.txt) records the type and axiom reports from the successful author run. This is neither an upstream verdict nor an external review.
