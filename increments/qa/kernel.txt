@@ -1,0 +1,25 @@
+Lean 4.33.1 leanchecker --verbose, one module per invocation after the clean build.
+replaying Swap
+replaying Split
+replaying Outer
+replaying Score
+replaying Anchors
+replaying Counting
+replaying GcdCore
+replaying Threshold
+replaying Public
+replaying Audit
+replaying Rank
+replaying Grid
+replaying Sharp
+replaying Center
+replaying Geometry
+replaying Plane
+replaying Examples
+replaying Six
+replaying Axial
+replaying Directions
+replaying Higher
+replaying Simplex
+replaying Cost
+OK Swap Split Outer Score Anchors Counting GcdCore Threshold Public Audit Rank Grid Sharp Center Geometry Plane Examples Six Axial Directions Higher Simplex Cost

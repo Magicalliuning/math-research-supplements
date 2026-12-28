@@ -12,3 +12,9 @@ for name in "${modules[@]}"; do
   echo "Compiling $name"
   lean -j1 -DautoImplicit=false -DwarningAsError=true -R "$src" -o "$build/$name.olean" "$src/$name.lean"
 done
+
+if [[ "${1:-}" == --kernel ]]; then
+  for name in "${modules[@]}"; do
+    leanchecker --verbose "$name"
+  done
+fi

@@ -67,3 +67,9 @@ The corresponding [Chinese manuscript and finite checks](https://github.com/Magi
 ## Related results and attribution
 
 In the [Left to Solve reduction](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/oeis-a261177.R1.lean), @Abomination81 credits the contest grids and @thehalvo for the passage from fillings to lower bounds. That R1 is a reduction of the extremal problem. Our square-grid R1 is a different statement. [ddanila](https://github.com/ddanila/lefttosolve/blob/f8e0db9143e88294edb8a40b2ca21ef948d97a10/problems/a261177/Symmetry.lean#L43-L53) gives transport by a distance-preserving map. See the [earlier scope and credits](../../delacorte/proof.zh.md) for preceding work on exchanges and particular board sizes. [Sondow, v2](https://arxiv.org/abs/0907.5232v2) records the second Ramanujan prime used in the manuscript. The formal proof only needs Bertrand. [Beslin and Ligh](https://doi.org/10.1016/0024-3795(89)90572-7) study the structure and determinants of gcd matrices. [Alfakih](https://doi.org/10.1007/978-3-319-97846-8_4) discusses spherical and regular Euclidean distance matrices. These are references for context. This search does not establish novelty.
+
+## Kernel replay
+
+[All 23 modules](kernel.txt) passed separate per-module `leanchecker --verbose` replay against their imports after the clean build. To repeat this step, append `--kernel` to the replay command. This checks new declarations with Lean's own kernel. It does not rebuild Mathlib or provide an external review.
+
+Public progress notes for A261177 are [#3313639](https://lefttosolve.com/api/desk/board?problem=oeis-a261177&since=3313638), [#3313918](https://lefttosolve.com/api/desk/board?problem=oeis-a261177&since=3313917) and [#3314321](https://lefttosolve.com/api/desk/board?problem=oeis-a261177&since=3314320). They record partial structural results only.
