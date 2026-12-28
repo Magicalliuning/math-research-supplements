@@ -1,6 +1,6 @@
 # Double-copy constructions for half-connected graphs
 
-Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical development, Lean code and checking. Research increment 1, 29 December 2026 (UTC+8).
+Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical development, Lean code and checking. Research increment 2, 29 December 2026 (UTC+8).
 
 [Philip Weiss, MathOverflow 516850](https://mathoverflow.net/questions/516850) asks for infinitely many distinct orders of finite simple graphs with exactly half their spanning subgraphs connected. **The unbounded-order question remains open here.** The fixed graph and the idea of using two copies are due to [yuka30240, Left to Solve note 3296440](https://lefttosolve.com/api/desk/board?problem=half-connected-spanning-subgraphs&since=3296439). That note supplies the conic and discusses approximation. This increment gives a checked construction, an obstruction in the interior of the graph, and a spacing theorem for the arithmetic candidates.
 
@@ -21,10 +21,20 @@ The theorem unbounded_double takes unbounded realizations by actual pieces to th
 
 No existence or distribution of exact graph realizations is assumed in these restrictions. Approximation alone does not provide the missing realizations.
 
+## Arbitrarily small positive split coordinates
+
+[Units](Units.lean) and [Approximants](Approximants.lean) prove the arithmetic step of [reduction PR 399161](https://github.com/lefttosolve2/open-math-agents/pull/399161). The proof follows the unit construction of yuka30240 cited above. It proves that for every natural M there are natural h,x,y with
+
+    0 < y,   M y < 2^h,   x < 2^h,   17 x² = 16 (2^h)² + 4 y².
+
+The positive norm-one units with dyadic coefficients have a dense group of logarithms. The generators used here are 33+8√17 and (9+√17)/8. Positive powers of the first have integer trace. The trace of the nth positive power of the second has odd numerator over 4^n, by a second-order recurrence. This rules out a cyclic group of logarithms. Multiplication by 4+√17 produces elements of norm −1 arbitrarily close to 1 from above. The final step clears the common power of two and proves the strict inequalities.
+
+[Realization](Realization.lean) supplies the finite anchor witness and proves the desired infinitude conditional on **one** remaining sufficient condition. Every dyadic point in the displayed range for some fixed threshold M must have its two coordinates realized simultaneously as Y/T and B/T on a simple piece with no terminal edge. Realization remains open. The proof uses the positive lower bound on a nonzero split probability at bounded graph order. A weaker existence result along a subsequence would also be useful. These are author-side Lean checks, separate from the upstream review of the reduction or any later step submissions.
+
 ## Reproduction
 
 Use Lean 4.33.1 and a built [Mathlib checkout](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies. From that checkout run the following command with this directory's absolute path.
 
     lake env bash /path/to/increments/half/replay.sh
 
-The script uses an empty output directory and the inherited Mathlib path. The nine modules were rebuilt from sources with Lean 4.33.1 in an empty output directory. [Verify](Verify.lean) checks the original definitions and conclusion and prints theorem types and axiom dependencies. [Verification output](verification.txt) comes from the author build. No independent review or platform approval is claimed. [SHA256SUMS](SHA256SUMS) records the Lean files. Core and Root adapt earlier [graph-counting work](../../half-connected/lean) and the split-count product proof. The graph definitions match OMA blob 3c982dedacf0ffc86fb17e18a5a062cddb4b3b30. No OMA conjecture theorem is imported.
+The script uses an empty output directory and the inherited Mathlib path. The twelve modules were rebuilt from sources with Lean 4.33.1 in an empty output directory. [Verify](Verify.lean) checks the original definitions and conclusion and prints theorem types and axiom dependencies. [Verification output](verification.txt) comes from the author build. No independent review or platform approval is claimed. [SHA256SUMS](SHA256SUMS) records the Lean files. Core and Root adapt earlier [graph-counting work](../../half-connected/lean) and the split-count product proof. The graph definitions match OMA blob 3c982dedacf0ffc86fb17e18a5a062cddb4b3b30. No OMA conjecture theorem is imported.

@@ -1,3 +1,4 @@
+import Realization
 import Necessary
 import Separation
 
@@ -27,3 +28,9 @@ example : (∀ N : ℕ, ∃ k : ℕ, N ≤ k ∧ ∃ H : Piece k, Free H ∧ Nor
 #print axioms no_twin_double
 #print axioms separation
 end OMA.S_half_connected_spanning_subgraphs
+
+#check HalfUnits.small_points
+#print axioms HalfUnits.small_points
+#check OMA.S_half_connected_spanning_subgraphs.Join.realization_suffices
+#print axioms OMA.S_half_connected_spanning_subgraphs.Join.realization_suffices
+#print axioms OMA.S_half_connected_spanning_subgraphs.Join.anchor_witness

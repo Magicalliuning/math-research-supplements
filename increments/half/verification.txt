@@ -25,5 +25,14 @@ OMA.S_half_connected_spanning_subgraphs.Join.separation {h j : ℕ} {a b c e : �
  Quot.sound]
 'OMA.S_half_connected_spanning_subgraphs.Join.no_twin_double' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OMA.S_half_connected_spanning_subgraphs.Join.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
-2026-12-28T23:17:36Z
+HalfUnits.small_points (M : ℕ) : ∃ h x y, 0 < y ∧ M * y < 2 ^ h ∧ x < 2 ^ h ∧ 17 * x ^ 2 = 16 * (2 ^ h) ^ 2 + 4 * y ^ 2
+'HalfUnits.small_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Join.realization_suffices
+  (hr : OMA.S_half_connected_spanning_subgraphs.Join.Realization) :
+  {n | ∃ G, OMA.S_half_connected_spanning_subgraphs.IsHalfConnected G}.Infinite
+'OMA.S_half_connected_spanning_subgraphs.Join.realization_suffices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.anchor_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-28T23:35:49Z
 exit 0
