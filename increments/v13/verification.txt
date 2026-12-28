@@ -6,9 +6,10 @@ aea09ed4dd694b210322b474bfffd6780f450c1c4b986e6eb421a570aa733634  Tiles.lean
 9b2b4efdd6cd496235c4b64b0c0e2c8d99ef94f0aa69c9ff27402bf766b9aed8  Cover.lean
 95fef8e88d13878cfb6ba6ebc8d7a37086aed1597535b82748a052ae59b1271b  Moment.lean
 bf56800f519d6d59ed0fd8c7de21f96aab0a9cc938d105b4b4142dce5aa0a723  Blocking.lean
-b15b9b2a3480c9b1ea8f6c47f635fb0a0d2438ca3b68d84bd52909dd140edf11  Simultaneous.lean
+9939f36ae525ef285749d498f2349fd2b0af97a133aaf9eacfd14ff6e4db63d8  Simultaneous.lean
 df1f603bbf4c31f6906107593fce3af2fbdec838a0217674428378fe77fdace5  Main.lean
-cee2733a93b4e12259b64202edb57177746aca5f93520fe21d11fbdeb2ae3942  Audit.lean
+64ade6f93710f5f1a2fb17fc821db5f0b099374912342ec052a5b12dd677f22f  Cuts.lean
+676ed066f64ca6118e2736b6c3e817f5be0472bd307b970eeb9dad337b0f8973  Audit.lean
 structure V13.Shape {ι : Type} (v : ι → E) : Prop
 number of parameters: 2
 fields:
@@ -47,4 +48,23 @@ V13.fixedMap {ι : Type} [Fintype ι] {v : ι → E} (h : Shape v) (r : ι) (p :
 'V13.fixedMap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed Boundary Tiles Cover Moment Blocking Simultaneous Main Audit
+def V13.sink : {ι : Type} → (ι → E) → Finset Tile → Set ι → Prop :=
+fun {ι} v s A => A.Nonempty ∧ ∀ i ∈ A, ∀ (j : ι), survives v s i j → j ∈ A
+def V13.split : {ι : Type} → (ι → E) → Finset Tile → Prop :=
+fun {ι} v s => ∃ A B, Disjoint A B ∧ sink v s A ∧ sink v s B
+V13.cuts_iff {ι : Type} {v : ι → E} [Fintype ι] (h : Body (hull v)) :
+  (∃! x, unstable (hull v) (centroid (hull v)) x) ↔
+    ∀ (s : Finset Tile), pack (hull v) s → (∀ a ∈ s, a.2 ≤ 1 / 2) → ¬split v s
+V13.atMost (N : ℕ) :
+  (∃ m ≤ N, attainable m) ↔
+    ∃ v, (interior (hull v)).Nonempty ∧ ∀ (s : Finset Tile), pack (hull v) s → (∀ a ∈ s, a.2 ≤ 1 / 2) → ¬split v s
+V13.excludeThrough13 :
+  (∀ m ≤ 13, ¬attainable m) ↔
+    ∀ (v : Fin 13 → E), (interior (hull v)).Nonempty → ∃ s, pack (hull v) s ∧ (∀ a ∈ s, a.2 ≤ 1 / 2) ∧ split v s
+'V13.exactGraphOnHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.sink_has_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.cuts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.atMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.excludeThrough13' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Boundary Tiles Cover Moment Blocking Simultaneous Main Cuts Audit

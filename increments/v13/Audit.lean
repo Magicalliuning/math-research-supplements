@@ -1,4 +1,4 @@
-import Main
+import Cuts
 open V13
 #print V13.Shape
 #print V13.unstable
@@ -19,3 +19,14 @@ open V13
 #print axioms V13.reduction
 example : attainable 13 ↔ ∃ v : Fin 13 → EuclideanSpace ℝ (Fin 3), Shape v ∧
     ∀ s, pack (hull v) s → (∀ a ∈ s, a.2 ≤ 1/2) → passes v s := reduction 13
+#print V13.sink
+#print V13.split
+#check V13.cuts_iff
+#check V13.atMost
+#check V13.excludeThrough13
+#print axioms V13.exactGraphOnHull
+#print axioms V13.sink_has_max
+#print axioms V13.cuts_iff
+#print axioms V13.strip
+#print axioms V13.atMost
+#print axioms V13.excludeThrough13

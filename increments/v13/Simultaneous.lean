@@ -83,15 +83,16 @@ theorem arrow.survivesPack {s : Finset Tile} (p : pack (hull v) s) {i j : ι}
 
 /-- A single finite family recovers every weak blocker, including equality cases.
 It is independent of the chosen root and of the chosen parent map. -/
-theorem exactGraph [Fintype ι] (h : Shape v) :
+theorem exactGraphOnHull [Fintype ι] (h : Body (hull v)) :
     ∃ s, pack (hull v) s ∧ (∀ a ∈ s, a.2 ≤ 1/2) ∧
       ∀ i j, survives v s i j ↔ blocked (centroid (hull v)) (v i) (v j) := by
   classical
   let u (q : ι × ι × ι) := v q.2.1 - v q.1
   let b (q : ι × ι × ι) := -inner ℝ (u q) (v q.2.2)
   let M (q : ι × ι × ι) := aff (b q) (u q) (v q.1)
-  obtain ⟨s,ps,hs,all⟩ := commonPack h.body b u M
-  refine ⟨s,ps,hs,fun i j => ⟨?_,fun e => ((arrow_iff h i j).mpr e).survivesPack ps⟩⟩
+  obtain ⟨s,ps,hs,all⟩ := commonPack h b u M
+  refine ⟨s,ps,hs,fun i j => ⟨?_,fun e k hk =>
+    budget_of_mean h (affHull hk) ((affBlock _).mpr e) s ps⟩⟩
   intro test
   obtain ⟨k,_,lo⟩ := Finset.exists_min_image Finset.univ
     (fun l => inner ℝ (v j-v i) (v l)) ⟨i,Finset.mem_univ i⟩
@@ -99,5 +100,10 @@ theorem exactGraph [Fintype ι] (h : Shape v) :
     unfold projection aff; linarith only [lo l (Finset.mem_univ l)]
   exact (affBlock (b (i,j,k))).mp (le_of_not_gt fun bad =>
     (test k nz).not_gt (all (i,j,k) bad))
+
+theorem exactGraph [Fintype ι] (h : Shape v) :
+    ∃ s, pack (hull v) s ∧ (∀ a ∈ s, a.2 ≤ 1/2) ∧
+      ∀ i j, survives v s i j ↔ blocked (centroid (hull v)) (v i) (v j) :=
+  exactGraphOnHull h.body
 
 end V13

@@ -5,6 +5,6 @@ cd "$(dirname "$0")"
 out="$(mktemp -d)"
 export LEAN_PATH="$out:${LEAN_PATH:-}"
 lean --version
-for m in Boundary Tiles Cover Moment Blocking Simultaneous Main Audit; do
+for m in Boundary Tiles Cover Moment Blocking Simultaneous Main Cuts Audit; do
   lean -j1 -M6144 -o "$out/$m.olean" "$m.lean"
 done
