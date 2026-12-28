@@ -48,6 +48,12 @@ The singular case is known, including results in all bipartite dimensions by [Ku
 
 Here Vₖ is column k. The theorem spectral_residual additionally applies the cap, ties and kernel conditions. A negative test would give entanglement in V itself by returns_bad. The converse constructs a negative test from any failure of separability. These are existential implications over real spectra, without a claim to have found a rational counterexample. The remaining eight inequalities are unproved here.
 
+## An explicit witness bound and the purity ball
+
+[Slices.lean](Slices.lean) extends the twelve-vector construction to an indefinite block-positive operator W. For each sampled local vector, contracting W against that vector gives a positive matrix. The skew conjugate-coordinate maps in wedge preserve positivity of the resulting weighted sum of projectors. Consequently the two sums used in pack_pair stay separable after weighting by the possibly signed eigenvalues of W. This proves that Tr(W)I − W is separable. Evaluation against W gives Tr(W²) ≤ Tr(W)².
+
+[Purity.lean](Purity.lean) uses this inequality to exclude the [Gurvits–Barnum ball](https://arxiv.org/abs/quant-ph/0204159) from the feasible counterexample search. In trace-one coordinates write P = Σλᵢ² and Q = Σwᵢ². For a negative pairing the proof yields P > 1/8, 1 − Q < 8(8P − 1), and (wᵢ + 8λᵢ − 1)² < 8(8P − 1) separately for each coordinate. Theorem hard_pair_iff uses those separate tests. The file also formalizes the tangent inequality of Li–Wang with explicit input hypotheses. Their weighted second moment estimate needs additional arguments and is not inferred from the unweighted bound.
+
 ## Reproduction
 
 Use Lean 4.33.1 and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies on LEAN_PATH. Run `bash replay.sh` in this directory. The script builds each module in a fresh output tree and runs leanchecker on each one. [Verification output](verification.txt) records the type and axiom reports from the successful author run. This is neither an upstream verdict nor an external review.

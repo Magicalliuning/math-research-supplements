@@ -54,6 +54,14 @@ Qutrit.spectral_eight :
 'Qutrit.returns_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.spectral_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.spectral_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Slices
+'Qutrit.local_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.witness_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.witness_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Purity
+'Qutrit.ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.hard_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Qutrit
 replaying Qutrit
 Replaying Faces
@@ -78,4 +86,8 @@ Replaying Witness
 replaying Witness
 Replaying Spectral
 replaying Spectral
+Replaying Slices
+replaying Slices
+Replaying Purity
+replaying Purity
 clean replay passed
