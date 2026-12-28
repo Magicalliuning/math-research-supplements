@@ -1,0 +1,587 @@
+\stitle{1. The theorem}
+\noindent\textbf{Theorem.}
+Let $p$ be any prime. For integers $e\ge1$ and $1\le c<a$,
+\[
+      x^6=(p^e)^a-(p^e)^c+1
+\]
+has no solution $x\in\Z$. In particular every exponent divisible by
+six is excluded in place of six.
+
+Put $A=ea$ and $C=ec$. It suffices to deal with $0<C<A$. Earlier
+classifications of squares imply this result, as explained on page 3.
+The proof below uses only arithmetic in quadratic orders, congruences
+and inequalities. Page 4 develops two independent estimates.
+
+\stitle{2. A division lemma}
+Let $B=p^h$ with $h\ge1$, and let $t$ be an integer with
+$2B<4B-t^2$. Work with $\alpha^2=t\alpha-B$. Write
+\[
+ N(u,v)=u^2+tuv+Bv^2,\qquad
+ \alpha^n=R_n+U_n\alpha,\qquad
+ (R_{n+1},U_{n+1})=(-BU_n,R_n+tU_n).
+\]
+If $N(u,v)=p^L$ and $p\nmid u+tv$, then
+$u+v\alpha=\pm\alpha^n$ and $L=hn$ for some $n\ge0$.
+
+Indeed, if $L<h$, completing the square gives
+\[
+ (2u+tv)^2+(4B-t^2)v^2=4p^L\le2B<4B-t^2 .
+\]
+Thus $v=0$ and $p\nmid u$, forcing $L=0$ and $u=\pm1$.
+If $L\ge h$, we have $B\mid u(u+tv)$, so $u=Bk$ for some
+integer $k$. The identity
+\[
+ u+v\alpha=\alpha\big((v+tk)-k\alpha\big)
+\]
+reduces the norm to $p^{L-h}$. The new direction condition is
+$p\nmid v$, which follows from $p\mid u$ and $p\nmid u+tv$.
+Induction proves the assertion. In particular $v=1$ and $L>h$
+force $n\ge2$ and $U_n=\pm1$.
+
+\newpage
+\paperhead{IIa \quad Odd primes}
+\stitle{3. A coefficient which cannot return to one}
+Take $B=p^C$ and $D=B-1$. For odd $p$ choose $Y=\pm x^3$ with
+$p\nmid Y+1$. Then $Y^2+D=p^A$ and $Y\equiv1\bmod p$.
+Apply Section 2 with $t=2$, $\alpha=1+w$, $w^2=-D$,
+$(u,v)=(Y-1,1)$. Hence
+\[
+ A=Cn,\quad n\ge2,\qquad (1+w)^n=P_n+Q_nw,\quad Q_n=U_n=\pm1 .
+\]
+If $D=2$ the proposed sixth power is $7$ modulo $9$, impossible.
+Assume $D\ge4$. Expansion gives $Q_n\equiv n\bmod D$.
+
+Suppose $Q_n=1$. We choose a prime $q\mid D$ such that
+$z=(1+w)^q=1+q^2 a+qb w$ with $q\nmid b$.
+If $4\mid D$, take $q=2$ and use $1-D+2w$. If $9\mid D$ or $D=6$,
+take $q=3$ and use $1-3D+(3-D)w$. In the remaining cases $D$
+has a prime factor $q\ge5$, since otherwise $D$ could only be $2$
+or $6$. The terms involving $\binom q2 D$ and $\binom q3 D$
+vanish modulo $q^2$, as do higher powers of $D$. Thus $b\equiv1\bmod q$.
+
+Write $n=qm+1$ with $m>0$. For $z^m=R'+S'w$ the condition
+$Q_n=1$ is $R'+S'=1$. More generally let
+$z=1+qHa+Hb w$ with $H\ne0$, $q\mid H$, $q\nmid b$.
+Both coefficients of $(z-1)^2$ are divisible by $qH^2$. Therefore
+\[
+ z^m=1+mqHa+qH^2u+(mHb+qH^2v)w,\qquad u,v\in\Z .
+\]
+If the two coefficients sum to one, division by $H$ gives $q\mid m$.
+Replace $m,z,H$ by $m/q,z^q,qH$. Using the displayed expansion
+at exponent $q$ gives $a'=a+(H/q)u$ and $b'=b+Hv$,
+so $q\nmid b'$. The power $z^m$ is unchanged. Starting with $H=q$,
+we get an impossible descent in the positive integers.
+
+\stitle{4. The negative coefficient}
+If $Q_n=-1$ then $p-1\mid D\mid n+1$. The recurrence
+$Q_{k+2}=2Q_{k+1}-BQ_k$ gives $Q_n\equiv2^{n-1}\bmod p$.
+By Fermat, $1\equiv2^{n+1}\equiv-4\bmod p$. Thus $p=5$ and
+$n\equiv3\bmod4$. For even $C$, the integer $T=p^{A/2}$ satisfies
+$T\ge B$, so $T^2-B+1$ lies strictly between $(T-1)^2$ and $T^2$.
+For odd $C$, $B\equiv\pm5\bmod13$ and $B^2\equiv-1$. Thus
+$B^n-B+1\equiv1-2B$ is $4$ or $11$ modulo $13$, whereas sixth
+powers are $0,1,-1$.
+
+\newpage
+\paperhead{IIb \quad The prime two}
+\stitle{5. Change of trace}
+Suppose $p=2$. Then $x$ is odd. Since $x^6\equiv1\bmod8$ and
+$2^{A-C}-1$ is odd, we have $C\ge3$.
+For $C=3$, reduction modulo $7$ gives $x^6\equiv2^A\ne0$, so
+$2^A\equiv1$ and $3\mid A$. Then $A\ge6$ and $T=2^{A/3}\ge4$.
+The number $T^3-7$ is strictly between $(T-1)^3$ and $T^3$.
+
+Take $C\ge4$. Choose $Y=\pm x^3\equiv1\bmod4$ and put
+$B=2^{C-2}\ge4$. The division lemma now applies with $t=1$, since
+\[
+ N\big((Y-1)/2,1\big)=2^{A-2},\qquad (Y-1)/2+1\ \text{is odd}.
+\]
+We get $A-2=(C-2)n$, $n\ge2$, $U_n=\pm1$. The recurrence
+$U_{k+2}=U_{k+1}-BU_k$ starts with $U_1=U_2=1$.
+Since $B$ is even, every $U_k$ for $k\ge1$ is odd. Hence
+$BU_k\equiv B\bmod 2B$, giving
+\[
+ U_n\equiv1-(n-2)B\pmod{2B}.
+\]
+Odd $n$ would yield $1-B$, different from both possible signs.
+
+Write $n=2k$. Then $U_{2k}=U_k(2R_k+U_k)$, so both factors
+are $\pm1$. Taking the norm at index $k$ gives
+\[
+ 4B^k=(2R_k+U_k)^2+(4B-1)U_k^2=4B .
+\]
+Thus $k=1$. The coefficient of $\alpha$ in $\alpha^2=-B+\alpha$
+fixes the sign, giving $Y=1-2B$. Write $-Y=X^3$ with $X>1$.
+Then $2B=(X+1)(X^2-X+1)$, whose second factor is odd and
+greater than one. This proves the theorem. \hfill$\square$
+
+\stitle{6. Relation to earlier classifications}
+For odd $p$, Luca's theorem gives only $5$ and $11$ as possible
+positive square roots. For $p=2$ and $A>C$, Szalay's Theorem 2
+gives the family $2^t-1$ for $t\ge2$ and the exceptions $5,11,181$.
+None is a cube, by the same factorization for the family and direct
+comparison with consecutive cubes for the exceptions.
+
+\begingroup\small
+\medskip\noindent F. Luca, The diophantine equation
+$x^2=p^a\pm p^b+1$, \emph{Acta Arith.} \textbf{112} (2004),
+87--101, theorem on p.~88.\par
+\smallskip\noindent L. Szalay, The equations $2^N\pm2^M\pm2^L=z^2$,
+\emph{Indag. Math. (N.S.)} \textbf{13} (2002), 131--142,
+Theorem 2 on p.~132.\par
+\endgroup
+
+\newpage
+\paperhead{III \quad Quantitative reductions}
+\stitle{7. A square-root Pad\'e determinant}
+For an indeterminate $z$ put $w^2=1-z$ and
+$(1+w)^m=P_m(z)+Q_m(z)w$. The degrees are at most
+$\lfloor m/2\rfloor$ and $\lfloor(m-1)/2\rfloor$ for $m\ge1$.
+Conjugation and evaluation at $z=0$ give
+\[
+ P_m^2-(1-z)Q_m^2=z^m,\qquad P_m(0)=Q_m(0)=2^{m-1}.
+\]
+Taking the square root with constant term one shows that
+$P_m-Q_m\sqrt{1-z}$ has order exactly $m$.
+
+Assume only that $p$ is an odd prime, $0<C<A$ and $Y^2+D=p^A$,
+where $B=p^C$, $D=B-1$, $Y\equiv1\bmod p$.
+Write $A=Cm+r$, $0\le r<C$, and take $P=P_m(B)$,
+$Q=Q_m(B)$, $T=B^m$. Then
+\[
+ (P-YQ)(P+YQ)=T-p^AQ^2,\qquad P+YQ\equiv2^m\pmod p .
+\]
+Hence $T\mid P-YQ$. The determinant identity
+\[
+ D(P-YQ)^2+(YP+DQ)^2=(Y^2+D)(P^2+DQ^2)=T^2 p^r
+\]
+would give $D\le p^r$ if $P-YQ\ne0$. Yet $p^r\le p^{C-1}<D$.
+Thus $P=YQ$ and $p^rQ^2=1$, proving $C\mid A$ and $Q=\pm1$.
+No cube condition has been used.
+
+\stitle{8. The two Thue forms}
+For a hypothetical sextic solution with $2C\le A$, the square
+gap in Section 4 excludes even $A$. If $3\mid A$, put $T=p^{A/3}$.
+Since $T^2\ge B$, we get $(T-1)^3<T^3-B+1<T^3$. Thus for
+$A=6k+j$, $0\le j<6$, only $j=1,5$ remain. Set $X=|x|$,
+$y=p^k$ and $\theta=p^{j/6}$. Then
+\[
+ X^6-p^j y^6=-D,\qquad \gcd(X,y)=1 .
+\]
+Indeed $x^6\equiv1\bmod p$. Since $\gcd(j,6)=1$, $\theta$
+generates $\Q(p^{1/6})$, of degree six by Eisenstein.
+Both binary forms are therefore irreducible. With $T=\theta y$
+we have $(T-X)T^5\le T^6-X^6=D<T^3$, which gives
+\[
+             0<\theta-X/y<\frac{1}{\theta^2 y^3}.
+\]
+The hypothesis $2C\le A$ follows in the odd-prime case from either
+Section 2 or Section 7. The binary argument in Section 5 works
+directly with the shifted exponents.
+\newpage
+\paperhead{IV \quad Boundary cases and algebraic details}
+\stitle{9. All nonnegative indices}
+Allow $e,a,c\ge0$ and keep $A=ea$, $C=ec$. The following table
+lists every integral root of $x^6=p^A-p^C+1$. The prime $p$ is
+arbitrary. In the first row $k$ is a nonnegative integer.
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{lll}
+\hline
+Range & Condition for existence & Roots\\
+\hline
+$C=0$ & $A=6k$ & $\pm p^k$\\
+$0<C=A$ & always & $\pm1$\\
+$A<C$ & $p=2,\ A=0,\ C=1$ & $0$\\
+$0<C<A$ & never & none\\
+\hline
+\end{tabular}
+\end{center}
+If $C=0$, we have $x^6=p^A$. Unique factorization gives the first
+row, including $A=0$. Equality of the exponents gives $x^6=1$.
+When $A<C$,
+\[
+  0\le x^6=1-p^A(p^{C-A}-1)\le 1-p^A(p-1)\le0.
+\]
+All inequalities are equalities, forcing $p=2$, $A=0$ and $C=1$.
+The last row is the theorem on page 1. Substitution verifies
+every listed root. In particular $e=0$ falls in the first row.
+
+\stitle{10. An exact parameter for the Pad\'e error}
+For the polynomials of Section 7, multiplication by $1+w$ gives
+\[
+ P_{m+1}=P_m+(1-z)Q_m,\qquad Q_{m+1}=P_m+Q_m,\qquad
+ (P_0,Q_0)=(1,0).
+\]
+For $m\ge1$ the degrees are at most $\lfloor m/2\rfloor$ and
+$\lfloor(m-1)/2\rfloor$, respectively. In the identity for
+$(1+w)^m$, take $w=u-1$, so $z=2u-u^2$. Then
+\[
+       P_m(2u-u^2)-(1-u)Q_m(2u-u^2)=u^m .
+\]
+The change of parameter has a nonzero linear coefficient over $\Q$.
+This gives the exact order of the error without infinite summation.
+
+\stitle{11. The degree of both Thue forms}
+Let $j=1$ or $5$, $\theta^6=p^j$, and $d=[\Q(\theta):\Q]$.
+Taking the field norm and applying the $p$-adic valuation gives
+$6v_p(N\theta)=jd$. Thus $6\mid d$, while $1\le d\le6$.
+This verifies irreducibility even for $X^6-p^5$, whose constant
+coefficient is divisible by $p^2$.
+
+\newpage
+\paperhead{V \quad A sharp height bound}
+\stitle{12. Fourth powers in the denominator}
+For odd $p$, either descent gives $A=Cn$ with $n\ge2$.
+Section 8 gives $\gcd(A,6)=1$, so $n\ge5$. In the notation there,
+$T^6\ge B^5$. We isolate the resulting inequality for real variables
+so that the equality case is meaningful.
+
+\medskip
+\noindent\textbf{Proposition.}
+Let $B\ge3$, $D=B-1$, $\theta,y>0$, $T=\theta y$, $T^6\ge B^5$
+and $X\ge0$ with $T^6-X^6=D$. Define
+\[
+ S(r)=\sum_{i=0}^5 r^i,\qquad r_0=(241/243)^{1/6},\qquad
+ K_0=\tfrac12\sqrt[3]{243}\,S(r_0).
+\]
+Then $18<K_0<19$, and
+\[
+ \frac{D}{6\theta^5 y^6}<\theta-\frac Xy
+ \le \frac{1}{K_0\theta^3 y^4}<\frac{1}{18\theta^3 y^4}.
+\]
+The constant $K_0$ is optimal under these real hypotheses.
+
+\medskip
+\noindent\textit{Proof.}
+For $h=B-3\ge0$, direct expansion gives
+\[
+\begin{aligned}
+ 8B^5-243D^3&=324h+702h^2+477h^3+120h^4+8h^5,\\
+ 2B^5-243D&=567h+540h^2+180h^3+30h^4+2h^5 .
+\end{aligned}
+\]
+Thus $T^2/D\ge\sqrt[3]{243}/2$ and $r=X/T$ satisfies
+$r_0\le r<1$. Factorization gives
+\[
+ \theta-X/y=\frac{D}{yT^5S(r)},\qquad
+ \frac1{\theta^3y^4(\theta-X/y)}=\frac{T^2}{D}S(r).
+\]
+Now $S(r_0)\le S(r)<6$. Equality in the upper estimate with $K_0$
+holds at $B=3$, $y=1$, $\theta^6=243$, $X^6=241$.
+Finally $S(r_0)\ge1+5\cdot241/243>59/10$ and
+$31/10<\sqrt[3]{243}/2<19/6$. This proves both claims. \hfill$\square$
+
+\stitle{13. Separation of exponents}
+For two candidates as above with the same $p,j$ and $A'>A$,
+we have $y\mid y'$ and $y'>y$. Both fractions are reduced, so
+their distance is at least $1/y'$. Since $0<\theta-X'/y'<1/y'$,
+we have $1/y'\le X'/y'-X/y<\theta-X/y$. Taking reciprocals gives
+\[
+ p^{A'/6}>\max\left\{K_0p^{2A/3},
+                         S(r_0)\frac{p^A}{p^C-1}\right\}.
+\]
+In particular $p^{A'}>18^6p^{4A}$, even if $C'$ differs from $C$.
+\newpage
+\paperhead{VI \quad The determinant of two representations}
+\stitle{14. An alternative to repeated division}
+We can obtain the exponent reduction in Sections 3 and 5 from
+one comparison. First consider the quadratic form
+\[
+ N(u,v)=u^2+tuv+Bv^2,\qquad \Delta=4B-t^2.
+\]
+Here $B,t$ are integers and $p$ is a prime dividing $B$.
+Call a pair $(u,v)$ oriented if $p\nmid u+tv$.
+
+\medskip
+\noindent\textbf{Proposition.}
+Let $(R,U),(x,y)$ be oriented pairs of integers with
+\[
+ N(R,U)=p^M,\qquad N(x,y)=p^{M+r},\qquad M\ge1,\quad r\ge0.
+\]
+Then $H=Ry-Ux$ is divisible by $p^M$ and
+\[
+                   \Delta(H/p^M)^2\le4p^r .
+\]
+If $4p^r<\Delta$, then $r=0$ and $(x,y)=\pm(R,U)$
+with a common sign.
+
+\medskip
+\noindent\textit{Proof.}
+Since $p\mid R(R+tU)$ and $p\nmid R+tU$, we have $p\mid R$
+and $p\nmid U$. The product
+\[
+ H\big(Ry+(x+ty)U\big)=p^M y^2-p^{M+r}U^2
+\]
+is divisible by $p^M$. The factor in parentheses is nonzero
+modulo $p$, proving the divisibility assertion. The inequality
+follows by discarding a square in the identity
+\[
+ \Delta H^2+\big((2x+ty)R+(tx+2By)U\big)^2
+                   =4N(R,U)N(x,y).
+\]
+Under the strict hypothesis $H=0$. Set $G=(R+tU)x+BUy$.
+Direct multiplication gives
+\[
+ RG-BUH=p^M x,\qquad UG+(R+tU)H=p^M y.
+\]
+As $p\nmid U$, we get $G=p^M a$ for some integer $a$, and
+$(x,y)=a(R,U)$. Thus $a^2=p^r$. The orientation of $(x,y)$
+implies $p\nmid a$, so $r=0$ and $a=\pm1$. \hfill$\square$
+
+\stitle{15. What happens at equality}
+Take $p=B=5$, $t=4$, $M=1$ and $r=0$. The pairs $(0,1)$
+and $(-5,2)$ both have norm 5. Their orientation factors are
+4 and 3. Here $H=5$ and $\Delta=4=4p^r$, yet the pairs
+differ even up to sign. This also realizes equality in the
+bound for $H/p^M$. The strict hypothesis is necessary in general.
+
+\newpage
+\paperhead{VII \quad A common normalization at both traces}
+\stitle{16. Choosing the comparison pair}
+Let $B=p^h$, $h\ge1$ and $p\nmid t$. Use $\alpha^m=R_m+U_m\alpha$
+as in Section 2. The recurrence gives
+\[
+ N(R_m,U_m)=B^m,\qquad R_m+tU_m\equiv t^m\pmod p.
+\]
+Given an oriented representation of $p^L$ with $L\ge h$, put
+$m=\lfloor L/h\rfloor$, $M=hm$, $r=L-M$. Section 14 gives
+$L=hm$ and the pair $\pm(R_m,U_m)$ whenever $4p^r<4B-t^2$.
+For $t=2$ and $p$ odd this holds since $p^{h-1}<p^h-1$.
+For $t=1$ and $p=2$ we have $4\cdot2^{h-1}<4\cdot2^h-1$.
+In either case distinct positive powers of $p$ represented by
+oriented pairs differ by a factor of at least $B$, by Section 14
+applied to those two pairs. Consecutive powers of $\alpha$
+attain this ratio.
+
+\stitle{17. The exact factor at the prime two}
+Assume $Y^2=p^A-p^C+1$ with $0<C<A$. Change the sign of $Y$
+if needed and choose the data in the following table.
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{lccccc}
+\hline
+Case & $s$ & $t$ & $h$ & $L$ & Sign choice\\
+\hline
+$p$ odd & 1 & 2 & $C$ & $A$ & $Y\equiv1\bmod p$\\
+$p=2,\ C\ge3$ & 2 & 1 & $C-2$ & $A-2$ & $Y\equiv1\bmod4$\\
+\hline
+\end{tabular}
+\end{center}
+Then $st=2$, $p^C=s^2 B$, and $u=(Y-1)/s$ is integral.
+The pair $(u,1)$ is oriented and has norm $p^L$.
+In the polynomials of Section 7, set $z=s^2B$ and $w=s\alpha-1$,
+so $w^2=1-z$. Comparing coefficients in $(1+w)^m=s^m\alpha^m$
+gives $P_m(z)=s^{m-1}(sR_m+U_m)$ and $Q_m(z)=s^{m-1}U_m$.
+Consequently
+\[
+\begin{aligned}
+ P_m(z)-YQ_m(z)&=s^m(R_m-uU_m),\\
+ P_m(z)+YQ_m(z)&=s^m\big(R_m+(u+t)U_m\big).
+\end{aligned}
+\]
+Section 14 forces the first bracket to vanish at the index
+chosen above. The second bracket is a unit modulo $p$.
+For $p=2$ the second line thus has exact valuation $m$.
+Extracting $2^m$ allows the same cancellation as for odd primes.
+The resulting divisibility $C-2\mid A-2$ is trivial when $C=3$.
+Section 5 treats this case modulo 7 and handles $C=1,2$ modulo 8.
+\newpage
+\paperhead{VIII \quad A reduction at every prime}
+\stitle{18. A uniform constraint on the exponents}
+Assume $X^6=p^A-p^C+1$ with $X=|x|$ and $0<C<A$. In this
+section $B=p^C$, including at $p=2$. Before using the general
+exclusion of the Lucas coefficients we can show
+\[
+                 A\ge7C,\qquad A\bmod 6\in\{1,5\}.
+\]
+This sharpens the hypothesis used in Section 12 and removes the
+restriction to odd primes in the height argument.
+
+\medskip
+\noindent\textit{Odd primes.}
+Section 2 gives $A=Cn$ with $n\ge2$ and $U_n=\pm1$. Section 8
+now implies $\gcd(n,6)=1$, so $n\ge5$. At the first possible
+index the recurrence gives
+\[
+                 U_5=B^2-12B+16=(B-6)^2-20.
+\]
+Neither 19 nor 21 is a square. Thus $n\ge7$.
+
+\stitle{19. A second congruence at two}
+For $p=2$, the congruence modulo 8 gives $C\ge3$. Set $s=2^{C-1}$.
+In the factorization
+\[
+ X^6-1=(X-1)(X+1)(X^4+X^2+1)
+\]
+the last factor is odd, and exactly one of the first two factors
+is twice an odd number. Since $2^C\mid X^6-1$ and $X>1$, we have
+$X=su+\varepsilon$ for an integer $u\ge1$ and
+$\varepsilon\in\{-1,1\}$. As $s\ge4$, we obtain
+$X^3\ge(s-1)^3>2s=B$. Thus $A>2C$, so Section 8 applies.
+
+In particular $A$ is odd. If $C$ were even, the right side would
+be 2 modulo 3. If $C=3$, reduction modulo 7 would give $3\mid A$.
+Hence $C\ge5$. Now $s^2\mid 2^A$. Substituting the expression
+for $X$ and keeping the linear term gives
+\[
+      0\equiv X^6+2s-1\equiv s(2+6\varepsilon u)\pmod{s^2}.
+\]
+Since $2+6\varepsilon u\ne0$, this yields $s\le6u+2$. Consequently
+\[
+ X\ge su-1\ge\frac{s^2-2s-6}{6}>\frac{s^2}8,\qquad
+                         A>12C-30 .
+\]
+Indeed $s^2-8s-24>0$ for $s\ge16$. For $C\ge6$ we have
+$12C-30\ge7C$. At $C=5$ we get $s=16$, $u\ge3$ and $X\ge47$.
+Since $47^6>2^{33}$ and $A$ is odd, $A\ge35$ as required.
+\hfill$\square$
+
+\newpage
+\paperhead{IX \quad A fifth power in the denominator}
+\stitle{20. The optimal constant for integral $B$}
+Keep $D=B-1$ and $S(r)=\sum_{i=0}^5r^i$ from Section 12.
+Let $T>0$, $X\ge0$ be real, $B\ge3$ integral, $T^6-X^6=D$
+and $T^6\ge B^7$. Write $r=X/T$ and set
+\[
+ r_7=(1-6/7^7)^{1/6},\qquad K_7=\frac{7^{7/6}}6 S(r_7).
+\]
+Then
+\[
+ H:=\frac1{(T-X)T^4}=\frac T{B-1}S(r)\ge K_7,\qquad
+                  9.68<K_7<9.69 .
+\]
+Equality in the lower bound for $H$ holds at $B=7$, $T^6=7^7$,
+$X^6=7^7-6$. No integrality of $X$ is asserted here.
+
+\medskip
+\noindent\textit{Proof.}
+Factor the difference of sixth powers for the identity.
+The arithmetic and geometric means of six copies of $D/6$
+and one copy of 1 give $T/D\ge7^{7/6}/6$.
+For $B\ge7$ the function $(B-1)/B^7$ decreases, so $r\ge r_7$.
+For all $B\ge3$ we have
+$r^6\ge1-B^{-6}\ge728/729$ and $S(r)\ge1+5r^6\ge4369/729$.
+For $b=3,4,5,6$ the four integer comparisons
+\[
+             4369^6 b^7>729^6\,7^7(b-1)^6
+\]
+thus give $H>7^{7/6}>K_7$. The stated interval follows by
+raising the bounds obtained from $1+5r_7^6\le S(r_7)<6$ to
+the sixth power. The equality example is immediate.
+\hfill$\square$
+
+\stitle{21. Consequences for the Thue forms}
+In Section 8 put $T=\theta y=p^{A/6}$. Sections 18 and 19 give
+$T^6\ge B^7$ at every prime. As $S(r)<6$, we obtain
+\[
+ \frac{D}{6\theta^5y^6}<\theta-\frac Xy
+ \le\frac1{K_7\theta^4y^5}<\frac3{29\theta^4y^5}.
+\]
+For a second candidate at the same $p,j$ with $A'>A$, write
+$T'=mT$ with $m=p^{(A'-A)/6}$. Then $0<T'-X'<1$, $p\mid m$
+and $p\nmid X'$. Thus $mX<X'+1$ and $mX\ne X'$, giving
+$m(T-X)>1$. Multiplying by $T/(T-X)$ yields
+\[
+ p^{A'/6}>\max\left\{K_7p^{5A/6},
+      \frac{4369\,p^A}{729(p^C-1)}\right\},\qquad
+            29^6p^{5A}<3^6p^{A'} .
+\]
+\newpage
+\paperhead{X \quad A logarithmic bound}
+\stitle{22. A smaller range for the lower exponent}
+For a prime $p$ and integers $0<C<A$, suppose temporarily that
+$X^6=p^A-p^C+1$ with $X$ a nonnegative integer. Retain $B=p^C$.
+We claim that the necessary conditions in Section 18 include
+\[
+        \boxed{p^{2C}\le 8A,\qquad p^C\le A.}
+\]
+In particular $C\le\min\{A/7,\tfrac12\log_p(8A)\}$. The first
+bound follows by keeping one more term in each of the two
+coefficient computations below. The second follows from $A\ge7$
+and $(A+1)^2>8A$.
+
+Here $R_n+U_n\alpha=\alpha^n$, where $\alpha^2=t\alpha-b$.
+The trace $t$ and the norm $b$ are specified separately for each
+prime range. We use the elementary sign test at odd primes.
+The general rigidity argument, the final exclusion at 5 and the
+doubling identity at 2 are unnecessary for these bounds.
+
+\stitle{23. Trace two}
+Let $p$ be odd and take $t=2$, $b=B$, $D=B-1$.
+Section 2 gives $A=Cn$, $n\ge2$, $U_n=\pm1$.
+Since $\alpha=1+w$ with $w^2=-D$, expanding at $w=0$ yields
+\[
+ U_n\equiv n\pmod D,\qquad
+ 6(U_n-n)\equiv-n(n-1)(n-2)D\pmod{D^2}.
+\]
+We keep the factor 6 throughout, including at primes over 2 and 3.
+
+\medskip
+\noindent\textit{Positive sign.}
+If $U_n=1$, then $D\mid n-1$ and $D^2\mid 6(n-1)$.
+Both dividends are positive, whence
+\[
+              B^2=D^2+2D+1\le 8(n-1)+1\le8A .
+\]
+
+\noindent\textit{Negative sign.}
+If $U_n=-1$, then $D\mid n+1$. As
+$n(n-1)(n-2)+6=(n+1)(n^2-4n+6)$, the second congruence gives
+$D^2\mid6(n+1+D)$. Also $p-1\mid n+1$ and
+$2^{n-1}\equiv U_n\equiv-1\pmod p$.
+Fermat's theorem gives $1\equiv-4\pmod p$, so $p=5$.
+
+At $C=1$ we have $B^2=25<8A$. Otherwise $D\ge24$ and $A\ge2n$.
+The divisibility just obtained gives $D^2\le6(n+1+D)$, hence
+\[
+     B^2\le 12n+13+14D-D^2<12n\le8A .
+\]
+
+\newpage
+\paperhead{XI \quad Trace one and the Thue forms}
+\stitle{24. The coefficient modulo the cube of the norm}
+Take $p=2$, $t=1$ and $b=2^{C-2}=B/4$. By Section 19 we have
+$C\ge5$ and $b\ge8$. Choose $Y=\pm X^3\equiv1\pmod4$ and put
+$u=(Y-1)/2$. As $u^2+u+b=2^{A-2}$ and $u+1$ is odd,
+the norm reduction gives $A-2=(C-2)n$ and $U_n=\pm1$.
+The bound $A\ge7C$ ensures $n\ge3$.
+
+Write $l=n-3$. There exist integers $r,v,z$ with
+\[
+ R_n=-b+lb^2+b^3r,\quad U_n=1-(l+1)b+b^2v,\quad
+ 2v=l(l-1)+2bz .
+\]
+Indeed, at $n=3$ take three zeros. The recursion
+$(R,U)\mapsto(-bU,R+U)$ replaces the three parameters by
+$(-v,l+v+br,z+r)$ and increases $l$ by one.
+
+As $U_n\equiv1\pmod b$ and $b>2$, we have $U_n=1$. Therefore
+$n-2=l+1=bv$ with $v>0$. Substitution gives
+\[
+                 2(v-1)=b(bv^2-3v+2z) .
+\]
+The case $v=1$ would force $b-3+2z=0$, impossible by parity.
+Thus $2(v-1)\ge b$ and $b^2+2b+4\le2n$. We never cancel 2
+modulo an even integer. At $C=5$ this yields $b=8$, $n\ge42$
+and $A=3n+2\ge128=2b^2$. For $C\ge6$ we have
+$A\ge4n+2>2b^2$. In either case $B^2=16b^2\le8A$.
+\hfill$\square$
+
+\stitle{25. A sixth power in the denominator}
+With the notation of Section 21, $T=\theta y=p^{A/6}$.
+Since $4369^2>32\cdot729^2$, Section 20 and $B^2\le8A$ give
+$2(B-1)<\sqrt A\, S(X/T)$. Factoring $T^6-X^6=B-1$ yields
+\[
+           0<\theta-\frac Xy<\frac{\sqrt A}{2\theta^5 y^6}.
+\]
+Here $A=6\log_p y+j$. For two integer candidates at the same
+$p,j$ with $A'>A$, Section 21 gives $m(T-X)>1$, even if
+$C'\ne C$. Consequently
+\[
+ p^{A'/6}=mT>\frac{T}{T-X}
+   =\frac{T^6 S(X/T)}{B-1}>\frac{2T^6}{\sqrt A},
+ \qquad \boxed{64p^{6A}<A^3p^{A'}} .
+\]
+These conditional estimates do not assert the existence of
+integer candidates or the optimality of the constants 8 and 64.
