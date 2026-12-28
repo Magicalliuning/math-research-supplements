@@ -1,0 +1,29 @@
+# Eight spectral tests for absolute separability of two qutrits
+
+Liuning Peng (Magicalliuning), 28 December 2026 UTC. AI disclosure: OpenAI Codex developed the Lean proofs, checked the builds and prepared this exposition. This is a partial formalization. The eight remaining families still require separability proofs.
+
+## Exact scope
+
+The [Left to Solve problem](https://github.com/lefttosolve2/open-math-agents/blob/0d6b8b3a04986ddcd470e84d5a2814847bc513d3/content/physics/problems/two-qutrit-absolutely-ppt-absolutely-separable.json) specifies [Hildebrand's two spectral tests](https://arxiv.org/abs/quant-ph/0502170). [Qutrit.lean](Qutrit.lean) uses their displayed normalization and zero-based indexing. Frame matrices have columns indexed by Fin 9 and rows by Fin 3 × Fin 3. Both unitary identities are required. Sep is the inductive cone of finite sums of nonnegative multiples of projectors on complex product vectors. The formal target starts from the two PSD conditions. It does not reprove Hildebrand's criterion from partial transposition.
+
+[Eight.lean](Eight.lean) proves Qutrit.original_iff, Qutrit.eight and Qutrit.eight_exact. The universal implication for all ordered nonnegative unit-trace spectra is equivalent to testing the homogeneous cone on the following families. Indices in this list start at 1.
+
+* The two faces with λ₈ = λ₉ or λ₇ = λ₈.
+* Blocks of sizes 213111, 222111, 231111 or 411111, allowing mergers.
+* Strict blocks 312111 or 321111 with positive last entry, both pencils singular, and no nonzero direction preserving the first coordinate, ties and both kernels.
+
+One can additionally require rigidity and the two sets of ties in Corner on every family. In each set at least one gap vanishes. Their index sets are {1,7,8} and {2,3,4,5}. The theorem eight_bad preserves the failing eigenbasis. The theorem normalize_bad converts a failure back to trace one. Neither theorem supplies a failing example.
+
+## Credit and proof
+
+The eight families, the invariant 1,8 segment and the rank argument come from Pei Li and Bang-Hai Wang, [Absolute PPT Implies Absolute Separability for Two Qutrits, v0.9.0](https://zenodo.org/records/25472047), §3, Lemma 1 and Theorem 2. Their [companion material](https://zenodo.org/records/25471971) includes a Lean dispatch with a rank premise. This independent formalization proves that bound and works directly with separability in a fixed eigenbasis. No priority claim is made.
+
+1. [Faces.lean](Faces.lean) splits along the 1,8 and 3,5 lines. Both pencils are unchanged. The lines affect disjoint sets of gaps.
+2. [Pencil.lean](Pencil.lean) proves two-sided local feasibility by compactness of a unit sphere in a kernel complement.
+3. [Directions.lean](Directions.lean) fixes the largest coordinate. At each maximal line endpoint the space of directions strictly decreases in dimension. If separability fails, at least one endpoint still fails. This avoids passing to the closure of the product cone.
+4. [Rank.lean](Rank.lean) proves the row dependence for two active kernels and the stronger bound for coincident pencils or a single active kernel. The zero-bottom case belongs to the seventh face.
+5. [Eight.lean](Eight.lean) dispatches the remaining cases. This work does not verify the authors' numerical certificates or the later witness estimates. The [two-eigenvalue project](../../two-qutrits) is a separate result and supplies no dependencies here.
+
+## Reproduction
+
+Use Lean 4.33.1 and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies on LEAN_PATH. Run `bash replay.sh` in this directory. The script builds each module in a fresh output tree and runs leanchecker on each one. [Verification output](verification.txt) records the type and axiom reports from the successful author run. This is neither an upstream verdict nor an external review.
