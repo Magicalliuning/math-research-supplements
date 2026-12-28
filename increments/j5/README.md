@@ -24,6 +24,14 @@ The eight families, the invariant 1,8 segment and the rank argument come from Pe
 4. [Rank.lean](Rank.lean) proves the row dependence for two active kernels and the stronger bound for coincident pencils or a single active kernel. The zero-bottom case belongs to the seventh face.
 5. [Eight.lean](Eight.lean) dispatches the remaining cases. This work does not verify the authors' numerical certificates or the later witness estimates. The [two-eigenvalue project](../../two-qutrits) is a separate result and supplies no dependencies here.
 
+## Finite product decomposition at the singular boundary
+
+[Design.lean](Design.lean) gives a direct complex polynomial construction for a vector v of any norm. For each coordinate pair take its four vectors eᵢ + ω eⱼ with ω in {1, −1, i, −i}. Contract the first index of v against each of these twelve vectors. For each contraction z the three antisymmetric pairs of conjugate coordinates in wedge give a decomposition of ‖z‖²I − zz†. Tensor each term with the sampling projector, swap the two factors and repeat. In pack_pair the two marginal terms cancel. Dividing the 72 product terms by eight yields ‖v‖²I − vv†, with no Schmidt basis needed.
+
+[Singular.lean](Singular.lean) proves absolute separability for every ordered spectrum with 8λ₁ ≤ Σλ. With r = Σλ/8, the coefficient of each complementary projector I − vᵢvᵢ† is r − λᵢ. A feasible spectrum with λ₉ = 0 satisfies this inequality. The theorem residual_iff therefore restricts the remaining eight tests to positive spectra outside this cap, with the rank budget included.
+
+The singular case is known, including results in all bipartite dimensions by [Kuprel](https://isitsolved.com/journal/2612.01686/absolute-separability-for-singular-spectra-and-a-sharp-two) and [Romain Kocupyr](https://hexagonmath.org/2612.02322v2). See also Li–Wang, Supplement §S1. This construction supplies a direct finite decomposition in the same Lean definitions used for the eight tests. No optimal length is claimed.
+
 ## Reproduction
 
 Use Lean 4.33.1 and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies on LEAN_PATH. Run `bash replay.sh` in this directory. The script builds each module in a fresh output tree and runs leanchecker on each one. [Verification output](verification.txt) records the type and axiom reports from the successful author run. This is neither an upstream verdict nor an external review.

@@ -24,6 +24,14 @@ Qutrit.original_iff :
 'Qutrit.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.eight_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.normalize_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Design
+'Qutrit.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.pack_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.pure_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Singular
+'Qutrit.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.residual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Qutrit
 replaying Qutrit
 Replaying Faces
@@ -36,4 +44,8 @@ Replaying Rank
 replaying Rank
 Replaying Eight
 replaying Eight
+Replaying Design
+replaying Design
+Replaying Singular
+replaying Singular
 clean replay passed
