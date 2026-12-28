@@ -21,3 +21,9 @@ These results concern the score function, leaving the maxima of [OEIS A261177](h
 ## Replay
 
 Use Lean 4.33.1 with a prepared matching Mathlib environment (source archive commit 0df444a360eaa60ab8c11dca51a86af692955474). From that workspace run `lake env bash /absolute/path/to/increments/qa/replay.sh`. The module order is in [modules.txt](modules.txt). The recorded clean build used the installed compiler with an explicit dependency search path, a fresh output directory and warnings as errors. The reported transitive axioms are propext, Classical.choice and Quot.sound. No independent review is implied.
+
+## Euclidean sites and the original square grid
+
+[Rank](Rank.lean) proves that N distinct points in a d-dimensional real inner product space have nonadditive squared distances if N > d + 2. Two extra scalar coordinates turn an additive representation into a family with a diagonal pairing. At most one diagonal coefficient can be zero. The constant coordinate handles that case. The same lifting also gives a bound for signed sums of two squared distance tables.
+
+[Grid](Grid.lean) instantiates Theorem 3 for those sites (Paired.euclidean), then proves GridR1.allOrders directly. It reproduces the original [R1 definitions](../../delacorte/src/R1Defs.lean) under a fresh namespace, matches the integer sum on i < j by a real cast and derives the all-orders theorem without importing its earlier proof. The site count on an n by n grid is N = n². The threshold in Theorem 3 counts individual sites.

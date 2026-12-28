@@ -34,5 +34,26 @@ d85dc64725b44318823e94e21d668f045c9f27541a9898e884530339cca4b517  Counting.lean
 'Paired.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Paired.theorem3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Paired.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
-OK Swap Split Outer Score Anchors Counting GcdCore Threshold Public Audit
-Mon Dec 28 23:18:38 UTC 2026
+51bd64699040c8ed9cdbd2655b64c22f004d099b6d3b79a853dbfce2251f23d4  Rank.lean
+8886d61397df1090dff46f295ad7f0d1cd0b1beb9dd557c54846aa88a2df52f4  Grid.lean
+@Paired.euclidean : ∀ {N : ℕ} {f : ℕ → ℝ} {J E : Type} [Fintype J] [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E],
+  N = 5 ∨ 7 ≤ N →
+    ∀ (e : Fin N ≃ J),
+      Paired.Distinct N f →
+        Paired.Extreme N f →
+          ∀ {x : J → E},
+            Function.Injective x →
+              Module.finrank ℝ E + 2 < N →
+                ∀ (g : Equiv.Perm (Fin N)) (h : Equiv.Perm J),
+                  Paired.Preserves (Paired.gcdTable N f) (Paired.dist2 x) g h ↔
+                    Paired.FixGcd g ∧ Paired.Fix (Paired.dist2 x) h
+GridR1.via_gcd : ∀ (n : ℕ),
+  3 ≤ n →
+    ∀ (g : Equiv.Perm (GridR1.Label n)) (h : Equiv.Perm (GridR1.Cell n)),
+      GridR1.Paired g h ↔ GridR1.PreservesGCD g ∧ GridR1.PreservesDistance h
+'Paired.euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridR1.allOrders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Swap Split Outer Score Anchors Counting GcdCore Threshold Public Audit Rank Grid
+Mon Dec 28 23:22:42 UTC 2026
