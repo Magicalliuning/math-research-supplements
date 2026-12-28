@@ -33,13 +33,25 @@ The cross-dimensional projection argument uses a cylinder in dimension $n-1$, as
 
 Here is why one can drop the lower-dimensional case. A separating test obtained earlier vanishes around its contact set. The centroid is interior to $K$. Move the points a short common fraction towards it, keeping them in the zero region. The resulting open region inside $K$ has the centroid in its convex hull. [Wang.open_simplex](src/OpenSimplex.lean) finds a finite subset of that region whose hull contains a neighbourhood of the centroid. Perturb the centroid to miss the boundaries of the finitely many sub-hulls, take a minimal simplex there, then translate its vertices back. Every vertex stays inside the open region. The separating test remains unchanged throughout.
 
+## One small cover for every reflected pair
+
+[Wang.cover_reduction](src/Cover.lean) restricts the required relaxed-law construction to simplices with the following additional property. Write $n=k+2$ and $\mu=U(K)$. There must exist an open neighbourhood $U$ of the vertices and a **single compact set** $C\subset K$ disjoint from $U$, of mass $\mu(C)<1/n$. For every prefix $p\in U^k$, and every pair $x,y\in K$ satisfying
+
+$$x+y+\sum_i p_i=nc,$$
+
+one has $x\in C$ or $y\in C$. This condition is necessary for the chosen obstruction in a failed body. It does not by itself disprove mixability. The residual hypothesis in the equivalence still requires the relaxed laws for every such simplex.
+
+For the proof, normalize a separating test $g\ge0$ with positive minimum tuple cost $m$ and $\int g\,d\mu<m/n$. Take a barycentric coordinate $l$ of the contact simplex. For vertices in the prefix, $l(x)+l(y)$ equals $nl(c)$ modulo one. Consequently the sign of $\sin(2\pi(l(x)-nl(c)/2))$ flips under every one of the reflections, apart from a null union of hyperplanes. See [ReflectionColor](src/ReflectionColor.lean).
+
+Use complementary cost thresholds $t$ and $m-t$ on the two colours. The [averaging argument](src/Threshold.lean) leaves a set of mass greater than $1-1/n$ containing no eligible pair for any vertex prefix. [LargeSet](src/LargeSet.lean) retains a compact subset, adds the vertices, and checks pair avoidance. Compactness allows a uniform thickening, so all prefixes sufficiently close to the vertices work simultaneously. The complement in $K$ gives the cover.
+
 ## Provenance and verification
 
 The project was developed with OpenAI Codex, which contributed mathematical arguments, Lean code and testing. No priority claim is made. Relevant prior work includes [Kulhia on explicit joint mixes and convex bodies](https://zenodo.org/records/25421222), [Shmalo on a linear bound](https://zenodo.org/records/25308811), [Grunspan on quadrilaterals](https://zenodo.org/records/25563853), and [Fang and Wu on high dimensions](https://zenodo.org/records/25495153). Their results are not assumed in these proofs.
 
 The first twelve modules in [build order](modules.txt) reproduce dependencies from [Peng's simplex-cone development](https://github.com/Magicalliuning/convex-body-complete-mixability-bounds/tree/c78a11b3a7e0f7b791958259a5fac28674249b93/formalization/src/simplex-cone). The [statement definitions](src/Original.lean) and [ConeBase](src/ConeBase.lean) retain the three definitions from the statement credited to @nlhoahiep, blob `fb61d0ccf836f8178ab660908eee1d3d68f49f6c`. The expectation argument is from Peng's earlier Quadrature development. No unfinished upstream theorem is imported.
 
-All 38 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 73 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
+All 42 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 85 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
 
 With that Lean version and a prepared checkout of the pinned Mathlib and its compiled dependencies, run the following from this directory. Use absolute library paths.
 

@@ -35,4 +35,8 @@ Packing
 Reduction
 OpenSimplex
 FullContact
+ReflectionColor
+Threshold
+LargeSet
+Cover
 Audit

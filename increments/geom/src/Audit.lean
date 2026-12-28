@@ -1,5 +1,5 @@
 import Curved
-import FullContact
+import Cover
 
 #print axioms Wang.fiber_lift
 #print axioms Wang.joint_fibers
@@ -74,4 +74,16 @@ import FullContact
 #print axioms Wang.interior_reduction
 #print axioms Wang.Scarce.small_pairs
 #print axioms Wang.full_only
+#print axioms Wang.level_null
+#print axioms Wang.bicolour
+#print axioms Wang.InteriorSimplex.colour
+#print axioms Wang.threshold_length
+#print axioms Wang.threshold_choice
+#print axioms Wang.selected_pair
+#print axioms Wang.Gap.round
+#print axioms Wang.PairFree.thicken
+#print axioms Wang.Gap.large_hole
+#print axioms Wang.cover_iff
+#print axioms Wang.cover_residual_iff
+#print axioms Wang.cover_reduction
 
