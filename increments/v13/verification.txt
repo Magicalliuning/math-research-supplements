@@ -1,0 +1,50 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib archive root
+mathlib4-0df444a360eaa60ab8c11dca51a86af692955474/
+8f17ffee7285bc7b5219db5cb79fa187219f4bca0d4c7450ed5e0af5445b38bd  Boundary.lean
+aea09ed4dd694b210322b474bfffd6780f450c1c4b986e6eb421a570aa733634  Tiles.lean
+9b2b4efdd6cd496235c4b64b0c0e2c8d99ef94f0aa69c9ff27402bf766b9aed8  Cover.lean
+95fef8e88d13878cfb6ba6ebc8d7a37086aed1597535b82748a052ae59b1271b  Moment.lean
+bf56800f519d6d59ed0fd8c7de21f96aab0a9cc938d105b4b4142dce5aa0a723  Blocking.lean
+b15b9b2a3480c9b1ea8f6c47f635fb0a0d2438ca3b68d84bd52909dd140edf11  Simultaneous.lean
+df1f603bbf4c31f6906107593fce3af2fbdec838a0217674428378fe77fdace5  Main.lean
+cee2733a93b4e12259b64202edb57177746aca5f93520fe21d11fbdeb2ae3942  Audit.lean
+structure V13.Shape {ι : Type} (v : ι → E) : Prop
+number of parameters: 2
+fields:
+  V13.Shape.inj : Function.Injective v
+  V13.Shape.exactVertices : Set.extremePoints ℝ (hull v) = Set.range v
+  V13.Shape.full : (interior (hull v)).Nonempty
+constructor:
+  V13.Shape.mk {ι : Type} {v : ι → E} (inj : Function.Injective v)
+    (exactVertices : Set.extremePoints ℝ (hull v) = Set.range v) (full : (interior (hull v)).Nonempty) : Shape v
+def V13.unstable : Set E → E → E → Prop :=
+fun K g x => x ∈ frontier K ∧ ∃ ε, 0 < ε ∧ ∀ y ∈ frontier K, y ≠ x → dist y x < ε → ‖y - g‖ < ‖x - g‖
+def V13.centroid : Set E → E :=
+fun K => (mass K)⁻¹ • ∫ (x : E) in K, x
+def V13.attainable : ℕ → Prop :=
+fun n => ∃ v, Shape v ∧ centroid (hull v) ∈ interior (hull v) ∧ ∃! x, unstable (hull v) (centroid (hull v)) x
+def V13.pack : Set E → Finset Tile → Prop :=
+fun K s => (∀ a ∈ s, valid K a) ∧ (↑s).PairwiseDisjoint (tile K)
+def V13.survives : {ι : Type} → (ι → E) → Finset Tile → ι → ι → Prop :=
+fun {ι} v s i j =>
+  ∀ (k : ι),
+    (∀ (l : ι), 0 ≤ projection v i j k (v l)) →
+      ∑ a ∈ s, a.2 ^ 3 * ((1 - a.2) * projection v i j k a.1 + a.2 * projection v i j k (v i)) ≤
+        projection v i j k (v i)
+def V13.passes : {ι : Type} → (ι → E) → Finset Tile → Prop :=
+fun {ι} v s => ∃ r, ∀ (i : ι), i ≠ r → ∃ j, j ≠ i ∧ survives v s i j
+V13.reduction (n : ℕ) :
+  attainable n ↔ ∃ v, Shape v ∧ ∀ (s : Finset Tile), pack (hull v) s → (∀ a ∈ s, a.2 ≤ 1 / 2) → passes v s
+V13.fixedMap {ι : Type} [Fintype ι] {v : ι → E} (h : Shape v) (r : ι) (p : ι → ι) :
+  (monoAt (hull v) (v r) ∧ ∀ (i : ι), i ≠ r → p i ≠ i ∧ blocked (centroid (hull v)) (v i) (v (p i))) ↔
+    ∀ (s : Finset Tile), pack (hull v) s → (∀ a ∈ s, a.2 ≤ 1 / 2) → ∀ (i : ι), i ≠ r → p i ≠ i ∧ survives v s i (p i)
+'V13.boundaryIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Body.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.commonPack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.exactGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.fixedMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Boundary Tiles Cover Moment Blocking Simultaneous Main Audit
