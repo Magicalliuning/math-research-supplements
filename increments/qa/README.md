@@ -53,3 +53,9 @@ These show sharpness of the respective uniform thresholds. The six sites here ar
 [Paired.High.unbounded](Higher.lean) quantifies over D and an arbitrary size lower bound K. It constructs at least max(K, 2D + 3) distinct Euclidean sites. The same squared distance table serves as both weights and distances. It is nonadditive, has unequal row sums and gives genuine compensation. Both one-sided versions fail. Exactly two sites lie outside Z and the affine dimension of Z is D − 1, attaining the second inequality in Theorem 4.
 
 [Directions](Directions.lean) takes antipodal pairs along all coordinate directions in a hyperplane and arbitrarily many additional directions with distinct positive integer slopes in the first two of those coordinates. The radius is chosen after the number N of points is fixed. [Axial](Axial.lean) proves the identities for a centered base of squared radius 5/2 − 9/N and two points v and 2v on a perpendicular unit axis. The permutation exchanges only those last two points.
+
+## Boundary examples for every d ≥ 1
+
+[Paired.Simplex.doubled](Simplex.lean) works in the d-dimensional orthogonal complement of the all-ones vector in real (d+1)-space. Subtract the mean from the coordinate unit vectors, then use these vertices and their doubles. The within-layer squared distances are 2 and 8. The 2d+2 points have unequal radii about their centroid. Simultaneously switching the two layers preserves every layout score, and switching only one side does not. Any order on the finite label type can be used.
+
+The corresponding [Chinese manuscript and finite checks](https://github.com/Magicalliuning/math-research-supplements/tree/a19c2f8578eab78790ec65fd87d774763aca25f0/research-20261229/assignment) were released separately. The arithmetic argument above replaces its two-prime input and special case N = 10. The Lean results do not import the finite checks.

@@ -114,5 +114,18 @@ Paired.High.unbounded : ∀ (D K : ℕ),
   3 ≤ D → ∃ I x x_1 x_2 g, K ≤ Fintype.card I ∧ 2 * D + 3 ≤ Fintype.card I ∧ Paired.High.Exception x_2 g
 'Paired.High.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Paired.High.family' depends on axioms: [propext, Classical.choice, Quot.sound]
-OK Swap Split Outer Score Anchors Counting GcdCore Threshold Public Audit Rank Grid Sharp Center Geometry Plane Examples Six Axial Directions Higher
-Mon Dec 28 23:36:51 UTC 2026
+db6afa39b561a51be9c6c68b77a04806609695bdbed7cfc12236fc85fb3d794d  Simplex.lean
+Paired.Simplex.doubled : ∀ (d : ℕ),
+  1 ≤ d →
+    ∀ [inst : LinearOrder (Paired.Simplex.Sites d)],
+      Module.finrank ℝ ↥(Paired.Simplex.H d) = d ∧
+        Fintype.card (Paired.Simplex.Sites d) = 2 * d + 2 ∧
+          Function.Injective Paired.Simplex.X ∧
+            ¬Paired.AddTable (Paired.dist2 Paired.Simplex.X) ∧
+              Paired.Uneven (Paired.dist2 Paired.Simplex.X) ∧
+                Paired.varied Paired.Simplex.X ∧
+                  Paired.Compensation (Paired.dist2 Paired.Simplex.X) (Paired.Simplex.p d)
+'Paired.Simplex.doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.Simplex.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Swap Split Outer Score Anchors Counting GcdCore Threshold Public Audit Rank Grid Sharp Center Geometry Plane Examples Six Axial Directions Higher Simplex
+Mon Dec 28 23:39:12 UTC 2026
