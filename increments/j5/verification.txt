@@ -77,6 +77,15 @@ Qutrit.certified_iff : ¬Problem ↔ ∃ V w x, CertifiedContact V w x
 'Qutrit.prefix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.normal_certificate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.certified_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Mesh
+'Qutrit.mesh_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Interpolate
+'Qutrit.grid_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Grid
+Qutrit.grid_contact_iff : ¬Problem ↔ ∃ V w x, GridContact V w x
+'Qutrit.mesh_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.grid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.grid_contact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Qutrit
 replaying Qutrit
 Replaying Faces
@@ -115,4 +124,10 @@ Replaying Normals
 replaying Normals
 Replaying Prefix
 replaying Prefix
+Replaying Mesh
+replaying Mesh
+Replaying Interpolate
+replaying Interpolate
+Replaying Grid
+replaying Grid
 clean replay passed

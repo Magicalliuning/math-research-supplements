@@ -68,7 +68,17 @@ For some t in [0,1] let R(d) = Σ dᵢwᵢ − (1−t) A(d) − t B(d). The test
 
 [Tangent.lean](Tangent.lean) proves local feasibility of a strict inward direction by compactness on the part of the unit sphere where the perturbation is nonpositive. [Interval.lean](Interval.lean) chooses a common mixing coefficient by intersecting scalar bounds. [Normals.lean](Normals.lean) derives the two forms and the directional inequality at a contact. These results implement the normal argument of Li–Wang §4 and Supplement §S3 for the global contact, without an assumed SDP duality theorem.
 
-This is a finite replacement for the supporting condition only. The strict block-positivity condition still quantifies over product vectors. The existence of a certified contact is equivalent to failure of the problem. No such contact is exhibited.
+The existence of a certified contact is equivalent to failure of the problem. The supporting test alone leaves a universal quantifier over complex product vectors. The next reduction replaces that quantifier.
+
+## A finite mesh test for strict block positivity
+
+[Grid.lean](Grid.lean) proves **grid_contact_iff**. Failure is equivalent to existence of a GridContact. Its continuous data are a unitary frame V, increasing real w with sum one, feasible x with largest coordinate one and λ₁ > λ₈, the two kernel forms, their mixing parameter and a positive margin r. It uses the preceding prefix test and an integer n ≥ 2. No claim is made that these data are rational, that a single n suffices, or that a contact has been found.
+
+* [Mesh.lean](Mesh.lean) uses real and imaginary coordinates for each complex three-vector. The mesh consists of points in the six-dimensional cube with coordinates k/n for integers −n ≤ k ≤ n and sup norm between 1/2 and 1. A unit sup-norm point belongs to the convex hull of mesh vertices within 1/n.
+* [Interpolate.lean](Interpolate.lean) tests the real part of ⟨c⊗d, (W−rI)(a⊗b)⟩, with W = V diag(w) V†. Take mesh points a,b,c,d with sup distances from a to c and from b to d at most 2/n. Nonnegativity for all such tuples extends by separate real linearity to the needed diagonal values. Testing only a = c and b = d would omit the mixed terms required for interpolation.
+* Conversely, if W has a strict product margin, use half of it. The corresponding shifted form is strictly positive on the diagonal over the compact annulus. A uniform neighborhood of the diagonal suffices, so some finite mesh passes.
+
+This is an existence reduction with finite tests at fixed parameters. There is no enumeration of all real inputs here. The mesh does not implement or certify the large numerical archive of Li and Wang.
 
 ## Reproduction
 
