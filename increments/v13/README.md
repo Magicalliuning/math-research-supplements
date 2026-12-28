@@ -1,8 +1,22 @@
-# Testing every weak blocker with a single finite packing
+# Mono-unstable solids in Lean · a verified interval and finite packing tests
 
 Liuning Peng · 29 December 2026 · Lean 4
 
 For a full-dimensional convex polytope in Euclidean three-space with uniform volume density, the following test characterizes [mono-instability](https://lefttosolve.com/physics/p/fewest-vertices-homogeneous-mono-unstable-polyhedron). It uses homothetic copies of the same solid. It works for arbitrary vertex counts, including thirteen. The minimum vertex count remains open here.
+
+## Verified interval and the remaining question
+
+[Minimum.lean](Minimum.lean) proves $7 \le V_U \le 14$ for the least attainable count. The endpoints are known. This is a Lean proof under the original strict boundary-maximum and volume-centroid definitions. It does not certify stronger lower bounds proposed elsewhere.
+
+* [Six.lean](Six.lean) gives a short proof of the lower bound of Bozóki, Domokos, Papp and Regős.
+* [Mattioni.lean](Mattioni.lean) verifies [Claudio Mattioni's 14-vertex example](https://doi.org/10.5281/zenodo.24286668), using the vertex array from V14_integer.json under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The data are translated by $(242,454,-13)$ so that vertex 6 becomes the cone apex. The vertex order is unchanged. The decomposition, arithmetic certificates and Lean verification are separate work.
+* [V13.fourteen_iff](Minimum.lean) equates $V_U=14$ with the two-closed-subsets obstruction for every full-dimensional list of length 13. [V13.thirteen_iff](Minimum.lean) equates $V_U=13$ with that obstruction for every full-dimensional list of length 12 and its failure for at least one such list of length 13.
+
+### Verification of the upper witness
+
+There are 17 tetrahedra with a common vertex at the translated origin. For each opposite triangle define a linear form taking value one on its three vertices and at most one on every input point. For each of the other three barycentric signs, the certificate either checks a half-space on all generators or expresses its normal as a positive multiple of the difference of two supporting forms. A largest supporting form at any hull point then identifies a tetrahedron containing it. Distinct regions meet only on a set of volume zero, since two distinct linear forms agree there.
+
+[Reference.lean](Reference.lean) computes the reference tetrahedron moment by cyclically permuting its four corners and applying change of variables. The same formula transfers by a linear map with determinant weight. [Fan.lean](Fan.lean) adds the resulting integrals. [Facet](Facet.lean), [FanCheck](FanCheck.lean) and [Exact](Exact.lean) justify the integer tests, including exposure of each input vertex and the parent directions. The translated centroid has numerator $(86596222643,164588266532,-4678775626)$ and common denominator $361755324$. The root has index 0. The finite arithmetic in the witness is checked by Lean's kernel.
 
 ## Test
 
@@ -86,6 +100,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all sixteen local modules in order into an empty output directory. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all twenty-three local modules in order into an empty output directory. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.

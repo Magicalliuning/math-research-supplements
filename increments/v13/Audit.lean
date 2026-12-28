@@ -1,4 +1,4 @@
-import Six
+import Minimum
 open V13
 #print V13.Shape
 #print V13.unstable
@@ -55,3 +55,37 @@ example : attainable 13 ↔ ∃ v : Fin 13 → EuclideanSpace ℝ (Fin 3), Shape
 example (n : ℕ) (v : Fin n → EuclideanSpace ℝ (Fin 3)) (hv : Shape v)
     (hm : ∃! x, unstable (hull v) (centroid (hull v)) x) : 7 ≤ n :=
   lower ⟨v,hv,hv.body.inside,hm⟩
+
+#print V13.Tet.Example14.vertices
+#print V13.Tet.Example14.D
+#print V13.Tet.Example14.M
+#check V13.Tet.Example14.upper
+#print V13.minimum
+#print V13.obstruction
+#check V13.least
+#check V13.interval
+#check V13.thirteen_iff
+#check V13.fourteen_iff
+#print axioms V13.Tet.refMoment
+#print axioms V13.Tet.cellMoment
+#print axioms V13.Tet.Fan.center
+#print axioms V13.Tet.checked
+#print axioms V13.Tet.witness
+#print axioms V13.Tet.Example14.validFan
+#print axioms V13.Tet.Example14.upper
+#print axioms V13.least
+#print axioms V13.interval
+#print axioms V13.obstruction_iff
+#print axioms V13.thirteen_iff
+#print axioms V13.fourteen_iff
+
+open MeasureTheory in
+example : ∃ v : Fin 14 → EuclideanSpace ℝ (Fin 3), Function.Injective v ∧
+    (convexHull ℝ (Set.range v)).extremePoints ℝ = Set.range v ∧
+    (interior (convexHull ℝ (Set.range v))).Nonempty ∧
+    let K := convexHull ℝ (Set.range v)
+    let G := (volume.real K)⁻¹ • (∫ x in K, x)
+    G ∈ interior K ∧ ∃! x, x ∈ frontier K ∧ ∃ ε : ℝ, 0 < ε ∧
+      ∀ y ∈ frontier K, y ≠ x → dist y x < ε → ‖y-G‖ < ‖x-G‖ := by
+  obtain ⟨v,h,c,m⟩ := V13.Tet.Example14.upper
+  exact ⟨v,h.inj,h.exactVertices,h.full,c,m⟩
