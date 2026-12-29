@@ -211,6 +211,20 @@ neighbourhoods and reindexes both vertex types. The stronger statement
 in [Extra.lean](Extra.lean) uses the same root certificate and restores
 all eight universally available masks before taking copies.
 
+## Boundary constraints at arbitrary multiplicity
+
+[Repetition.lean](Repetition.lean) proves that the periodic track test
+is equivalent to ordinary alternation for every positive uniformity k.
+It handles negative track indices and the join between consecutive words.
+[Boundary.lean](Boundary.lean) derives a necessary condition
+`Words6.EvenSide.necessary` when every triple on the left has a common
+right neighbour. There are k boundaries with two sides each. The sets
+crossed on any one side are nested. Each omission is crossed somewhere,
+and one right letter can cross on only one side of a given boundary.
+Two right letters with a common neighbour cannot have a strict forced
+order at every boundary. This statement does not require a universal
+right vertex or any prior permutation decomposition.
+
 ## Replay
 
 Use Lean 4.33.1, Mathlib for that toolchain, Bash and Python 3. With
@@ -221,7 +235,7 @@ the path by the location of this directory.
 bash /path/to/increments/words6/verify.sh
 ```
 
-[verify.sh](verify.sh) compiles all 40 modules in dependency order into
+[verify.sh](verify.sh) compiles all 42 modules in dependency order into
 a fresh directory. All case data are included in the Lean sources.
 The reported axiom sets are subsets of `propext`, `Classical.choice`
 and `Quot.sound`. These are author-side checks.
