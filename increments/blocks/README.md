@@ -51,3 +51,16 @@ for m in Three Narrow LocalThree ThreeCheck; do lean -o "$m.olean" "$m.lean"; do
 ## A case of the original block problem
 
 [At most m entries of value at least three](inventory.md) gives a separate unconditional Lean construction for that domain, including short support. The general count vector remains open.
+
+## Eliminating the three smallest values exactly
+
+[TagCriterion.lean](TagCriterion.lean) proves `Fill.project` in both directions. It applies even without monotonicity, assuming K≥2 and the original two totals. Group only the entries ≥3 into m multisets, possibly empty. Write hᵢ and sᵢ for the size and sum of group i. The original partition exists **if and only if** such a grouping exists with
+
+* sᵢ ≤ c in every group,
+* at most y₁ odd remainders c−sᵢ,
+* when n < c, a total of at most y₀ forced zeros, counted as max(0, n−hᵢ−(c−sᵢ)) in each group,
+* when 2n < c, the additional lower bound sᵢ ≥ c−2(n−hᵢ) in every group.
+
+Indeed sᵢ ≥ 3hᵢ. The upper bound on sᵢ therefore implies both the size and lower bounds when c ≤ 2n. In the remaining range the two sum bounds imply the size bound. For c ≤ n, every row can accommodate its remaining weight in ones and the zero budget follows from the two totals. Necessity follows by filtering each block and counting its zeros and ones. Sufficiency uses the integer interpolation in [Fill.lean](Fill.lean).
+
+This reduces the unknown grouping to fewer labels. The three- and four-condition cases are still open for general monotone inventories. [Reproduction](inventory.md) uses the same environment, with TagCriterion and TagCheck appended to the list of modules. [Verification](tag-verification.txt).
