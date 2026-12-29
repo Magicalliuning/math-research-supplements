@@ -2,7 +2,17 @@
 
 Liuning Peng · 29 December 2026 · Lean 4
 
-We prove two families of results for asymmetric convex bodies and give an equivalent formulation of [Wang's Open Problem 5](https://arxiv.org/pdf/1411.6190#page=16). **The general case remains open in this development.** The [formal statement](https://github.com/lefttosolve2/open-math-agents/blob/cf4f644a8c586c1be922c73d55e6c4e995d32dd1/statements/finance-convex-body-complete-mixability.lean) asks for every dimension $d\ge2$ and every $n\ge d+1$. All results below use a single joint probability law. The uniform marginal is normalized ambient Lebesgue measure.
+We prove results for several families of asymmetric convex bodies and give an equivalent formulation of [Wang's Open Problem 5](https://arxiv.org/pdf/1411.6190#page=16). **The general case remains open in this development.** The [formal statement](https://github.com/lefttosolve2/open-math-agents/blob/cf4f644a8c586c1be922c73d55e6c4e995d32dd1/statements/finance-convex-body-complete-mixability.lean) asks for every dimension $d\ge2$ and every $n\ge d+1$. All results below use a single joint probability law. The uniform marginal is normalized ambient Lebesgue measure.
+
+## All counts for planar bodies with monotone half-width
+
+[Wang.Strip.monotone_plane](src/MonotonePlane.lean) treats every invertible affine image of
+
+$$K_g=\{(x,y):0\le x\le 1,\quad |y|\le g(x)\},$$
+
+where $g$ is continuous, concave and nonincreasing on $[0,1]$, with $g(0)>0$ and $g(1)\ge0$. For every integer $n\ge3$ there is a joint probability law on $n$ points, with each marginal equal to normalized area and with sum $n$ times the area centroid almost surely. If $g(1)<g(0)$, the body has no centre of symmetry and two copies are impossible. The section midpoints are collinear. This hypothesis matters.
+
+[Wang.Strip.half_disk](src/MonotonePlane.lean) specializes this to the closed unit half-disk $\{x\in\mathbb R^2:x_0\ge0,\ \|x\|\le1\}$ and proves the exact threshold three. The [proof guide](Planar.md) explains how the upper tail is handled without differentiability assumptions on the width. See [Kulhia's preprint](https://zenodo.org/records/25421222) and the earlier [board discussion by @JasonZhu314](https://lefttosolve.com/api/desk/board?problem=finance-convex-body-complete-mixability&since=3240838) for related constructions and an earlier argument for the half-disk.
 
 ## An explicit bound for arbitrary bodies
 
@@ -105,7 +115,7 @@ The project was developed with OpenAI Codex, which contributed mathematical argu
 
 The first twelve modules in [build order](modules.txt) reproduce dependencies from [Peng's simplex-cone development](https://github.com/Magicalliuning/convex-body-complete-mixability-bounds/tree/c78a11b3a7e0f7b791958259a5fac28674249b93/formalization/src/simplex-cone). The [statement definitions](src/Original.lean) and [ConeBase](src/ConeBase.lean) retain the three definitions from the statement credited to @nlhoahiep, blob `fb61d0ccf836f8178ab660908eee1d3d68f49f6c`. The expectation argument is from Peng's earlier Quadrature development. No unfinished upstream theorem is imported.
 
-All 57 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 145 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
+All 71 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 184 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
 
 With that Lean version and a prepared checkout of the pinned Mathlib and its compiled dependencies, run the following from this directory. Use absolute library paths.
 

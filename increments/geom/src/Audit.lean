@@ -1,6 +1,7 @@
 import Curved
 import AtomLimit
 import ReserveChoice
+import MonotonePlane
 
 #print axioms Wang.fiber_lift
 #print axioms Wang.joint_fibers
@@ -147,4 +148,43 @@ import ReserveChoice
 #print axioms Wang.planar_22
 #print axioms Wang.spatial_192
 #print axioms Wang.four_1540
+#print axioms Wang.Strip.compare
+#print axioms Wang.Strip.balance_mono
+#print axioms Wang.Strip.paired_credit
+#print axioms Wang.Strip.Width.mean_lower
+#print axioms Wang.Strip.Width.constant_or_strict
+#print axioms Wang.Strip.Width.at_mean
+#print axioms Wang.Strip.Width.twice
+#print axioms Wang.Strip.Width.cutoff
+#print axioms Wang.Strip.Cutoff.base
+#print axioms Wang.Strip.Cutoff.legal
+#print axioms Wang.Strip.Cutoff.partner
+#print axioms Wang.Strip.Partner.legal
+#print axioms Wang.Strip.Partner.retreat
+#print axioms Wang.Strip.retreating_choice
+#print axioms Wang.Strip.Partner.rate_nonneg
+#print axioms Wang.Strip.support_le
+#print axioms Wang.Strip.tail_comparison
+#print axioms Wang.Strip.scaled_slope
+#print axioms Wang.Strip.constant_test
+#print axioms Wang.Strip.large_legal
+#print axioms Wang.Strip.width_test
+#print axioms Wang.Strip.Width.prob
+#print axioms Wang.Strip.Width.integral
+#print axioms Wang.Strip.one_height_test
+#print axioms Wang.Strip.coupled_heights
+#print axioms Wang.Strip.strip_coupling
+#print axioms Wang.translate_law
+#print axioms Wang.Strip.Width.body
+#print axioms Wang.Strip.Width.asymmetric
+#print axioms Wang.Strip.Width.exact
+#print axioms Wang.Strip.normalize_width
+#print axioms Wang.Strip.monotone_plane
+#print axioms Wang.Strip.arc_concave
+#print axioms Wang.Strip.halfDisk_eq
+#print axioms Wang.Strip.half_disk
+#print axioms SimplexCone.interval_mix
+#print axioms SimplexCone.choose_lengths
+#print axioms SimplexCone.contacts
+#print axioms SimplexCone.scalar_slope
 
