@@ -1,0 +1,58 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+a78ace1ce443f5c003c9fa8a22ed478793ca21b1adaa1ddfcdb063ddc1ca3c75  Stable.lean
+'OMA.S_half_connected_spanning_subgraphs.Cuts.max_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Cuts.large_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+3c73fb7e5b5762ec124379a81504fdd979d942a3728e56756ba597b38437e0b9  CutSum.lean
+'OMA.S_half_connected_spanning_subgraphs.Cuts.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Cuts.insert_estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Cuts.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+b3286896cc8b025bc9dd8aa6beda5184d4f09befeae4e19611bf6f152baedbb6  CutEnvelope.lean
+'OMA.S_half_connected_spanning_subgraphs.Cuts.geometric_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Cuts.uniform_envelope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Cuts.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+dc8a7127d4cece72697eb708bcbbef1fe156cdb151b49dbb10e32440712f2998  FreeWires.lean
+'OMA.S_half_connected_spanning_subgraphs.Cuts.outer_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Cuts.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Cuts.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+9e25ff773feda392980ac42d0657f145ccc7c7383e59f0cdc17896c56617767f  FailedCut.lean
+'OMA.S_half_connected_spanning_subgraphs.Cuts.missed_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Cuts.connected_of_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Cuts.repair_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Cuts.splits_missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+59e746f64b3bac94a477357085f15b7423928eeeb79f61e7d97b14656c7d8263  SmallCut.lean
+'OMA.S_half_connected_spanning_subgraphs.Cuts.small_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Cuts.grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Cuts.growth_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Cuts.cheap_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+33044db6a16a20b27ced1c2262189f839c7bae4bd36877187a360b46ae2f8fdc  LowVertex.lean
+'OMA.S_half_connected_spanning_subgraphs.Cuts.boundary_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Cuts.few_clean_labels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Cuts.fresh_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+5d514ac3d4f610ded32f754c3ce8181df3d32895e9d69a53e6061d1e4782bb1b  IndependenceBound.lean
+OMA.S_half_connected_spanning_subgraphs.Cuts.order_lt {n r : ℕ} {G : SimpleGraph (Fin n)} (hg : IsHalfConnected G)
+  (h : Limit G r) (hr : 0 < r) : n < radius r (r + 1)
+OMA.S_half_connected_spanning_subgraphs.Cuts.unbounded_stable_iff :
+  {n | ∃ G, IsHalfConnected G}.Infinite ↔ ∀ (r : ℕ), ∃ n G I, IsHalfConnected G ∧ Stable G I ∧ r < #I
+'OMA.S_half_connected_spanning_subgraphs.Cuts.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Cuts.order_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Cuts.stable_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Cuts.bounded_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Cuts.unbounded_stable_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+2026-12-29T03:14:33Z
+exit 0
