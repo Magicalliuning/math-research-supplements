@@ -286,3 +286,34 @@ OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H4_R1_H3_R1.main
 'OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H4_R1_H3_R1.main' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+90feda8d20fbb7e5546793644b506014f8dece3b328bddf2a620c34bc83e44b6  Root61x27n.lean
+'DelacorteRadialBound.Pack.Root61x27n.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Root61x27n
+c10a30d511cf0d67360a0d6b036741f16f3345d31196a65349f85a0bac2f165b  Root61x15n.lean
+'DelacorteRadialBound.Pack.Root61x15n.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Root61x15n
+aed51b661bb2cef8229d69a4aa2adb0cda96b1c74723816db5b9128d26e3bb64  Root61x9n.lean
+'DelacorteRadialBound.Pack.Root61x9n.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Root61x9n
+a2d9bb169a48fd28363f9f89e4564eb06c754db009c4533acbc468b8e471d8f5  Root61x25t46.lean
+'DelacorteRadialBound.Pack.Root61x25t46.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Root61x25t46
+aa803f0d5211834b7b58424ca9bc539ecfdd04c7f62df44de6826f6bd5fb273c  Root61x25t39.lean
+'DelacorteRadialBound.Pack.Root61x25t39.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Root61x25t39
+ff3682e357f0cbc28bc06c8cadca3068695b97a0184c28f159d8568affb1d3fa  Root61x25n.lean
+'DelacorteRadialBound.Pack.Root61x25n.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Root61x25n
+e22ec40a9d0cdcefad3e8431a88005782a94868e5bb3777877faa274090c9352  Root61x50n.lean
+'DelacorteRadialBound.Pack.Root61x50n.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Root61x50n
+8785c2c3e84f0e120e8e6cb96d306dfbe0148d5d799972b991a1ac6639a5b259  Root61x14n.lean
+'DelacorteRadialBound.Pack.Root61x14n.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Root61x14n
+d6dbb581f09ed057f7a56e82ca3d3b64917dfd36a5f8b6a260a020a8ae2d6795  Root61x8n.lean
+'DelacorteRadialBound.Pack.Root61x8n.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Root61x8n
+1c4a171b336c5e5187ffd85092d339c00afcae85b67545d497d4689d6c6ca469  Chain61.lean
+'DelacorteRadialBound.Eight.chain61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteRadialBound.Eight.included61' depends on axioms: [propext, Quot.sound]
+OK split/Chain61
