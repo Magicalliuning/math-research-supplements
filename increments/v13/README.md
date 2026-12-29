@@ -475,6 +475,18 @@ Keep the original full-dimensional uniform solid and its volume centroid. Suppos
 
 [PlaneRows](PlaneRows.lean) proves the specialization without any nonsingularity requirement on the projected metric. In a normalized cube with a rooted map, failure of the restricted obstruction gives a genuine mono-unstable witness at or below the label count. The two rows project centered vectors from the same three-dimensional body. A centroid computed using uniform planar area would change the test.
 
+## A continuous exclusion around a two-arm configuration
+
+[Window](Window.lean) gives an application to a specified labelled family on 13 points. Use the integer rows $P_i$ of V13.Tube.sample in cyclic order and take **any nonzero** real linear map $X$ on three-space, including singular maps. Require the actual centered vectors to satisfy
+
+$$
+\|v_i-G-XP_i\|\le h\|X\|_F \qquad (0\le i\le12).
+$$
+
+From root 0 cut the cyclic order after $k$, giving the two outward arms $1,\ldots,k$ and $12,11,\ldots,k+1$. Empty arms are allowed. V13.Tube.allCuts rules out the prescribed weak steps with $h=29$ at $k=6$ and $h=290$ at every other cut. The sample root is $(100000,0,0)$. This is a closed neighborhood defined **after centering**, with independent vector errors and common linear map. It covers all thirteen cuts of this given labelling, including examples of each of the seven root positions. It does not exhaust all labelled placements of any one path.
+
+The proof only uses five steps for each of the two unbalanced groups and six for the balanced cut. Thus it excludes other trees containing the indicated steps as well. For a tested child and parent, the reference child norm is at most 80000 and their difference has norm at most 111000. [Tube](Tube.lean) bounds the change in each product by $(111000h+2h(80000+h))\|X\|_F^2$. An integer positive-definiteness check after this deduction certifies the entire neighborhood. Data are rounded and rescaled from Peng's two-arm numerical exploration. Clarabel proposed the three sets of weights. The proofs use exact arithmetic only.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -485,6 +497,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 531 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 533 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.

@@ -1506,3 +1506,24 @@ fun {ι} v r p z =>
 'V13.Orbit.planeImages' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.liftBox' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed ActiveRows PlaneRows PlaneAudit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+918e550a8e567f9c639d91ab7f0a72a683bd34d0e1fac042c73b71270f527267  Tube.lean
+a00073cf11b9acc2eb2749f642f4009d0869715d6f2f32d43353c846b83f772a  Window.lean
+V13.Tube.excludes {v : V13.Tube.Labels → V13.E} {X : Fin 3 → V13.E} (s : V13.Shape v) (nz : ∃ i, X i ≠ 0)
+  (k : V13.Tube.Labels) (near : V13.Tube.fits v V13.Tube.sample X (V13.Tube.radius k))
+  (p : V13.Tube.Labels → V13.Tube.Labels) (sub : V13.Tube.uses p (V13.Tube.choose k)) : ¬V13.works v 0 p
+V13.Tube.allCuts {v : V13.Tube.Labels → V13.E} {X : Fin 3 → V13.E} (s : V13.Shape v) (nz : ∃ i, X i ≠ 0)
+  (k : V13.Tube.Labels) (near : V13.Tube.fits v V13.Tube.sample X (V13.Tube.radius k)) :
+  ¬V13.works v 0 (V13.Tube.parent k)
+def V13.Tube.fits : (V13.Tube.Labels → V13.E) → V13.Tube.Data → (Fin 3 → V13.E) → ℕ → Prop :=
+fun v P X h => ∀ (i : V13.Tube.Labels), ‖V13.Orbit.spoke v i - V13.Gram.lin X (P i)‖ ≤ ↑h * V13.Tube.size X
+def V13.Tube.parent : V13.Tube.Labels → V13.Tube.Labels → V13.Tube.Labels :=
+fun k i => if ↑i ≤ ↑k then ⟨↑i - 1, ⋯⟩ else i + 1
+'V13.Tube.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.checks' depends on axioms: [propext]
+'V13.Tube.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.allCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.sevenCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Tube Window
