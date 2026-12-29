@@ -625,6 +625,10 @@ See [Peng's calculation for the lower bound eleven](https://hexagonmath.org/2612
 
 [After20](After20.lean) and [After35](After35.lean) remove the remaining single-apex tests. All 35 entries use exactly 84 candidate four-sets each, totaling 2,940 local forms. V13.BranchTen.lower35 is the equivalence of the lower bound eleven with nonrealization of the explicit remaining 89 maps. Sixty of those have ordinary two-apex data in the earlier calculation. The others use extra comparisons, three apices or split moments. These counts do not certify any of the remaining entries.
 
+## First 20 ordinary two-apex cases
+
+[PairAfter10](PairAfter10.lean) and [PairAfter20](PairAfter20.lean) prove the reductions to 79 and then 69 parent maps. Each of the twenty checks uses one global positive sum and two fans with 84 four-sets each. This adds 3,380 positive forms. The two apices need not have the same decomposition. Only their radial second moment is identified after averaging by the actual volume fractions. The coefficients are drawn from the same earlier ten-label table.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -635,6 +639,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 660 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 682 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.

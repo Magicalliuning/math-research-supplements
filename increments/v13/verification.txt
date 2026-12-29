@@ -1997,3 +1997,59 @@ V13.BranchTen.lower35 : 11 ≤ V13.minimum ↔ ∀ (i : Fin 89), ¬V13.BranchTen
 'V13.BranchTen.reduce35' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.BranchTen.lower35' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed After20 Single346 Single348 Single374 Single375 Single449 Single500 Single513 Single532 Single535 Single571 Single616 Single648 Single654 Single665 Single688 After35
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+40faeb40ee098243f6ad6020d7143baf2f46e298b86c36a7c4409164f9f638a9  Double208.lean
+'V13.BranchTen.T208.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+bb8de1a64114e1918b9b2f5cb71e4e3ebd314d81954414c1539dfd69c2b44518  Double209.lean
+'V13.BranchTen.T209.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+82c8e4b98e9dd975e21c10b2fb6254f99cea6ce3e8703e2c70e547921cf19738  Double252.lean
+'V13.BranchTen.T252.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+1792dd7bd8126707631cf378c9a0542777af88ce4ea594f8511800fc199fb958  Double253.lean
+'V13.BranchTen.T253.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+1b367025f2dc53d14cf9070c16ae7006c321a24bce845a3cf59a155a4dda0ffc  Double271.lean
+'V13.BranchTen.T271.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+9d8729d4f6a45c11f1d533380f80a0698deca064d08cd3bfa63c9ed4a542597f  Double272.lean
+'V13.BranchTen.T272.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+36685d0cb8f9f27d81459598bc89d1e6afbff379ccda727faf18ed9ca215040c  Double276.lean
+'V13.BranchTen.T276.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+47e83ea1f2259e8353cc8b8a86085106447820133aaae8b807381fd7496a94e2  Double278.lean
+'V13.BranchTen.T278.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+49b3bdced6ba317aeb60282455fdcc02620b8e7ba984a2537fc25eaf4c5597cd  Double441.lean
+'V13.BranchTen.T441.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+86d2567ef2c4d5a7ee5e8b02fb94381d018a3dc0c4bcba9650309843ff84891b  Double442.lean
+'V13.BranchTen.T442.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Double208 Double209 Double252 Double253 Double271 Double272 Double276 Double278 Double441 Double442
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+337870d7871a3dbb105d1072800e353ef4963373797acbd45956850611e6daf2  PairAfter10.lean
+V13.BranchTen.pairsLower10 :
+  11 ≤ V13.minimum ↔ ∀ (i : Fin 79), ¬V13.BranchTen.realizations (V13.BranchTen.pairPairAfter10 i)
+'V13.BranchTen.pairsReduce10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.BranchTen.pairsLower10' depends on axioms: [propext, Classical.choice, Quot.sound]
+fe5a41938d770447779f736054f00ecf799a2000c4bcf81513c6bab1bc895f32  Double490.lean
+'V13.BranchTen.T490.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+45d4595a7a7293045b2a0520b1703c7e5c0c44ebf31d9be0194e899845acb4f6  Double491.lean
+'V13.BranchTen.T491.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+2a9558ea35ca882cc993eb02a102e7333ad4fae95cb070da3ed6d8a45dfa693e  Double511.lean
+'V13.BranchTen.T511.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+e85881b716486fd0e1d76d3fc988466bca2512af1b8d023e670df7769580a368  Double512.lean
+'V13.BranchTen.T512.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+26acce177a23fe2b8c15151627110c57dbdc22fc9e8135e376e31ffdacd23d76  Double519.lean
+'V13.BranchTen.T519.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+01a39b0256539b620f739468e5f1731c4fd0e6c76d2d20c32b589c95fbc106bc  Double520.lean
+'V13.BranchTen.T520.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+01058fef101a111f17d765c01de7e5afd69b0bce05277d5ea8d82c08c833ca38  Double521.lean
+'V13.BranchTen.T521.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+436432bfc30e842cd8715004cd04687772724d71e07f131482dc38aed50cc6bd  Double522.lean
+'V13.BranchTen.T522.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+c97d904fb7bf4cfd4b240ea80d2ddbd45f0416993ba128bdc1fd3215c464b294  Double523.lean
+'V13.BranchTen.T523.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+86341e1782fef5814e8bbe47cf95e75517a6f3dbef0e5a1a1f8d841319078708  Double566.lean
+'V13.BranchTen.T566.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+4b96e98db6b3957cb04283ac93d7613e9eb6e0be37caba83115979614e8b5bc0  PairAfter20.lean
+V13.BranchTen.pairsLower20 :
+  11 ≤ V13.minimum ↔ ∀ (i : Fin 69), ¬V13.BranchTen.realizations (V13.BranchTen.pairPairAfter20 i)
+'V13.BranchTen.pairsReduce20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.BranchTen.pairsLower20' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed PairAfter10 Double490 Double491 Double511 Double512 Double519 Double520 Double521 Double522 Double523 Double566 PairAfter20
