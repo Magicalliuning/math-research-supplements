@@ -6,7 +6,7 @@ build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT
 export LEAN_PATH="$build:${LEAN_PATH:-}"
 lean --version
-for f in OMAStatements/S_oeis_a301743 OMAReductions/R_oeis_a301743_R1 OMAReductions/R_oeis_a301743_R1_H2_R1 Window Audit Transfer Finite AuditFinite; do
+for f in OMAStatements/S_oeis_a301743 OMAReductions/R_oeis_a301743_R1 OMAReductions/R_oeis_a301743_R1_H2_R1 Window Audit Transfer Finite AuditFinite OMAReductions/R_oeis_a301743_R1_H2_R2 Shift AuditShift; do
   mkdir -p "$build/$(dirname "$f")"
   lean -j1 -R "$PWD" -o "$build/$f.olean" "$f.lean"
 done

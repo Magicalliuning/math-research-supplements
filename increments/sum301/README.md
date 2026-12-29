@@ -42,3 +42,16 @@ Indeed, prepend the leading digit of p to each word beginning with the remaining
 then every positive m with 10m+1 < 10ᵏ occurs before N. The proof also locates a later exposing term before N. The set S may be a subset of the observed dictionary. Theorem `Sum301.permutation_iff` proves that the original conjecture is equivalent to the existence of such a finite certificate for every k. In the reverse direction, surjectivity supplies a whole finite dictionary by taking large multiples of powers of ten. Existence for unbounded k remains open.
 
 The replay now includes six more axiom checks in [AuditFinite.lean](AuditFinite.lean). The graph operation is standard. The theorem here gives the explicit bound and its application to the actual greedy sequence.
+
+## Application to the suffix exposure target
+
+[Shift.lean](Shift.lean) applies the finite bound directly to [R1.H2.R2.H2](https://lefttosolve.com/p/oeis-a301743.R1.H2.R2.H2). This is a second conditional reduction. Its two hypotheses refer to finite samples of the queue law from [PR 385781](https://github.com/lefttosolve2/open-math-agents/pull/385781). Both are open.
+
+For a width n and cutoff N, let S consist of the integers below 10ⁿ whose decimal digits are prefixes of terms with indices in [12,N). The empty word is included when the sample is nonempty. Write R for the members x for which some 10x+d is missing from the full sample dictionary. Write B for the members for which some prepend-and-drop transition leaves S.
+
+1. For every L and minimum width K, some n ≥ K and N satisfy L (|R|+1) < |S|.
+2. There is a constant c such that for each n and N, some M ≥ N at the same width has |B at M| ≤ c (|R at N|+1).
+
+For a k-digit suffix, choose L = 10ᵏ c and K = k. Prefix counts cannot decrease when M replaces N. The two inequalities give a finite certificate at M, so the desired suffix occurs as an actual prefix. No control of its following digit is needed. The conclusion requires an index at least 12, with no ordering relative to the original term.
+
+The checked submission imports the original upstream module. For standalone replay the dependency here contains just its H2 declaration. The module repeats the three counting lemmas from Transfer in the required submission namespace. [AuditShift.lean](AuditShift.lean) checks those and the reduction.
