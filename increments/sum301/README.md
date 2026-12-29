@@ -67,3 +67,15 @@ For a finite prefix dictionary, let A(n) count its entries below 10ⁿ and R(n) 
 The bound holds uniformly over all finite sample times. Choose one sample capturing every attained value below bʲ after the initial r entries. Even adding those r entries cannot beat the power-scale bound. This contradicts the growth hypothesis.
 
 [Bridge.lean](Bridge.lean) instantiates the implication and derives the original permutation statement in `Sum301.combined`. **Two inputs remain unproved** — the upstream power-scale growth hypothesis and the finite comparison of left and right deficits. The finite right-branching premise adds no third assumption. The application uses the actual upstream theorem, so the replay includes the complete [R2 dependency by @bjquinn](https://github.com/lefttosolve2/open-math-agents/blob/8801a801e62d83169d87051b9b64e03da7dc8434/reductions/oeis-a301743.R1.H2.R2.lean), Git blob 44c6e17a8a60342f0d3c887a9f050629112af5de, under its original license. [AuditBridge.lean](AuditBridge.lean) checks all nine results in these two modules.
+
+## The growth condition is invariant under passing to ordinary prefixes
+
+[Actual.lean](Actual.lean) proves this equivalence for both the lexicographic sequence and the original finite queue law. In particular `Sum301.queue_growth_iff` has exactly the upstream R2.H1 on the left. On the right we count distinct prefixes of terms at indices at least 12. These are ordinary prefixes, including cuts before zero, even when the containing term is arbitrarily large.
+
+Let T(X) count attained positive values below X and P(X) count those distinct prefixes below X, including the empty word. For X ≤ 10ⁿ, [PrefixGrowth.lean](PrefixGrowth.lean) gives
+
+    P(X) ≤ 1 + 9 n (T(X) + 1).
+
+To decode a nonempty prefix, remove its trailing zeroes and its last nonzero digit. What remains is empty or an actual earlier term, since that cut precedes a nonzero digit. Store the remaining number, the deleted digit and the zero count. In the reverse comparison only the twelve initial entries can be lost.
+
+[Absorb.lean](Absorb.lean) proves the general transfer principle needed for the quantifiers. If, for every integer b > 1, the number of elements below bᵏ exceeds (b−1)ᵏ for some k, that property passes across a covering estimate with a fixed multiple of bk as overhead. The proof enlarges b to a fixed power before invoking the hypothesis. It works with natural numbers and finite sets. These equivalences leave the growth assertion open. See [AuditActual.lean](AuditActual.lean) for the eleven axiom checks.
