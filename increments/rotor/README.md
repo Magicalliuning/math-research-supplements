@@ -284,3 +284,15 @@ Finally choose $K+2$ locations of that color with widely separated absolute valu
 lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"
 for m in Mono MonoMain; do lean -j1 -o "$m.olean" "$m.lean"; done'
 ```
+
+## Only four identical endpoint patterns are needed
+
+Theorem `RotorBlock.test` strengthens the current criterion. For every fixed nonempty finite set $A$ of landing coordinates the following is equivalent to the entire four-part problem.
+
+*There exist a finite set $F$ of sites and a constant $B$ such that the difference in the two net currents through the nonabsorbing boundary above $A$ is at most $B$ in absolute value for any two equal-length blocks with all four endpoints carrying the very same pattern on $F$.*
+
+In particular both blocks are now full returns on $F$, with the **same** initial pattern. The common pattern itself can vary. The converse obstruction says that failure would require arbitrarily large current differences on such pairs for **every** finite monitor. No bound on this last class is claimed.
+
+The score changes by one in absolute value at each step. For its drift condition, compare a window of length $L$ with the initial block of length $L$. At each fixed landing site the difference of score increments is within a fixed additive error of four times the difference of the two site counts by the dipole estimate. Sum over a finite test set $D$. The difference of counts on $D$ is at most $L$ in absolute value. This gives a bound $4L/|D|+C_D$ for the difference of score increments. Taking $|D|=16h+1$ and then $L=kh$ with $k$ large enough, the previously proved square-root envelope controls the initial block. Thus the four-equal-colors lemma applies. The matched-profile identity transfers this test to the specified net current.
+
+`MonoDrift.lean` and `MonoRotor.lean` by Liuning Peng with OpenAI Codex (GPT-6) build on the preceding pinned inputs. After the first six assembly scripts run `python3 build_mono.py` and `lake env lean -j1 MonoCheck.lean`. The combined axiom reports and earlier linter suggestions are in `mono-check.txt`.
