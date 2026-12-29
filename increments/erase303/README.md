@@ -124,3 +124,13 @@ Compile `Powers` after `Stable`. For a positive integer b of r digits put T(x) =
 In fact, by `affine_obstruction`, any omitted m would force a fixed positive u and arbitrarily long b starting with m followed by 1 for which the requirement fails at **every** depth. To see the order constraint, each new block starts with a nonzero digit. Removing it therefore gives a shorter admissible prefix. Greed puts that shorter nonempty number earlier in the orbit. The reverse implication of the criterion uses y = 0, n = 1.
 
 The unresolved part is obtaining the smaller starter on such orbits. The two new modules use only the three axioms listed above in the author-side checks.
+
+## Formal split using only the parent module
+
+`Affine.lean` is the standalone Open Math Agents reduction for R1.H2.R3. To replay it and its application in the supplement, compile `Branches` after `Powers`. The latter application file includes the same reduction with its import changed to the local context.
+
+1. For any prescribed m there is a decimal block beginning with m followed by a positive numeral z, and a fixed starter u (possibly zero), such that appending this block to u any positive number of times gives a term. This is `branch_step`.
+2. On a positive ordered orbit started below the block, some smaller starter succeeds at a positive depth. This is still open.
+3. Removing an appended positive numeral from a term leaves an earlier term if the remaining prefix is nonempty. This is `trim_step`.
+
+The split uses no minimum in step 1. Its proof of sufficiency minimizes the starter supporting all positive depths. For each smaller starter, some depth fails and then all greater depths fail by step 3. Choose a common cutoff beyond these finitely many failures and group at least that many copies of the block together. If the minimum starter were positive, step 2 on this grouped orbit would contradict the cutoff. Step 3 then produces m. The checked equivalence `remaining` uses the two proved steps. No platform acceptance of a step is implied.
