@@ -97,3 +97,13 @@ This excludes the infinite use of a valid continuation mechanism from [PR 385781
 The proof uses [Crossings.lean](Crossings.lean). If every sufficiently late term is divisible by 10ᵏ for each fixed k, then arbitrarily late sum boundaries must occur strictly inside terms. Otherwise late sum boundaries would all coincide with term boundaries. The sum string eventually outpaces the same-index term string in length, so each such alignment ends at a strictly later term. Divisibility by an arbitrary power of ten then pulls back through these alignments to a fixed positive term, which is impossible.
 
 Moreover, at arbitrarily late interior cuts the prefix of the containing term before the cut is a positive multiple of 10ᵏ, for arbitrarily large k. Its next digit is nonzero because a new sum starts there. A bounded family of values after stripping final zeroes would force eventual divisibility by every power, by injectivity. But a prefix before a nonzero digit of such a term cannot be arbitrarily large. See [AuditCore.lean](AuditCore.lean). No density or surjectivity conclusion follows from unboundedness alone.
+
+## Unconditional result · a fixed digit in infinitely many real returns
+
+[ReturnActual.lean](ReturnActual.lean) proves that there is **one digit d in 1 through 9** such that, for every N, there exist indices N ≤ i < j and t ≥ 0 with a(i) > N and
+
+    a(j) = 10ᵗ (10 a(i) + d).
+
+Thus arbitrarily late and arbitrarily large earlier terms reappear at the start of a later term, followed by the same digit d and then only zeroes. The number of zeroes can vary. The proof gives no prescribed digit, and does not claim this for every earlier term.
+
+[Returns.lean](Returns.lean) combines the unbounded significant parts theorem with guarded cuts. Strip the final zeroes from a term with a sufficiently large remaining part. The prefix before its last nonzero digit is larger than every value in a prescribed finite history. It must occur earlier, hence after that history. The finite pigeonhole principle fixes the digit independently of the history. See [AuditReturns.lean](AuditReturns.lean).
