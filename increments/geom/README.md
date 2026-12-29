@@ -16,6 +16,12 @@ $$ \min_{\text{isolated tuples}}\sum_{i=1}^n f(x_i)\ \le\ n\,\mathbb E_{U(P)} f.
 
 The set in this minimum is [finite](src/PolyContacts.lean) for each input. The inequality is still required for **every** dimension, polytope and finite test list. This is a reduction, and the universal inequality remains open. [Proof, scope and sources](Widths.md).
 
+## A countertest for deleting offsets or the quadratic term
+
+[Wang.SignTest.even_data_countertest](src/OffsetNecessity.lean) gives a nonuniform law on every invertible linear image of $[-1,1]^2$ whose mean is zero and whose density relative to normalized area is between $1/16$ and $31/16$. **Every measurable even observation** has exactly the same distribution under the two laws. Only the uniform law admits a three-point constant-sum coupling.
+
+The same example passes the individual tuple tests if all offsets are fixed at zero, even retaining the quadratic. It also passes all the offset tests if the negative quadratic term is removed. [Derivation and precise scope](Sign.md). This separates the weakened tests for general distributions. It does not disprove the uniform-body conjecture.
+
 ## Fixed perimeter for every planar gauge and the full radial classification
 
 For a compact convex planar body $D$ with $0$ in its interior, let $p$ be its Minkowski functional. Set $C=\{x:p(x)+p(-x)\le2\}$. [Wang.Perimeter.gauge_perimeter](src/GaugePerimeter.lean) gives three points with uniform area marginals on $C$, zero vector sum and $p$-perimeter exactly 2. If $D=-D$, then $C=D$. The general construction is obtained by a [compact limit](src/PerimeterLimit.lean) of polygonal couplings.
@@ -164,7 +170,7 @@ The project was developed with OpenAI Codex, which contributed mathematical argu
 
 The first twelve modules in [build order](modules.txt) reproduce dependencies from [Peng's simplex-cone development](https://github.com/Magicalliuning/convex-body-complete-mixability-bounds/tree/c78a11b3a7e0f7b791958259a5fac28674249b93/formalization/src/simplex-cone). The [statement definitions](src/Original.lean) and [ConeBase](src/ConeBase.lean) retain the three definitions from the statement credited to @nlhoahiep, blob `fb61d0ccf836f8178ab660908eee1d3d68f49f6c`. The expectation argument is from Peng's earlier Quadrature development. No unfinished upstream theorem is imported.
 
-All 112 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 298 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
+All 116 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 317 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
 
 With that Lean version and a prepared checkout of the pinned Mathlib and its compiled dependencies, run the following from this directory. Use absolute library paths.
 

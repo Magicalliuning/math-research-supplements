@@ -4,6 +4,7 @@ import ReserveChoice
 import MonotonePlane
 import GaugePerimeter
 import FiniteReduction
+import OffsetNecessity
 
 #print axioms Wang.fiber_lift
 #print axioms Wang.joint_fibers
@@ -299,6 +300,25 @@ import FiniteReduction
 #print axioms Wang.Width.pass_test
 #print axioms Wang.Width.finite_check_iff
 #print axioms Wang.Width.finite_reduction
+#print axioms Wang.SignTest.weight_bounds
+#print axioms Wang.SignTest.sum_tilt
+#print axioms Wang.SignTest.tilt_prob
+#print axioms Wang.SignTest.tilt_mean
+#print axioms Wang.SignTest.tilt_mass
+#print axioms Wang.SignTest.reflected_alt
+#print axioms Wang.SignTest.even_obs
+#print axioms Wang.SignTest.square_mixes
+#print axioms Wang.SignTest.tilted_bounds
+#print axioms Wang.SignTest.even_image
+#print axioms Wang.SignTest.sign_bound
+#print axioms Wang.SignTest.alt_center
+#print axioms Wang.SignTest.square_center
+#print axioms Wang.SignTest.axis_mass
+#print axioms Wang.SignTest.no_three
+#print axioms Wang.SignTest.passes_centered
+#print axioms Wang.SignTest.unpenalized
+#print axioms Wang.SignTest.alt_unpenalized
+#print axioms Wang.SignTest.even_data_countertest
 #print axioms SimplexCone.interval_mix
 #print axioms SimplexCone.choose_lengths
 #print axioms SimplexCone.contacts

@@ -109,4 +109,8 @@ ContactRank
 PolyContacts
 TangentApproximation
 FiniteReduction
+SignedSegment
+TiltMass
+EvenLaws
+OffsetNecessity
 Audit
