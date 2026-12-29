@@ -114,3 +114,7 @@ This proves existence of gapless sums, without asserting that all sums are equal
 ## A reversible reduction for the original inventory
 
 [Typed binary mergers](network.md) are equivalent to an exact partition, including simultaneous realizability from local rules with global integer multiplicity balance. The reverse trace recovers the original multiset of rules.
+
+## Conditional exchanges above 2n
+
+[Two sufficient splitting conditions](split.md) give a deletion bound on all groups when an excess-length minimizer contains a suitable long group. The local two-ones criterion is sharp at 3n−1.
