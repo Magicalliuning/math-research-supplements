@@ -74,3 +74,10 @@ replaying ShortPrice
 'DelacorteSparse.live_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK duality/PrimeLists
 replaying PrimeLists
+fe6d89fcc6db1d362ef2de4ffddbdca6aabcd79533dbd716e099a3d71c2eca74  FrameShort.lean
+'DelacorteSparse.order_in_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSparse.fixed_markers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSparse.cut_by_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSparse.ordered_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK duality/FrameShort
+replaying FrameShort

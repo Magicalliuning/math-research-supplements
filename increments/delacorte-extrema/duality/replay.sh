@@ -30,6 +30,7 @@ if [[ "${2:-}" != --assignment-only ]]; then
     if [[ "$entry" == Five ]]; then break; fi
   done
   [[ ${submods[-1]} == Five ]]
+  submods+=(Profiles)
   deps=(DelacorteDivisorVariance DelacorteRadialBound DelacorteRadialGroupSize DelacorteRadialPairs Orbit Triples Ledger PerBoard Off60 Off72 Inner80 Locations Swap Split Outer Score Anchors Counting GcdCore Threshold Public Rank Grid Frame9 "${submods[@]}")
   for m in "${deps[@]}"; do
     folder="$src/../axis"

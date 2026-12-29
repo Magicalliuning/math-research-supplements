@@ -64,3 +64,11 @@ This is an elementary use of Hall's theorem. For a related heavy-edge exchange i
 | 13 | 40 | 23 | 1,600 | 529 |
 
 The counts refer to matching edges only. The shortened price system also has one nonnegativity constraint per hole and one total budget constraint. Checking that the lists are valid uses comparisons with omitted profits. The gcd bound uses [Counting.lean](../../qa/Counting.lean). Earlier coprime-label assignment searches are credited in the [composite reduction](../composite). The neutral-label geometry in [the separate upstream R1](https://github.com/lefttosolve2/open-math-agents/blob/5f73127882de7fa99ba0ef8b43f070bfea2f1195/reductions/oeis-a261177.R1.H1.R1.H4.R1.lean) is complementary.
+
+## Sorting equal divisor profiles without freezing prime locations
+
+[FrameShort.lean](FrameShort.lean) combines the [all-orders characterization](../axis/Profiles.lean) with the five-frame and shortened-price theorems. Within any nonempty family closed under swaps of equal divisor profiles, each layout has an equally scoring representative in the family with all profile classes sorted by row-major seat.
+
+For order nine, the three landmarks 60, 72 and 80 have singleton profiles. Thus `ordered_nine` allows three additional tests on the composite injection. Label 27 precedes 81, label 32 precedes 64, and at least one hole precedes 49. The last condition follows by exchanging 7 with 49. It does **not** freeze the position of 7 in an optimal completion. All holes enter the ranking for each prime. Both implications in the equivalence retain the original cutoff 298,864.
+
+The upper bound is still open. We have reduced the domain of injections and the number of matching edges to cover for each one. Related prior work includes [the upstream swap lemma](https://github.com/lefttosolve2/open-math-agents/blob/3e46e788e37ec2f1dc97639d9641e4924cf388c8/reductions/oeis-a261177.R1.H1.R1.H3.R1.H2.R1.lean#L2526-L2561) and the earlier sorting cited with Profiles. Here we apply the criterion to the composite and prime split, including swaps across that split.
