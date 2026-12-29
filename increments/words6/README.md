@@ -36,6 +36,32 @@ two letters in a specified orientation. `gap_free` proves equivalence
 with the sparse position formulation used by [Minimum.lean](Minimum.lean)
 and [Witness.lean](Witness.lean).
 
+## Related results and scope
+
+* [Glen, Kitaev and Pyatkin](https://doi.org/10.1016/j.dam.2018.03.013)
+  determine the crown values. Their [preprint](https://arxiv.org/abs/1609.00674)
+  uses cyclic blocks and their endpoints. The graph used here contains only
+  two singleton omissions, so a six-pair crown hypothesis is unavailable.
+* [Mozhui and Krishna](https://arxiv.org/abs/2506.01057v1) bound the
+  representation number in terms of the smaller part. In particular,
+  six left vertices allow four copies. [Colbrook and Drysdale](https://arxiv.org/pdf/2609.35842v1)
+  prove the sharp fixed-order bound. Their balanced six-by-six case
+  allows three copies, while their order bound at thirteen vertices
+  allows four. See their [Lean project](https://github.com/miinadietrich/crown_graphs_maximise).
+* [Ke Wang, Theorem 1.3 and Corollary 3.1](https://zenodo.org/records/22083624/files/Wiki239_submit_v1.pdf)
+  give sufficient numerical bounds, including a formulation with distinct
+  neighbourhoods. At k = 3 the numerical condition on the opposite side
+  requires the number of pairs of distinct neighbourhoods to be below four.
+* [Adam Henriksson, Theorem 1 and Lemma 5](https://zenodo.org/records/25093257/files/Crown-words.pdf),
+  in *Bipartite words from counts of distinct neighbourhoods* (11 December
+  2026), gives three copies for six distinct neighbourhoods on six vertices.
+  His seven-set assertion uses a five-element ground set enlarged by a
+  dummy vertex missing from every neighbourhood. Here the seven
+  neighbourhoods are arbitrary on all six vertices.
+
+These references give context for the argument. No priority claim is made.
+All proofs below depend only on the listed Lean modules and Mathlib.
+
 ## Finite words and periodic extension
 
 [Finite.lean](Finite.lean) stores a k-uniform word by k increasing natural
