@@ -13,3 +13,11 @@ Liuning Peng (Magicalliuning), developed with OpenAI Codex. Lean 4.33.1 and Math
 With a matching Mathlib environment run `lake env lean Seam.lean`. The file prints the axiom dependencies. No external solver is needed.
 
 Related work includes [Hu and Tang, Lemma 3.1](https://www.aimspress.com/aimspress-data/math/2026/1/PDF/math-11-01-124.pdf#page=3) on an eight-leaf expansion and [Wang and Lu, Theorem 3.1](https://arxiv.org/abs/2402.04526) on bounded-treewidth instances.
+
+## Ordered trees and extension to every input
+
+[Model.lean](Model.lean) encodes marked cubic Halin graphs by planting the plane tree at the removed leaf. Its former neighbour has two ordered children, as does every other non-leaf. Conversely adjoining the marked leaf to the root and closing the ordered leaf path gives the old graph. The old predecessor is the last leaf of the complement and meets the first leaf of the replacement. The old successor meets the last. Unused natural numbers are isolated. The root has index 0 and children of v have indices 2v+1 and 2v+2. Each internal edge receives a colour via its unordered pair of endpoints. `Input.valid` checks the graph with a single real old leaf.
+
+`transfer` proves a sufficient condition for extension including an optional directional exception. Every internal port must see only primary colours (the three cut colours) and alternating continuations with a different primary colour must stop after at most one step, except at pairs where the exterior has no continuation. `strict_fixed` handles the case with no exceptions. The permutation of the five colours is constructed for arbitrary old cut colours. No old edge changes colour.
+
+For multi-file builds, use `lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -o Seam.olean Seam.lean && lean -o Model.olean Model.lean'` in a Mathlib workspace with these files.
