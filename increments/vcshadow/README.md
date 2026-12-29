@@ -220,6 +220,22 @@ See [TraceCore](TraceCore.lean) and [ActiveRanks](ActiveRanks.lean), especially 
 
 The results on this page are distinct from the small-shadow, asymptotic and weighted-uniform bounds discussed by [555tery](https://github.com/lefttosolve2/open-math-agents/pull/163449#issuecomment-7323737392) and the [ambient-size theorem of Ge, Wang, Xu and Zhang](https://arxiv.org/abs/2611.06860). We make no priority claim.
 
+## A test of sunflower and cover data
+
+[**Probe.comparison**](ProbeComparison.lean) compares two *admissible* antichains. They are controls for a possible proof method. Neither contradicts the conjecture.
+
+| Statistic | First family | Second family |
+|---|---:|---:|
+| Support size, number of members, uniform size, VC dimension | 28, 8, 4, 1 | 28, 8, 4, 1 |
+| Sizes of the two nonempty pairwise intersections | 3, 1 | 2, 2 |
+| Integral and fractional expectation thresholds of the upward closure | 1/2, 1/2 | 1/2, 1/2 |
+| Actual 3-shadow | 31 | 32 |
+| Unordered single-point exchanges | 1 | 0 |
+
+[PetalProbe](PetalProbe.lean) gives the sets and exact kernel computations. [PetalPatterns](PetalPatterns.lean) proves the hypotheses and that **every** selection of at least three indices is a sunflower in the first family exactly when it is one in the second. There is no triple intersection, so only the empty-core selections qualify. [OpenAI group 379](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/379.md) guarantees a sunflower in sufficiently large uniform families for a fixed petal count. Here even the full index pattern for those petal counts fails to determine the two requested statistics.
+
+For the thresholds we use the [group 175 conventions](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/TalagrandExpectationThreshold.lean) including the empty set. The direct certificate in [CoverCost](CoverCost.lean) and [ProbeComparison](ProbeComparison.lean) works for any eight distinct four-sets with each point in at most two of them. At $p=1/2$ the eight generators cover their upward closure at cost $1/2$. For $p>1/2$, every test set $S$ lies in strictly fewer than $16p^{|S|}$ generators. Summing the eight fractional cover constraints gives cost strictly above $1/2$. This is a direct calculation on the original cover constraints. Neither comparison theorem nor any external proof placeholder is imported. The optional [exact enumeration](probe.py) uses only the Python standard library.
+
 ## Checks
 
 Run `python3 replay.py` here with Lean 4.33.1 on PATH and [Mathlib](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) and its dependencies on LEAN_PATH. The script builds the local import closure in a fresh directory. The author-side build from source and the printed axiom checks use only `propext`, `Classical.choice` and `Quot.sound` for the named results. No independent review or platform acceptance is claimed.
