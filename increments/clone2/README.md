@@ -2,6 +2,8 @@
 
 Liuning Peng · [ORCID](https://orcid.org/0009-0004-2819-1782) · 29 December 2026
 
+[A rational gate witness](gate-witness.md) excludes every common parameter at or above 0.29803 in the fourth-degree test. The parameter 1/4 still passes on that endpoint direction.
+
 [One parameter for the fourth-degree test](quartic.md) reduces a sufficient condition for the cubic upper bound to a moment inequality. We establish the degree threshold on the cycle and singlet partial-swap moment family.
 
 [Eight mixed directions](krylov.md) approximate the unrestricted supremum to within $10^{-11}$ while leaving both endpoint vectors, all responses and their dimensions free. The smaller optimization remains open.

@@ -1,6 +1,6 @@
 import Reverse
 import UniformFamily
-import QuarticThreshold
+import GateThreshold
 #print axioms Clone2.right_unitary
 #print axioms Clone2.overlap_bound
 #print axioms Clone2.upper_list
@@ -85,3 +85,17 @@ import QuarticThreshold
 #print axioms Clone2.Quartic.no_cubic
 #print axioms Clone2.Quartic.family
 #print axioms Clone2.Quartic.mixture
+#print axioms Clone2.Witness.orthogonal
+#print axioms Clone2.Witness.transfer
+#print axioms Clone2.Witness.endpoint_mass
+#print axioms Clone2.Witness.endpoint_swap
+#print axioms Clone2.Witness.initial
+#print axioms Clone2.Witness.moment_step1
+#print axioms Clone2.Witness.moment_step2
+#print axioms Clone2.Witness.moment0
+#print axioms Clone2.Witness.moment1
+#print axioms Clone2.Witness.moment2
+#print axioms Clone2.Witness.moment3
+#print axioms Clone2.Witness.moment4
+#print axioms Clone2.Witness.exclude
+#print axioms Clone2.Witness.survives
