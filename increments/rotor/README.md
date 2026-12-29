@@ -166,3 +166,21 @@ Check the source in a fresh copy of this directory inside a Lean 4.33.1 Mathlib 
 lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"
 for m in Readout Carry Additive; do lean -j1 -o "$m.olean" "$m.lean"; done'
 ```
+
+## An obstruction from exact local resets
+
+`Local.lean` (Liuning Peng with OpenAI Codex, GPT-6) imports `Additive.lean`. Continue the preceding replay with
+
+```sh
+lake env bash -c 'LEAN_PATH="$PWD:$LEAN_PATH" lean -j1 Local.lean'
+```
+
+Write $S(n)=2(c(n,0)+c(n,1))-n$. The following two statements are equivalent by `RotorCycles.localization`.
+
+1. $S$ is bounded for all $n$.
+2. There exists a **single finite set** $F$ such that, for **every** $n$ and **every** compact signed balance solution $z$ at that input,
+   $$|S(n)|\le 2\sum_{v\in F}d(z_v),\qquad d(t)=\min(t\bmod 4,4-(t\bmod 4)).$$
+
+The second condition gives $|S|\le4|F|$. For necessity use the integrality of the score to choose times of its global maximum and minimum. Take the union of the supports of those two balance solutions and apply the superposition bound at each extreme. In particular **an exact reset on this finite set forces score zero**.
+
+To refute the conjecture it would therefore suffice to find, for every finite set, one balance solution that has no incomplete turns there and has nonzero score. The weaker condition $2\sum_F d(z_v)<|S(n)|$ for a suitable input and table for every $F$ is necessary and sufficient for a refutation. These are tests, not a construction of the required family. The equivalence of the bounded-score statement with the original four assertions follows from the combined proof above.
