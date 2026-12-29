@@ -14,6 +14,14 @@ contains $n$ points, with repetition allowed, whose sum is $(nc,n-1)$. Here $|B|
 
 The equivalent test for a **prescribed** closed set $A$ of permitted atoms only asks about $B$ that contain $(K\cap A)\times[0,1]$. The common marginal must then be dominated by the original normalized volume off $A$. This version directly applies to the steps of the contact reductions. The forward implication even covers a whole inner cylinder of sums. [Proof and precise scope](Cylinder.md).
 
+## Finite choices in the cylinder
+
+[Wang.Layer.letters_iff](src/FiniteAlphabet.lean) makes the preceding criterion discrete for each input. Use finitely many centres $S\subset K\times[0,1]$ and closed balls of a common radius $r>0$ about them in the maximum product metric. Assume their union lies in the cylinder and covers strictly more than $1-1/n$ of its volume. It suffices to select $n$ letters $(x_i,t_i)$, with repetitions, from $S$ and from $(A\cap K)\times\{1\}$, such that
+
+$$ \left\|\sum_i x_i-nc\right\|\le nr,\qquad \sum_i t_i\ge n-1-nr. $$
+
+For finite $A$ the alphabet is finite. Both errors disappear in the proof of sufficiency. The [volume and compactness argument](Cylinder.md#finite-alphabets) applies at every fixed $K,n,A$. No upper bound on the number of centres or lower bound on the radii is assumed.
+
 ## A finite geometric test equivalent to the whole question
 
 [Wang.Width.finite_reduction](src/FiniteReduction.lean) proves the following equivalence. It suffices to take $n=d+1$ and check bounded full-dimensional intersections $P$ of finitely many closed half-spaces. Each bounding plane must touch $P$. Redundant supports are allowed. Take a finite list of linear forms $L_j$ from their normals and arbitrary offsets $t_j$, with repetition allowed, and define
@@ -191,7 +199,7 @@ The project was developed with OpenAI Codex, which contributed mathematical argu
 
 The first twelve modules in [build order](modules.txt) reproduce dependencies from [Peng's simplex-cone development](https://github.com/Magicalliuning/convex-body-complete-mixability-bounds/tree/c78a11b3a7e0f7b791958259a5fac28674249b93/formalization/src/simplex-cone). The [statement definitions](src/Original.lean) and [ConeBase](src/ConeBase.lean) retain the three definitions from the statement credited to @nlhoahiep, blob `fb61d0ccf836f8178ab660908eee1d3d68f49f6c`. The expectation argument is from Peng's earlier Quadrature development. No unfinished upstream theorem is imported.
 
-All 124 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 362 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
+All 126 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 369 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
 
 With that Lean version and a prepared checkout of the pinned Mathlib and its compiled dependencies, run the following from this directory. Use absolute library paths.
 

@@ -121,4 +121,6 @@ SumIntervals
 CylinderSlice
 CylinderCriterion
 DenseCylinder
+BallWords
+FiniteAlphabet
 Audit

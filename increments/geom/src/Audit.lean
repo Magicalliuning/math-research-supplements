@@ -7,6 +7,7 @@ import FiniteReduction
 import OffsetNecessity
 import ThresholdBridge
 import DenseCylinder
+import FiniteAlphabet
 
 #print axioms Wang.fiber_lift
 #print axioms Wang.joint_fibers
@@ -366,6 +367,13 @@ import DenseCylinder
 #print axioms Wang.Layer.shift_bound
 #print axioms Wang.Layer.shifted_average
 #print axioms Wang.Layer.tube
+#print axioms Wang.Layer.hit_letters
+#print axioms Wang.Layer.inner_large
+#print axioms Wang.Layer.finite_cover
+#print axioms Wang.Layer.word_limit
+#print axioms Wang.Layer.letters_test
+#print axioms Wang.Layer.letters_iff
+#print axioms Wang.Layer.alphabet_reduction
 #print axioms SimplexCone.interval_mix
 #print axioms SimplexCone.choose_lengths
 #print axioms SimplexCone.contacts

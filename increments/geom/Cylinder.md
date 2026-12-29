@@ -35,6 +35,22 @@ $$ B=\{(x,t)\in K\times[0,1]: g(x)\le m(1-t)\}. $$
 
 Its missing relative volume is at most $\int g\,d\mu/m<1/n$. It contains every required full column. A representation of $(nc,n-1)$ by $n$ of its points would give a balanced tuple of cost at most $m$, a contradiction. See [under_mass, under_sum and top_test](src/CylinderCriterion.lean). No density is imposed on the resulting coupling.
 
+## Finite alphabets
+
+In the maximum product metric on $\mathbb R^d\times\mathbb R$, a closed ball of radius $r$ is a horizontal Euclidean ball times a closed interval of radius $r$. Let $S$ be a finite set of centres. Suppose their union of closed balls of radius $r>0$ lies inside $K\times[0,1]$ and has volume larger than $(1-1/n)|K|$. The following finite-choice condition is equivalent to the fixed-set coupling in assertion 1 above.
+
+Choose $n$ letters $(x_i,t_i)$ from $S\cup((K\cap A)\times\{1\})$, allowing repetition, with
+
+$$ \left\|\sum_i x_i-nc\right\|\le nr,\qquad \sum_i t_i\ge n-1-nr. $$
+
+The condition must hold for all $S,r$. If $A$ is empty this is an exact criterion for the original problem, by [alphabet_reduction](src/FiniteAlphabet.lean) and the critical-count argument.
+
+**Necessity.** Add the required full columns over $K\cap A$ to the union of balls and use the compact sumset result. Replace each selected ball point by its centre, and each selected column point by the top of its column. Each horizontal change is bounded by $r$. A column replacement only increases the last coordinate.
+
+**Sufficiency.** In a putative counterexample use the compact subgraph $B$ from the preceding proof. Discard the ambient cylinder's null boundary and take a compact part of $B$ still exceeding the volume threshold. At arbitrarily small common radii this part admits a finite cover by closed balls centred on it and contained in the cylinder. The balls may extend beyond $B$. Only their centres, and the permitted top contacts, are used to form the word. All these points belong to $B$. A subsequential limit gives a tuple in $B$ with the prescribed horizontal sum and vertical sum at least $n-1$, contradicting the strict cost gap. See [BallWords](src/BallWords.lean) and [FiniteAlphabet](src/FiniteAlphabet.lean).
+
+The finite alphabet tests retain the geometric restrictions from the parent step when used to address lower-dimensional contact sets. The [hyperplane test](Widths.md) uses isolated intersections of active equations and a fixed quadratic term. This criterion uses the extra coordinate and a finite list of ball centres.
+
 ## Context
 
 This derives a sumset version of the earlier [contact and reflection reduction](https://github.com/lefttosolve2/open-math-agents/pull/399162) and [common-cover reduction](https://github.com/lefttosolve2/open-math-agents/pull/399384). The compact separation argument uses the positive-multiplier lemma in [the width development](Widths.md). The extra coordinate in this theorem records a cost. The earlier [projection through a cylinder](src/Reduction.lean) serves a separate purpose, relating counts in different dimensions. See [Wang's original question](https://doi.org/10.1214/14-PS250). No priority claim is made.
