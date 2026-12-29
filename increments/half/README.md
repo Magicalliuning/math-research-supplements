@@ -1,6 +1,6 @@
 # Half-connected graphs via terminal assignments and double copies
 
-Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical development, Lean code and checking. Research increment 19, 29 December 2026 (UTC+8).
+Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical development, Lean code and checking. Research increment 20, 29 December 2026 (UTC+8).
 
 [Philip Weiss, MathOverflow 516850](https://mathoverflow.net/questions/516850) asks for infinitely many distinct orders of finite simple graphs with exactly half their spanning subgraphs connected. **The unbounded-order question remains open here.** The fixed graph and the idea of using two copies are due to [yuka30240, Left to Solve note 3296440](https://lefttosolve.com/api/desk/board?problem=half-connected-spanning-subgraphs&since=3296439). That note supplies the conic and discusses approximation. This increment gives a checked construction, an obstruction in the interior of the graph, and a spacing theorem for the arithmetic candidates.
 
@@ -31,6 +31,8 @@ The [terminal assignment proof](assignments.md) reduces the original question in
 [Prescribing a block of digits](multi.md) varies the neighbors of just one vertex in a family of complete multipartite cores with independent additions. For a = 2^s parts, the next s digits following a−1−s zeros can be chosen arbitrarily at fixed order and edge count.
 
 [Many residues near half](proximity.md) gives one interval of exponentially small width about one half and one fixed size for all of the prescribed words. The minimum degree tends to infinity.
+
+[All even residues](even.md) uses a three-part core of growing width and high-degree tests of the partition. At a common order and edge count it attains every even residue modulo an arbitrary power of two.
 
 ## Exact reduction in a subclass
 
