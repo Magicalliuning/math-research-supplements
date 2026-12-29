@@ -22,3 +22,4 @@ Coordinates start at zero. Printed label 60 is fixed at (0,0). All remaining lab
 |(8,8)|(1,8)|[298,810](Frame9_80_17.lean)|
 |(8,8)|(7,8)|[298,768](Frame9_80_71.lean)|
 |(0,8)|(7,0)|[298,856](Frame9_8_63.lean)|
+|(0,8)|(7,8)|[298,847](Frame9_8_71.lean)|

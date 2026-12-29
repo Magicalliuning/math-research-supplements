@@ -34,3 +34,8 @@ DelacorteRadialBound.Dual.Frame9_8_63.cap (q : DelacorteRadialBound.Label 9 ≃ 
   (h59 : q 59 = (0, 0)) (h71 : q 71 = (0, 8)) (h79 : q 79 = (7, 0)) : DelacorteRadialBound.siteScore q ≤ 298856
 'DelacorteRadialBound.Dual.Frame9_8_63.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK tariff/Frame9_8_63
+48c58f05636991ad89f3a6310bbdbd1e9edcf41f687d58c5684d7540b0175e8b  Frame9_8_71.lean
+DelacorteRadialBound.Dual.Frame9_8_71.cap (q : DelacorteRadialBound.Label 9 ≃ DelacorteRadialBound.Cell 9)
+  (h59 : q 59 = (0, 0)) (h71 : q 71 = (0, 8)) (h79 : q 79 = (7, 8)) : DelacorteRadialBound.siteScore q ≤ 298847
+'DelacorteRadialBound.Dual.Frame9_8_71.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK tariff/Frame9_8_71
