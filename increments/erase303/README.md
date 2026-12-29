@@ -260,3 +260,22 @@ The argument uses P(n+t+1) ≤ P(n+t) + 9 |A(n+t)|, together with the ordinary p
     10^(t+1) (t+1) log(300 (2(N+t)+3)^2) / 9.
 
 In a counterexample, with k and C(k) as above, `root_bound` shows that for any fixed t, at all but O_{k,t}(log N) widths below N there are more than P(n)/(4 C(k)) stuck values below 10^n with **all** t-digit continuations attained. Use t = h+1 and propagate along the continuations with nonzero first digit. This proves the interval assertion without guessing a distribution for the chosen cuts.
+
+## Only one suffix class per growing scale is needed
+
+Compile `Scale` and `Slice` after `Thick`. The cutoff in this result is a **number of decimal digits**.
+
+    S(h) = (h+2)^3 · 10^h
+    H(h) = S(h) + h + 1
+
+The theorem `one_class_iff` gives the following criterion. For arbitrarily large h, choose **one** modulus q ≤ 9·10^h and **one** residue r < q. It suffices to show that no attained x with
+
+    10^(h+1) ≤ x < 10^H(h),    x ≡ r (mod q)
+
+is stuck. Both q and r may change with h. For example one may always use q = 10^h, r = 0, which tests only terms ending in at least h zeros. This sufficient test has not been proved for those terms.
+
+The proof is simultaneous across residue classes. If m is omitted, let k be the number of digits in 10m+1. With C(k) from the logarithmic bound, set
+
+    R(k) = 119 · 10^(k+1) · (k+1) + 11200 · (2 + 4C(k)).
+
+For **every** h ≥ 2R(k), apply the explicit estimate on incomplete roots at the power of two just below or equal to S(h). At least one complete stuck root has fewer than S(h) digits. Its 9·10^h consecutive guarded extensions are stuck and attained within the stated numerical range. They hit every residue class for all these moduli, contradicting even one passing test. The constants are crude and the theorem gives no bound on the time of first appearance.
