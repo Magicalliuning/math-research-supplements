@@ -1063,6 +1063,55 @@ Building Deficit
 Building DeficitCone
 'Qutrit.U711.plane_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.U711.dir_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building FiberBound
+'Qutrit.U711.row_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WeakEdge
+'Qutrit.U711.edge_ppt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building DeficitBlocks
+'Qutrit.U711.assemble_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.allow_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ChannelBounds
+'Qutrit.U711.majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ChannelEnergy
+'Qutrit.U711.single_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.strong_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ChannelTest
+'Qutrit.U711.eval_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.adapted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RowTransport
+'Qutrit.U711.eval_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.map_include' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building AdaptRows
+'Qutrit.U711.transport_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.direction_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.made_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BalancedPair
+Qutrit.U711.boundary {X Y : Ket} (h : Pair X Y) {b : ℝ} (hb : 0 < b) (ht : 2 * b ≤ 1 - b ^ 2) :
+  Sep (1 - mark2 (1 - b ^ 2) (2 * b) X Y)
+'Qutrit.U711.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Arc711
+Qutrit.U711.deficit_iff {A B : ℝ} (hb : 0 ≤ B) (hab : B ≤ A) : ASep (dropTwo A B) ↔ A + B ^ 2 / 4 ≤ 1
+Qutrit.U711.first_seven {x : Spec} (hx : Feasible x) (he : x 0 = x 6) : ASep x
+'Qutrit.U711.boundary_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.deficit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.appt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.first_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.top_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building TopTwo
+Qutrit.U711.top_reduced :
+  ¬DensityQuestion ↔
+    ∃ V w x s A,
+      Restricted V w x s A ∧
+        x 6 < x 0 ∧
+          w 8 + w 7 ≤ beta ∧
+            (w 7 ≤ endpoint * w 8 → w 7 ^ 2 ≤ w 8 * (1 - w 8)) ∧ ∃ u, ContactPair V u x ∧ u 8 + u 7 < beta
+'Qutrit.U711.two_largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.curved_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.strict_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.top_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Qutrit
 replaying Qutrit
 Replaying Faces
@@ -1381,4 +1430,26 @@ Replaying Deficit
 replaying Deficit
 Replaying DeficitCone
 replaying DeficitCone
+Replaying FiberBound
+replaying FiberBound
+Replaying WeakEdge
+replaying WeakEdge
+Replaying DeficitBlocks
+replaying DeficitBlocks
+Replaying ChannelBounds
+replaying ChannelBounds
+Replaying ChannelEnergy
+replaying ChannelEnergy
+Replaying ChannelTest
+replaying ChannelTest
+Replaying RowTransport
+replaying RowTransport
+Replaying AdaptRows
+replaying AdaptRows
+Replaying BalancedPair
+replaying BalancedPair
+Replaying Arc711
+replaying Arc711
+Replaying TopTwo
+replaying TopTwo
 clean replay passed

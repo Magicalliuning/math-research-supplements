@@ -1,6 +1,6 @@
 # Eight spectral tests for absolute separability of two qutrits
 
-Liuning Peng (Magicalliuning), 28–29 December 2026 UTC. AI disclosure: OpenAI Codex developed the Lean proofs, checked the builds and prepared this exposition. This is a partial formalization of the full problem. The complete unequal positive two-column branch U117, the U126 all-effect bound and their spectral consequences are proved here. The eight tests on general spectra have not all been discharged.
+Liuning Peng (Magicalliuning), 28–29 December 2026 UTC. AI disclosure: OpenAI Codex developed the Lean proofs, checked the builds and prepared this exposition. This is a partial formalization of the full problem. The unequal positive two-column branch U117, the U126 all-effect bound and the unequal two-deficit branch U711 are proved here. The eight tests on general spectra have not all been discharged.
 
 ## Exact reduction from density matrices
 
@@ -13,6 +13,26 @@ Liuning Peng (Magicalliuning), 28–29 December 2026 UTC. AI disclosure: OpenAI 
 
 For comparison, [Open Quantum Problem 15 in formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/41f94edbb756c2e95d2d0f6dd96ad4288c98ea31/FormalConjectures/OpenQuantumProblems/15.lean) uses products of local density matrices and partial transposition on the second factor. It includes a general proof of absolute separability implying absolute PPT. Our code uses pure local factors and first partial transposition throughout. It does not import that file.
 
+## Complete unequal two-deficit branch U711
+
+[Arc711.lean](Arc711.lean) proves **Qutrit.U711.deficit_iff**, **appt_iff** and **first_seven**. For A ≥ B ≥ 0, the spectrum with seven ones followed by 1−B and 1−A is absolutely PPT if and only if it is absolutely separable, and either holds exactly when
+
+    A + B²/4 ≤ 1.
+
+Equivalently, every feasible spectrum with λ₁ = λ₇ is absolutely separable. This includes a singular endpoint and unequal deficits. It formalizes the closed branch in [Pei Li and Bang-Hai Wang's U711 notes](https://zenodo.org/records/25471971) 571f2938 and 040318c4. The special case A = B was also announced with Lean code by [SuEgg1207 on 20 December 2026](https://isitsolved.com/journal/2612.01697/a-sharp-separability-bound-for-rank-two-subtractions-on-two). This development does not import that code or claim priority.
+
+For a trace-one Hermitian operator nonnegative on complex product vectors, write r ≥ t for its largest and second largest eigenvalues. [TopTwo.lean](TopTwo.lean) gives
+
+    r+t ≤ (1+√2)/2,
+    t² ≤ r(1−r)  whenever  t ≤ (√2−1)r.
+
+The first bound is strict for the normalized adjusted witness in the joint-contact reduction. The theorem **top_reduced** retains these bounds in a failure criterion, along with λ₇ < λ₁. The remaining spectra are unresolved.
+
+1. [BalancedPair.lean](BalancedPair.lean) finds a single distinguished row for the two unweighted columns and handles the endpoint row masses a = 0 and a = 1 with explicit orthogonal completions. The active parameter is b = B/2 and the boundary weight is A = 1−b².
+2. [FiberBound.lean](FiberBound.lean) takes g to be the squared mass of the two columns on the second retained row, clipped to [1/2,1]. This avoids an operator norm maximization. Bessel's inequality bounds the equal-weight part and the trace bounds the excess on one column. These estimates and the row trace costs supply r₀ ≤ A² and r₀+r₁ ≤ A²+B²g simultaneously.
+3. [WeakEdge.lean](WeakEdge.lean) and [DeficitBlocks.lean](DeficitBlocks.lean) pay both weak edges and reconstruct all nine blocks. [ChannelBounds.lean](ChannelBounds.lean) and [ChannelEnergy.lean](ChannelEnergy.lean) use the same g for the upper bound in the Schmidt basis of a single partial-transpose test. [ChannelTest.lean](ChannelTest.lean) combines it with the ordered costs.
+4. [RowTransport.lean](RowTransport.lean) and [AdaptRows.lean](AdaptRows.lean) transport the budget on the original factor and the conjugated basis on the partial transpose together. The one-direction selection theorem then gives one common separable decomposition. The proof of the interior of the arc uses the negative-index result by increasing the least spectral entry. Necessity tests the first pencil at (1,B/2,0).
+
 ## Selection from single-vector tests
 
 [OneDirection.lean](OneDirection.lean) proves **Qutrit.Ray.selection** for arbitrary finite complex dimension. Let K be a nonempty compact convex set of Hermitian forms. Assume that no member is negative on both vectors of any orthonormal pair. If every unit vector has nonnegative expectation against some member of K, then one member of K is positive semidefinite. The hypotheses include the restriction on orthonormal pairs. Individual feasibility alone is insufficient.
@@ -21,11 +41,11 @@ For comparison, [Open Quantum Problem 15 in formal-conjectures](https://github.c
 
 [TwoDirections.lean](TwoDirections.lean) supplies the orthonormal-pair restriction by the Hilbert–Schmidt square bound. [ResidualCone.lean](ResidualCone.lean) works with all two-row remainders M between zero and the identity whose embedded subtraction is separable and whose partial transpose is above a fixed lower bound L. This set is compact and convex. If L satisfies the orthonormal-pair restriction, it suffices to realize the outstanding partial-transpose test on each vector separately. A common remainder then follows, and its 2×3 PPT criterion gives separability.
 
-[CostCone.lean](CostCone.lean), [Deficit.lean](Deficit.lean) and [DeficitCone.lean](DeficitCone.lean) specialize the criterion to the two unequal deficits. The theorem **plane_suffices** is conditional on the directional allocations. Constructing these for all the required states is still a separate step.
+[CostCone.lean](CostCone.lean), [Deficit.lean](Deficit.lean) and [DeficitCone.lean](DeficitCone.lean) specialize the criterion to the two unequal deficits. The theorem **plane_suffices** is conditional on the directional allocations. AdaptRows.lean supplies them.
 
 ## Common local row and ordered allocation for the two-deficit branch
 
-These two independent inputs concern the 7,1,1 branch, with two orthogonal unit columns x,y and state I−(1−b²)xx†−2byy†, 0 < b ≤ √2−1. They formalize parts of [Pei Li and Bang-Hai Wang, U711](https://zenodo.org/records/25471971), notes 571f2938 and 040318c4. The full branch is not proved by the two inputs alone. For the equal-deficit endpoint see [SuEgg1207](https://isitsolved.com/journal/2612.01697/a-sharp-separability-bound-for-rank-two-subtractions-on-two). We did not replay that separate formalization.
+These two independent inputs concern the 7,1,1 branch, with two orthogonal unit columns x,y and state I−(1−b²)xx†−2byy†, 0 < b ≤ √2−1. They formalize parts of [Pei Li and Bang-Hai Wang, U711](https://zenodo.org/records/25471971), notes 571f2938 and 040318c4. The full branch uses these inputs and the matrix arguments above. For the equal-deficit endpoint see [SuEgg1207](https://isitsolved.com/journal/2612.01697/a-sharp-separability-bound-for-rank-two-subtractions-on-two). We did not replay that separate formalization.
 
 **One common row.** [BalancedRow.lean](BalancedRow.lean) proves **Qutrit.Neutral.balance**. For two Hilbert–Schmidt orthonormal complex matrices X,Y with three columns and any finite number of rows, there is one unit vector v such that Xv and Yv are orthogonal and have the same squared norm a ∈ [0,1]. Both outputs can be zero. Apply this to the two reshaped columns before weighting them.
 
