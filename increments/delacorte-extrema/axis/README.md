@@ -2,6 +2,8 @@
 
 Liuning Peng (@Magicalliuning), AI-assisted research and Lean formalization. [Problem](https://oeis.org/A261177) · [previous bounds](../radial)
 
+**Order eight.** For the 24-at-57 family, see [the upstream statement check](CompareEight.lean), [exact maximum](SharpStep.lean) and [focused replay](replay-eight.sh). This result covers one inherited family.
+
 [DualAxis](DualAxis.lean) checks integer potentials along partial coordinate sums. [Price](Price.lean) combines them with a single assignment cover for all free cells. For a divisor d, remove its pinned multiples and record their exact coordinate sums. For each remaining multiple use a fee for its row and another for its column. A potential indexed by step and cumulative coordinate must dominate every incoming transition plus the new fee. The potential in each possible final state is bounded by the true quadratic penalty in that coordinate plus a margin. Credits from one divisor are charged at most once.
 
 The theorem `Dual.account` bounds the original natural score of the inverse filling under exactly the pins and allowed placements checked by the price inequalities. The application must supply the data and prove its hypotheses. This is a certificate verifier, with no assumption that the prices or the underlying LP are optimal. All new declarations are checked on Lean 4.33.1 with the standard axioms.
@@ -113,3 +115,9 @@ By `exact_residual`, the upper bound over the original branch is equivalent to t
 To check the last case, [Frame58Upper.lean](Frame58Upper.lean) partitions all remaining possibilities by equality tests on actual seats. Its 29 leaves use separate exact integer tables. [Finish58.lean](Finish58.lean) connects the split to the frame containing the record, and [Chains.lean](Chains.lean) transfers the two final frame bounds back to the whole inherited branch. No assumption on the soundness of the numerical search is used. This proof alone does not settle other order-eight families, other orders, or the full OEIS assertion.
 
 The frame and objective follow the upstream chain, including work by @damred and @thehalvo. See also [Pavlovsky's 2015 report](https://dxdy.ru/post1052195.html#p1052195). This is a Lean verification of a conditional upper bound. It makes no priority claim for the competition value.
+
+## Sharpness and reproduction
+
+[SharpStep.lean](SharpStep.lean) proves that the maximum of the inherited family is **exactly 137,617** in the original natural-valued score. [RecordEight.lean](RecordEight.lean) reflects the [contest witness as recorded in the upstream lower bound](https://github.com/lefttosolve2/open-math-agents/blob/5f73127882de7fa99ba0ef8b43f070bfea2f1195/reductions/oeis-a261177.R1.lean#L148) across the other diagonal and interchanges 32 and 64. Lean checks the two inverse tables, all 23 final pins, the unordered score, the upstream natural score and the fourfold integer objective. The contest witness is prior work, with the upstream lower-bound verification credited to @Abomination81 and @thehalvo.
+
+For just the order-eight result and the direct check against the H4 declaration, run `lake env bash /path/to/axis/replay-eight.sh /path/to/open-math-agents` in the prepared Lean 4.33.1 environment. Use upstream revision `5f73127882de7fa99ba0ef8b43f070bfea2f1195`. The script compiles the listed modules in dependency order into a temporary directory. Append `--kernel` for an additional kernel replay of each local module. The inherited upstream statement file contains the open problem. Its unproved declaration is not used in the proofs. See the axiom reports in [verification.txt](verification.txt).

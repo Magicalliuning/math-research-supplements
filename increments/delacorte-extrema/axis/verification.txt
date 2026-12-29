@@ -388,3 +388,12 @@ OK split/CompleteStep
 1a037d8df14e88afc6148756a69252e7e27d7448cb51b324991a3558f9bebcc6  CompareEight.lean
 'DelacorteRadialBound.Eight.upstream' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK split/CompareEight
+91488b4e03bf94967c99749a71c5e442d09f1bdcdfcd133b03ddbce473c3a74c  RecordEight.lean
+'DelacorteRadialBound.Eight.attained_frame' depends on axioms: [propext, Quot.sound]
+'DelacorteRadialBound.Eight.record_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteRadialBound.Eight.record_objective' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/RecordEight
+a2f339be3be3bde9c99516464147ea1d55e78d7f94300f4ab6b1c4b47328000d  SharpStep.lean
+'DelacorteRadialBound.Eight.exact_inherited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteRadialBound.Eight.exact_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/SharpStep
