@@ -120,6 +120,22 @@ Only bits $n$ through $n+r+3$ are tested, counting from zero. At fixed $r$ their
 
 Write $z=b+Bs$ with $0\le b<B$. The product certifies the bottom block $b$ and also $s+c$, where $c=\lfloor(b+s)/B\rfloor\le T$. Adding $c$ to $s$ changes the quotient on division by $T$ by at most one. If $q+1$ is fibbinary, the only way for $q$ to fail is to end in 11. This is detected by the first two bits of the quotient. Hence it suffices to check $s$ modulo $4T$ and its boundary with the top bit of $b$. This is exactly the window displayed above.
 
+## A single reduction for the permutation conjecture
+
+[Sparse.lean](Sparse.lean) is a standalone Left to Solve reduction. It imports only the problem statement and Mathlib. It assumes two estimates, both open.
+
+Fix an odd $u$. For $n\ge u$ put $B=2^{n+1}$ and $v=(B+1)u$. Among all positive integers below $2^L$ the possible labels $v$, even as $u$ varies, number at most $L^2$. For each $r,N$ let $S_r(N)$ be the set of distinct $n<N$ with $u\le n$ such that some $m<N$ has both properties below.
+
+1. The odd part of $a(m+4)$ is $v$.
+2. With $z$ equal to $u$ times the odd part of $a(m+2)a(m+3)$, one has $z\le 2^{r+1} B^2$.
+
+Let $G_r(N)$ be the subset of shifts in the same set admitting a witness which also passes the window test above. Each shift counts once, even if several positions qualify.
+
+* **H1** asks that for each $u$, some fixed $r$ gives unbounded $|S_r(N)|$ as $N$ varies.
+* **H2** asks that for each $u$, arbitrarily large fixed $r$ admit a constant $C$ with $|S_r(N)|\le C(1+|G_r(N)|)^2$ for every $N$.
+
+Choose the second width at least as large as the first. The size cutoff only gets looser, so the number of passing shifts is unbounded. For every $j$, one passing shift has $n\ge j$. Its winning value is larger than $2^j u$ and the window theorem shows that $2^j u$ is compatible. Greedy selection therefore places $2^j u$ in the earlier prefix. This simultaneously handles $j=0$ and arbitrarily large $j$. The argument imposes no distributional assumption directly on the target's own appearances.
+
 ## Verification
 
-Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches four hash-pinned upstream sources, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1 and R2. It builds in a fresh temporary directory. [Audit.lean](Audit.lean), [CheckComparison.lean](CheckComparison.lean), [CheckSwitch.lean](CheckSwitch.lean), [CheckRatio.lean](CheckRatio.lean), [CheckCount.lean](CheckCount.lean), [CheckTails.lean](CheckTails.lean), [CheckTrace.lean](CheckTrace.lean), [CheckReflect.lean](CheckReflect.lean) and [CheckJoin.lean](CheckJoin.lean) print the axiom dependencies. The expected set is propext, Classical.choice and Quot.sound.
+Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches four hash-pinned upstream sources, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1, R2 and a local copy of Sparse.lean called SparseLiteral.lean. It builds in a fresh temporary directory. [Audit.lean](Audit.lean), [CheckComparison.lean](CheckComparison.lean), [CheckSwitch.lean](CheckSwitch.lean), [CheckRatio.lean](CheckRatio.lean), [CheckCount.lean](CheckCount.lean), [CheckTails.lean](CheckTails.lean), [CheckTrace.lean](CheckTrace.lean), [CheckReflect.lean](CheckReflect.lean), [CheckJoin.lean](CheckJoin.lean) and [CheckSparse.lean](CheckSparse.lean) print the axiom dependencies. The expected set is propext, Classical.choice and Quot.sound.

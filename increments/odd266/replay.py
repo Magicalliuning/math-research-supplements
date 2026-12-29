@@ -43,6 +43,10 @@ def files():
                 'Reflect', 'Proxy', 'CheckReflect', 'Join', 'TestWindow', 'CheckJoin']:
         yield mod, (root / (mod + '.lean')).read_text(encoding='utf-8')
 
+    yield 'SparseLiteral', (root / 'Sparse.lean').read_text(encoding='utf-8').replace(
+        'type_of% @OMA.S_oeis_a266191.main', ' '.join(target.split()))
+    yield 'CheckSparse', (root / 'CheckSparse.lean').read_text(encoding='utf-8')
+
 
 with tempfile.TemporaryDirectory() as folder:
     env = dict(os.environ, LEAN_PATH=folder + os.pathsep + os.environ['LEAN_PATH'], LEAN_NUM_THREADS='1')
