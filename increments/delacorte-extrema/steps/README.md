@@ -7,3 +7,4 @@ The verification file records source SHA-256, target confirmation from the offic
 ## Proofs
 - [Side nine, two forced corners and twelve candidate seats for 80](oeis-a261177.R1.H1.R1.H4.R2.H1.R1.H1.lean). The hypothesis applies at equality and above.
 - [Side eight, six-seat restriction for 42 in the 24-at-57 branch](oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H1.lean). The proof handles both permitted locations of 12.
+- [Side eight, close the three outer positions of 42](oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H2.lean). Under the 24-at-57 frame, seats 1, 6 and 55 cannot yield a strict improvement. This leaves only 8, 48 and 62. The local single-file build used about 20 GB of resident memory including mapped dependencies. Remote resource requirements remain to be tested.
