@@ -129,7 +129,7 @@ The sorted nine-vector with entries −9/20, −1/4 and seven copies of 17/70 pa
 * [Geometry.lean](Geometry.lean) supplies the angle estimate for actual complex vectors, using perpendicular remainders and the scalar comparison in [MixedAngle.lean](MixedAngle.lean). That file also treats the real bounds of b98fc8ab, including the two separate bounds for a contracted operator.
 * [Cross.lean](Cross.lean) proves the endpoint interpolation, the weighted sum and the finite weighted Cauchy inequality. [Payment.lean](Payment.lean) combines them with the row budget and determinant identity. Theorem common_cross is stated for arbitrary finite arrays. In the intended application these are squared moduli and real cross products in two local eigenbases.
 
-The matrix-to-array step is still required. In particular the hypotheses on the marked mixed test, the joint two-row decomposition and its dual feasibility are not inferred from the scalar calculation. See Li–Wang's notes 7c9607b1, 858786cc, b98fc8ab and ce9c7402 in the [analytical archive](https://zenodo.org/records/25471971).
+The scalar argument still needs the hypotheses on the marked mixed test, the joint two-row decomposition and its dual feasibility. See Li–Wang's notes 7c9607b1, 858786cc, b98fc8ab and ce9c7402 in the [analytical archive](https://zenodo.org/records/25471971).
 
 ## Marked matrix element via Gram factors
 
@@ -139,6 +139,12 @@ The matrix-to-array step is still required. In particular the hypotheses on the 
 
 The proof uses R = [P₀,V₁] and S = [P₁,V₀], so Y = RS† and ‖R‖²‖S‖² ≤ 1. The matrix RR† − ‖R‖²YY† is positive. Bounding its evaluation on u by its trace gives the first estimate in mark_gram. Swapping R and S gives the other. This proof avoids diagonalizing Y and imposes no restriction on the number of columns of either family.
 
+## Passing from matrices to the weighted arrays
+
+[BasisChange.lean](BasisChange.lean) chooses an orthonormal eigenbasis for each mark independently. It identifies the first, second and joint weighted sums with the two one-sided vector energies and the squared marked matrix element. [MatrixCross.lean](MatrixCross.lean) then proves mixed_cross for the real part of the actual trace pairing, using GramMark and the finite-array estimates. The real part is the quantity occurring in the simultaneous primal and transposed calculation.
+
+The outstanding hypothesis hlow is the lower bound 3c²/4 ≤ H for the mixed test, with c determined by its two marks. The upper bound H ≤ 1 and the marked entry estimate are discharged. A derivation of hlow from the two domination conditions, and a full proof that the resulting costs can be met simultaneously, are still needed.
+
 ## Reproduction
 
-Use Lean 4.33.1 and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies on LEAN_PATH. Run `bash replay.sh` in this directory in the full repository. The script checks the SHA-256 digest of BaseZ2.lean. Run `bash replay.sh --core` to build the 38 standalone modules through GramMark using only Mathlib and this directory. For just the seven angle and cross-term modules use `bash replay.sh --angles`. The script builds each selected module in a fresh output tree and runs leanchecker on each one. [Verification output](verification.txt) records the type and axiom reports from the successful author runs. This is neither an upstream verdict nor an external review.
+Use Lean 4.33.1 and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies on LEAN_PATH. Run `bash replay.sh` in this directory in the full repository. The script checks the SHA-256 digest of BaseZ2.lean. Run `bash replay.sh --core` to build the 40 standalone modules through MatrixCross using only Mathlib and this directory. For just the nine angle and cross-term modules use `bash replay.sh --angles`. The script builds each selected module in a fresh output tree and runs leanchecker on each one. [Verification output](verification.txt) records the type and axiom reports from the successful author runs. This is neither an upstream verdict nor an external review.

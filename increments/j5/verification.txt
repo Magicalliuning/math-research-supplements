@@ -657,6 +657,12 @@ Building Geometry
 Building GramMark
 'Qutrit.U117.mark_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.U117.mixed_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BasisChange
+'Qutrit.U117.coord_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.coord_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building MatrixCross
+'Qutrit.U117.matrix_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.mixed_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Angle
 replaying Angle
 Replaying Weights
@@ -671,4 +677,8 @@ Replaying Geometry
 replaying Geometry
 Replaying GramMark
 replaying GramMark
+Replaying BasisChange
+replaying BasisChange
+Replaying MatrixCross
+replaying MatrixCross
 clean replay passed
