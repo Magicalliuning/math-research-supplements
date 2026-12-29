@@ -12,7 +12,10 @@ statement = 'statements/oeis-a266191.lean'
 red = 'reductions/oeis-a266191.R2.lean'
 r1 = 'reductions/oeis-a266191.R1.lean'
 byte = 'reductions/oeis-a266191.R1.H1.R1.lean'
+protocol = ('https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/'
+            'lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Protocol.lean')
 pins = {
+    protocol: 'a84117047b6af1a3c0bef4df274a1303fd57a01a06d97ae3766f0ffecead9fe0',
     r1: '5fe2cfc494730f14637d1549ebddf1f95c0a21c74a572c91092983ab40b3f631',
     byte: '20f2f08103ff9a0c16ba5e24443f2dafd56611245199dea724fad7259606a7d1',
     statement: '1962d8fdd0c922df4b669575868f6916e381dd8fd749fa9eebf784ce8655e6e2',
@@ -21,7 +24,7 @@ pins = {
 
 
 def get(name):
-    data = urlopen(base + name, timeout=60).read()
+    data = urlopen(name if name == protocol else base + name, timeout=60).read()
     if hashlib.sha256(data).hexdigest() != pins[name]:
         raise ValueError(name)
     return data.decode('utf-8')
@@ -47,6 +50,12 @@ def files():
     yield 'SparseLiteral', (root / 'Sparse.lean').read_text(encoding='utf-8').replace(
         'type_of% @OMA.S_oeis_a266191.main', ' '.join(target.split()))
     yield 'CheckSparse', (root / 'CheckSparse.lean').read_text(encoding='utf-8')
+
+    # Protocol definitions by OpenAI (Apache 2.0). Replace the module header for Lean 4.33.1.
+    body = get(protocol)
+    yield 'Protocol266', 'import Mathlib\n' + body[body.index('noncomputable section'):].rstrip() + '\n\nend\n'
+    for mod in ['State', 'PrefixCheck', 'Information', 'CheckState']:
+        yield mod, (root / (mod + '.lean')).read_text(encoding='utf-8')
 
 
 with tempfile.TemporaryDirectory() as folder:
