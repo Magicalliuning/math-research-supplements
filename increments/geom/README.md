@@ -18,13 +18,13 @@ $$m(d^d+1)\le 2n(1-d/m)^d.$$
 
 $$m(d+1)^d\le n(1-d/m)^d 2^d.$$
 
-This gives the following fully quantified results for arbitrary convex bodies. These are sufficient counts, with the sharp thresholds still unresolved.
+[Wang.adaptive_count](src/ReserveChoice.lean) improves the low-dimensional bounds by choosing between two numbers of reserve rows. These sufficient counts apply to every body, without an assumption on its shape. The sharp thresholds remain unresolved.
 
-| Dimension | Reserve $m$ | All counts covered | Lean theorem |
-|---|---|---|---|
-| 2 | 6 | $n\ge31$ | [plane_31](src/DifferenceBound.lean) |
-| 3 | 12 | $n\ge228$ | [space_228](src/DifferenceBound.lean) |
-| 4 | 20 | $n\ge1908$ | [four_1908](src/DifferenceBound.lean) |
+| Dimension | First reserve $m$ | Initial residual mass $r$ | Second reserve | All counts covered | Lean theorem |
+|---|---|---|---|---|---|
+| 2 | 6 | $32/25$ | 4 | $n\ge22$ | [planar_22](src/ReserveChoice.lean) |
+| 3 | 10 | $63/25$ | 8 | $n\ge192$ | [spatial_192](src/ReserveChoice.lean) |
+| 4 | 18 | $1601/500$ | 14 | $n\ge1540$ | [four_1540](src/ReserveChoice.lean) |
 
 The growth in $d$ is much worse than in [Shmalo's linear bound](https://github.com/yspennstate/complete-mixability-linear-bound/blob/main/main.tex) and [Fang and Wu's high-dimensional result](https://zenodo.org/records/25495153). The present proof has no external analytic hypotheses.
 
@@ -35,6 +35,16 @@ $$ m|K|\le n(1-d/m)^d |S|. $$
 The proof uses the nonnegative separating test from [Obstruction](src/Obstruction.lean). Start with $n-m+d$ units of barycentric mass on at most $d+1$ zero-cost points. [VertexReserve](src/VertexReserve.lean) removes $n-m$ unit entries, leaving mass $d$ at a barycentre $y\in K$. The remaining $m$ entries can be filled in reflected pairs about $w=(d/m)y+(1-d/m)c$. Their available region contains $(d/m)y+(1-d/m)S$. Integrating the tuple inequality over that region contradicts strict separation under the displayed condition. See [PairReserve](src/PairReserve.lean). Finally [CentroidDepth](src/CentroidDepth.lean) proves $c+(c-K)/d\subset K$ by shrinking the body toward a point and taking a limit. This gives $|S|\ge d^{-d}|K|$. Choosing $m=d(d+1)$ yields the first bound. For the improvement, shrink the union of $K$ and $2c-K$ about $c$ by $1/d$. Both pieces land in $S$. As the union has volume $2|K|-|S|$, it follows that $2|K|\le(d^d+1)|S|$.
 
 For the second improvement, $c+(K-K)/(d+1)\subseteq S$ by convexity and the centroid inclusion. We prove the classical difference-body case $|K-K|\ge2^d |K|$ of Brunn–Minkowski directly. [Coordinate Steiner symmetrization](src/Steiner.lean) replaces each interval parallel to a chosen axis by its centred interval of the same length. [Volume is preserved](src/SteinerMeasure.lean) and the volume of the difference body cannot increase. After all coordinates have been treated, the resulting body is symmetric about zero, so its difference contains its double. [DifferenceVolume](src/DifferenceVolume.lean) proves this argument and transports it to Euclidean space.
+
+### Rounding in two directions
+
+For the adaptive argument choose $d-1<r<d$ and start with $k+r$ units of mass, where $k=n-m$. Either one can extract $k$ unit rows from the vertices, or the extraction stops with exactly one row missing. In the latter case the remaining $d+1$ weights are all below one and sum to $1+r$. [ReverseRounding](src/ReverseRounding.lean) rounds all of them up to one. This gives a longer prefix with $k+d$ entries and a deficit of mass $d-r$. The centroid inclusion converts the negative deficit to a positive residual mass $d(d-r)$. One can also drop a row, increasing the residual mass by one to obtain even reserve size.
+
+For each of the two resulting choices with reserve size $M$ and error mass $R$, the comparison with the reflected intersection now requires
+
+$$M|K|\le n(1-R/M)^d |S|.$$
+
+The proof checks both possibilities with exact arithmetic using the difference-body estimate above. The choice between them may depend on the separating function.
 
 ## Asymmetric bodies
 
@@ -95,7 +105,7 @@ The project was developed with OpenAI Codex, which contributed mathematical argu
 
 The first twelve modules in [build order](modules.txt) reproduce dependencies from [Peng's simplex-cone development](https://github.com/Magicalliuning/convex-body-complete-mixability-bounds/tree/c78a11b3a7e0f7b791958259a5fac28674249b93/formalization/src/simplex-cone). The [statement definitions](src/Original.lean) and [ConeBase](src/ConeBase.lean) retain the three definitions from the statement credited to @nlhoahiep, blob `fb61d0ccf836f8178ab660908eee1d3d68f49f6c`. The expectation argument is from Peng's earlier Quadrature development. No unfinished upstream theorem is imported.
 
-All 55 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 134 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
+All 57 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 145 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
 
 With that Lean version and a prepared checkout of the pinned Mathlib and its compiled dependencies, run the following from this directory. Use absolute library paths.
 

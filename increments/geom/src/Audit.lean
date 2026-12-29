@@ -1,6 +1,6 @@
 import Curved
 import AtomLimit
-import DifferenceBound
+import ReserveChoice
 
 #print axioms Wang.fiber_lift
 #print axioms Wang.joint_fibers
@@ -136,4 +136,15 @@ import DifferenceBound
 #print axioms Wang.plane_31
 #print axioms Wang.space_228
 #print axioms Wang.four_1908
+#print axioms Wang.bary_mass
+#print axioms Wang.forward_or_reverse
+#print axioms Wang.alternate_prefix
+#print axioms Wang.PrefixAt.drop
+#print axioms Wang.real_shifted_sum
+#print axioms Wang.Gap.not_affordable
+#print axioms Wang.by_difference
+#print axioms Wang.adaptive_count
+#print axioms Wang.planar_22
+#print axioms Wang.spatial_192
+#print axioms Wang.four_1540
 

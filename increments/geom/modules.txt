@@ -52,4 +52,6 @@ Steiner
 SteinerMeasure
 DifferenceVolume
 DifferenceBound
+ReverseRounding
+ReserveChoice
 Audit
