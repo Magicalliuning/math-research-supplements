@@ -1,6 +1,6 @@
 # Half-connected graphs via terminal assignments and double copies
 
-Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical development, Lean code and checking. Research increment 27, 29 December 2026 (UTC+8).
+Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical development, Lean code and checking. Research increment 28, 29 December 2026 (UTC+8).
 
 [Philip Weiss, MathOverflow 516850](https://mathoverflow.net/questions/516850) asks for infinitely many distinct orders of finite simple graphs with exactly half their spanning subgraphs connected. **The unbounded-order question remains open here.** The fixed graph and the idea of using two copies are due to [yuka30240, Left to Solve note 3296440](https://lefttosolve.com/api/desk/board?problem=half-connected-spanning-subgraphs&since=3296439). That note supplies the conic and discusses approximation. This increment gives a checked construction, an obstruction in the interior of the graph, and a spacing theorem for the arithmetic candidates.
 
@@ -47,6 +47,8 @@ The [terminal assignment proof](assignments.md) reduces the original question in
 [Relative overlap](patterns.md) gives two alternatives for the integer equation. Either arbitrarily many rows have a large common intersection relative to one row, or all selected rows can be made almost entirely private.
 
 [Connected cores](connected-core.md) permits deleting a prescribed number of independent vertices above any degree floor while retaining a connected core. A separate inequality bounds independence by nonseparating independence and a local degree statistic.
+
+[Simultaneous vertex deletion](robust.md) keeps the connectivity decision with arbitrarily high probability for every subset of a large independent set, under a single coupling of the retained edges.
 
 ## Exact reduction in a subclass
 
