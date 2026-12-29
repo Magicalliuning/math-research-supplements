@@ -1265,3 +1265,27 @@ fun {ι} v p u i => inner ℝ u (spoke v i) * inner ℝ u (v i - v (p i))
 'V13.Orbit.signFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.signedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed MaxMap Optimum Deform Signed SignAudit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+f6847c57d3b101f1bc049bd288ab29d961c040efb4ecfeae311c9a05ab553da6  CloudA.lean
+fe13804062d158e6a14fe0fff1492ca20a498188b16d9a7bf16bd2ec6c4e61a6  CloudB.lean
+c55680d188e2a089c990dab47cc496fd8b0125351c4bf14f888ce60bf279c326  CloudCount.lean
+5dc7a4742d2a04694ac1f56d3553aed98f57ac5ae57a97c102911b1854147af7  CloudView.lean
+V13.Parity.counterexample :
+  ∃ v w,
+    V13.Shape v ∧
+      V13.Shape w ∧
+        V13.mass (V13.hull v) = V13.mass (V13.hull w) ∧
+          V13.Parity.views v w ∧
+            (∀ (u : V13.E), ∑ i, inner ℝ u (v i) = ∑ i, inner ℝ u (w i)) ∧
+              (∀ (u z : V13.E), ∑ i, inner ℝ u (v i) * inner ℝ z (v i) = ∑ i, inner ℝ u (w i) * inner ℝ z (w i)) ∧
+                V13.centroid (V13.hull v) ≠ V13.centroid (V13.hull w) ∧ V13.Parity.count v = 5 ∧ V13.Parity.count w = 8
+def V13.Parity.count : (Fin 13 → V13.E) → ℕ :=
+fun v => {x | V13.unstable (V13.hull v) (V13.centroid (V13.hull v)) x}.ncard
+def V13.Parity.views : (Fin 13 → V13.E) → (Fin 13 → V13.E) → Prop :=
+fun v w => ∀ (k : Fin 3), ∃ σ, ∀ (i : Fin 13) (j : Fin 3), j ≠ k → (v i).ofLp j = (w (σ i)).ofLp j
+'V13.Parity.onPlanes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Parity.couple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Parity.countExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Parity.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed CloudA CloudB CloudCount CloudView

@@ -354,6 +354,19 @@ $$
 
 If all these signed products were nonpositive the perturbation would be admissible, contradicting maximality. The proof uses finiteness to choose a common range of perturbations. This does not assume that equality in a step is itself a strict maximum.
 
+## Three coordinate views and equal volume can miss the equilibrium count
+
+[CloudView.lean](CloudView.lean) gives a counterexample on **thirteen actual vertices**. The two full-dimensional solids have the same volume and identical vertex multisets in the three coordinate-plane projections. The permutation matching the labels can depend on the omitted coordinate. In particular the projected vertex values match for every direction in the union of these planes. In all directions, including oblique ones, the **vertex** sums and mixed second moments agree. Yet both the uniform-volume centroid and the number of strict boundary maxima differ.
+
+| Data | Volume centroid times 15,000 | Unstable vertex indices | Count |
+| --- | --- | --- | --- |
+| [A](CloudA.lean) | $(-58548,-110652,120)$ | 4, 5, 8, 9, 11 | 5 |
+| [B](CloudB.lean) | $(-55326,-117096,-120)$ | 3, 4, 5, 7, 9, 10, 11, 12 | 8 |
+
+The first four vertices implement a parity switch on a rectangular box. Nine vertices are common to both lists. Each volume computation uses 17 tetrahedra. [CloudCount](CloudCount.lean) identifies the exact set of maxima using the strict test on the whole frontier. The finite arithmetic is checked by the kernel. The search used SciPy to propose examples. It is unnecessary for verification.
+
+This tests information lost by ignoring the common labelling across projections. It does not claim equality of the projected volume measures or of the full projected vertex multisets in every oblique direction. Neither example is mono-unstable. For background on switching components see [Dulio and Frosini](https://doi.org/10.1007/s10851-022-01093-z). The counterexample design was motivated by testing whether equal observed statistics determine a target, as in a separate study of the protocol definitions in [OpenAI Math, group 387](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/387.md). No arithmetic-cohomology theorem or external Lean dependency is used here.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -364,6 +377,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 498 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 502 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.
