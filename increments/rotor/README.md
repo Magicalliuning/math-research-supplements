@@ -420,3 +420,36 @@ for m in WorkCheck Matching Primitive Scalar Optimal; do lean -j1 -o "$m.olean" 
 ```
 
 The independent clean replay and axiom summary is in `Compact.txt`.
+
+## Quadratic scaling laws, energy deficit, and an eastern-wing barrier
+
+Liuning Peng (@Magicalliuning), 29 December 2026, with Antigravity (Gemini). Building on `Optimal.lean`, `Scalar.lean`, `WorkCheck.lean`, and Ho2ru's variational notes (`2743439`, `2743559`, `2744316`), `Scaling.lean` adds the following Lean 4.33.1 theorems (all verified end-to-end with zero warnings, zero `sorry`, and only `[propext, Classical.choice, Quot.sound]`; see `Scaling.txt`). H4 itself remains open.
+
+1. **Super-homogeneous quadratic scaling and exact gaps.** Write $V(n)=E_n-n=\max_u (2nu(0,1)-\sum_e(\nabla u)_e^2)$. Testing $ku$ for an optimizer $u$ at $n$ gives
+   $$k^2 V(n) \le V(kn) \qquad (k,n\in\mathbb N)$$
+   (`RotorDual.super_quadratic`), with exact integer gap
+   $$V(kn)-k^2 V(n)=\sum_{e\in\mathrm{edges}(R)} (J_{kn}(e)-k\nabla u(e))(J_{kn}(e)-k\nabla u(e)-1)$$
+   (`RotorDual.scale_gap_exact`, specialized to $k=2$ in `doubling_gap_exact`), and the two-scale pairing identity for $u$ optimal at $a$ and $v$ optimal at $b$ (`super_add_gap_exact`, `super_add_ge`).
+2. **Nonnegativity and scaling of Ho2ru's energy deficit.** Define $D(n)=n^2 q(0)-V(n)$. Given any square-root origin discrepancy bound $|c(N,0)-Nq(0)|\le C\sqrt N$ (supplied unconditionally by `RotorEnergy.envelope` in `Envelope.lean` / merged [PR #399846](https://github.com/lefttosolve2/open-math-agents/pull/399846) with $C=\sqrt{4840}$), dividing $k^2 V(n)\le V(kn)\le (kn)^2 q(0)-kn q(0)+2C(kn)^{3/2}$ by $k^2$ and letting $k\to\infty$ proves
+   $$V(n)\le n^2 q(0),\qquad D(n)\ge 0,\qquad D(kn)\le k^2 D(n)$$
+   (`energy_upper_q0`, `energyDeficit_nonneg`, `energyDeficit_scale_le`).
+3. **Exact defect identity.** With $P(N)=\#\{1\le j\le N:a(j)>0\}$ and $M(N)=\#\{1\le j\le N:a(j)<0\}$,
+   $$E_N - N^2 q(0) = 2\sum_{j=0}^{N-1}\bigl(c(j,0)-jq(0)\bigr) + \bigl(c(N,0)-Nq(0)\bigr) - \bigl(P(N)-M(N)\bigr)$$
+   (`energy_defect_identity`).
+4. **Least-action eastern-wing barrier.** If at time $n$ a column $L\ge 0$ satisfies $U_n(L,y)\le 5$ for all $y\ge 1$ and $U_n(L,y)=0$ for all $y>R_0-L$, then every site $(x,y)$ with $x>L,y\ge 1$ obeys $U_n(x,y)\le 2$ for $x+y\le R_0$, $U_n(x,y)\le 1$ for $x+y=R_0+1$, and $U_n(x,y)=0$ for $x+y>R_0+1$ (`wing_barrier`). Consequently $c(n,m)\le 1$ for $L<m\le R_0+1$ and $c(n,m)=0$ for $m>R_0+1$ (`wing_exits`). Note that verifying the wall hypothesis $U_n(L,y)\le 5$ for all $n$ remains open.
+
+To reproduce from a clean directory inside a Lean 4.33.1 Mathlib project:
+
+```sh
+python3 build_work.py
+lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"
+for m in WorkCheck Matching Primitive Scalar Optimal Scaling; do lean -j1 -o "$m.olean" "$m.lean"; done'
+```
+
+### Empirical observations (conjectural, not proved)
+
+Separate C++ simulations on the true south-first walk suggest (without proving):
+* Through $N=10^7$, the two-site score $S(n)=2(c(n,0)+c(n,1))-n$ stays in $[-3,4]$ (and $2(c(n,0)+c(n,-1))-n$ stays in $[-2,4]$ on $10^4\le n\le 10^7$), with decade mean/sd stabilizing at $+0.4896/0.9321$ ($[10^4,10^5)$), $+0.4862/0.9345$ ($[10^5,10^6)$), $+0.4851/0.9348$ ($[10^6,10^7)$); $c(n,0)-nq(0)$ stays in $[-0.9079,+1.2057]$ with decade sd $0.3252,0.3260,0.3260$.
+* Across checkpoints $N=2.5\times 10^5,\dots,4\times 10^6$, $E_N-N^2 q(0)-(1-1/\sqrt 2)N$ oscillates within $[-96.52,+160.58]$ (value $-5.57$ at $N=4\times 10^6$, corresponding to $D(N)/N\approx 1/\sqrt 2$ and Cesàro mean of $c(n,0)-nq(0)$ near $(2-\sqrt 2)/4\approx 0.146447$; observed $+0.146490$ on $[3.75\times 10^6,4\times 10^6]$).
+* At $N=4\times 10^6$ ($L=1287,R=3105,H=1820$), all $1{,}651{,}653$ sites with $x>L,x+y\le R$ have $U_N(x,y)=2$ exactly, and all $1{,}818$ sites with $x>L,x+y=R+1$ have $U_N(x,y)=1$ exactly (zero exceptions), matching the barrier shape of `wing_barrier`.
+* The bulk-to-outer transition in arrow alignment (`same_x`: $0.264$ on $[32,64)$, $0.695$ on $[64,128)$, $0.957$ on $[128,256)$, $0.990$ on $[256,512)$ at $N=2\times 10^5$) occurs at the curvature scale $r\sim N^{1/3}$ where $|\nabla^2 U_N|\sim 1$.
