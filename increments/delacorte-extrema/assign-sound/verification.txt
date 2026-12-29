@@ -1,0 +1,31 @@
+AssignSoundness.lean verification record
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Host: k3s-compute (1 thread, nice -n 19, taskset -c 9, flock cpu-9.lock)
+Flags: -j1 -M10600 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true
+Source SHA-256: 7b564d5929d4be2ba243f7ecb9850283ecc411df886408b09dcaf5e46c996ff8  AssignSoundness.lean
+Compile: Elapsed=0:02.74 RSS_KiB=3322632 -> OK_LEAN_COMPILE
+Kernel replay: leanchecker -v AssignSoundness -> replaying AssignSoundness -> OK_LEANCHECKER
+
+Axiom audit (all 22 theorems; zero sorryAx, zero custom axioms):
+'DelacorteAssignSound.capped_edge_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteAssignSound.capped_sum_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteAssignSound.capped_reject_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteAssignSound.fwGuardStep_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteAssignSound.fwGuardStep_le_succ' depends on axioms: [propext]
+'DelacorteAssignSound.fwGuardStep_le_prev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteAssignSound.fwGuardStep_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteAssignSound.fwGuardStep_tri_at_k' depends on axioms: [propext, Quot.sound]
+'DelacorteAssignSound.cycle_back_keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteAssignSound.centerPot_num_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteAssignSound.centerPot_reduces_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteAssignSound.centerPot_sum_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteAssignSound.price_empty_col_reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteAssignSound.price_singleton_col_force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteAssignSound.price_shift_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteAssignSound.price_renorm_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteAssignSound.wShare_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteAssignSound.wShare_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteAssignSound.weighted_transfer_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteAssignSound.baseW_pack_exact' depends on axioms: [propext, Quot.sound]
+'DelacorteAssignSound.orbit_skip_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteAssignSound.symD4_dist_sq' depends on axioms: [propext, Quot.sound]
