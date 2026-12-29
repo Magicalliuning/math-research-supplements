@@ -84,3 +84,5 @@ The script downloads five public inputs by commit and digest, removes the challe
 The statement is by @nlhoahiep. R3 is by @JasonZhu314 and credits @TommyMaHaoKun for exchange and monotonicity. The one-arm positive-part estimate is related to @JasonZhu314's [desk note 3251380](https://lefttosolve.com/api/desk/board?problem=finance-berry-two-armed-bandit&since=3251379). See also [R3.H1 by @chrisneeley](https://github.com/lefttosolve2/open-math-agents/pull/387127), [Zhang and Wu](https://doi.org/10.3390/math11030733) and [posterior comparisons by @TommyMaHaoKun](https://github.com/TommyMaHaoKun/Quod-Erat-Demonstrandum-ex-Machina/tree/main/indifference-test-for-berrys-bandit-conjecture/crossing). No priority claim.
 
 The [standalone proof of the run recurrence](order/README.md) checks H1 of [PR 400524](https://github.com/lefttosolve2/open-math-agents/pull/400524) under its proposed parent. The weighted inequality H2 is open.
+
+[Two integer-only tests](integer/README.md) split the exact recurrence according to whether the first arm still wins after failure. Their conjunction is equivalent to the original problem.
