@@ -47,3 +47,7 @@ for m in Three Narrow LocalThree ThreeCheck; do lean -o "$m.olean" "$m.lean"; do
 ```
 
 [Author replay](three-verification.txt) gives the hashes and axiom audit. The proof adapts the fibre matching idea also used by @dataventurex in PR 396123.
+
+## A case of the original block problem
+
+[At most m entries of value at least three](inventory.md) gives a separate unconditional Lean construction for that domain, including short support. The general count vector remains open.
