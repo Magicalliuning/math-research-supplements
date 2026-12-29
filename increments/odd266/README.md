@@ -322,6 +322,26 @@ The following pair of statements is equivalent to [R1.H1](https://lefttosolve.co
 
 Greedy fairness turns arbitrarily late compatibility into all levels of $y$, so paths propagate the seeds through both classes. Necessity follows by taking a large enough even level of the required target. Both dynamical hypotheses remain open. The reduction is independent of the earlier small-product estimate. It uses the carry and list arguments credited in the source and the ratio-gap obstruction from #163224.
 
+## Two-regime actual-odd-value reduction for R1.H1.R1.H1
+
+[OddBits.lean](OddBits.lean) is a standalone reduction of [R1.H1.R1.H1](https://lefttosolve.com/p/oeis-a266191.R1.H1.R1.H1) (small consecutive products in [#392646](https://github.com/lefttosolve2/open-math-agents/pull/392646)), independent of [PR #400372](https://github.com/lefttosolve2/open-math-agents/pull/400372). It imports only `OMAReductions.R_oeis_a266191_R1_H1_R1` and `Mathlib`, adapts the base-four subset-sum bound from our merged [R2 (#344571)](https://github.com/lefttosolve2/open-math-agents/pull/344571) (Apache 2.0), and eliminates the two-adic valuation tail hypothesis completely. Both new hypotheses remain open and concern only distinct actual odd values in `terms (11^d)`:
+
+1. **Moderate tail**: for arbitrarily large $d$, the distinct odd values $u \in \text{terms}(11^d)$ with $16^d \le u < 256^{d+2}$ satisfy $5760000(d+2)^3 \cdot \#\{\dots\} \le 11^d$ (exponentially relaxing the $5^d$ cap of #400372).
+2. **Extreme tail**: for all sufficiently large $d$, the total binary length $\sum (\lfloor\log_2 u\rfloor + 1)$ of distinct odd values $u \in \text{terms}(11^d)$ with $u \ge 256^{d+2}$ satisfies $720000(d+2)^2 \sum (\lfloor\log_2 u\rfloor + 1) \le 11^d$.
+
+Compared with [Lengths.lean](Lengths.lean), this tightens the per-bit weight constant from $3145728(d+1)^2$ to $360000(d+2)^2$ (halved to $720000$ in the split) using $L \le 2\,\text{digits}(u)$ and $d+2 \le 2^{d+1}$. Author verification on VM-203 (Lean 4.33.1, `-DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true`) passed `OddBits`, `GuardOddBits` (`OMA guard: ok`), `CheckOddBits` (axioms: `[propext, Classical.choice, Quot.sound]`) and `tools/lint.py` (`ok: true`).
+
+## Greedy structural lemmas around the two-seed condition of R1.H1.R2
+
+[ClassRecurrence.lean](ClassRecurrence.lean) investigates `H1` of [R1.H1.R2 (#401195)](https://github.com/lefttosolve2/open-math-agents/pull/401195): in each residue class $r \in \{1,3\} \pmod 4$, some odd $x \equiv r \pmod 4$ has all positive even levels $2^{e+1} x$ present. These results do not prove `H1`; they record exact greedy consequences around it:
+
+- `high_iff_returns`: for every odd $x$, having all positive even levels is equivalent to visiting the ray of $x$ infinitely often (by injectivity and dyadic downward closure).
+- `bounded_liminf_iff_high`, `core_diverges_of_no_seed`, `class_dichotomy`, `radius_H1_of_bounded_liminf`, `seed_of_bounded_factor`: in each class $r \in \{1,3\}$, a seed ray exists iff the odd parts along class $r$ have finite $\liminf$; in particular either infinitely many odd terms $\equiv r \pmod 4$ appear or class $r$ has a seed ray, and failure of a seed ray forces the odd parts in class $r$ to diverge to $\infty$.
+- `high_one_iff_fib_pair` and `no_fibbinary_pair_of_no_class_one_seed`: `High 1` holds iff infinitely many consecutive pairs $(a(n), a(n+1))$ have a fibbinary product.
+- `square_core_of_gt_double`, `core_eq_of_eq_double`, `class_one_drop_of_no_seed`, `class_three_drop_of_no_seed`: sharpening `sharp_step_bound_four` from R2 via the true greedy rule, $a(n+3) > 2a(n)$ ($n \ge 2$) occurs only in class 3, forces the intervening same-class term to equal $2a(n)$, and forces a squared odd core in the preceding fibbinary triple (`oddP (a n)^2 * oddP (a m)`). Absence of a seed ray in class 1 (resp. class 3) forces $a(3k+5) < 2a(3k+2)$ (resp. $a(n+3) < 4a(n)$ and a core change) infinitely often.
+
+Author verification on VM-203 (Lean 4.33.1, `-DwarningAsError=true`) compiled `ClassRecurrence` and `CheckClass` cleanly; all 12 audited theorems depend only on `[propext, Classical.choice, Quot.sound]`.
+
 ## Verification
 
 Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches seven hash-pinned Open Math Agents sources and the OpenAI protocol definitions, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1, R2 and a local copy of Sparse.lean called SparseLiteral.lean. It builds in a fresh temporary directory. The audit modules include [Audit.lean](Audit.lean) and every file named `Check*.lean`. Each prints axiom dependencies. The script checks that every requested report is present and that the dependencies are contained in the set consisting of propext, Classical.choice and Quot.sound. [CheckWide.lean](CheckWide.lean) covers the arithmetic comparison and recovery map. [CheckState.lean](CheckState.lean) covers the inventory rule and protocol experiment. These are author-side checks. External validation of a submitted reduction does not certify its unproved hypotheses.
