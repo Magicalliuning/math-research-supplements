@@ -131,4 +131,6 @@ GridAverages
 GridPrices
 GridLimit
 GridWidths
+LogRoundedHull
+PureLattice
 Audit

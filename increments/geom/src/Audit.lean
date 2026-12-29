@@ -9,6 +9,7 @@ import ThresholdBridge
 import DenseCylinder
 import FiniteAlphabet
 import GridWidths
+import PureLattice
 
 #print axioms Wang.fiber_lift
 #print axioms Wang.joint_fibers
@@ -406,4 +407,20 @@ import GridWidths
 #print axioms Wang.Grid.energyCut_planar_22
 #print axioms Wang.Grid.energyCut_spatial_192
 #print axioms Wang.Grid.energyCut_four_1540
+#print axioms Wang.Grid.rounded_hull_clog
+#print axioms Wang.Grid.hull_near_log
+#print axioms Wang.Grid.energyCutLog_of_all
+#print axioms Wang.Grid.energyCutLog_iff
+#print axioms Wang.Grid.energyCutLog_reduction
+#print axioms Wang.Grid.energyCutLog_split
+#print axioms Wang.Grid.energyCutLog_planar_22
+#print axioms Wang.Grid.energyCutLog_spatial_192
+#print axioms Wang.Grid.energyCutLog_four_1540
+#print axioms Wang.Grid.pureLattice_of_energyCutLog
+#print axioms Wang.Grid.pureLattice_iff
+#print axioms Wang.Grid.pureLattice_reduction
+#print axioms Wang.Grid.pureLattice_split
+#print axioms Wang.Grid.pureLattice_planar_22
+#print axioms Wang.Grid.pureLattice_spatial_192
+#print axioms Wang.Grid.pureLattice_four_1540
 
