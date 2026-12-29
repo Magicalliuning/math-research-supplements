@@ -4,6 +4,13 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Eight-point gap-one pair shadow completeness
+
+* [**Sections.six_seven_shat_deficit_le_four**](EightGap.lean) proves that every VC-dimension at most two antichain $L$ on at most six points with $|L|\ge 7$ shatters at least $|L|-4$ pairs, via coordinate splitting (`DenseTraces.no_common_trace`), `SevenGap.five_shattered_sharp`, Sperner split-coordinate lower bounds, and degree-sum counting.
+* [**Sections.eight_complete**](EightGap.lean) proves gap-one pair shadow completeness on at most eight used points: every antichain $F$ of VC dimension at most two with all member sizes at least three, $|H_2(F)|\le |F|+1$, and $|\bigcup F|\le 8$ has complete pair shadow on $\bigcup F$. At a hypothetical nonedge $u\not\sim v$ (`|W| = 6`), nondeletability (`SevenClassify.seven_gap_one_classify` + `NoAttach.nondeletable_of_layer_minus_one_classify`), `five_shattered_sharp`, `six_seven_shat_deficit_le_four`, and `GraphEndpoint.eight_nonedge_graph_degree_le_four` force both links to be $K_4-e$ on 4 points shattering 4 pairs each (`|N_u\cap N_v|\le 2`), yielding a contradiction on the complementary double section $C$.
+
+`EightGap.lean` passed Lean 4.33.1 verification (zero `sorry`, zero warnings, axioms `[propext, Classical.choice, Quot.sound]`, reusing verified same-source ancestor `.olean` artifacts). No claim is made here regarding the full conjecture.
+
 ## Seven-point gap-one classification and excluding small/layer double sections at single-hole pairs
 
 Five new modules complete the seven-point gap-one classification and establish global structural obstructions for single-hole pairs of dimension-three failures:
