@@ -190,7 +190,7 @@ private lemma restrict_map (H : SimpleGraph (Fin k)) (f : Fin k ↪ Fin n)
   · rintro ⟨⟨i,j,he,rfl,rfl⟩,hg⟩
     exact ⟨i,j,⟨he,hg⟩,rfl,rfl⟩
 
-private lemma count_pairs (hd : Disjoint (H.map f) (K.map g))
+lemma count_pairs (hd : Disjoint (H.map f) (K.map g))
     (P : SimpleGraph (Fin n) → Prop) :
     {G | G ≤ H.map f ⊔ K.map g ∧ P G}.ncard =
     {z : SimpleGraph (Fin k) × SimpleGraph (Fin l) |

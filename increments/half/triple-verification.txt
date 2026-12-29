@@ -1,0 +1,16 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+85aa19acbcf6f168e0c8c49f3e2a0de3a125efad8b5de706b252b612ab6400ff  Triple.lean
+'OMA.S_half_connected_spanning_subgraphs.Triple.triple_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+2e4926d0ef7fca82785c081e9733c5ac5cb4c4459ad27fc8550fdf7599f991bd  Contrast.lean
+'OMA.S_half_connected_spanning_subgraphs.Triple.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Triple.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+8571554236d23056df9799713e749be8528ddd2b004bae7c609c29877cff7237  Transpose.lean
+'OMA.S_half_connected_spanning_subgraphs.Triple.delta_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Triple.unit_bipartite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Triple.unit_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T00:35:10Z
+exit 0
