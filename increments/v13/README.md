@@ -279,6 +279,12 @@ For a cell $S$ put $v_S=\sum_{i\in S}v_i$ and $J(S)=\|v_S\|^2+\sum_{i\in S}\|v_i
 
 One may also add $2z\cdot v_q-D$ to the first expression only at a specified four-set $T$ containing $r$. If every corner of $T$ satisfies $D\le 2z\cdot v_i\le-C$, then $A+B+C+D\le0$. Indeed, when $T$ is present the preceding five-point comparison bounds its weighted correction by $-C-D$. When absent its correction vanishes, which suffices since $C+D\le0$. No assumption about the realization of the special four-set is needed.
 
+## A complete check of the exceptional nine-label tree
+
+[HardMain.lean](HardMain.lean) proves V13.Hard.shortLong for the word 00234567, tree 114 in [the 2026-12-12 certificate](https://gist.github.com/Magicalliuning/6d54f71fb8e9b816896f052b8c7ccf47). The centered root has two arms, one of length one and one of length seven. The result uses the actual uniform-volume centroid and weak steps. The root must differ from the centroid. No face graph is assumed.
+
+The coefficient source is the earlier public run.py, SHA-256 `078bcdb44de42cd8d795bcb409ce84071d0d29f2c880f1267d4f3626d160d102`. [HardData](HardData.lean) specifies the two apices 0 and 2, the special four-set {0,6,7,8}, the outside label 3, the matrices and directions. [SortedSets](SortedSets.lean) verifies that each fan's 56 possible four-sets are covered. The Hard00 through Hard20 modules verify the 112 local matrix inequalities, eight corner inequalities and the final strictly positive sum. The identities were converted into integer sums of squared norms and checked by the kernel. [Dual](Dual.lean) connects these checks to the geometric inequality. This takes care of one exceptional tree in the earlier lower-bound calculation. It does not establish that lower bound on its own.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -289,6 +295,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 140 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 167 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.

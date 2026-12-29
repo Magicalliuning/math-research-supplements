@@ -607,3 +607,60 @@ V13.Partition.compensated {ι : Type} [Fintype ι] {v : ι → V13.E} [Decidable
 'V13.Partition.cellWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Partition.compensated' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed Omission Compare RadialMean FanAdjustment FanAudit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+a96fcf1fe7331ec5a6db3265e5f372aaf8847b9440fb8b1a3cb5d6ba2401cdce  Omission.lean
+bb25180759d77efbc74c45a7df3e760626907fe4a9bd23d1231153798227fe69  Compare.lean
+044a726d03b279b451269616189167fe0191a896345ef419f2eb791974cc1c15  RadialMean.lean
+d3b55cdfdab35928bea8da2425e03e724b093ab0e3bd03aa2809f00ff98cd37c  FanAdjustment.lean
+1474ba54ec8049ce89aaee45fa912f7f340d222cbadf0d602d8d2746678fdf7f  Certificate.lean
+641a3bd1e695d95cad0eaf4c65e237c8e6b70246a13e51552c23c18cc2ea07da  Dual.lean
+7b4b4507974ff58a9abb43ea89ce7259ee6a6f4215b99a6b5d73059eda47c784  SortedSets.lean
+d615e93b0b5bfb6f53d4cc1ef520cd17a0238449b56ece1cfb5a5ed2fa8dfc42  HardData.lean
+e1466d03c424155a881bfc90fee45176ba80fc0f09d4a28fc0d8fa8268ee39b1  Hard00.lean
+39eab2f7d2a19233d24ca36585883a53bfde51d28178da6192f4a1ac91a929d9  Hard01.lean
+e503929b1d873d397e20ee9eadaa6e1104eed58d21bca4d7b871c18c363ba1d6  Hard02.lean
+57bad7675864bf9221e2589a41889207923970d487f9cf8a8d8e2f4ac087fd2c  Hard03.lean
+3aa5a7c7ce0c451ee0320b38680990d47df8299a864b7c32fee7d3a06c361ad0  Hard04.lean
+3b1947162dedfe212264abb6db2105774c7a6fb44aaf532967ec504c6184182f  Hard05.lean
+91b428330acb66fdb2cf09f2d8a4618fb0408f8403163d090214528259452b69  Hard06.lean
+dbe96bc9a19645cbf82bffc4916a88466876a5eaaa496051bfac72659166b55c  Hard07.lean
+d1db9290bdda13500dc495f730f4fc520a8096c21a2b97e3b806080a806bbe94  Hard08.lean
+b6a0e517529f7c983e434e6e90e0d56b8ed55187b791e6e30857bc7ed2779ae8  Hard09.lean
+3d4abcbd8b2daba875bf5f92328d3f9d5a4eee3e94ca2845103c97e538da6c25  Hard10.lean
+1e9dcc8da9032e5c70c866c2254c27e3766fba320362bb4fc03dea093a363465  Hard11.lean
+db8a265bbe5961bbd6ba35a66e695102515b4e721f71bfdfceb696a50bd93ab4  Hard12.lean
+55692c436da2f5c48b2b0a5b50bfd37f12e035af45b350ac8f61799c69000279  Hard13.lean
+ea1f0ce9e9a3c79c6d6da092e43c779b2709aa218970c057a8b370c82297bf7c  Hard14.lean
+445f23399d13ba2fee4908f81a0819c4ddae3c7dc4666d799f9e1493e8c1ab70  Hard15.lean
+52f6801b5b0daf962a30847f16aaf4fcf73e13b42abb3a7a92f8db003aee3924  Hard16.lean
+5e05f87a28a9a2c4521e60094ebf07ec8fbb73e0e9d9a0904f0565723ebfc4f9  Hard17.lean
+c5fc582bc8ceec7ae7304cdecd58146a5201d59441559de879f9fa71f7935bcb  Hard18.lean
+addc6d8d409aabacffc62fd17adc8cb3eb5eefb5fd00c870cbfb72488fa5a8c1  Hard19.lean
+eec303a0a987dbf73a1f3937cb9d67d55bb735fd65e0c20b6569ebafac340834  Hard20.lean
+aedad37338b3dcff9be2b64deefac6dd1ecb44ffa59cc96925b0aad2518bb0d3  HardMain.lean
+524b74250f9890d729bd45264ebbe8774e9c2166f8df8dc4e8645fc8ddec45b0  HardAudit.lean
+def V13.Gram.rejected : {n : ℕ} → Fin n → List (V13.Gram.Term n) → Prop :=
+fun {n} r ts =>
+  ∀ (v : Fin n → V13.E),
+    V13.Body (V13.hull v) →
+      V13.Partition.centerLabel v r ≠ 0 → (∀ t ∈ ts, V13.Gram.signed (V13.Partition.centerLabel v) t) → False
+V13.Gram.special {n : ℕ} (r p q : Fin n) (ts : List (V13.Gram.Term n)) (d e z : V13.Gram.Row n) (t : ℤ)
+  (A B C D : V13.Gram.Mat n) (T : Finset (Fin n)) (has : r ∈ T)
+  (start : V13.Gram.positiveGiven r ts (V13.Gram.plus (V13.Gram.plus (V13.Gram.plus A B) C) D))
+  (low : ∀ i ∈ T, V13.Gram.positiveGiven r ts (V13.Gram.minus (V13.Gram.cornerTest z i) D))
+  (high : ∀ i ∈ T, V13.Gram.positiveGiven r ts (V13.Gram.minus (V13.Gram.scale (-1) (V13.Gram.cornerTest z i)) C))
+  (first :
+    ∀ (s : Finset (Fin n)), s.card = 4 → r ∈ s → V13.Gram.positiveGiven r ts (V13.Gram.corrected d t A T z q D s))
+  (second : ∀ (s : Finset (Fin n)), s.card = 4 → p ∈ s → V13.Gram.positiveGiven r ts (V13.Gram.baseTest e (-t) B s)) :
+  V13.Gram.rejected r ts
+V13.Hard.shortLong (v : Fin 9 → V13.E) (h : V13.Body (V13.hull v)) (nz : v 0 ≠ V13.centroid (V13.hull v))
+  (x1 : V13.edge v 0 1) (x2 : V13.edge v 0 2) (x3 : V13.edge v 2 3) (x4 : V13.edge v 3 4) (x5 : V13.edge v 4 5)
+  (x6 : V13.edge v 5 6) (x7 : V13.edge v 6 7) (x8 : V13.edge v 7 8) : False
+'V13.Gram.confirm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Gram.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Gram.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Gram.special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Hard.no114' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Hard.shortLong' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Omission Compare RadialMean FanAdjustment Certificate Dual SortedSets HardData Hard00 Hard01 Hard02 Hard03 Hard04 Hard05 Hard06 Hard07 Hard08 Hard09 Hard10 Hard11 Hard12 Hard13 Hard14 Hard15 Hard16 Hard17 Hard18 Hard19 Hard20 HardMain HardAudit
