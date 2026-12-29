@@ -133,3 +133,15 @@ Thus arbitrarily late and arbitrarily large earlier terms reappear at the start 
 * For all sufficiently large k, at most QR sampled values are divisible by 10ᴹ.
 
 These are open hypotheses for every b. The second one allows exceptions of arbitrary size. Remove its exceptional values at a scale satisfying both conditions. Each survivor is uniquely specified by a parent below N, a digit in 1 through 9, and fewer than M trailing zeroes. The parent really occurred by the greedy cut rule. A cover of the attained values below N with at most R² elements would encode at most 9 MR² ≤ 9 QR survivors, contradicting the first estimate. This proves the upstream growth conclusion at exponent 2k. [AuditParts.lean](AuditParts.lean) checks the two helper lemmas and the reduction.
+
+## What growth alone would imply
+
+[IntervalActual.lean](IntervalActual.lean) proves a strengthening of the **consequences** of the open growth hypothesis. Fix any nonnegative integer k. Consider all positive roots p for which every integer
+
+    10ᵗ p + d,    0 ≤ t ≤ k,    0 ≤ d < 10ᵗ
+
+occurs as a whole term. These include every possible string of up to k digits appended to p, with zeroes allowed anywhere. Full power-scale growth of this set of roots is equivalent to full power-scale growth of the term set. This is proved both for the actual lexicographic stream and for the upstream queue hypothesis R2.H1.
+
+In particular R2.H1 would give arbitrarily distant complete intervals of consecutive attained values of length 10ᵏ. It would not locate an interval containing any prescribed small integer.
+
+The proof uses [Dilution.lean](Dilution.lean) to compare growth bounds at different bases. In a prefix-closed dictionary, a node missing any descendant at a fixed depth loses at least one of the possible words there. [Branches.lean](Branches.lean) shows that if the complete nodes have smaller growth, the entire dictionary has smaller growth as well. [Intervals.lean](Intervals.lean) takes one extra digit of depth and uses the digit 1 to obtain a guarded cut after each prescribed extension. This recovers actual terms, even when the prescribed extension ends in zero. See [AuditIntervals.lean](AuditIntervals.lean).
