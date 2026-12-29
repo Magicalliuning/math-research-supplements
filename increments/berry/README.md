@@ -2,6 +2,8 @@
 
 Liuning Peng (@Magicalliuning), 29 December 2026. Mathematical development, drafting and Lean proofs with OpenAI Codex. Partial result. The full conjecture remains open in this work.
 
+[A recursion that preserves all first-action decisions](runs.md) reduces the search for a proof to one weighted inequality after a single run of successes and a failure, with an untouched opponent. This applies at every prior mean.
+
 [The equivalent remaining comparison](finalstep.md) combines the bounds at a single transition from a nonnegative to a negative action gap.
 
 [A weighted test at the first failure](allowance.md) further restricts any least violation. In the low-mean case its opponent history must be empty.

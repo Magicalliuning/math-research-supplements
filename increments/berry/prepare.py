@@ -42,7 +42,7 @@ r = r.replace('type_of% @OMA.S_finance_berry_two_armed_bandit.main', target)
 files = {'OMAStatements/S_finance_berry_two_armed_bandit.lean': s,
          'OMAReductions/R_finance_berry_two_armed_bandit_R3.lean': r,
          'Established.lean': h, 'External.lean': external}
-for name in ['Reduction.lean','Guard.lean','Bridge.lean','Shift.lean','Reversal.lean','Transfer.lean','FailureTest.lean','Bound.lean','Barrier.lean','Offset.lean','Wide.lean','Witness.lean','Harmonic.lean','Seven.lean','Gain.lean','Slice.lean','Uniform.lean','Frontier.lean','Lattice.lean','Separation.lean','Mesh.lean','Narrow.lean','Allowance.lean','AllowanceTest.lean']:
+for name in ['Reduction.lean','Guard.lean','Bridge.lean','Shift.lean','Reversal.lean','Transfer.lean','FailureTest.lean','Bound.lean','Barrier.lean','Offset.lean','Wide.lean','Witness.lean','Harmonic.lean','Seven.lean','Gain.lean','Slice.lean','Uniform.lean','Frontier.lean','Lattice.lean','Separation.lean','Mesh.lean','Narrow.lean','Allowance.lean','AllowanceTest.lean','Runs.lean','Solo.lean','Pivot.lean']:
     files[name] = Path(__file__).with_name(name).read_text()
 if '(' + target + ') ↔ H1 ∧ H2' not in files['Bridge.lean']:
     raise ValueError('Target mismatch')
