@@ -36,10 +36,6 @@ and all six pairs on the other four letters. A triple avoiding a singleton
 has the corresponding neighbour. A triple meeting both singletons avoids
 a pair among the four remaining letters.
 
-This increment proves the track reduction. The finite-word bridge, the
-eight-vertex obstruction and the seven-vertex coverage are separate steps.
-No minimum is claimed here.
-
 ## Endpoints of three permutations
 
 [Ends.lean](Ends.lean) uses three orders on six letters in which every
@@ -55,8 +51,35 @@ partner on either side, using a spare letter when needed.
 If all six letters have endpoints, `slots` gives a bijection with the
 six slots. Then `own_slot` says that if x and its partner lead on the
 same side, x can approach that side with only its partner ahead of it
-only at x's own slot. These are implications for ordered layers. The
-application to the eight right vertices requires the remaining steps above.
+only at x's own slot.
+
+## Obstruction with eight right vertices
+
+[Eight.lean](Eight.lean), [Conflict.lean](Conflict.lean) and
+[Period.lean](Period.lean) prove `exclude_tracks`. It rules out all
+three-copy periodic tracks of the prescribed bipartite graph. The two
+singleton omissions are 0 and 1. The other six omissions are the edges
+of a complete graph on 2, 3, 4, 5.
+
+For each missing pair, either member can be crossed only from an end
+where at most the other member precedes it. Each of the four paired
+letters has three possible partners, so the endpoint lemma applies.
+Each singleton omission forces an endpoint directly. All slots are
+therefore occupied bijectively.
+
+Any demanded omission made exclusively of first letters must cross
+each of them at its own slot. It cannot cross from the opposite end,
+since the last letter there is a neighbour. The dual assertion holds
+for last letters. The finite lemma `allocation` uses just the two
+singleton slots. It selects one demanded omission among first letters
+and one among last letters so every boundary has a selected letter on
+at least one side. The two associated right letters then have a strict
+constant order at every boundary. They share a neighbour, so this
+forces alternation, contrary to right independence.
+
+The finite cases are checked by kernel reduction. No table of
+permutations or search log enters the proof. The finite-word bridge
+and the coverage of smaller graphs remain separate steps.
 
 ## Replay
 
@@ -64,8 +87,9 @@ Use Lean 4.33.1 with Mathlib for that toolchain. From a Mathlib project with
 the files in its root, run
 
 ```sh
-lake env lean -o Alignment.olean Alignment.lean
-LEAN_PATH=. lake env lean -o Ends.olean Ends.lean
+for module in Alignment Ends Eight Conflict Period; do
+  LEAN_PATH=. lake env lean -o "$module.olean" "$module.lean" || exit 1
+done
 ```
 
 The clean build printed only subsets of `propext`, `Classical.choice`,
