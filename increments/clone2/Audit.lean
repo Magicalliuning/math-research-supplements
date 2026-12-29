@@ -1,5 +1,5 @@
 import Reverse
-import EndpointGame
+import UniformFamily
 #print axioms Clone2.right_unitary
 #print axioms Clone2.overlap_bound
 #print axioms Clone2.upper_list
@@ -60,3 +60,13 @@ import EndpointGame
 #print axioms Clone2.Bounds.score_margin
 #print axioms Clone2.Bounds.integer_tests
 #print axioms Clone2.Bounds.three_steps
+#print axioms Clone2.Bounds.dim_le
+#print axioms Clone2.Bounds.in_space
+#print axioms Clone2.Bounds.exact_residual
+#print axioms Clone2.Bounds.krylov_bound
+#print axioms Clone2.Bounds.ritz_gap
+#print axioms Clone2.Bounds.ritz_uniform
+#print axioms Clone2.Bounds.concrete
+#print axioms Clone2.Bounds.trial_mono
+#print axioms Clone2.Bounds.uniform_family
+#print axioms Clone2.Bounds.eight
