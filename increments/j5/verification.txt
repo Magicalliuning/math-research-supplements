@@ -663,6 +663,13 @@ Building BasisChange
 Building MatrixCross
 'Qutrit.U117.matrix_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.U117.mixed_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Control
+'Qutrit.U117.Dom.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.Dom.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building DomLift
+'Qutrit.U117.Dom.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Projections
+'Qutrit.U117.projections' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Angle
 replaying Angle
 Replaying Weights
@@ -681,4 +688,10 @@ Replaying BasisChange
 replaying BasisChange
 Replaying MatrixCross
 replaying MatrixCross
+Replaying Control
+replaying Control
+Replaying DomLift
+replaying DomLift
+Replaying Projections
+replaying Projections
 clean replay passed
