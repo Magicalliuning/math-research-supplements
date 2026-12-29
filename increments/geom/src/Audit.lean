@@ -14,6 +14,9 @@ import MultiplicativeBM
 import MilmanPajor
 import MonotoneFiber
 import PlanarQuad
+import PlanarQuadAll
+import MixClosure
+import WeightedAntitone
 
 #print axioms Wang.fiber_lift
 #print axioms Wang.joint_fibers
@@ -451,4 +454,32 @@ import PlanarQuad
 #print axioms Wang.MonotoneFiber.curved_box_all_dim
 #print axioms Wang.Quad.quad_exact
 #print axioms Wang.Quad.convex_quadrilateral_three
+#print axioms Wang.Quad.Exact.add
+#print axioms Wang.Quad.exact_of_345
+#print axioms Wang.Quad.quad_exact_four
+#print axioms Wang.Quad.quad_exact_five
+#print axioms Wang.Quad.quad_exact_all
+#print axioms Wang.Quad.convex_quadrilateral_all
+#print axioms Wang.MixBody.translate
+#print axioms Wang.MixBody.affine
+#print axioms Wang.ball_weighted_two_all
+#print axioms Wang.ball_mix
+#print axioms Wang.cube_mix
+#print axioms Wang.ellipsoid_mix
+#print axioms Wang.ball_cone
+#print axioms Wang.ball_frustum
+#print axioms Wang.ball_simplex_pyramid
+#print axioms Wang.ball_simplex_frustum
+#print axioms Wang.ball_product_pyramid
+#print axioms Wang.ball_cube_weighted_two
+#print axioms Wang.ball_cube_fiber_exact
+#print axioms Wang.WeightedAntitone.antitone_density_test_weighted
+#print axioms Wang.WeightedAntitone.antitone_density_weighted
+#print axioms Wang.WeightedAntitone.MixBody.frustum
+#print axioms Wang.WeightedAntitone.MixBody.monotone_fiber_width
+#print axioms Wang.WeightedAntitone.MixBody.monotone_fiber
+#print axioms Wang.WeightedAntitone.spherical_cap_mix
+#print axioms Wang.WeightedAntitone.hemisphere_mix
+#print axioms Wang.WeightedAntitone.hemisphere_product
+#print axioms Wang.WeightedAntitone.hemisphere_pyramid
 

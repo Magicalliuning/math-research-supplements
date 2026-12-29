@@ -137,4 +137,7 @@ MultiplicativeBM
 MilmanPajor
 MonotoneFiber
 PlanarQuad
+PlanarQuadAll
+MixClosure
+WeightedAntitone
 Audit
