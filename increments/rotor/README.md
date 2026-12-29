@@ -319,3 +319,52 @@ $$f(n)=c(n,0)-c(\lfloor n/2\rfloor,0)-c(\lceil n/2\rceil,0).$$
 It moves by at most one. Its even terms are exactly the doubling defects. Keep the parity and the colors at $n$ and both half-indices. This makes the equality of lengths persist on passing to either half. The hypothesis on disjoint intervals controls overlapping ones by exchanging the side lengths of the endpoint parallelogram. The drift needed by the general color lemma follows by comparing shifts of a long window with the dipole estimates and summing them over a sufficiently large finite set of targets. Thus the restricted count test implies bounded doubling. Conversely bounded discrepancy allows even the constant coloring.
 
 The exact reduction and the first two steps were checked separately on their relevant definitions. The combined proof also verifies the reverse direction relative to `Four` as `RotorRelative.complete`. By Liuning Peng with OpenAI Codex (GPT-6), using the preceding credited proofs. After the first eight assembly scripts run `python3 build_color.py` and `lake env lean -j1 ColorCheck.lean`. See `color-check.txt`.
+
+## Exact increments of the biased energy and a uniform response theorem
+
+Liuning Peng (@Magicalliuning), 29 December 2026, with OpenAI Codex (GPT-6).
+The starting point is [Ho2ru's variational principle on the parent board, note 2743439](https://lefttosolve.com/api/desk/board?problem=oeis-a402155&since=2743438), and [@kamn's last-exit argument](https://github.com/lefttosolve2/open-math-agents/blob/2297210169477f398f5c13ab96d9801c164cf052/proofs/oeis-a402155.R1.H1.lean#L223-L518). Local compass lemmas are credited in `Dual.lean`. The walk and stack lemmas are from `Readout.lean` above. The estimates below use neither the incorrect midpoint sign in note 2743655 nor the corrected analytic estimates in note 2744056.
+
+Orient the physical edges east and south, omitting east edges on the axis. Let $J_n$ be net crossings up to the $n$th completed walker and let $A_e$ be 1 on east edges, 0 on south edges. Define
+
+$$E(J)=\sum_e (J_e^2-A_e J_e),\qquad E_n=E(J_n).$$
+
+**Exact increment.** In `RotorDual.increment` and `RotorDual.integral`,
+
+$$E_{n+1}-E_n = 2c(n,0)+1-2\mathbf1_{a(n+1)>0},\qquad
+E_N=2\sum_{0\le n<N}c(n,0)+N-2\#\{1\le j\le N:a(j)>0\}.$$
+
+Every walker's net current lies in $\{-1,0,1\}$ on every edge. If the walker lands at zero, its entire net current is the single direct edge from the source to the origin. The assertion concerns net crossings, and allows repeated traversals.
+
+**Rooted comparison.** Use the face rectangle $[-R,R]\times[0,R]$ with integer vertices. Faces are named by their southwest corners. Orient the dual edges right and up. The former encode southward physical currents, the latter eastward ones. Let $\delta z$ be the tip value minus the base value. A stream vanishes on the top, left and right sides and is arbitrary on the bottom. For $R$ enclosing the finite departure support and every root face $r$,
+
+$$E(J_n+\delta z)-E(J_n)\ \ge\ 2z(r)+\sum_e\big((\delta z_e)^2-|\delta z_e|\big).$$
+
+To prove this, extend the last exits by west edges at unvisited vertices. Each chosen edge touches the corresponding rotor marker. The chosen edges are distinct and every proper nonempty dual cut contains a free edge. Otherwise a vertex of least last-exit rank choosing a crossing has another crossing selected by a predecessor. Starting from all non-root faces, remove the unique remaining face on such a free crossing at each step. Counting the edges shows that this assigns all free edges. The sum of endpoint minima is therefore bounded above by the marker sum plus the face sum minus $z(r)$. Summing the rotor increments telescopes from the southwest corners to the markers, giving the displayed bound. The proof works for signed integer weights.
+
+For times $i,j$, put $h=j-i$ and subtract the direct current $hD_0$ from $J_j-J_i$. The result equals $\delta z$ for a stream obtained by summing eastward currents from above. Using the two time orders and choosing the roots separately gives
+
+$$z(r)-z(s)+\sum_e\big((\delta z_e)^2-|\delta z_e|\big)
+\le h\big(h-c(j,0)+c(i,0)\big).$$
+
+For one step the two central bottom faces take values $\mathbf1_{a<0}$ and $-\mathbf1_{a>0}$. These realize the maximum and minimum. Both energy inequalities are tight, giving the increment above.
+
+**Integer perturbations.** Write $D_m$ for the unit current on the absorbing edge at $m$. Minimize over all integer streams on this rectangle with the three zero sides,
+
+$$P_R(n,w)=\inf_z E(nD_0+w+\delta z).$$
+
+For any sufficiently large $R$ the true current is attained at the pointwise greatest minimizing stream for $w=0$. Every minimizing current differs from it by at most 1 on each edge. For arbitrary integer edge data $w$ the same rectangle gives
+
+$$\left|P_R(n,w)-P_R(n,0)-\sum_e(2J_n(e)-A_e)w_e\right|\le\sum_e w_e^2.$$
+
+The upper bound uses the unperturbed stream. The lower bound uses the rooted inequality at a top face and $(d+w)^2+w^2\ge |d|$ for integers. In particular the price difference $L_R(n,m)=P_R(n,D_m)-P_R(n,0)$ satisfies
+
+$$|L_R(n,m)-2c(n,m)|\le 1\qquad (1-R\le m\le R).$$
+
+The same $R$ works simultaneously for all displayed sites. The check allows $R$ to grow with the time. There is no cutoff on the original walk. For each fixed $m$, `response_iff` identifies the original bound with boundedness of $|L_R(n,m)-2nq(m)|$ for all $n$ and all sufficiently large $R$ depending on $n$. The separate `doubling_iff` gives a purely integer test on $L_R(2n,m)-2L_R(n,m)$ for all sufficiently large $R$ at each $n$. A uniform bound on that test remains open.
+
+**An intrinsic version without boxes.** In `Absolute.lean`, let $P(n,w)$ be the infimum of $E(K+w)$ over *all* compact integer currents $K$ with divergence $n$ at the source and zero at every other site of positive height. For every finitely supported integer $w$ on the physical edges, `attainable` shows that the infimum is attained, `minimum_eq` proves $P(n,0)=E_n$, and `response_all` proves the same quadratic response estimate with $P$ in place of $P_R$. To pass to the whole half-plane, enclose each competitor separately and integrate its divergence-free part on the resulting face rectangle. The upper estimate tests $J_n$ directly. In particular, `all_sites` gives
+$$|P(n,D_m)-P(n,0)-2c(n,m)|\le 1$$
+for **all** $n$ and $m$, including $n=0$ and sites never visited. No prescribed domain size is part of this test.
+
+To reproduce the standalone check, run `python3 build_work.py` in a fresh working directory with this source tree and then `lake env lean -j1 WorkCheck.lean` in a Lean 4.33.1 project with matching Mathlib. The script reads the files next to it and writes the assembled source in the current directory. See `work-check.txt` for the local check and list of axioms.
