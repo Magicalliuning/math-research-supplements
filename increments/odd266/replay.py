@@ -37,7 +37,8 @@ def files():
     yield 'OMAReductions/R_oeis_a266191_R1', get(r1).replace('type_of% @OMA.S_oeis_a266191.main', ' '.join(target.split()))
     yield 'OMAReductions/R_oeis_a266191_R1_H1_R1', get(byte)
     for mod in ['Midpoint', 'Audit', 'Compare', 'CheckComparison',
-                'Growth', 'Switch', 'Bridges', 'CheckSwitch', 'Ratios', 'Forbidden', 'CheckRatio']:
+                'Growth', 'Switch', 'Bridges', 'CheckSwitch', 'Ratios', 'Forbidden', 'CheckRatio',
+                'Count', 'Supply', 'CheckCount']:
         yield mod, (root / (mod + '.lean')).read_text(encoding='utf-8')
 
 

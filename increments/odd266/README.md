@@ -1,8 +1,10 @@
-# A midpoint criterion for OEIS A266191
+# Odd parts, recurrence and forbidden transitions in OEIS A266191
 
 Liuning Peng (@Magicalliuning) · 29 December 2026 · OpenAI Codex (GPT-6) contributed to the mathematics, Lean proofs and exposition.
 
-**Conditional reduction.** [OEIS A266191](https://oeis.org/A266191) asks for a permutation of the positive integers. Both estimates below remain open. The Lean theorem proves their implication for [R2.H3](https://github.com/lefttosolve2/open-math-agents/pull/344571). Its single-multiplier version needs no previous visit.
+## A conditional midpoint criterion
+
+[OEIS A266191](https://oeis.org/A266191) asks for a permutation of the positive integers. Both estimates below remain open. The Lean theorem proves their implication for [R2.H3](https://github.com/lefttosolve2/open-math-agents/pull/344571). Its single-multiplier version needs no previous visit.
 
 For an odd multiplier $u$, take the index window of [PR 392646 by @MonMothma1ABY](https://github.com/lefttosolve2/open-math-agents/pull/392646). Use $0\le i<16^d$ and let $P_i$ be the odd part of $a(i+2)a(i+3)$. Retain $P_i<256^d$ and $P_i\equiv u\pmod4$. Put $k=\lfloor d/2\rfloor$, $D=d-k$, $L=1+\lfloor\log_{256}u\rfloor$. Let $f_j$ count retained indices for which $uP_i$ modulo $4\cdot256^{k+j}$ has no adjacent set bits.
 
@@ -59,6 +61,15 @@ This holds at the end and propagates backwards using nonadjacency. From the firs
 
 Here $r$ ranges over powers of 4 from 1 through $t$. The first row leads to the second with unchanged $r$. For $r<t$, the second returns to the first with $4r$. At $r=t$ it goes to the third, which returns to the first at $r=t$. None has discrepancy zero. [Forbidden.lean](Forbidden.lean) specializes this invariant to the indexed family and proves the consequences for the greedy sequence.
 
+## How many actual odd terms must a small-product window produce?
+
+Put $N=16^d$. Let $M_d$ count all $i<N$ with $P_i<256^d$, regardless of residue. Let $A_{d,r}$ count **distinct actual odd values** congruent to $r$ modulo 4 among the first $N+5$ terms. For $r=1$ and $r=3$, [Count.lean](Count.lean) proves the unconditional inequality
+$$M_d\le 3(2H_d+1)A_{d,r},\qquad H_d=4000^7(4d+3)^8.$$
+
+From each small product, the next three terms are at most $4^{H_d}$ by the three-step bound in Growth. Choose one of those three slots whose odd part is in class $r$ using the residue law of R2. Its exponent of 2 is at most $2H_d$. Downward closure puts its odd part itself in the prefix. The offset in the triple, exponent and odd part determine the initial index by injectivity. This gives the finite bound even for $d=0$.
+
+[Supply.lean](Supply.lean) deduces that if $M_d\ge 10^d$ for arbitrarily large $d$, then for **every** $K$ there are arbitrarily large common $d$ with both $A_{d,1}>K9^d$ and $A_{d,3}>K9^d$. Even a single residue in the supply hypothesis of #392646 implies this premise. Its separate byte-extension hypothesis is unnecessary here. The premise remains open and the conclusion alone gives no specified odd target.
+
 ## Verification
 
-Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches four hash-pinned upstream sources, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1 and R2. It builds in a fresh temporary directory. [Audit.lean](Audit.lean), [CheckComparison.lean](CheckComparison.lean), [CheckSwitch.lean](CheckSwitch.lean) and [CheckRatio.lean](CheckRatio.lean) print the axiom dependencies. The expected set is propext, Classical.choice and Quot.sound.
+Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches four hash-pinned upstream sources, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1 and R2. It builds in a fresh temporary directory. [Audit.lean](Audit.lean), [CheckComparison.lean](CheckComparison.lean), [CheckSwitch.lean](CheckSwitch.lean), [CheckRatio.lean](CheckRatio.lean) and [CheckCount.lean](CheckCount.lean) print the axiom dependencies. The expected set is propext, Classical.choice and Quot.sound.
