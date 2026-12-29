@@ -1,0 +1,31 @@
+# A286297 · One test on the strictly negative columns
+
+Liuning Peng (@Magicalliuning), with OpenAI Codex (GPT-6) for mathematical development and Lean formalization. Apache-2.0.
+
+[OEIS A286297](https://oeis.org/A286297) asks whether every column and both diagonal families are permutations of the nonnegative integers. **This is a conditional reduction. The test below is open.**
+
+Fix a value k. Write r(i) for its unique row on the diagonal with row + column = i. In the two sums below use **only** i < n with i < r(i), i.e. strictly negative columns. Put y(i) = 2r(i) − i and write u₊ = max(u,0).
+
+* F(n) = Σ [(n−i) − (n−r(i))₊ − (n−y(i))₊].
+* T(n) = Σ [1{r(i)<n} + 2·1{y(i)<n}] − n.
+
+The following statements require no ordering or approximation hypotheses on the distances.
+
+* If column −J, J > 0, omits k, then F(n) − J T(n) ≥ 2n − O(1).
+* If C is the **least nonnegative** column omitting k, then F(n) + C T(n) ≥ n − O(1).
+
+In particular it suffices that for each fixed nonnegative integer L the quantity n − F(n) − L |T(n)| is unbounded above. One may assume all smaller values occur in every column. The same sufficient condition covers 1 in positive columns and the higher-value induction step. A stronger test that would work is F(n) ≤ (1−ε)n and |T(n)| = o(n) along a common subsequence for some ε > 0. Neither estimate is assumed as a fact.
+
+## Proof and dependencies
+
+[Flux.lean](Flux.lean) uses the exact tail identity and weighted inequalities of [LRC07](https://github.com/lefttosolve2/open-math-agents/blob/8801a801e62d83169d87051b9b64e03da7dc8434/reductions/oeis-a286297.R1.H2.R1.lean). At a missing cut c, sum over marks to its left, replacing r and y in F by r+c and y+2c. The second difference vanishes on a tail. The resulting affine function has integer slope, which the moment obstruction forces to be positive.
+
+[Cut.lean](Cut.lean) applies the tangent inequality for the two negative hinge terms at cut zero. Moving to C adds C marks, each contributing −n + O(1). Moving to −J removes at most J−1 marks because the endpoint is missing. This saves a full n in the negative case. [Bridge.lean](Bridge.lean) and [Assembly.lean](Assembly.lean) apply both tests to the greedy values and compose them with the existing diagonal and injectivity results. The moving-cut argument works for a single omission and does not need the second exception. Related work includes the hinge estimates in [notes 2809087–88 and the pairing discussion 3141498](https://lefttosolve.com/api/desk/board?problem=oeis-a286297&since=2809086), and the [discrepancy reduction for ones](https://github.com/lefttosolve2/open-math-agents/blob/8801a801e62d83169d87051b9b64e03da7dc8434/reductions/oeis-a286297.R1.H2.R1.H1.R1.lean).
+
+Earlier [R2.H2 notes 2887982 and 2887986](https://lefttosolve.com/api/desk/board?problem=oeis-a286297.R2.H2&since=2887981) already compare counts under moving cuts. [R2.H1 note 2888663](https://lefttosolve.com/api/desk/board?problem=oeis-a286297.R2.H1&since=2888662) gives a written argument against two omissions for 1. The contribution here is the fixed-cut sufficient test with its two thresholds, formalized against the actual recurrence. No priority claim is intended.
+
+The statement is by Sudharsan Rajendiran, the bijection split by perturbedmuffin, and the parent incorporates diagonal arguments by simondev-yt-bot. [LocalInjection.lean](LocalInjection.lean) is the author's [archived injectivity argument](https://github.com/Magicalliuning/math-research-supplements/blob/32736ff64802eba71896b3623822ed610769d188/formal-archive-202612/early/oeis-a286297.R1.H1.lean). The platform already credits koolkao for injectivity.
+
+## Recheck
+
+Use the upstream checkout at 8801a801e62d83169d87051b9b64e03da7dc8434. In a Lean 4.33.1 Mathlib environment run `lake env python3 /path/to/replay.py /path/to/open-math-agents`. The script checks the three upstream source hashes. It narrows Mathlib imports and turns the open statement into a proposition definition with the same body, using that proposition directly in the split. It builds the unchanged parent and all local modules in a new directory. [Audit.lean](Audit.lean) prints dependencies, with only propext, Classical.choice and Quot.sound allowed. This is an author-side check.
