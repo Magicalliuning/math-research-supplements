@@ -54,3 +54,5 @@ If 80 is at (1,8), then depending on the position of printed label 48 the bounds
 ## Side eight, the branch with 42 at 62 and 12 at 47
 
 [Right47.lean](Right47.lean) proves the parent fourfold upper bound 550,468, or 137,617 in the original units, whenever printed labels (60,30,48,36,24,12,42) occupy row-major seats (0,63,7,56,57,47,62). If 54 is off seat 1 we get at most 137,607. When 54 is at 1, the three cases for 32 are seats 58, 61 and all others. Each has an exact upper certificate at 137,617. These are bounds, not assertions of attainment.
+
+The [complete right-edge restriction](Right23.lean) for 42 at 62 leaves only 12 at 23, 54 at 1, 18 at 47, 63 at 6, and 20 at either 58 or 61 in a hypothetical strict improvement. [The child reduction](RightStep.lean) expresses the two remaining cases in the original fourfold units. Compile it with the pending parent [Reduction8](Reduction8.lean) under its OMAReductions module name. The restriction is necessary. Neither surviving case is settled by these certificates.

@@ -116,3 +116,32 @@ OK split/R47except
 91b8ab87ae504ba260ff3f2b7c80bc20cdfc33d5be7889a1696a8768421af923  Right47.lean
 'DelacorteRadialBound.Eight.right47' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK split/Right47
+ea56a40f90dfbe10dfbf5bd12bdef1026a681f9d29172fb2adfbe6af0847a8e5  R23away.lean
+'DelacorteRadialBound.Pack.R23away.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/R23away
+0873e89da698fa66f4e526cf836fb8ee83b8d8a4367d2812ee5c3ef6d0f84796  R23at18.lean
+'DelacorteRadialBound.Pack.R23at18.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/R23at18
+3eb7f272fa470078138eb5e18941920c87df0557e7fcccf3647bd88217a556ba  R23at63.lean
+'DelacorteRadialBound.Pack.R23at63.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/R23at63
+11ecf5ee4bce5e2632c0ff56c64aa12b0d50b202fe7ac933b49d9a6f5f1595ce  R23at20.lean
+'DelacorteRadialBound.Pack.R23at20.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/R23at20
+4751e95270590d895f5acebf76be44b433823e82dbcef853513808386362b21a  Right23.lean
+'DelacorteRadialBound.Eight.right_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Right23
+ca0ff39a8aabce8a926ec08c488505cc1014b5c40aeeab9692749253b447f616  Right.lean
+Elapsed=0:04.29 RSS_KiB=6604072
+OK eight/Right
+416cf6458d03eb84d99916fe9bf6482f281d6c288bc540cf3b9ee1026e8d522f  Checked.lean
+OMA guard: ok
+OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H4_R1_H4_R1.main : OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H4_R1_H4_R1.H1 →
+  OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H4_R1_H4_R1.H2 →
+    OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H4_R1_H4_R1.H3 →
+      OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H4_R1.H4
+'OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H4_R1_H4_R1.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Elapsed=0:04.63 RSS_KiB=6629044
+OK eight/r4/Checked
