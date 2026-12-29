@@ -1,0 +1,26 @@
+import BeforeChoice
+#print axioms Inventory.mem_left
+#print axioms Inventory.sub
+#print axioms Inventory.spends
+#print axioms Inventory.bound
+#print axioms Inventory.force
+#print axioms Inventory.least_bound
+#print axioms Inventory.proper_short
+#print axioms Inventory.proper_lt
+#print axioms Inventory.compare
+#print axioms Inventory.tape_order
+#print axioms Inventory.visible
+#print axioms Inventory.offer
+#print axioms Inventory.windows_bound
+#print axioms Inventory.window_descent
+#print axioms Inventory.blockers_size
+#print axioms Inventory.guards
+#print axioms Inventory.before_window
+#print axioms Inventory.sum_bound
+#print axioms Inventory.first_missing
+#print axioms Inventory.lead_monotone
+#print axioms Inventory.late_carry
+#print axioms Inventory.unbounded_lead
+#print axioms Inventory.late_before
+#print axioms Inventory.infinite_offers
+#print axioms Inventory.prechoice_iff

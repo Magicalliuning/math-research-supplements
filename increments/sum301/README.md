@@ -214,3 +214,26 @@ At a sufficiently late sum boundary, write the sum string value as S = p + fT wh
 This forces B to divide f. The identity then lifts divisibility one power further at a fixed threshold by backward induction. A fixed positive integer cannot be divisible by all these powers.
 
 [BlockArithmetic.lean](BlockArithmetic.lean) handles lengths and divisibility. [EndLifting.lean](EndLifting.lean) and [EndStability.lean](EndStability.lean) handle the two streams and the uniform threshold. [AuditEnds.lean](AuditEnds.lean) checks the sixteen results.
+
+## Pre-decision opportunities and the exact cost of a miss
+
+[BeforeChoice.lean](BeforeChoice.lean) reads only the first n terms and the first n−1 adjacent sums. An opportunity for m means that the sum string equals the term string followed by the digits of m, a nonzero guard, and possibly further digits. Neither the next term nor a hypothetical continuation appears in this test.
+
+At a cut with n ≥ 12, an unused m is either selected or loses to an unused proper prefix of m immediately followed by a nonzero digit. The latter strictly reduces the remaining inventory of such prefixes. Across any finite selection of actual opportunities, as long as m remains missing, their count is at most the initial unused inventory and at most the length of m minus one. For the least missing integer the first such opportunity is decisive.
+
+[Inventory.lean](Inventory.lean) gives the general injective counting argument. [Opportunities.lean](Opportunities.lean) handles guarded windows, including those crossing term boundaries. [AuditInventory.lean](AuditInventory.lean) checks the results. For comparison see the independently developed [A303462 opportunity budgets](https://github.com/Magicalliuning/math-research-supplements/blob/77b683b4f5db9d447655c940e3d90590f1830b53/increments/erase303/Budget.lean).
+
+`prechoice_iff` proves equivalence to arbitrarily late pre-decision opportunities for every m. In the necessity direction, arbitrarily large all-nine values give carries and force the sum lead to infinity. Large attained numbers beginning with m followed by 1 then provide actual windows. The unresolved step in the other direction is to prove recurrence from the dynamics. Knowing that an alternative continuation exists supplies no such recurrence.
+
+## An information check on two trajectories
+
+Run `python3 table_probe.py b301743.txt b303462.txt` with the [A301743](https://oeis.org/A301743/b301743.txt) and [A303462](https://oeis.org/A303462/b303462.txt) tables. The program checks their byte hashes and replays the finite choices. The A301743 replay begins at the twelve-term seed.
+
+| Sequence | Counts already selected | Shared summary | Different next choices |
+| --- | --- | --- | --- |
+| A301743 | 548 and 606 | Head 407514, both lengths odd, least unused 53 | 407 and 4075 |
+| A303462 | 63 and 77 | Odd phase, projected digits 31416, least unused 25 | 43 and 73 |
+
+For A301743 the possible proper cuts within the six visible digits are 40, 407, 4075 and 40751. The first is used at both records. The second is used only at the later record. A cut after 4 would leave a leading zero. The A303462 comparison independently reproduces the pair in [TraceCheck](https://github.com/Magicalliuning/math-research-supplements/blob/95302d4/increments/erase303/TraceCheck.lean).
+
+[ProtocolProbe.lean](ProtocolProbe.lean) takes the two A301743 rows as data. It proves that the shared summary cannot determine the next choice, that the occupancy bit resolves this pair, and that complementing the reported bit preserves OpenAI's [Protocol.charge](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Protocol.lean) for arbitrary input masses while reversing the decision under the unchanged decoder. This is an information diagnostic. No number-field or entropy inequality is applied. The finite table replay is separate from the Lean proof about the supplied rows.

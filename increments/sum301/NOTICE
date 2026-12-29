@@ -29,3 +29,9 @@ Earlier contributions
 Proofs and other files merged before 29 November 2026 were submitted without an explicit licence line. They are
 published here under the same terms as above; any author who disagrees can ask for their file to be removed by
 opening an issue.
+
+Additional attribution for ProtocolProbe.lean
+OpenAI, openai/math, commit 0364b3e06d1c3b91010358658966a9ae79491f15.
+Apache License 2.0. Only Protocol.event, Protocol.surprise, Protocol.charge
+and the accompanying variable declarations are reproduced. The header
+and namespace wrappers are adapted and the two-record test is new.
