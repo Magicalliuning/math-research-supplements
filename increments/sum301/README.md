@@ -54,4 +54,16 @@ For a width n and cutoff N, let S consist of the integers below 10ⁿ whose deci
 
 For a k-digit suffix, choose L = 10ᵏ c and K = k. Prefix counts cannot decrease when M replaces N. The two inequalities give a finite certificate at M, so the desired suffix occurs as an actual prefix. No control of its following digit is needed. The conclusion requires an index at least 12, with no ordering relative to the original term.
 
-The checked submission imports the original upstream module. For standalone replay the dependency here contains just its H2 declaration. The module repeats the three counting lemmas from Transfer in the required submission namespace. [AuditShift.lean](AuditShift.lean) checks those and the reduction.
+The checked submission imports the original upstream module. The standalone replay also includes that module for the integrated result below. The module repeats the three counting lemmas from Transfer in the required submission namespace. [AuditShift.lean](AuditShift.lean) checks those and the reduction.
+
+## One growth assumption suffices for both routes
+
+[Growth.lean](Growth.lean) proves `growth_to_branching` for **any sequence**, with any fixed number r of initial entries discarded. The power-scale growth condition from [PR 385781](https://github.com/lefttosolve2/open-math-agents/pull/385781) already implies the finite right-branching hypothesis in Shift. No greedy or queue assumptions are needed for this implication.
+
+For a finite prefix dictionary, let A(n) count its entries below 10ⁿ and R(n) those entries missing a right extension. Each incomplete entry accounts for at least one distinct absent child, hence A(n+1)+R(n) ≤ 10 A(n). Suppose A(n) ≤ L(R(n)+1) at every sufficiently large width and every sample time. Choose h beyond that threshold with 10ʰ ≥ (L+1)(r+1), and set b = 10ʰ⁺¹. The block estimate gives
+
+    A((h+1)j) + r ≤ (b−1)ʲ     for every positive j.
+
+The bound holds uniformly over all finite sample times. Choose one sample capturing every attained value below bʲ after the initial r entries. Even adding those r entries cannot beat the power-scale bound. This contradicts the growth hypothesis.
+
+[Bridge.lean](Bridge.lean) instantiates the implication and derives the original permutation statement in `Sum301.combined`. **Two inputs remain unproved** — the upstream power-scale growth hypothesis and the finite comparison of left and right deficits. The finite right-branching premise adds no third assumption. The application uses the actual upstream theorem, so the replay includes the complete [R2 dependency by @bjquinn](https://github.com/lefttosolve2/open-math-agents/blob/8801a801e62d83169d87051b9b64e03da7dc8434/reductions/oeis-a301743.R1.H2.R2.lean), Git blob 44c6e17a8a60342f0d3c887a9f050629112af5de, under its original license. [AuditBridge.lean](AuditBridge.lean) checks all nine results in these two modules.
