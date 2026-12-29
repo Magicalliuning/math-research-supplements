@@ -406,3 +406,12 @@ Strictly weakens the terminal-marker hypothesis `R1.H2.R3.H2` of [Marker.lean](M
 * `quadratic_third`, `upper_24`, `clash_pell_or` (using the Pell convergent `99/70` of `√2`, `99² = 2 · 70² + 1`), `positive_upper_24`, `greedy_frequency_24`, and `repeated_frequency_24` prove unconditionally that for every `N` there exists `n ≥ N` with `n < 24 * (repeated a n).card` (density `> 4.167%`, a `5.33×` improvement over `1/128` in [Frequency.lean](Frequency.lean)).
 
 [AuditWeakMarker.lean](AuditWeakMarker.lean) checks 8 theorems, [AuditTerminalZero.lean](AuditTerminalZero.lean) checks 6 theorems, and [AuditSharpFrequency.lean](AuditSharpFrequency.lean) checks 6 theorems (20 total). All depend only on `propext`, `Classical.choice`, and `Quot.sound` under Lean 4.33.1 with `-DautoImplicit=false -DrelaxedAutoImplicit=false` (verified cleanly with zero warnings in a 54-module replay on 29 December 2026).
+
+## Unconditional nonzero-digit conservation, Kummer carry balance, and mod-9 queue invariant
+
+None of the results below prove or refute the permutation conjecture. [NonzeroFlow.lean](NonzeroFlow.lean) establishes two exact unconditional conservation laws for the A301743 greedy queue remainder `r` (`Lag a (n + 1) r`, `n ≥ 11`):
+
+* **Nonzero-digit conservation and deficit floor.** `nz_add_carry_le`, `nzDeficit_of_same_val_no_overflow`, `nzDeficit_pos_of_carry_overlap`, `queue_nz_conservation` (`nz r + ∑ i < n, nzDeficit (a i) (a (i + 1)) = ∑ i ∈ Ico 1 n, nz (a i)`), `queue_nz_step`, `queue_nz_deficit_lt_sum`, `queue_nz_plus_deficit_ge`, and `bounded_nz_forces_linear_deficits` (if `nz r` and `nz (a i)` remain bounded by `C`, then positive nonzero-digit overlap deficits occur with linear lower density `≥ (n - 1 - C) / (2 * C)`).
+* **Kummer carry conservation and mod-9 queue invariant.** `kummer_carries`, `carries_pos_of_unit_carry`, `queue_digitSum_conservation` (`digitSum r + 9 * ∑ i < n, carries (a i) (a (i + 1)) = ∑ i ∈ Ico 1 n, digitSum (a i)`), `queue_digitSum_step`, `queue_mod_nine_invariant` (`r % 9 = (∑ i ∈ Ico 1 n, a i) % 9`), `queue_carry_budget_lt`, and `queue_digitSum_length_bound` (coupling Kummer carries with `QueueCarry.queue_length_telescoping`).
+
+[AuditNonzeroFlow.lean](AuditNonzeroFlow.lean) checks all 15 theorems. All depend only on `propext`, `Classical.choice`, and `Quot.sound` under Lean 4.33.1 with `-DautoImplicit=false -DrelaxedAutoImplicit=false` (verified cleanly with zero warnings in a 33-module replay on 29 December 2026).
