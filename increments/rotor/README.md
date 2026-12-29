@@ -368,3 +368,16 @@ $$|P(n,D_m)-P(n,0)-2c(n,m)|\le 1$$
 for **all** $n$ and $m$, including $n=0$ and sites never visited. No prescribed domain size is part of this test.
 
 To reproduce the standalone check, run `python3 build_work.py` in a fresh working directory with this source tree and then `lake env lean -j1 WorkCheck.lean` in a Lean 4.33.1 project with matching Mathlib. The script reads the files next to it and writes the assembled source in the current directory. See `work-check.txt` for the local check and list of axioms.
+
+## One condition on three integer minima for all four original clauses
+
+Define $M(n,m)=P(n,D_m)-P(n,0)$ using the intrinsic compact-current minimum above. In the assembled proof `RotorPlanar.central` the **full four-clause statement** is equivalent to
+
+$$\exists B\in\mathbb Z\quad \forall n\in\mathbb N,\quad
+|P(n,D_0)+P(n,D_1)-2P(n,0)-n|\le B.$$
+
+There is no rotor state, hitting time, analytic kernel or domain parameter on the right. Indeed, the expression differs by at most two from the integer score $2(c(n,0)+c(n,1))-n$. Use the previously checked two-site equivalence, including [@kamn's dipole transfer and adjacent probability identity](https://github.com/lefttosolve2/open-math-agents/pull/188176). The remaining estimate is open. This is a bounded difference of three integer minima at one scale.
+
+There is another equivalent condition, checked in `RotorPlanar.complete`. For every fixed **nonzero** $m$, require $|M(2n,m)-2M(n,m)|$ bounded for all $n$. The error of the passage from this difference to twice the corresponding count difference is at most 3. A bound on the count difference, together with the verified square-root envelope, controls the discrepancy by the amplification of @Zihanbubu. The dipole estimate at $m=1$ then recovers the origin.
+
+By Liuning Peng with OpenAI Codex (GPT-6). For the complete compilation, assemble `ColorCheck.lean` and `WorkCheck.lean` as above, then run `python3 build_planar.py` and `lake env lean -j1 PlanarCheck.lean`. The earlier pinned sources and their licenses and credits apply. The transcript in `planar-check.txt` includes the existing linter suggestions. The label of the nonzero-target route in this standalone compilation does not indicate a platform submission or acceptance.
