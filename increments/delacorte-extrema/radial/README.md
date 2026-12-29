@@ -25,6 +25,7 @@ The optional Python price search uses NumPy and SciPy. To regenerate one example
 |9|298,864|299,386|[299,214](Joint9.lean)|350|
 |10|593,378|594,160|[593,760](Joint10.lean)|382|
 |11|1,101,739|1,103,324|[1,102,564](Joint11.lean)|825|
+|12|1,936,342|1,940,064|[1,937,420](Joint12.lean)|1,078|
 <!-- more rows -->
 
 [Triples](Triples.lean) and [Ledger](Ledger.lean) allow all divisors d with two or three multiples. For example, on side 9, label 66 belongs to both (22,44,66) and (33,66). Each occurrence of a label receives a separate nonnegative allowance. Their total is checked against the slack of that label on the chosen orbit. This prevents double counting. For each group the allowances and the totient penalty must together reach the certified charge. The unallocated divisors retain their ordinary parity bound. The example files use exact integer arithmetic throughout.
