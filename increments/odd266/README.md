@@ -37,6 +37,28 @@ This contradicts the compulsory visit to $u$ in that interval. Consequently all 
 
 A genuine entry into $u$ gives a cross-ray test by stripping the incoming power of two. Conversely, arbitrarily late such tests force the whole ray by R2 fairness. This proof uses no equidistribution, density or byte-extension hypothesis. The backward argument is essential because an ordinary matching pair can come from the outgoing term itself.
 
+## An infinite family of impossible transitions
+
+For $k\ge0$ put
+$$u=(112\cdot4^k-1)/3,\qquad v=56\cdot4^k+1.$$
+The first three pairs are $(37,57),(149,225),(597,897)$. Both entries are 1 modulo 4, and $3/2<v/u<8/3$. **There are no positive fibbinary integers $X,Y$ with $vX=uY$.** In particular $um,vm$ cannot both be fibbinary for any positive integer $m$.
+
+For A266191 this excludes a move between rays $du,dv$ in either direction, for every positive odd $d$ and every outgoing index $i\ge2$. Both the departing term $a(i)$ and the incoming term $a(i+3)$ pass the product test with $a(i+1)a(i+2)$. Factoring out the powers of two would give a common multiplier. The same exclusion applies to any alternative candidate tested on this pair. Individual forbidden moves leave open the possibility of reaching both rays by different routes.
+
+[Related work](https://hdl.handle.net/10012/18952) includes J. V. F. Meleshko's *Automata and Ratio Sets* (Waterloo, 2022), especially Observation 39 and Conjecture 41, and [OEIS A396006](https://oeis.org/A396006). Those integer membership questions differ from the nonintegral ratios above. The bounds on $v/u$ put it strictly inside the admissible leading-bit interval around 2.
+
+[Proof of the exclusion](Ratios.lean). Set $t=4^{k+2}$, $U=14t-2=6u$, $V=21t+6=6v$. For prefixes $x,y$ read at the same depth with leading zeros permitted, keep $s=Vx-Uy$. Appending bits $p,q$ sends $s$ to $2s+Vp-Uq$. Let $b_x,b_y$ be the low bits of the current prefixes. A prefix of an exact solution must satisfy
+$$-(2-b_x)V<3s<(2-b_y)U.$$
+This holds at the end and propagates backwards using nonadjacency. From the first nonzero bit on, the only possible states lie in three families.
+
+| Discrepancy | Required low bit |
+| --- | --- |
+| $6r-14t-4$ | $b_x=0$ |
+| $12r-7t-2$ | $b_x=1$ |
+| $-4t-2$ | $b_y=1$ |
+
+Here $r$ ranges over powers of 4 from 1 through $t$. The first row leads to the second with unchanged $r$. For $r<t$, the second returns to the first with $4r$. At $r=t$ it goes to the third, which returns to the first at $r=t$. None has discrepancy zero. [Forbidden.lean](Forbidden.lean) specializes this invariant to the indexed family and proves the consequences for the greedy sequence.
+
 ## Verification
 
-Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches four hash-pinned upstream sources, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1 and R2. It builds in a fresh temporary directory. [Audit.lean](Audit.lean), [CheckComparison.lean](CheckComparison.lean) and [CheckSwitch.lean](CheckSwitch.lean) print the axiom dependencies. The expected set is propext, Classical.choice and Quot.sound.
+Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches four hash-pinned upstream sources, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1 and R2. It builds in a fresh temporary directory. [Audit.lean](Audit.lean), [CheckComparison.lean](CheckComparison.lean), [CheckSwitch.lean](CheckSwitch.lean) and [CheckRatio.lean](CheckRatio.lean) print the axiom dependencies. The expected set is propext, Classical.choice and Quot.sound.
