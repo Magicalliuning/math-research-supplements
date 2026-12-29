@@ -1,0 +1,29 @@
+=== CLEAN REPLAY START 2026-12-29T11:09:35Z ===
+LOCK_ACQUIRED=/root/数学笔记/2026-12-28-Codex分层研究/新流程/执行/locks/cpu-8.lock HOST=DESKTOP-3AICI8F
+=== SHA256 OF COMPILED FILES ===
+f9c83d617964940be1e7c79699baa28348f6e3317130786aac390ba0bf82a9fd  OMAStatements/S_finance_berry_two_armed_bandit.lean
+314ea61068925323a69408d4ea2aecc91c8ef8332b551e96bfede3c04a432e56  OMAReductions/R_finance_berry_two_armed_bandit_R3.lean
+2f1d57e6420367429c1bb5ac74d1b6f7980af557cec32306bc5920bf88785883  OMAReductions/R_finance_berry_two_armed_bandit_R3_H2_R1.lean
+86f44a0bcbe5c59e3f05830332e9e249a634955b3dae112ccb80ae0c806427be  OMAReductions/R_finance_berry_two_armed_bandit_R3_H2_R1_H2_R2.lean
+=== LEAN VERSION ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+=== [1/5] COMPILE S ===
+OMAStatements/S_finance_berry_two_armed_bandit.lean:37:8: warning: declaration uses `sorry`
+EXIT_S=0
+=== [2/5] COMPILE R3 (-DwarningAsError=true) ===
+EXIT_R3=0
+=== [3/5] COMPILE R3_H2_R1 (-DwarningAsError=true) ===
+EXIT_R1=0
+=== [4/5] COMPILE R3_H2_R1_H2_R2 (-DwarningAsError=true) ===
+EXIT_R2=0
+=== [5/5] COMPILE CheckMain (-DwarningAsError=true) ===
+'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1_H2_R2.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_finance_berry_two_armed_bandit_R3.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sig_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'witness_H1_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'witness_H2_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CHECK=0
+CLEAN_REPLAY_HIGH_SPLIT_R2_LINT_OK
+=== CLEAN REPLAY END 2026-12-29T11:25:57Z ===
+TEMP_CLEANED=/tmp/berry-r2-lint-replay-8vrRjc
