@@ -7,6 +7,7 @@ Liuning Peng (@Magicalliuning) · 29 December 2026 · OpenAI Codex (GPT-6) contr
 | Question | Lean entry point |
 | --- | --- |
 | Which pairs can be reached by legal choices? | [connected](PairGraph.lean) and [forced_finish](PairLift.lean) |
+| What remains after allowing one alternative choice? | [door_iff](Door.lean), [seen_criterion and seed_criterion](Propagation.lean) |
 | Which test suffices at the least missing value? | [minimal_iff](Minimal.lean) |
 | Why must we keep track of unused numbers? | [collision](PrefixCheck.lean) and [zero_charge](Information.lean) |
 | Why are matches at each finite depth insufficient on their own? | [separation](NoFull.lean) |
@@ -230,6 +231,19 @@ In the class 3 graph a loop at 3 lets us walk from 3 to any vertex in an even nu
 [PairLift.lean](PairLift.lean) restores the full used set. Starting at any actual prefix, a path to any pair in the region lifts to a finite sequence of positive unused legal choices, always using the least unused level of the chosen ray. In particular there is such an extension ending immediately before a **genuine greedy win for the current least missing value**. The extension may be empty. The intermediate ray choices are not required to minimize over all rays. This is precisely where accessibility falls short of coverage by the original orbit.
 
 The replay fetches three additional [hash-pinned A269363 files](https://github.com/lefttosolve2/open-math-agents/tree/b931e791393309d2ffd1faa1f7d208fd85611c4a) under the repository's Apache 2.0 license. It removes the conjecture declaration and substitutes its literal type in the reduction. It appends a public wrapper for the private repetition lemma in the connectedness proof, preserving that proof's body.
+
+## Exactly one alternative step
+
+[Door.lean](Door.lean) proves a local equivalence. Suppose the last two entries of a history are positive and their odd parts are $(a,b)$. For an odd target $u$, a single legal choice at the first unused level of some ray can make $u$ compatible at the subsequent step if and only if there exists $p>0$ such that $F(ap)$ and $F(up)$. The criterion is independent of the second coordinate $b$. Necessity uses the common factor supplied by $b$ and the appended core. For sufficiency we absorb $b$ into a common multiplier by the simultaneous repetition lemma, strip powers of two, and consult the inventory for the next free level.
+
+Call this one-step option available arbitrarily late for $u$ if it exists at unboundedly many **actual prefixes**. The hypothetical choice is allowed to differ from the actual greedy winner. [Propagation.lean](Propagation.lean) gives two exact criteria for the original permutation conjecture.
+
+1. It is enough and necessary that 1 and 3 be compatible arbitrarily late, and that every odd target with arbitrarily late one-step options also be compatible arbitrarily late on the actual orbit.
+2. Alternatively require R2.H3, which concerns only previously seen odd values, and require that every odd target with arbitrarily late one-step options be seen **once**.
+
+For either criterion a recurrent core $x$ provides arbitrarily late options for every $u$ sharing a multiplier with $x$. The theorem `propagate` shows that any property of odd integers containing 1 and 3 and closed under common multipliers holds everywhere. The proof uses even walks in the class 3 graph for the properties at $x$ and $3x$ simultaneously, and a separate link between $u$ and $9u$.
+
+There is a concrete remaining obstruction. If both seeds recur but the sequence fails to cover all positive integers, some odd target has arbitrarily late one-step options, yet at all sufficiently late stages every legal intermediate choice opening that target is **strictly more expensive** than the greedy winner. None of the static connectivity results rules out such persistent undercutting.
 
 ## Verification
 
