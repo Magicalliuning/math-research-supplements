@@ -926,6 +926,60 @@ Qutrit.Joint.exposure_iff : ¬DensityQuestion ↔ ∃ V w x s A, Exposure V w x 
 'Qutrit.Joint.exposure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.Joint.Exposure.commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.Joint.Exposure.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Hessian
+'Qutrit.ZeroTest.second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.ZeroTest.scalar_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ZeroCross
+'Qutrit.ZeroTest.sum_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.ZeroTest.diff_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.ZeroTest.hessian_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.ZeroTest.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ZeroSum
+Qutrit.ZeroTest.zero_bound {I J : Type} [Fintype I] [Fintype J] {W : Bi I J} (hw : BlockPositive W) {a : I → ℂ}
+  {b : J → ℂ} (hz : energy W (ket a b) = 0) : 0 ≤ energy (residue W) (ket a b)
+'Qutrit.ZeroTest.double_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.ZeroTest.zero_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ExposedBound
+Qutrit.ZeroTest.face_inequality {I J : Type} [Fintype I] [Fintype J] {L : Type} [Fintype L] {W : Bi I J}
+  (hw : BlockPositive W) {p : L → ℝ} {a : L → I → ℂ} {b : L → J → ℂ} (hp : ∀ (i : L), 0 ≤ p i)
+  (hz : (W * mix p a b).trace.re = 0) : 0 ≤ (residue W * mix p a b).trace.re
+'Qutrit.ZeroTest.face_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qutrit.Joint.coupled {V : Frame} {w x : Spec} {s : ℝ} {A : Op} (h : Exposure V w x s A) :
+  have W := orbit V w;
+  have S := revA W;
+  ∑ i, x i * cut s w i * w i + tr (S * S * revA A) ≤
+    tr (kroneckerMap (fun x1 x2 => x1 * x2) (marginalA W) (marginalB W) * A)
+'Qutrit.Joint.exposure_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Joint.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SegreChain
+'Qutrit.Segre.prime_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SegreSection
+'Qutrit.Segre.section_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Segre.factored' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ProductKernel
+Qutrit.Segre.product_kernel {K : Type} [Field K] {m n : ℕ} [IsAlgClosed K] {L : Type} [Fintype L] (hm : 0 < m)
+  (hn : 0 < n) (hc : Fintype.card L < m + n - 1) (v : L → Slots m n → K) :
+  ∃ a b, a ≠ 0 ∧ b ≠ 0 ∧ ∀ (l : L), ∑ p, v l p * (a p.1 * b p.2) = 0
+'Qutrit.Segre.product_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NegativeIndex
+'Qutrit.Segre.index_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Segre.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Segre.strict_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Segre.loss_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building FiveTail
+Qutrit.FiveTail.completion_with_ppt {x : Spec} (ho : Antitone x) (hp : 0 ≤ x 8) :
+  (∀ (y : Spec), Completion x y → Feasible y ∧ ASep y) ↔ ASep (flat x)
+'Qutrit.FiveTail.raised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.FiveTail.completion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.FiveTail.completion_with_ppt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.FiveTail.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building FivePencil
+'Qutrit.FiveTail.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.FiveTail.fourth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.FiveTail.scalar_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building FourthGap
+'Qutrit.Joint.Exposure.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Joint.restricted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Qutrit
 replaying Qutrit
 Replaying Faces
@@ -1188,4 +1242,26 @@ Replaying Spanning
 replaying Spanning
 Replaying Exposure
 replaying Exposure
+Replaying Hessian
+replaying Hessian
+Replaying ZeroCross
+replaying ZeroCross
+Replaying ZeroSum
+replaying ZeroSum
+Replaying ExposedBound
+replaying ExposedBound
+Replaying SegreChain
+replaying SegreChain
+Replaying SegreSection
+replaying SegreSection
+Replaying ProductKernel
+replaying ProductKernel
+Replaying NegativeIndex
+replaying NegativeIndex
+Replaying FiveTail
+replaying FiveTail
+Replaying FivePencil
+replaying FivePencil
+Replaying FourthGap
+replaying FourthGap
 clean replay passed

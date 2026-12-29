@@ -13,6 +13,35 @@ Liuning Peng (Magicalliuning), 28–29 December 2026 UTC. AI disclosure: OpenAI 
 
 For comparison, [Open Quantum Problem 15 in formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/41f94edbb756c2e95d2d0f6dd96ad4288c98ea31/FormalConjectures/OpenQuantumProblems/15.lean) uses products of local density matrices and partial transposition on the second factor. It includes a general proof of absolute separability implying absolute PPT. Our code uses pure local factors and first partial transposition throughout. It does not import that file.
 
+## A necessary second-moment inequality on exposed faces
+
+Let W be a Hermitian block-positive operator, S its first partial transpose, L and R its partial traces over the second and first subsystems. In arbitrary finite bipartite dimensions, [ExposedBound.lean](ExposedBound.lean) proves **Qutrit.ZeroTest.face_inequality**. For every finite nonnegative sum A of product projectors with Tr(WA) = 0,
+
+    Tr(W² A) + Tr(S² A^Γ) ≤ Tr((L ⊗ R) A).
+
+The formal statements take real parts of the traces. No normalization of A, W or the product vectors is necessary. For earlier work on witness zeros and their Hessians see [Extremal entanglement witnesses](https://arxiv.org/abs/1305.2385). We make no claim of priority for the inequality.
+
+For a product zero a⊗b, [Hessian.lean](Hessian.lean) averages the two opposite perturbations and uses the nonnegative second-order coefficient. [ZeroCross.lean](ZeroCross.lean) tests a complex direction and a quarter-turn of that direction. For arbitrary u,v this bounds
+
+    |⟨u⊗v,W(a⊗b)⟩|² + |⟨u⊗b,W(a⊗v)⟩|²
+      ≤ ⟨u⊗b,W(u⊗b)⟩ ⟨a⊗v,W(a⊗v)⟩.
+
+[ZeroSum.lean](ZeroSum.lean) sums over the two coordinate bases. The second squared term gives the norm squared for S at the product with the first factor conjugated. Every positive-weight summand in A is a product zero. The theorem **Qutrit.Joint.coupled** replaces Tr(W² A) by the explicit sum Σ xᵢ wᵢ max(wᵢ,(1−s)wᵢ) at the joint contact below.
+
+## Negative index and ordered completions
+
+[ProductKernel.lean](ProductKernel.lean) formalizes the bipartite upper-bound argument of [K. R. Parthasarathy](https://arxiv.org/abs/quant-ph/0405077). Over any algebraically closed field and positive dimensions m,n, fewer than m+n−1 homogeneous bilinear equations admit a common solution with both factors nonzero. [SegreChain.lean](SegreChain.lean) builds a chain of prime ideals by successively setting row variables and then column variables to zero in the coordinate ring of the Segre cone. [SegreSection.lean](SegreSection.lean) uses Krull's height theorem and the strong Nullstellensatz. A nonzero common zero factors using the two-by-two minors.
+
+[NegativeIndex.lean](NegativeIndex.lean) gives a count of nonnegative coefficients for a block-positive combination of projectors on a spanning family. Applied in an orthonormal eigenbasis this bounds the number of negative eigenvalues by (m−1)(n−1). For two qutrits the fifth smallest root is nonnegative, strictly positive for a strictly block-positive witness. In particular the PB mass L is exactly the sum of the third and fourth negative parts. [FourthGap.lean](FourthGap.lean) proves **restricted_iff**. One may impose the exposed-face inequality and these spectral constraints in the full failure criterion. In a joint contact with four negative roots, λ₃ = λ₄. Otherwise increasing λ₄ to λ₃ preserves both pencils and gives a negative value for the supporting functional.
+
+[FiveTail.lean](FiveTail.lean) proves **completion_with_ppt**. Fix the top four entries and the bottom entry of a nonnegative ordered spectrum. Every ordered completion is APPT and absolutely separable if and only if the completion with its last five entries equal to the bottom entry is absolutely separable. Spectra here are unnormalized, with independent positive rescaling allowed. Increasing the last five entries while preserving order and the top four preserves absolute separability.
+
+[FivePencil.lean](FivePencil.lean) normalizes by the positive bottom entry and writes the first four entries as 1+a,1+b,1+d,1+e. The flat completion is feasible exactly when
+
+    (1+e)a²+b²+d²+abd ≤ 4(1+e).
+
+Thus **scalar_reduction** leaves the whole five-equal-tail problem and the residual tests strictly violating this inequality. Flattening an arbitrary feasible spectrum need not preserve feasibility. These two branches remain to be resolved.
+
 ## Joint contact and full-rank separable decomposition
 
 [Exposure.lean](Exposure.lean) proves **Qutrit.Joint.exposure_iff**. Failure of the original density-matrix equivalence is equivalent to the existence of a single joint configuration. It contains an APPT operator R, normalized by its largest eigenvalue, and a trace-one block-positive W in the same frame with eigenvalues oppositely ordered. W detects R. For some 0 < s < 1 let Y be W with each negative eigenvalue multiplied by 1−s. The following constraints all hold simultaneously.
