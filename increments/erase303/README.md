@@ -173,3 +173,12 @@ Compile `Budget` after `Powers`. For a positive target m at a slot with precedin
 The next choice is m precisely when it has not been used and the whole relevant set has been used. Every miss on a fresh target strictly decreases the unused union for any collection of parities containing the actual one. A batch of legal opportunities larger than this union at the initial cut forces a hit by the end of the batch, even allowing hits before it. This is a sufficient test on finite data. It does not assert that enough opportunities occur.
 
 The finite selection lemma `WindowBudget.force` needs injectivity, irreversible use of competitors and the local alternatives on the selected cuts. For comparison, the [guarded prefix rule of A301743](https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/sum301/Window.lean) also permits an earlier term to be deduced from an appropriate longer word. The digit matching and the two parity lists in the application here are specific to A303462. No assertion about the availability of A301743 slots is imported.
+
+## One budget for several targets and different branches
+
+Compile `Batch` after `Ten` and `Budget`, `CrossTrace` after `TraceCheck` and `Budget`, then `BatchTrace`. At each selected cut designate one fitting target. Different cuts may use different targets. Remove initially used values and all targets from their smaller competitor sets. If the union has fewer elements than the number of selected cuts, some target must have appeared by the end. For otherwise the chosen competitors give an injection into this union. This applies across different levels and different smaller starters of the ten-block tree. The theorem `finite_test_suffices` requires such certificates for the specified trees. It does not establish their existence.
+
+Two actual-orbit tests were proved in Lean.
+
+* With the inventory fixed at 12 terms, target 41 fits at the cut after 14 and target 50 fits after 20. Their respective unused competitor sets are **both {40}**, at opposite parities. Each single budget allows one miss. Together they imply that 41 or 50 occurs by term 21. The deduction `pair_test` does not assume the choices at the selected cuts. The window premises are checked separately using the verified orbit.
+* For 73 at odd starts the unfinished set is {43,63} after 63 terms. Term 64 consumes 43. Term 68 consumes 63 at an even start where 73 does not fit. The set is empty when the same odd window recurs after 77 terms, and term 78 is 73.
