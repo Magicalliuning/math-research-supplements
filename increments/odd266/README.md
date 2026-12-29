@@ -156,6 +156,18 @@ For the last row $a=B-1$, send $b\ge D$ to $(D,b-D)$. Send $b<D$ to $(1,b)$ if $
 
 For any $A\subseteq S$, let $E$ consist of failures in $A$ whose matched successes lie outside $A$. Then $|A|\le 2|\{z\in A:F(z)\}|+|E|$. In particular the half bound cannot simply be assumed for a sample restricted by divisibility or the greedy sequence. This is an arithmetic result about the square range. The fixed-width comparison in [PR #400585](https://github.com/lefttosolve2/open-math-agents/pull/400585) remains open.
 
+## A positive fraction in each odd-modulus residue class
+
+Fix an odd positive modulus $u$. Let $W$ be the explicit quantity defined as `width u` in [Suffix.lean](Suffix.lean), and set $H=2^{W+1}$. For every power of two $B\ge4H$, form the same full set $S$ of eligible odd inputs below $B^2$. [ResidueCount.lean](ResidueCount.lean) proves for **every** residue $r$ that
+
+$$|S|\le 2(4H)^2\,|\{z\in S:F(z),\ z\equiv r\pmod u\}|.$$
+
+Consequently, even when eligibility is restricted to multiples of $u$, a positive fraction passes. The constant depends only on $u$ and is very large.
+
+The proof combines the half bound with a coding argument. Write $B=4HL$. For each passing word with blocks $a,b$, their sum is fibbinary without overflow. Retain $x=a\bmod L$, $y=b\bmod L$. The sum $x+y$ is still fibbinary. Indeed if the truncation carries, the remainder is smaller than $L/3$, so the carry bit has a zero next to it. [Modulus.lean](Modulus.lean) uses R2's subset-sum theorem to place an odd suffix $p<H/2$ beneath the shifted blocks $Hx,Hy+p$ and prescribe the residue of their concatenation. These two blocks and their sum are fibbinary. Dividing the blocks by $H$ recovers $x,y$. Each discarded high part has at most $4H$ possibilities.
+
+This is an arithmetic estimate for the entire set of eligible arguments. Frequencies along the A266191 sequence still require a separate argument.
+
 ## Verification
 
 Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches four hash-pinned upstream sources, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1, R2 and a local copy of Sparse.lean called SparseLiteral.lean. It builds in a fresh temporary directory. [Audit.lean](Audit.lean), [CheckComparison.lean](CheckComparison.lean), [CheckSwitch.lean](CheckSwitch.lean), [CheckRatio.lean](CheckRatio.lean), [CheckCount.lean](CheckCount.lean), [CheckTails.lean](CheckTails.lean), [CheckTrace.lean](CheckTrace.lean), [CheckReflect.lean](CheckReflect.lean), [CheckJoin.lean](CheckJoin.lean) and [CheckSparse.lean](CheckSparse.lean) print the axiom dependencies. The expected set is propext, Classical.choice and Quot.sound.

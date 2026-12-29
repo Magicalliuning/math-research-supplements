@@ -41,7 +41,7 @@ def files():
                 'Count', 'Supply', 'CheckCount', 'Tails', 'CheckTails',
                 'Trace', 'Occupancy', 'OddSupply', 'Lengths', 'CheckTrace',
                 'Reflect', 'Proxy', 'CheckReflect', 'Join', 'TestWindow', 'CheckJoin', 'Seam', 'CheckSeam',
-                'Match', 'Half', 'CheckHalf']:
+                'Match', 'Half', 'CheckHalf', 'Suffix', 'Modulus', 'ResidueCount', 'CheckResidues']:
         yield mod, (root / (mod + '.lean')).read_text(encoding='utf-8')
 
     yield 'SparseLiteral', (root / 'Sparse.lean').read_text(encoding='utf-8').replace(
