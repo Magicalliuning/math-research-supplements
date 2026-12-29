@@ -19,6 +19,12 @@ For the converse, [SwapSections](SwapSections.lean) uses the antichain identity 
 
 For a co-occurring pair the latter family is nonempty. Thus $D$ is a complete layer and its shadow is the entire exchange family on the shadow side. [SwapClosure](SwapClosure.lean) shows that the union of all members containing the pair is exactly the support of this complete layer together with the two endpoints. Replacing one endpoint by any third point of that union leaves the union unchanged. [SwapRigidity](SwapRigidity.lean) then fills a complete layer on this union. Saturation and passage to minimal tight subfamilies finish the reverse implication. This generalizes the two-point method in [Zhao and Ge, Appendix A](https://arxiv.org/pdf/2611.24505#page=10).
 
+### Why the stronger pointwise test fails without tightness
+
+[**Sections.Control.control**](ControlProof.lean) gives an admissible family in every $d\ge3$ with $|F|<|H_d(F)|$ yet $p_{xy}(F)>p_{xy}(H_d(F))$ for a particular co-occurring pair. This refutes the **unrestricted pointwise** version. The summed test on minimal tight families remains open.
+
+Take $Q$ of size at least $2d-1$ and two new points $x,y$. For each $T\subseteq Q$ with $|T|$ successively $d-3,d-2,d-1,d$, take $Q\setminus T$ together with the respective label $\varnothing,\{y\},\{x\},\{x,y\}$. These labels prevent containment. Each member omits at most $d$ points, so the VC bound holds. The two sizes are different and the upper-rank theorem gives strictness. After forgetting $x,y$, the original family has size equal to the sum of four binomial coefficients. A projected shadow set has size between $d-2$ and $d$, so only the last three coefficients are available. See [CutControl](CutControl.lean) for the construction.
+
 ## Equivalent remaining problem
 
 [**VCShadow.conjecture_iff_no_residual**](Residual.lean) reduces the full conjecture to the nonexistence of the single family described by `ResidualFamily`. This reduction retains both directions of equality. It uses the earlier [minimal tight family](../../partial-results-20261228/shadows/ShadowTight.lean) and [one-interior-rank theorem](../../partial-results-20261228/shadows/ShadowOneMiddle.lean). A failure of the inequality itself also yields such a family. No proof of nonexistence is asserted.
