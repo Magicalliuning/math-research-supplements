@@ -13,6 +13,12 @@ import SortCost
 import Price
 import Short
 import FinitePrice
+import Frontier
+import Average
+import Gate
+import Delay
+import Prefix
+import Recovery
 
 #print axioms OMA.solution
 #print axioms Tri286.term
@@ -186,3 +192,35 @@ import FinitePrice
 #print axioms Tri286.SortCost.finite_price
 #print axioms Tri286.SortCost.opposite_inj
 #print axioms Tri286.SortCost.enough_right
+#print axioms Tri286.SortCost.weight
+#print axioms Tri286.SortCost.opposite
+#print axioms Tri286.SortCost.partition_mass
+#print axioms Tri286.SortCost.half_mass
+#print axioms Tri286.SortCost.other_bound
+#print axioms Tri286.SortCost.comparison
+#print axioms Tri286.SortCost.price_step
+#print axioms Tri286.SortCost.AverageRight
+#print axioms Tri286.SortCost.input_bound
+#print axioms Tri286.Gate.openAt
+#print axioms Tri286.Gate.hitBy
+#print axioms Tri286.Gate.label_eq
+#print axioms Tri286.Gate.usable
+#print axioms Tri286.Gate.actual_open
+#print axioms Tri286.Gate.column_unique
+#print axioms Tri286.Gate.opportunity_bound
+#print axioms Tri286.Gate.lowerBlocked
+#print axioms Tri286.Gate.hit_iff
+#print axioms Tri286.Gate.early_count
+#print axioms Tri286.Gate.no_constant_wait
+#print axioms Tri286.Gate.linear_deadline
+#print axioms Tri286.Gate.legal
+#print axioms Tri286.Gate.Verified
+#print axioms Tri286.Gate.correct
+#print axioms Tri286.Gate.data
+#print axioms Tri286.Gate.sample
+#print axioms Tri286.Gate.sample_ok
+#print axioms Tri286.Gate.snapshot
+#print axioms Tri286.Gate.snapshot_actual
+#print axioms Tri286.Gate.at_sample
+#print axioms Tri286.Gate.two_histories
+#print axioms Tri286.Gate.no_prediction

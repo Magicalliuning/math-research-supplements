@@ -16,6 +16,19 @@ Fix a positive value v. Read its unique marks on successive rays x = row + colum
 
 Related [root notes 2809114 and 2809278](https://lefttosolve.com/api/desk/board?problem=oeis-a286297&since=2809113) discuss other sufficient rank estimates, including less restrictive average bounds. The contribution here is the direct row-count proof and Lean assembly under uniform bounds, without an assumption that every column is eventually reached.
 
+## Opportunities and delays on the actual trajectory
+
+[Gate.lean](Gate.lean) ignores only the column when looking for a mark of value v at a cell. A row is an opportunity if no earlier v attacks it via the row or either diagonal. Through any cutoff T, v+1 opportunities are sufficient for a hit by T. If the column stays unserved, each such opportunity spends a different smaller value. One opportunity with all the smaller values blocked by earlier cells on any of the four lines is necessary and sufficient. This is a finite criterion. Infinite recurrence of opportunities is not established.
+
+[Delay.lean](Delay.lean) proves two distinct statements about the true row number.
+
+* Fix v and any nonnegative B. On either chosen side, at most B+1 distances d can have v by row d+B. Thus no constant additive wait from the start of each column is possible, even if all columns are served.
+* With the two rank bounds for v and a common K, every column c has a hit by row 3|c|+12K+3, including c = 0. This linear deadline is conditional.
+
+[Prefix.lean](Prefix.lean) verifies a proposed table of first-ray rows for values 0 through 16 and ray indices 0 through 12, and proves agreement with the actual greedy array. [Recovery.lean](Recovery.lean) exhibits two prefixes that agree on all the following observations: column −5, target 6, row modulo 4 equal to zero, all smaller values previously placed in this column, no target yet, and exactly one active blocker among the four lines, on the row-plus-column diagonal. In row 12 that blocker lies in row 4. In row 16 it lies in row 9. The next entries are respectively 16 and 6. These observations cannot determine the next hit.
+
+The comparison of observations and recoverable outputs is motivated by the [OpenAI protocol definitions](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Protocol.lean). No code or theorem from the synthetic arithmetic cohomology project is used in these proofs.
+
 ## A finite bound using only positive advances
 
 [Price.lean](Price.lean) proves the following inequality for any finite list of right marks, and [FinitePrice.lean](FinitePrice.lean) specializes it to the actual triangle. Order the positive-column marks on the first N rays by x = row + column. Put y = row − column, let p be the column, and use zero-based indices j. For every n there is a split 0 ≤ b ≤ n such that
@@ -55,6 +68,8 @@ The following statements require no ordering or approximation hypotheses on the 
 * If C is the **least nonnegative** column omitting k, then F(n) + C T(n) ≥ n − O(1).
 
 These are the two directions behind the earlier [higher-value reduction PR](https://github.com/lefttosolve2/open-math-agents/pull/400095). That PR leaves two estimates open. The single-sum theorem also handles 1 and requires no separate estimate of T.
+
+[Frontier.lean](Frontier.lean) and [Average.lean](Average.lean) apply this bound to the input moment. With the center on the left, let P(n) be twice the sum of n−x over the nonpositive marks with x < n. If the total positive advance among the first N rays is O(N), then P(n) ≤ n²/√2 + O(n). This is a one-sided bound under an average condition, with no pointwise restriction on individual positive delays.
 
 ## A separate first-moment reduction for 1
 
