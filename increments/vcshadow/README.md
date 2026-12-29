@@ -4,6 +4,14 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization 
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Dimension three with at most one missing third point per pair
+
+[**Sections.linear_missing_shadow**](LinearTripleShadow.lean) gives both conclusions in dimension three when the triples missing from the actual shadow on the support form a partial Steiner triple system. Equivalently, no two missing triples share a pair. Together with the full-codegree pair result, any residual family at $d=3$ must have at least one missing triple through **each** pair and at least two through **some** pair.
+
+It is enough to consider at least eight support points and exactly one missing third point per pair. Fix a missing triple $xyz$ and project away $x,y$. In the exchange graph $K$ of the shadow, $z$ is adjacent to all remaining vertices. On the other vertices, the two links of $x,y$ each omit a perfect matching and those matchings are disjoint. Hence every vertex there has exactly two nonneighbors. See [LinearHoles](LinearHoles.lean).
+
+Let $D$ be the original double section. Its members have at least three points, its VC dimension is at most two and $H_2(D)\subseteq K$. By the degree obstruction below and [ConeDeficit](ConeDeficit.lean), $|D|+2\le |K|$, even allowing $K$ to contain extra edges. Meanwhile the only missing projected faces of size at most one are the empty set and possibly the singleton $z$. The projected excess is at most one if $D$ is nonempty. If $D$ is empty it is at most two and $K$ has at least five edges. The projection identity in [TripleCost](TripleCost.lean) therefore gives strictness in both cases.
+
 ## Dimension three with one full-codegree pair
 
 [**Sections.through_pair_shadow**](PairClassification.lean) proves both parts for $d=3$ whenever **one pair** occurs with every third point of the support. This closes the one-unit gap described below. No restriction is placed on member sizes beyond the original minimum. In any residual family at $d=3$, missing triples must therefore cover **every pair** of support points.
