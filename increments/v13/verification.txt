@@ -383,3 +383,19 @@ fun {ι} v g =>
 'V13.Weight.tripleNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Weight.toPair' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed Fibre Coefficient Triple ThreeLowest TripleAudit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+1f42130cc554dd1906fd24e5c6781fa61c1158517be5d430a8650a4a8bf0c57e  Fibre.lean
+5b079c2671db2e88982b1eaca5e911e012338cf04ac5034c9d1db2ea399b051d  Coefficient.lean
+fbca6896fb6189458a066253d4257e09532492cc6d97e3e3cbec5f5bc3a2e4d3  Triple.lean
+f9210c38f022fe6bbfeb36f1d19363a5d27a01088e7e2ca9b076d13d3d13c2c8  ThreeLowest.lean
+80b26f372bc0dda91d093b9322a1aa1b8eb228006877c70670f0240722d76dd5  Height.lean
+a1ccb29ae74af56e121ec8b0b9ed266cc86b0c3790ad86e2354e2b2849304b4a  HeightAudit.lean
+V13.threeTips {ι : Type} [Fintype ι] {v : ι → V13.E} {r : ι} (h : V13.Shape v) (size : 3 ≤ Fintype.card ι)
+  (nr : v r ≠ V13.centroid (V13.hull v)) (reach : ∀ (i : ι), V13.within v r i 4) :
+  ∃ i j k, i ≠ j ∧ i ≠ k ∧ j ≠ k ∧ ¬V13.within v r i 3 ∧ ¬V13.within v r j 3 ∧ ¬V13.within v r k 3
+V13.nineDepth {ι : Type} [Fintype ι] {v : ι → V13.E} {r : ι} (h : V13.Shape v) (size : Fintype.card ι ≤ 9)
+  (m : V13.monoAt (V13.hull v) (v r)) : ∃ i, ¬V13.within v r i 4
+'V13.threeTips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.nineDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Fibre Coefficient Triple ThreeLowest Height HeightAudit

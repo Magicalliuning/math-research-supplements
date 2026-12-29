@@ -195,6 +195,10 @@ This gives a finite case split independent of the actual position of the support
 
 Each leaf in the Rows files checks a nonnegative integer combination of the current forms against a sum of squared norms with a positive multiple of the squared root radius. The check uses the same Gram identity as in the seven-vertex argument. The SDP search only supplied candidate directions and multipliers. The 624 exact identities and 23 splits require no external program at replay time. This is a formal verification of a known numerical interval. For prior numerical bounds see also [PR 243436](https://github.com/lefttosolve2/open-math-agents/pull/243436).
 
+## A depth-four exclusion through nine vertices
+
+[Height.lean](Height.lean) uses the three-lowest inequality directly. With unit root radius, negative projection along the root is at most $16/45$ after at most four steps and $113/400$ after at most three. Since $2(16/45)+113/400<1$, any four-step cover needs three distinct vertices beyond the three-step neighborhood. But the two-mark argument already forces two four-step paths disjoint outside the root. With at most nine vertices these exhaust the list, leaving at most two possible endpoints. Theorem V13.nineDepth proves that a vertex beyond four steps is necessary at nine vertices. This is a formal partial case of the height obstruction discussed in [PR 351492](https://github.com/lefttosolve2/open-math-agents/pull/351492).
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -205,6 +209,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 115 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 117 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.
