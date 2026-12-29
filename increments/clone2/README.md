@@ -133,6 +133,23 @@ ru(1-q(r+u))m\le u b+(r+u)\Delta .
 $$
 Set $r=1/(2q(1+e))$ and $u=er$. Expanding $\|D-4q(1+e)XP\|_F^2\ge0$ gives the claimed estimate. No rank, invertibility or spectral separation hypothesis enters the comparison.
 
+## Reverse control for the unrestricted game
+
+The reverse comparison uses one extra finite private summand. Keep the notation $Y=4E$, $P$ and $\Delta$ from the previous section. The additional hypothesis, `Clone2.Bell.Padded`, requires the same ceiling when the old endpoint is embedded into a register with private dimension multiplied by five and the endpoint unitary is arbitrary. A bound on the unrestricted game has this property. For the other questions the old state is embedded by zero extension, and each old response extends by a unitary on the unused complement. The other three scores are unchanged. A bound restricted to the old dimensions alone need not control these comparisons.
+
+[Reverse.lean](Reverse.lean) proves for $0<r\le2$
+$$
+r(2-r)^2\|XP\|_F^2\le 64r\|YP\|_F^2+32(2-r)\Delta.
+$$
+For $\Delta=0$, taking $r$ down to zero gives $\|XP\|_F^2\le16\|YP\|_F^2=256\|EP\|_F^2$. At positive deficit, taking $r=1$ shows that along any maximizing sequence the mass on any sequence of right projections tends to zero for the input precisely when it does so for the accepted component. This uses the forward estimate with $e=1$ and the unrestricted ceiling. The projections and dimensions may vary along the sequence.
+
+[Split.lean](Split.lean) gives the construction. For the old output space $K=\mathbb C^4\otimes B$ take the new private space $B\oplus K$. Keep $I-rP$ on the original branch. Route $uP$ into the second summand with a fixed output word $i$, where $u^2=2r-r^2$. The two branches have orthogonal flags. Their combined right matrix has orthonormal rows, so a unitary on the padded space implements it. Comparing the four choices of $i$ and adding gives
+$$
+(2r-r^2)\|XP\|_F^2+4r^2\|\operatorname{read}(XP)\|_F^2
+\le 8r\operatorname{Re}\operatorname{Tr}((YP)^*XP)+16\Delta.
+$$
+Expand $\|8YP-(2-r)XP\|_F^2\ge0$ to finish. This argument neither assumes an optimal finite strategy nor changes the original quantifiers.
+
 ## Verification
 
 Use Lean 4.33.1 and Mathlib [v4.33.1](https://github.com/leanprover-community/mathlib4/tree/v4.33.1). From a built Mathlib workspace run `lake env bash /absolute/path/to/reproduce.sh`. The script builds the modules in order with fresh output and prints the axiom dependencies. The checked results use only `propext`, `Classical.choice`, and `Quot.sound`.

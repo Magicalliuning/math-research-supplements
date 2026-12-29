@@ -1,4 +1,4 @@
-import Quantitative
+import Reverse
 #print axioms Clone2.right_unitary
 #print axioms Clone2.overlap_bound
 #print axioms Clone2.upper_list
@@ -43,3 +43,8 @@ import Quantitative
 #print axioms Clone2.Bell.robust_pair
 #print axioms Clone2.Bell.robust_mass
 #print axioms Clone2.Bell.optimal_mass
+#print axioms Clone2.Bell.implement
+#print axioms Clone2.Bell.split_score
+#print axioms Clone2.Bell.split_average
+#print axioms Clone2.Bell.reverse_mass
+#print axioms Clone2.Bell.reverse_exact
