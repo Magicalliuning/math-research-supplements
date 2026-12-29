@@ -4,6 +4,18 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization 
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## A local rational weight test in every dimension
+
+For an actual $d$-face $T$, let $w(T)$ be the number of points in the union of the sets $A\setminus T$ over members $A$ containing $T$. Give a member $A$ total weight
+
+$$m(A)=\sum_{T\in\binom Ad}\binom{w(T)}{|A|-d}^{-1}.$$
+
+[**Lubell.mass_shadow**](MassCriterion.lean) proves both conclusions if $m(A)\ge1$ for every member. Conversely any failure has a member of weight below one and a face $T$ in that member with $w(T)>|A|$. Here $w(T)$ counts distinct extensions, not incidences with multiplicity.
+
+In [LocalMass](LocalMass.lean) each face pays at most one in total, by the Lubell inequality on its own link. A link containing different ranks pays strictly less. [StrictLubell](StrictLubell.lean) derives this strictness from the [Ahlswede–Zhang identity](https://doi.org/10.1016/0001-8708%2890%2990023-G) in Mathlib. Among the smallest link members choose one with maximum overlap with a larger member. Adding a point from the larger member leaves a nonempty intersection of all link members below the enlarged set, contributing a positive correction.
+
+A mixed minimal tight family has a face shared across a rank cut, so some member receives less than one. Passing back to the original family can only increase the local widths and decrease that member's weight. This proves the stated necessary condition without any assumption on the number of different ranks.
+
 ## Explicit finite tests at a prescribed missing-degree cap
 
 [**Sections.cap_iff_window**](FiniteThree.lean) gives a finite equivalence for each $t$. Test only families on $\mathrm{Fin}(n)$ with
