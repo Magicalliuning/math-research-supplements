@@ -279,3 +279,21 @@ The proof is simultaneous across residue classes. If m is omitted, let k be the 
     R(k) = 119 · 10^(k+1) · (k+1) + 11200 · (2 + 4C(k)).
 
 For **every** h ≥ 2R(k), apply the explicit estimate on incomplete roots at the power of two just below or equal to S(h). At least one complete stuck root has fewer than S(h) digits. Its 9·10^h consecutive guarded extensions are stuck and attained within the stated numerical range. They hit every residue class for all these moduli, contradicting even one passing test. The constants are crude and the theorem gives no bound on the time of first appearance.
+
+## A test using only finitely many observed values
+
+Compile `Bands` after `Average`. This argument works for the first B terms, with 0 adjoined, as well as for the full image. Call either set S. Write A(n) for the number of elements of S below 10^n and F(n,k) for the number of failures of one-leading-digit descent **relative to S** in [10^n,10^(n+k)). A finite failure can disappear when more terms arrive.
+
+For every k ≥ 2 and n ≥ 0 the inequality
+
+    (10^k − 9) · (A(n) + F(n,k)) < A(n+k)
+
+certifies that every integer from 1 to 10^(k−1)−1 belongs to S. For a finite snapshot this includes the assertion that its index is at most B. `snapshot_iff` proves that the existence of one such finite pair B,n for each k ≥ 2 is equivalent to H2. The proof does not produce those pairs uniformly.
+
+The reason is a count of distinct residues modulo 10^n among the values below 10^(n+k). For any residue absent below 10^n, its least present representative fails descent within these k lengths. Different residues pay different failures. If m is missing, each residue loses nine quotient slots, 10m+1 through 10m+9, by guarded truncation. This gives the displayed test without counting shorter failures or multiplying their number by a factor k.
+
+The finite argument applies to any set containing zero and closed under guarded truncation. On the full image, the independently proved growth windows give a further consequence. If m is missing and 10m+10 ≤ 10^k, then for arbitrarily large n,
+
+    8 · A(n+k) < 10^(2k) · F(n,k).
+
+These failures are all in the indicated band. No assertion about permanent failures is inferred from a finite sample.
