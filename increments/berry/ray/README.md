@@ -2,6 +2,8 @@
 
 Liuning Peng (@Magicalliuning), 29 December 2026. Mathematical development, drafting and Lean proofs with OpenAI Codex.
 
+[A finite algebraic test](finite/README.md) restricts each rational ray to adjacent tie locations among roots of nonzero rational polynomials of degree at most $2n-1$.
+
 The remaining midpoint claim below is **equivalent to the full real-parameter conjecture**. The end regions are proved. The midpoint claim remains open here.
 
 ## The remaining test

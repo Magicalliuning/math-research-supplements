@@ -1,0 +1,37 @@
+Lean 4.33.1. Clean author replay.
+
+83a0db0ce8dd1b86d8b3da60fa4114aec8b87184139b0a96920f2cd904e556be OMAStatements/S_finance_berry_two_armed_bandit.lean
+1e2d06af4308a41f4bc40cc8b21b534baf14e3fb7344d50368714437790094bc OMAReductions/R_finance_berry_two_armed_bandit_R1.lean
+2234e28b685e43d326b82e6829f90956442d62fd1c049826ce2454d1d1528934 OMAReductions/R_finance_berry_two_armed_bandit_R1_H1_R2.lean
+dbe22bf6df3740a5fcdcfcab912acd38cfe95704a8ff5e31932ef9e1486e4551 RayMonotone.lean
+56643a2ca6e2f00563e48746b9188ac2cf3f2128243ac5d732afbc58ca54d3f3 RayProof.lean
+3968b29a9f3ba4c7257411fbc4a3c9af851ddbb4a5a5c9d11fc98bc2e17a6d04 RayGuard.lean
+ab8912719a1ca68e9950449e082ef67d6f2082d9d39f9f1a87b05334c79b6dd9 Pieces.lean
+afff09b7e88660f05cc270a7c823a65344b9f6712379a0c85a8154c2b7add202 RayScale.lean
+8998465a5e038ca94396e21c1e8c1de6d97ec626e72f69831df32bc202ab60fe Numerator.lean
+c7c261c877d8e97677481df42c389ba5af07348054333bc832e73c48b165f777 Boundary.lean
+d9fc689f59d287c1590b252813a53122cfedf3d4e7f3c3a727c3c990aab9c34f RayFinite.lean
+
+'OMA.R_finance_berry_two_armed_bandit_R1_H1_R2.between_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_finance_berry_two_armed_bandit_R1_H1_R2.rational_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_finance_berry_two_armed_bandit_R1_H1_R2.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ray_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'equal_iff_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'original_iff_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'failure_iff_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryPieces.root_or_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryPieces.root_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryPieces.History.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryPieces.History.weight_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryPieces.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryPieces.finite_numerators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryPieces.ray_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryPieces.roots_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryPieces.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryPieces.W_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryPieces.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryPieces.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryPieces.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryPieces.original_iff_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

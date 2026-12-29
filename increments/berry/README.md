@@ -2,6 +2,8 @@
 
 Liuning Peng (@Magicalliuning), 29 December 2026. Mathematical development, drafting and Lean proofs with OpenAI Codex. Partial result. The full conjecture remains open in this work.
 
+[A finite algebraic test](ray/finite/README.md) restricts each rational ray to adjacent tie locations among roots of nonzero rational polynomials of degree at most $2n-1$.
+
 [Two exact ties on a rational ray](ray/README.md) give a midpoint test equivalent to the whole conjecture. Its two end regions are proved. The midpoint test is open.
 
 [A uniform small-concentration theorem](mass/README.md) proves optimality at every mean if $2n(a+b)\le1$, without any upper bound on $c+d$. The horizon is $n+1$.
