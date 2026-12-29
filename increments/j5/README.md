@@ -1,6 +1,14 @@
 # Eight spectral tests for absolute separability of two qutrits
 
-Liuning Peng (Magicalliuning), 28–29 December 2026 UTC. AI disclosure: OpenAI Codex developed the Lean proofs, checked the builds and prepared this exposition. This is a partial formalization. The eight remaining families still require separability proofs.
+Liuning Peng (Magicalliuning), 28–29 December 2026 UTC. AI disclosure: OpenAI Codex developed the Lean proofs, checked the builds and prepared this exposition. This is a partial formalization of the full problem. The complete unequal positive two-column branch U117 and its witness disk bound are proved here. The eight tests on general spectra have not all been discharged.
+
+## Main branch result
+
+[FullArc.lean](FullArc.lean) proves **Qutrit.U117.last_seven**. Every feasible spectrum satisfying λ₃ = λ₉ is absolutely separable. In particular the two elevated eigenvalues may be unequal. With bottom value one and increments a ≥ b ≥ 0, [arc_feasible](Arc.lean) gives precisely a² + b² ≤ 4. The theorem **two_column_sep** proves directly for arbitrary complex x,y that I + xx† + yy† is separable if ‖xx† + yy†‖²_F ≤ 4. No normalization or orthogonality is imposed on the columns.
+
+The proof formalizes [Pei Li and Bang-Hai Wang's U117 argument](https://zenodo.org/records/25471971). The central sources are 7c9607b1, 858786cc, b98fc8ab and ce9c7402. We use the earlier BaseZ2 development for the two-by-three PPT theorem and local basis operations. [Vidal and Tarrach](https://arxiv.org/abs/quant-ph/9806094), [Kuprel](https://isitsolved.com/journal/2612.01686/absolute-separability-for-singular-spectra-and-a-sharp-two) and [Kocupyr](https://hexagonmath.org/2612.02322v2) cover related endpoints. No priority claim is made. The theorem has no external numerical input.
+
+The theorem **disk** gives 4(m²+n²) ≤ 1 for the negative parts of the two least eigenvalues of any trace-one block-positive witness. The strict-contact version in **outside_after_arc** requires strict inequality and λ₃ > λ₉ for any remaining counterexample. The scalar example from Arc.lean has no block-positive realization by **no_corner**.
 
 ## Exact scope
 
@@ -22,7 +30,7 @@ The eight families, the invariant 1,8 segment and the rank argument come from Pe
 2. [Pencil.lean](Pencil.lean) proves two-sided local feasibility by compactness of a unit sphere in a kernel complement.
 3. [Directions.lean](Directions.lean) fixes the largest coordinate. At each maximal line endpoint the space of directions strictly decreases in dimension. If separability fails, at least one endpoint still fails. This avoids passing to the closure of the product cone.
 4. [Rank.lean](Rank.lean) proves the row dependence for two active kernels and the stronger bound for coincident pencils or a single active kernel. The zero-bottom case belongs to the seventh face.
-5. [Eight.lean](Eight.lean) dispatches the remaining cases. This work does not verify the authors' numerical certificates or the later witness estimates. The [two-eigenvalue project](../../two-qutrits) is a separate result and supplies no dependencies here.
+5. [Eight.lean](Eight.lean) dispatches the remaining cases. The eight-family reduction itself uses only Mathlib. The additional U117 proof reuses BaseZ2 from the [two-eigenvalue project](../../two-qutrits). The authors' large numerical certificate collection is outside these Lean results.
 
 ## Finite product decomposition at the singular boundary
 
@@ -118,9 +126,9 @@ Theorem three_gain gives an exact comparison for (25,20,10,10,10,10,10,10,10). A
 
 ## The unequal two-column arc
 
-[Arc.lean](Arc.lean) formalizes the equivalence behind U117 in [Li–Wang, Supplement §S22 and the associated proof register](https://zenodo.org/records/25471971). The ordered spectrum (1+a,1+b,1,…,1) with a ≥ b ≥ 0 is feasible precisely for a²+b² ≤ 4. Absolute separability on this whole disk is equivalent to 4(m²+n²) ≤ 1 for every normalized block-positive witness, where m and n are the negative parts of the smallest two eigenvalues. The reduction proves both implications. The disk inequality for all such witnesses remains open in this formalization.
+[Arc.lean](Arc.lean) formalizes the equivalence behind U117 in [Li–Wang, Supplement §S22 and the associated proof register](https://zenodo.org/records/25471971). The ordered spectrum (1+a,1+b,1,…,1) with a ≥ b ≥ 0 is feasible precisely for a²+b² ≤ 4. Absolute separability on this whole disk is equivalent to 4(m²+n²) ≤ 1 for every normalized block-positive witness, where m and n are the negative parts of the smallest two eigenvalues. The reduction proves both implications. The proof of the disk inequality is completed in FullArc.lean.
 
-The sorted nine-vector with entries −9/20, −1/4 and seven copies of 17/70 passes the scalar relaxation and every rank-two linear test. Its pairing with the arc at a = 8/5, b = 6/5 equals −1/50. This is a limitation of scalar constraints. No eigenbasis realizing this vector as a block-positive witness is supplied.
+The sorted nine-vector with entries −9/20, −1/4 and seven copies of 17/70 passes the scalar relaxation and every rank-two linear test. Its pairing with the arc at a = 8/5, b = 6/5 equals −1/50. This is a limitation of scalar constraints. FullArc.lean rules out every block-positive realization.
 
 [Angle.lean](Angle.lean) proves the scalar determinant identity and angle bound of the supporting U117 note 858786cc, equation (11), including its zero-pivot case. The input is the scalar geometric inequality in angle_bound. [Weights.lean](Weights.lean) checks the row budget and the final scalar weighted lower bound from ce9c7402, equations (20)–(21). These lemmas alone do not derive their matrix hypotheses or the joint feasibility of the two-row costs.
 
@@ -129,7 +137,7 @@ The sorted nine-vector with entries −9/20, −1/4 and seven copies of 17/70 pa
 * [Geometry.lean](Geometry.lean) supplies the angle estimate for actual complex vectors, using perpendicular remainders and the scalar comparison in [MixedAngle.lean](MixedAngle.lean). That file also treats the real bounds of b98fc8ab, including the two separate bounds for a contracted operator.
 * [Cross.lean](Cross.lean) proves the endpoint interpolation, the weighted sum and the finite weighted Cauchy inequality. [Payment.lean](Payment.lean) combines them with the row budget and determinant identity. Theorem common_cross is stated for arbitrary finite arrays. In the intended application these are squared moduli and real cross products in two local eigenbases.
 
-The scalar argument still needs the hypotheses on the marked mixed test, the joint two-row decomposition and its dual feasibility. See Li–Wang's notes 7c9607b1, 858786cc, b98fc8ab and ce9c7402 in the [analytical archive](https://zenodo.org/records/25471971).
+The next sections verify the hypotheses on the marked mixed test and the simultaneous feasibility argument. See Li–Wang's notes 7c9607b1, 858786cc, b98fc8ab and ce9c7402 in the [analytical archive](https://zenodo.org/records/25471971).
 
 ## Marked matrix element via Gram factors
 
@@ -155,7 +163,7 @@ The hypothesis hlow in this intermediate lemma is the lower bound 3c²/4 ≤ H f
 
 [Contraction.lean](Contraction.lean) uses a Hermitian square root D of I−uu† and proves the operator bound for DP before combining it with the Frobenius bound. [LowerAngle.lean](LowerAngle.lean) proves the mixed angle inequality 3c²/4 ≤ H, including unequal norms and singular cases. Theorem dominated_cross now needs only the two Gram domination hypotheses, trace normalizations and the displayed scalar parameter range. In joint_payment this is combined with the bounds for the two row matrices.
 
-The joint trace inequality is an intermediate estimate in the U117 proof. Deriving all input inequalities directly from a perturbation, proving joint primal feasibility and producing the separable decomposition are separate obligations. No implication for arbitrary ranks follows just from this inequality.
+The joint trace inequality is an intermediate estimate in the U117 proof. The following steps derive the input inequalities directly from the perturbation and establish the decomposition. No implication for arbitrary ranks follows just from this inequality.
 
 ## Two-column row budgets
 
@@ -178,13 +186,13 @@ This is the normalized estimate used on the dual side of U117. The next step pas
 
 [ConeImage.lean](ConeImage.lean) proves a closed-image alternative by minimizing the image norm on a compact cone section. [Feasibility.lean](Feasibility.lean) verifies the kernel condition for this six-block cone. [OperatorDual.lean](OperatorDual.lean) and [Multipliers.lean](Multipliers.lean) extract the positive matrices of the dual inequality. The remaining trace identity is proved by block multiplication, keeping the transpose convention of the first factor.
 
-This is a simultaneous feasibility result for the residual two rows. A complete proof of U117 must also handle the weak edges, choose the bases for an arbitrary input, cover the degenerate cases and assemble the factors.
+This is a simultaneous feasibility result for the residual two rows. The final steps handle the weak edges, basis selection and assembly.
 
 ## Three compatible PPT edges in a prepared basis
 
 [WeakSplit.lean](WeakSplit.lean) constructs a common split of the budget in the positive metric I − min(1,r) zz†. It requires y₀ and y₁ to be orthogonal for that metric. Its formula uses a saturated rank-one term of the metric and the positive remainder. [StrongPair.lean](StrongPair.lean) covers the residual corner directly for r = 0, r ≥ 1 or b = 0. [ThreeEdges.lean](ThreeEdges.lean) proves edges for every prepared basis, with r ≥ 0, including r = 1 and the degenerate cases. The proof gives three ordinary and transposed positive two-row blocks whose allocations of the last row sum to I + r zz†. The shared-cost theorem handles the remaining interior.
 
-Passing to such a basis for an arbitrary pair of columns and assembling finite products on the original space are separate tasks.
+[Assemble.lean](Assemble.lean) uses the previously formalized two-by-three PPT theorem on each edge and verifies all nine block entries of their sum. [Prepare.lean](Prepare.lean) selects the local rotation, proves the two-column Gram identity and transports the decomposition back. [FullArc.lean](FullArc.lean) uses a complex matrix-pencil root to obtain the vanishing row. The column change preserves the sum of outer products even for dependent or nonorthogonal inputs. It then transfers the result to the original ordered-spectrum and finite pure-product definitions.
 
 ## Reproduction
 
