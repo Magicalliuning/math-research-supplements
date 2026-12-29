@@ -2,6 +2,16 @@
 
 Liuning Peng (Magicalliuning), developed with OpenAI Codex. Lean 4.33.1 and Mathlib. This directory studies fixed wiring at a distinguished leaf. It does not settle five-colourability of cubic Halin graphs or the subcubic six-colour conjecture.
 
+For every marked cubic Halin graph and every old star edge colouring from a palette of five, keep the old exterior and the three cut colours. Connect the root, first leaf and last leaf to the old parent, predecessor and successor, respectively. Exclude the identity replacement. A template may be relabelled by a global permutation of the five colours, with no change in wiring.
+
+| Choice of internal colouring | Minimum leaves | Ordered minimizers | Reflection classes | Templates per minimizing shape |
+| --- | ---: | ---: | ---: | ---: |
+| Fixed including cut labels | 7 | 6 | 3 | 1 |
+| Fixed internally only | 7 | 6 | 3 | 1 |
+| Chosen separately on each input | 6 | 1 | 1 | 2 |
+
+[Classification.lean](Classification.lean) contains the three minima, the sharp fixed classifications, mirror counts and template numbers. The unique six-leaf shape is `(((xx)x)(x(xx)))`. Representatives at seven leaves are `(((xx)x)((xx)(xx)))`, `(((xx)x)(x((xx)x)))`, `(((xx)x)(x(x(xx))))`. Reflection is only used for counting ordered trees. A free reflection of the template on individual inputs would change the template-count question.
+
 ## Gluing with distinct cut colours
 
 [Seam.lean](Seam.lean) formalizes the simple-graph case of the [earlier boundary argument](../../research-20261229/supplements/F-星边着色/01-边界与粘合.md), with any palette and any number of cut edges of pairwise distinct colours. The vertices on the two sides are disjoint by construction. Each edge of the cut has one index and one shared colour. The real endpoints can coincide on either side. In a simple graph no pair of different cut edges has both endpoints in common.
@@ -41,3 +51,9 @@ Consequently six leaves are necessary and sufficient, with the unique ordered sh
 [Labels.lean](Labels.lean) proves `four_iff`, `normalized_iff` and `internal_iff` for each nontrivial tree and each individual internal colouring. Four explicit marked inputs suffice, allowing a different permutation on each input. The same internal colouring then works universally with a single preassigned triple of cut labels. In normalized form the exact criterion is readiness, primary colours at every port, and no second alternating step after a stub. A port has two internal edges so both other primary colours actually occur.
 
 The all-forcing input Ezero first normalizes the internal colouring. On each of the other three inputs, two ports still have to see all three primary colours. Their two internal colour pairs have a singleton intersection. A successful relabelling fixes that common colour and both remaining primary colours. The third port of this input then rules out the second step in both primary directions. This argument only needs the four exhibited graphs, with no realizability assumption on abstract states.
+
+## The six-leaf obstruction
+
+[Obstruction.lean](Obstruction.lean) proves the local half-tree lemma without enumerating colourings. In a normalized strict template, look at an extreme triangle and its adjacent square. The edge from the root's child to the inner leaf of that half must have a primary colour. If it had a spare colour distinct from the opposite triangle edge, the two connecting edges would both be primary, yielding an alternating path. If it had the same spare colour, each connector would be forced to the other spare colour, giving an alternating square. Applying this argument to both halves forces a forbidden turn across the root. This excludes one internal pattern even if its cut labels are initially unspecified.
+
+Build Labels, Obstruction and Classification after Shapes. The theorems count shapes and minimum menu sizes. They do not enumerate all valid colourings on each shape.
