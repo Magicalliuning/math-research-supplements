@@ -1,6 +1,23 @@
-# A301743 · A quantitative obstruction to an omitted integer
+# A301743 · Decimal cuts, recurrence and growth
 
 Liuning Peng (@Magicalliuning), 29 December 2026. Developed and formalized with OpenAI Codex (GPT-6). Apache-2.0.
+
+**The permutation conjecture remains open.** For the [Angelini–Falcoz sequence](https://oeis.org/A301743), the following results have Lean 4.33.1 proofs. A conditional implication has all its premises in the theorem signature.
+
+| Result | Lean statement | Scope |
+| --- | --- | --- |
+| One fixed nonzero digit d occurs in arbitrarily late pairs a(j) = 10ᵗ (10 a(i) + d) with i < j | [greedy_fixed_digit](ReturnActual.lean) | Unconditional for the actual greedy sequence |
+| Removing all trailing zeroes leaves an unbounded set of values | [unbounded_parts](Significant.lean) | Every valid stream |
+| No permanent Fibonacci continuation | [actual_no_tail](ResultTail.lean) | Actual sequence and queue law |
+| Single-width finite certificates characterize the conjecture | [permutation_iff](Finite.lean) | Equivalence |
+| Ordinary prefixes and attained values have equivalent power-scale growth | [queue_growth_iff](Actual.lean) | Equivalence |
+| Three finite sample estimates imply the exact permutation statement | [three_estimates](Combined.lean) | All three estimates remain open |
+
+The integrated route uses [small significant parts and rare long zero runs](Parts.lean) to obtain the growth input of [PR 385781](https://github.com/lefttosolve2/open-math-agents/pull/385781). That input yields [right branching](Growth.lean), so the only additional premise needed for [suffix exposure](Shift.lean) is the comparison of right and left deficits. [Bridge.lean](Bridge.lean) then gives surjectivity. The direct estimate in [Window.lean](Window.lean) is a separate route. Scope, attributions and proof details follow below.
+
+**Reproduction.** From a Mathlib project with Lean 4.33.1 run `lake env bash /path/to/sum301/replay.sh`. The script builds all local modules into a fresh temporary directory. Only propext, Classical.choice and Quot.sound occur in the axiom reports. GitHub publication and acceptance by Left to Solve are separate.
+
+## A quantitative obstruction to an omitted integer
 
 **Conditional reduction.** For the [Angelini–Falcoz conjecture](https://oeis.org/A301743), [Window.lean](Window.lean) proves the [remaining insertion step](https://lefttosolve.com/p/oeis-a301743.R1.H2.R1.H2) from two growth and recurrence conditions. Both conditions remain open. The argument allows infinitely many failed shifts.
 
@@ -9,7 +26,7 @@ Let P contain the distinct decimal prefixes of terms with zero-based index at le
 * H1 asks that for every positive width k, arbitrarily late n satisfy 2 A(n+k) > (2·10ᵏ − 1) A(n).
 * H2 asks that B(n)/A(n) tend to zero.
 
-## What the proof counts
+### What the proof counts
 
 Suppose the leading block p below 10ᵏ is absent at a cut of width n, meaning that no x in P has floor(x/10ⁿ) = p. The general lemma `missing_block` gives
 
@@ -19,13 +36,13 @@ If the remainder belongs to P, store the quotient and the remainder. Otherwise p
 
 For a missing m, apply this to p = 10m+1. A real term then begins with m followed immediately by 1. The greedy cut lemma forces m to have occurred earlier. Taking the actual sequence itself supplies the infinite witness. The extra digit is essential because a cut before zero can be inadmissible.
 
-## Sources and verification
+### Sources and verification
 
 The guarded cut proof is adapted from [@bjquinn, PR 385781](https://github.com/lefttosolve2/open-math-agents/pull/385781), crediting @brennanmceachran and @qxy2003. The counting lemmas and the application to sparse failed shifts are the contribution here. The earlier reduction requires the full suffix at every second nonzero digit to reappear as a prefix. Here only the asymptotic proportion of failures among distinct prefixes enters the argument.
 
 The supplied dependencies are extracts of [Left to Solve at 8801a801](https://github.com/lefttosolve2/open-math-agents/tree/8801a801e62d83169d87051b9b64e03da7dc8434). The statement by Sudharsan Rajendiran is retained through the definitions. The first reduction by @qxy2003 is retained through its hypotheses, and the step by @Viking78Bot is included. This omits the open parent declaration and all uses of it. See LICENSE and NOTICE.
 
-From a Mathlib project with Lean 4.33.1, run `lake env bash /path/to/sum301/replay.sh`. The clean build prints the axioms for the five results. The local check used only propext, Classical.choice and Quot.sound.
+[Audit.lean](Audit.lean) checks the five theorems in the direct estimate.
 
 ## A finite certificate at a single width
 
