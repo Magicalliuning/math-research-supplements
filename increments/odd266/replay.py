@@ -21,8 +21,14 @@ cred = cousin + 'reductions/oeis-a269363.R2.lean'
 cproof = cousin + 'proofs/oeis-a269363.R2.H1.lean'
 r2h3 = ('https://raw.githubusercontent.com/lefttosolve2/open-math-agents/'
         'f58c686a30b6a73065508bdcce9e1fb0c10bc501/reductions/oeis-a266191.R2.H3.R1.lean')
+r1h1r1h1r1 = ('https://raw.githubusercontent.com/lefttosolve2/open-math-agents/'
+              'dee1af6efaa2f0604521a78f327c2b98bc3ca38e/reductions/oeis-a266191.R1.H1.R1.H1.R1.lean')
+r3 = ('https://raw.githubusercontent.com/lefttosolve2/open-math-agents/'
+      'dee1af6efaa2f0604521a78f327c2b98bc3ca38e/reductions/oeis-a266191.R3.lean')
 pins = {
     r2h3: '38492a1c70aa58521c86d88c8183b4fee7144d8e4dc16f6021c7f2c48d9db8f1',
+    r1h1r1h1r1: '4944f93bfa152ecad67b6e7b69240031195e61517ee23343ddf826b2487b586d',
+    r3: '708c3cac466dbe7e4c6ff5581bda2d2a32ce335e8ba71a424786c289f3478741',
     cstat: '810570d1edf9dcf05499c08a65bec269eddbb88db4cdff70073d0696bf5f97d4',
     cred: '3f9cf1fcbd3316b3925aa5567c9b8c7e0c0522b35b16df5a1845a5e574fcca20',
     cproof: '6a6e98c9541ff1cdc46fb9594d1dc5855a6866f32d9bf785399a8f3969529da3',
@@ -96,6 +102,12 @@ end FibbinaryScale
     yield 'CheckMidOneBit', (root / 'CheckMidOneBit.lean').read_text(encoding='utf-8')
     yield 'OMAReductions/R_oeis_a266191_R2_H3_R1_H1_R1', (root / 'MidLowOneBit.lean').read_text(encoding='utf-8')
     yield 'CheckMidLowOneBit', (root / 'CheckMidLowOneBit.lean').read_text(encoding='utf-8')
+    yield 'OMAReductions/R_oeis_a266191_R1_H1_R1_H1_R1', get(r1h1r1h1r1)
+    yield 'OMAReductions/R_oeis_a266191_R1_H1_R1_H1_R1_H2_R1', (root / 'ValTail.lean').read_text(encoding='utf-8')
+    yield 'CheckValTail', (root / 'CheckValTail.lean').read_text(encoding='utf-8')
+    yield 'OMAReductions/R_oeis_a266191_R3', get(r3).replace('type_of% @OMA.S_oeis_a266191.main', ' '.join(target.split()))
+    yield 'OMAReductions/R_oeis_a266191_R3_H2_R1', (root / 'R3OneBit.lean').read_text(encoding='utf-8')
+    yield 'CheckR3OneBit', (root / 'CheckR3OneBit.lean').read_text(encoding='utf-8')
 
 
 def audit(body, log):
