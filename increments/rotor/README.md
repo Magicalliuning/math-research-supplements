@@ -149,3 +149,20 @@ lake env lean -j1 DigitReplay.lean
 ```
 
 The three files with names starting with `Digit` and ending in `.lean.in` are source fragments used by the assembly. `digit-check.txt` records the combined source hash, inherited linter messages and axiom reports.
+
+## A bound for adding two inputs
+
+The new proofs `Carry.lean` and `Additive.lean` extend the signed comparison of `Readout.lean`. Liuning Peng with OpenAI Codex (GPT-6), using the prior sources above. Write $C_A(n)=\sum_{x\in A}c(n,x)$ for any finite set of landing sites. Take **any** two compact signed balance solutions $z,w$ for $n,m$ walkers. Define $d(t)=\min(r,4-r)$ for the Euclidean remainder $r=t\bmod 4$. Then
+
+$$|C_A(n+m)-C_A(n)-C_A(m)|\le\sum_v\min(d(z_v),d(w_v)).$$
+
+The same right side works simultaneously for every finite $A$. It counts at most two per site, and only sites incomplete in both tables matter. Thus disjoint nonzero residues give exact superposition of all landing counts. For the two-site score $S(n)=2(c(n,0)+c(n,1))-n$, the right side is multiplied by two.
+
+The proof first counts the positive and negative parts of the four outgoing rounding defects. Both masses equal the circular overlap at a site, by a kernel decision over two digits and the choice of sign. After translation, taking a positive part can only decrease the total. Comparing the sum of the two tables to the actual table for $n+m$ via the cut inequality cancels all interior terms. The remaining terms include every specified boundary target. This works even if the chosen tables contain cycles. For background on the linear contribution of full turns see [Ferudun §§2.1 and 2.8](https://oeis.org/A402155/a402155.txt).
+
+Check the source in a fresh copy of this directory inside a Lean 4.33.1 Mathlib project.
+
+```sh
+lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"
+for m in Readout Carry Additive; do lean -j1 -o "$m.olean" "$m.lean"; done'
+```
