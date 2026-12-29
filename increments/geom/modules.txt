@@ -48,4 +48,8 @@ VertexReserve
 PairReserve
 GeometricBound
 CentralUnion
+Steiner
+SteinerMeasure
+DifferenceVolume
+DifferenceBound
 Audit

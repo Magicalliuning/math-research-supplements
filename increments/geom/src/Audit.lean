@@ -1,6 +1,6 @@
 import Curved
 import AtomLimit
-import CentralUnion
+import DifferenceBound
 
 #print axioms Wang.fiber_lift
 #print axioms Wang.joint_fibers
@@ -120,4 +120,20 @@ import CentralUnion
 #print axioms Wang.plane_34
 #print axioms Wang.space_399
 #print axioms Wang.dimension_four
+#print axioms Wang.Steiner.compact
+#print axioms Wang.Steiner.convex
+#print axioms Wang.Steiner.slice_symm
+#print axioms Wang.Steiner.half_interval
+#print axioms Wang.Steiner.preserve
+#print axioms Wang.Steiner.diff_sub
+#print axioms Wang.Steiner.contract_diff
+#print axioms Wang.Steiner.symmetric_replacement
+#print axioms Wang.Steiner.difference_volume_pi
+#print axioms Wang.difference_volume
+#print axioms Wang.central_difference
+#print axioms Wang.difference_fraction
+#print axioms Wang.difference_count
+#print axioms Wang.plane_31
+#print axioms Wang.space_228
+#print axioms Wang.four_1908
 
