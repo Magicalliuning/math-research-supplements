@@ -86,3 +86,11 @@ To see why only these operations are needed, mark an arbitrary pattern with a le
 Compile `LimitMarker` after `Growth`. Let t = 2q with q a power of two at least 2. If every ray in a family satisfying the hypotheses of `projected` must contain the alternating length-t word 1212… at offset at most H, then H > t²/2 − t. Thus quadratic order is necessary for the strategy that demands a copy near the start of **every ray** in the chosen family.
 
 By shift closure a member can be made to start with the alternating word. After log₂(q) inverse decimations the digits at positions q−1, 2q−1, …, 2q²−1 alternate. Any length-2q window within the first 2q² positions would have to agree at two successive marked positions if it alternated, since q is even. Their digits differ. The bound applies to the certificate method only. It gives no lower bound on how close real cuts of A303462 can come to a chosen word.
+
+## A counterexample would require both endpoint parities
+
+Compile `BothEnds` after `Rows`. If the permutation conjecture fails, every prescribed decimal suffix occurs in arbitrarily late individual terms **at each of the two parities of the cut after the term**. In particular every finite word must occur immediately before arbitrarily late projected heads for each specified parity of the original cut. A single eventual exclusion on the backward side would suffice to prove surjectivity.
+
+For a missing m, copy a desired block just before a nonzero guard in a long term, leaving more than the length of m on the left. Assign the free leading positions using m and its guard as in `locked`. The truncated number must have appeared at the same parity, preserving the parity of the new endpoint. Use `every_suffix` to put two guarded copies at odd separation in a long suffix, then choose the appropriate one. To obtain the backward projected statement, duplicate each target digit before applying the suffix result and use D(2i) = D(i).
+
+The conditional statements `both_ends` and `backward` do not give a forward window starting at a cut. The compiler reported only the same three axioms.
