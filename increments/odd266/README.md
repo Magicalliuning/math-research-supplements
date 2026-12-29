@@ -6,6 +6,7 @@ Liuning Peng (@Magicalliuning) · 29 December 2026 · OpenAI Codex (GPT-6) contr
 
 | Question | Lean entry point |
 | --- | --- |
+| Which pairs can be reached by legal choices? | [connected](PairGraph.lean) and [forced_finish](PairLift.lean) |
 | Which test suffices at the least missing value? | [minimal_iff](Minimal.lean) |
 | Why must we keep track of unused numbers? | [collision](PrefixCheck.lean) and [zero_charge](Information.lean) |
 | Why are matches at each finite depth insufficient on their own? | [separation](NoFull.lean) |
@@ -218,6 +219,18 @@ The constant and cutoff are explicit and independent of the shift. In the file t
 
 **Remaining distinction.** For an actual shifted winner satisfying the size bound, the preceding odd product belongs to $P$. If $2^j u$ were absent then at every scale $n+1\ge j$ all these actual samples would lie outside $G$. The comparison concerns the full arithmetic pool. R3.H2 counts distinct shifts observed on the greedy sequence, so an argument excluding this systematic avoidance is still needed.
 
+## Every permitted ordered pair is accessible by fresh choices
+
+[PairGraph.lean](PairGraph.lean) proves strong connectivity of the directed graph of ordered odd pairs $(x,y)$ with at least one of $x,y$ congruent to 3 modulo 4. A move to $(y,z)$ requires $z$ odd and $xyz$ fibbinary. This is the residue region traced from the pair at indices 2 and 3. The graph concerns odd parts only.
+
+The input is the [A269363 connectivity proof by @drdedge](https://github.com/lefttosolve2/open-math-agents/pull/373742), merged 26 December 2026, which credits @IvanTrendafilov, and [the parent reduction by @er3s56](https://github.com/lefttosolve2/open-math-agents/pull/163224). We use the static graph theorem and the simultaneous repetition lemma. No assumption about the recurrence or surjectivity of A269363 is made.
+
+In the class 3 graph a loop at 3 lets us walk from 3 to any vertex in an even number of edges. For a two-edge segment with endpoints $x,y$ and common neighbor $z$, fix any other odd coordinate $t$. The repetition lemma gives a common multiplier divisible by $t$ for the two products $xz,yz$. After removing powers of two this gives an odd $c$ with both $xtc$ and $ytc$ fibbinary. Rotating valid triples now gives paths in both directions between $(x,t)$ and $(y,t)$, and also between $(t,x)$ and $(t,y)$. One can therefore move either class 3 coordinate independently. The remaining mixed pairs rotate into pairs of class 3 coordinates.
+
+[PairLift.lean](PairLift.lean) restores the full used set. Starting at any actual prefix, a path to any pair in the region lifts to a finite sequence of positive unused legal choices, always using the least unused level of the chosen ray. In particular there is such an extension ending immediately before a **genuine greedy win for the current least missing value**. The extension may be empty. The intermediate ray choices are not required to minimize over all rays. This is precisely where accessibility falls short of coverage by the original orbit.
+
+The replay fetches three additional [hash-pinned A269363 files](https://github.com/lefttosolve2/open-math-agents/tree/b931e791393309d2ffd1faa1f7d208fd85611c4a) under the repository's Apache 2.0 license. It removes the conjecture declaration and substitutes its literal type in the reduction. It appends a public wrapper for the private repetition lemma in the connectedness proof, preserving that proof's body.
+
 ## Verification
 
-Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches four hash-pinned Open Math Agents sources and the OpenAI protocol definitions, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1, R2 and a local copy of Sparse.lean called SparseLiteral.lean. It builds in a fresh temporary directory. The audit modules include [Audit.lean](Audit.lean) and every file named `Check*.lean`. Each prints axiom dependencies. The script checks that every requested report is present and that the dependencies are contained in the set consisting of propext, Classical.choice and Quot.sound. [CheckWide.lean](CheckWide.lean) covers the arithmetic comparison and recovery map. [CheckState.lean](CheckState.lean) covers the inventory rule and protocol experiment. These are author-side checks. External validation of a submitted reduction does not certify its unproved hypotheses.
+Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches seven hash-pinned Open Math Agents sources and the OpenAI protocol definitions, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1, R2 and a local copy of Sparse.lean called SparseLiteral.lean. It builds in a fresh temporary directory. The audit modules include [Audit.lean](Audit.lean) and every file named `Check*.lean`. Each prints axiom dependencies. The script checks that every requested report is present and that the dependencies are contained in the set consisting of propext, Classical.choice and Quot.sound. [CheckWide.lean](CheckWide.lean) covers the arithmetic comparison and recovery map. [CheckState.lean](CheckState.lean) covers the inventory rule and protocol experiment. These are author-side checks. External validation of a submitted reduction does not certify its unproved hypotheses.

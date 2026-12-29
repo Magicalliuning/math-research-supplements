@@ -15,7 +15,14 @@ r1 = 'reductions/oeis-a266191.R1.lean'
 byte = 'reductions/oeis-a266191.R1.H1.R1.lean'
 protocol = ('https://raw.githubusercontent.com/openai/math/0364b3e06d1c3b91010358658966a9ae79491f15/'
             'lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Protocol.lean')
+cousin = 'https://raw.githubusercontent.com/lefttosolve2/open-math-agents/b931e791393309d2ffd1faa1f7d208fd85611c4a/'
+cstat = cousin + 'statements/oeis-a269363.lean'
+cred = cousin + 'reductions/oeis-a269363.R2.lean'
+cproof = cousin + 'proofs/oeis-a269363.R2.H1.lean'
 pins = {
+    cstat: '810570d1edf9dcf05499c08a65bec269eddbb88db4cdff70073d0696bf5f97d4',
+    cred: '3f9cf1fcbd3316b3925aa5567c9b8c7e0c0522b35b16df5a1845a5e574fcca20',
+    cproof: '6a6e98c9541ff1cdc46fb9594d1dc5855a6866f32d9bf785399a8f3969529da3',
     protocol: 'a84117047b6af1a3c0bef4df274a1303fd57a01a06d97ae3766f0ffecead9fe0',
     r1: '5fe2cfc494730f14637d1549ebddf1f95c0a21c74a572c91092983ab40b3f631',
     byte: '20f2f08103ff9a0c16ba5e24443f2dafd56611245199dea724fad7259606a7d1',
@@ -25,7 +32,7 @@ pins = {
 
 
 def get(name):
-    data = urlopen(name if name == protocol else base + name, timeout=60).read()
+    data = urlopen(name if name.startswith('https://') else base + name, timeout=60).read()
     if hashlib.sha256(data).hexdigest() != pins[name]:
         raise ValueError(name)
     return data.decode('utf-8')
@@ -58,6 +65,23 @@ def files():
     for mod in ['State', 'PrefixCheck', 'Information', 'CheckState', 'Rank', 'Minimal', 'CheckRank',
                 'Continued', 'NoFull', 'CheckContinued',
                 'Repair', 'Wide', 'Compress', 'ProductSpace', 'CheckWide']:
+        yield mod, (root / (mod + '.lean')).read_text(encoding='utf-8')
+
+    st = get(cstat)
+    prop = ' '.join(st.split('theorem main :', 1)[1].split(':= by', 1)[0].split())
+    yield 'OMAStatements/S_oeis_a269363', st.split('theorem main :', 1)[0] + 'end OMA.S_oeis_a269363\n'
+    yield 'OMAReductions/R_oeis_a269363_R2', get(cred).replace('type_of% @OMA.S_oeis_a269363.main', prop)
+    yield 'GraphInput', get(cproof) + '''
+-- Export the existing simultaneous repetition lemma for the A266191 application.
+namespace FibbinaryScale
+open OMA.S_oeis_a269363
+theorem repeat_for_odd (t a b : ℕ) (ht : t%2=1)
+    (ha : IsFibbinary a) (hb : IsFibbinary b) :
+    ∃ w : ℕ, 0 < w ∧ IsFibbinary (a*(t*w)) ∧ IsFibbinary (b*(t*w)) :=
+  multiple t a b ht ha hb
+end FibbinaryScale
+'''
+    for mod in ['PairGraph', 'PairLift', 'CheckGraph']:
         yield mod, (root / (mod + '.lean')).read_text(encoding='utf-8')
 
 
