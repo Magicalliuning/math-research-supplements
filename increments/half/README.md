@@ -1,6 +1,6 @@
 # Half-connected graphs via terminal assignments and double copies
 
-Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical development, Lean code and checking. Research increment 16, 29 December 2026 (UTC+8).
+Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical development, Lean code and checking. Research increment 17, 29 December 2026 (UTC+8).
 
 [Philip Weiss, MathOverflow 516850](https://mathoverflow.net/questions/516850) asks for infinitely many distinct orders of finite simple graphs with exactly half their spanning subgraphs connected. **The unbounded-order question remains open here.** The fixed graph and the idea of using two copies are due to [yuka30240, Left to Solve note 3296440](https://lefttosolve.com/api/desk/board?problem=half-connected-spanning-subgraphs&since=3296439). That note supplies the conic and discusses approximation. This increment gives a checked construction, an obstruction in the interior of the graph, and a spacing theorem for the arithmetic candidates.
 
@@ -25,6 +25,8 @@ The [terminal assignment proof](assignments.md) reduces the original question in
 [A binary digit from a transposition](bits.md) formalizes the power-of-two coloring criterion from yuka30240 and proves the existence of a single matching transposition changing the first unfixed bit of the count.
 
 [Simultaneous control](precise.md) gives a common exponentially small interval and a low-bit change on one family of growing minimum degree.
+
+[Independent vertices](stars.md) eliminates the new vertices in a single signed sum. Even clique neighborhoods with pairwise intersections of size at most one give a factor of two per new vertex in addition to a chromatic factor on the remaining core.
 
 ## Exact reduction in a subclass
 
