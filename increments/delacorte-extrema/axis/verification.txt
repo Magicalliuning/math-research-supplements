@@ -211,3 +211,31 @@ ec45e9f441094ab9c77124be4a7a988790784537b9f1a8beca489a688569275a  Profiles.lean
 'DelacorteRadialBound.profile_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DelacorteRadialBound.replace_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK split/Profiles
+5146c0967c6981478ed10ea094f7305ce2b231c49369fb52cf7626e619b9910e  Side23at1.lean
+'DelacorteRadialBound.Dual.Side23at1.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Side23at1
+992d5dea0827518c289c1742c8da3b62d807fd8a89eb2cbf1be2256a72f3dc5d  Side23at6.lean
+'DelacorteRadialBound.Dual.Side23at6.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Side23at6
+87354f1d1886875f4ee731cc56dde2c57be0b17917fc5f2514d8ee61063a0d64  Side23at55.lean
+'DelacorteRadialBound.Dual.Side23at55.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Side23at55
+6b4dec3e42af8a3b0beea521d24d46def8d517d209bb6c66b1da33397e7980b1  Side47at1.lean
+'DelacorteRadialBound.Dual.Side47at1.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Side47at1
+183d442f33b72e8145c226531dd4744a158f4402e61fb4ead4bbd1a7053749d5  Side47at55.lean
+'DelacorteRadialBound.Dual.Side47at55.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Side47at55
+28da116cf37ceec539011bdd306a481db741c471337308be66303ab5485e7eb0  Side47at654Off.lean
+'DelacorteRadialBound.Dual.Side47at654Off.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Side47at654Off
+6b7fdd4db7508f2e236536f41099482cdd96b0806802d89870762ef35f2251bc  Side47at654On.lean
+'DelacorteRadialBound.Dual.Side47at654On.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Side47at654On
+22d26718802f22c715978c9dd4e39729b586e89cb086e589bf61c9e2176d2fef  SideGroup.lean
+'DelacorteRadialBound.Eight.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/SideGroup
+5f8387683361b3840e13e86760d7c4bf31e6703881c26bfd5ffb56e521904c1e  Confinement.lean
+'DelacorteRadialBound.Eight.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteRadialBound.Eight.exact_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Confinement

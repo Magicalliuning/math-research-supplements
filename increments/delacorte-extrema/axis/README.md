@@ -77,3 +77,13 @@ The following branches all use the fixed printed labels 60,30,48,36,24 at seats 
 [Profiles.lean](Profiles.lean) replaces the two-label gcd test by a test on each individual label. For N printed labels the profile is the set of positive divisors at most ⌊N/2⌋. A permutation preserves every off-diagonal gcd if and only if it keeps each label in its profile class. Indeed, every divisor d in this range has at least two multiples, so a common divisor with another label detects membership. Conversely every off-diagonal gcd lies in this range.
 
 For every square of side at least three, [the simultaneous symmetry theorem](../../qa/Grid.lean) thus permits exactly arbitrary permutations within these classes together with distance-preserving cell maps. This includes the large-prime and 1 class. For earlier related results see [JinkaiLiu's 49-label classification](https://github.com/JinkaiLiu/delacorte-seven/blob/69f1e7cbd4bbdd5922c586fd0e4bb29e8cc0dc95/research/LabelSymmetry.lean), the [earlier board theorem](https://github.com/Magicalliuning/math-research-supplements/tree/8b02b5647b2a51313c7397333c8f1f2d97b34891/delacorte) and the identical-profile sorting in the [separate H4.R1](https://github.com/lefttosolve2/open-math-agents/blob/5f73127882de7fa99ba0ef8b43f070bfea2f1195/reductions/oeis-a261177.R1.H1.R1.H4.R1.lean).
+
+## The whole eight-square 24-at-57 step reduces to two frames
+
+[Confinement.lean](Confinement.lean) combines [the six-seat bound](SixSeats.lean), [the three outer seats](SideGroup.lean), [the two left seats](LeftDone.lean) and [the remaining right seat](Right23.lean). The score is in the upstream fourfold units. If a placement in the inherited frame has objective greater than 550,468, its printed labels must satisfy all of the following.
+
+| Label | 60 | 30 | 48 | 36 | 24 | 42 | 12 | 54 | 18 | 63 | 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Seat | 0 | 63 | 7 | 56 | 57 | 62 | 23 | 1 | 47 | 6 | 58 or 61 |
+
+By `exact_residual`, the upper bound over the original branch is equivalent to the upper bound on these two frames. This leaves other branches of the order-eight problem untouched. The parameter choices and the score follow the [parent reduction](https://github.com/lefttosolve2/open-math-agents/blob/5f73127882de7fa99ba0ef8b43f070bfea2f1195/reductions/oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.lean).
