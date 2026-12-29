@@ -4,6 +4,17 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization 
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Gap-one pair shadow completeness on six points and five-point shattered pairs
+
+Let $F$ be an antichain of VC dimension at most two with every member of size at least three and pair shadow satisfying $|H_2(F)|\le |F|+1$.
+
+* [**Sections.near_degree**](NearRemoval.lean) proves a point deletion rule: if a support point $u$ is omitted by some member, then $3\le d(u)\le |F_u|$, and whenever $|F_u|\le d(u)$ deleting $u$ preserves $|H_2|\le |\cdot|+1$.
+* [**Sections.dense_four**](SmallSections.lean) proves that on at most four used points an antichain of size $\ge2$ members has $|H_2|\ge |F|+2$ (`four_gap`), and an antichain of size $\ge1$ members with $|F|>|\bigcup F|$ must use exactly four points and lie in $\binom{\bigcup F}{2}$.
+* [**Sections.dense_penalty**](DenseTraces.lean) and [**Sections.six_complete**](SixGap.lean) prove that whenever $|\bigcup F|\le 6$ and $|H_2(F)|\le |F|+1$, the pair shadow graph is complete on $\bigcup F$. At a nonedge $u\not\sim v$, an overloaded link $L=F_u$ would use four points in $L\subseteq \binom Q2$ with $|L|\in\{5,6\}$, and disjointness of shattered pairs between $L$ and $\pi_v(F\setminus F_u)$ (`no_common_trace`, `project_pair_budget`, `dense_penalty`) contradicts $|H_2(F)|\le |F|+1$; deleting both endpoints then lands on at most four points, contradicting `four_gap`.
+* [**Sections.five_shattered_pairs**](FiveShatter.lean) proves that any antichain $L$ on at most five points with $|L|\ge 6$ shatters at least $|L|-3$ pairs (requiring no VC bound or minimum-size hypothesis), via link/omission Sperner floors (`sperner_floor`, `deg_shat_ge`), pair-link bounds (`pair_sperner_bounds`, `six_link_forces_three`), and degree-sum counting (`sum_deg_shat`).
+
+These five modules passed incremental Lean 4.33.1 checks (reusing verified same-source ancestor `.olean` artifacts, zero `sorry`, axioms `[propext, Classical.choice, Quot.sound]`). No claim is made here regarding the full conjecture or the seven-point case (still under verification).
+
 ## A five-petal requirement on nine points
 
 [**Lubell.five_petals**](FanNine.lean) proves that a dimension-three failure on at most nine used points must use exactly nine. Some triple $T$ has a point $z$ outside it such that every pair in $T$ has exactly the same sole missing extension $z$. **All five** sets $T+i$ for the other five points $i$ are members of the original family. Containment in a larger member does not suffice for this conclusion. This is a necessary configuration, not an example of failure.
