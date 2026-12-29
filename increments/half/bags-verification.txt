@@ -1,0 +1,34 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+1e7fbf803f018ace24c9dc9414d8acf0e9de4fea77c8d94ec54c2b72e5001601  NeighborhoodBag.lean
+'OMA.S_half_connected_spanning_subgraphs.Bags.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Bags.aggregate_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Bags.count_freq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Bags.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Bags.count_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Bags.size_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+50d3ac818b27337b584335e8f4cee337e4a38a71578c235f794d734d26e81b73  BagReduction.lean
+'OMA.S_half_connected_spanning_subgraphs.Bags.freq_stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Bags.feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Bags.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Bags.exact_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+458f05ad70b108c55ca2ad7f5a31ce76907cad2ff2a223bc112d010e8b1927f4  CarryTerms.lean
+'OMA.S_half_connected_spanning_subgraphs.Bags.exact_division' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Bags.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Bags.assembled_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+0b91e15c487f1d5871c25b9d12bd70429dcfc01667c9c77185335ff55077069c  PanelReduction.lean
+OMA.S_half_connected_spanning_subgraphs.Bags.panel_half {n b r K : ℕ} {ι : Type} {c : Fin n → Fin 3} {f : Fin 3 → Fin n}
+  (o : Fin n) (h : Wide c b) (hf : Function.RightInverse f c) (hb : 2 * K ≤ b) (T : Fans n r)
+  (A : Finset (Fin n) → Prop) (g : ι → Finset (Fin n) → ℕ) (q : ι → ℕ) (k m : ℕ) :
+  (∃ U, Fits A g q U ∧ (assembled K c f T U).edgeSet.ncard = m ∧ IsHalfConnected (assembled K c f T U)) ↔
+    ∃ u,
+      count u = k ∧
+        Feasible A g q u ∧
+          totalEdges K c f (freq T + u) = m ∧
+            2 *
+                (2 * ↑(testProduct c f (Setoid.ker c)) ^ K * monomial (Setoid.ker c) (freq T + u) +
+                  2 ^ K * residual K c f (freq T + u)) =
+              2 ^ m
+'OMA.S_half_connected_spanning_subgraphs.Bags.panel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Bags.panel_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T02:47:52Z
+exit 0
