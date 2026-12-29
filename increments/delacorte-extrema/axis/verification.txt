@@ -264,3 +264,19 @@ d9db07b14d5ec307aaa1919b4732738b590095e3946eb2d589a2ecd58ad109b4  Forced.lean
 'DelacorteRadialBound.Eight.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DelacorteRadialBound.Eight.exact_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK split/Forced
+a64a6584fe0aba745ce6cfd216c71cb84da6331a654e15c4679418507de96551  OrderedEight.lean
+'DelacorteRadialBound.Eight.score_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteRadialBound.Eight.canonical8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteRadialBound.Eight.ordered_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/OrderedEight
+4a096d40b4219eb0b3453e063f0c52704ad371e2843b807f1a929c8e8e5a89af  End58x32.lean
+'DelacorteRadialBound.Pack.End58x32.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/End58x32
+17947e88f4909d58910ab6c1488088b5ec05fadf96d49448fdf32914ac88cd69  End61x32.lean
+'DelacorteRadialBound.Pack.End61x32.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/End61x32
+b9de20ae474e871af964d8a1edb82bf38aa8fdecf9a2af431e6cea2948d70d03  TwoPairs.lean
+'DelacorteRadialBound.Eight.choices32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteRadialBound.Eight.from_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteRadialBound.Eight.aligned_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/TwoPairs
