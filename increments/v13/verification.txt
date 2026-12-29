@@ -1557,3 +1557,21 @@ ec656269bfed0b8bf158b1ed4250dd6eddf608752427fe6529707526d005d7d7  Orbit1.lean
 'V13.Tube.reject1' depends on axioms: [propext, Classical.choice, Quot.sound]
 52b188200f6de367a7ec6e8c473b7e84229f8f324be0181285b8e09b3dfae6b7  Orbit5.lean
 'V13.Tube.reject5' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+6cd2c83e2cde2a1638aba134ae882074359fcb58435b477c6390d93e0a1c15d8  Arm0Part0.lean
+'V13.Tube.check0p0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.check0p1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.check0p2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.check0p3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.check0p4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.check0p5' depends on axioms: [propext, Classical.choice, Quot.sound]
+20b74e5934eea8dd11e2b8a1d23ac589ef10aa4ac17f21d8d10d924832a26b14  Arm0Part1.lean
+'V13.Tube.check0p7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.check0p8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.check0p9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.check0p10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.check0p11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.check0p12' depends on axioms: [propext, Classical.choice, Quot.sound]
+db74c7dea77b32414f7558725c19cfdd25cdfa96e3d6edb9c4a7be9c8d6def9f  Orbit0.lean
+'V13.Tube.reject0' depends on axioms: [propext, Classical.choice, Quot.sound]
