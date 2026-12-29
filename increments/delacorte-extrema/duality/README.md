@@ -13,3 +13,9 @@ The certificate test follows [OpenAI group 380](https://github.com/openai/math/b
 ## Replay
 
 Use a prepared Mathlib environment with Lean 4.33.1. Run `lake env bash /path/to/duality/replay.sh /path/to/open-math-agents` with the original A261177 statement, R1 and R1.H1.R1 at upstream commit 5f73127882de7fa99ba0ef8b43f070bfea2f1195. The script takes the assignment lemma from the adjacent composite folder. The verification log lists the scope of the check. The proof does not use the unproved declaration in the platform's root file.
+
+## Return to every original board
+
+[Original.lean](Original.lean) proves `sparse_grid` for every side n and natural cutoff T. A board exceeds T exactly when some canonical placement of all composite labels has a certificate of infeasible prices with k+1 nonzero entries. For such an injection x, the unoccupied cells are the columns of the assignment table. A placement attaining the counterexample is recovered by `recover`, and the converse takes the unit weights of its matching together with the budget row.
+
+Here k counts the primes through n² and the label 1. For sides 8, 9, 10, 11, 12, 13 the minimum support sizes are 20, 24, 27, 32, 36, 41 respectively, whenever a certificate exists. The proof retains all composite positions. The omitted labels may move between different radii. This is a support statement for each fixed composite placement. It does not bound the number of such placements or decide if any passing certificate exists.

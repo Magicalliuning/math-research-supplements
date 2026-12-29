@@ -5,3 +5,11 @@ baba0ef98ef2772e1692b4d29b51a41dbabd20b2ce19bef007e18bf77b54dc53  Sparse.lean
 'DelacorteSparse.threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK duality/Sparse
 leanchecker --verbose Sparse passed
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+d0cad1375c91f4d2bcb0cb66819c6223a2f8265681cef6adf4ad23a7566c5376  Original.lean
+'DelacorteSparse.sparse_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSparse.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSparse.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK duality/Original
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+replaying Original
