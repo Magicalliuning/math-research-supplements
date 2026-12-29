@@ -383,6 +383,19 @@ $$
 
 Subtract $(R^T H R/\|R\|^2)I$ from $H$. This keeps all tight tests unchanged and makes the root variation zero. For sufficiently small $t>0$ the metric $I+tH$ for the adjusted matrix is positive semidefinite. A real matrix factor realizes it exactly, so a zero first variation on a tight step cannot cause a second-order failure. All strict constraints persist by continuity. A positive adjusted trace would make the squared determinant of this factor larger than one by the cubic determinant identity. [MetricAudit](MetricAudit.lean) prints the types and dependencies.
 
+## At most five tight steps carry one identity in all directions
+
+[FiveCount](FiveCount.lean) proves an equivalent restriction of the search for **each fixed parent map**, for all vertex counts and for the seven thirteen-vertex paths. With the notation above, there is a linear image preserving the root and the parent map with a subset $S$ of at most five tight steps and nonnegative real weights $q_i$ such that
+
+$$
+\|R\|^2\|u\|^2-3(u\cdot R)^2
+=\sum_{i\in S} q_i (u\cdot x_i)(u\cdot d_i) \qquad\text{for every } u\in\mathbb R^3.
+$$
+
+The same subset and weights work for all directions, including the zero set of the left side. This bounds the number of terms needed in the identity, not the total number of tight steps. The condition on the right of V13.Orbit.countFive includes the actual weak blocking inequalities and the full-dimensional extreme-point test. Given such a witness, those inequalities directly recover mono-instability at the volume centroid.
+
+[Frame](Frame.lean) works on symmetric matrices with bottom-right entry zero. Subtracting a scalar multiple of the identity has no effect on either the trace objective or the tight step tests. Thus the problem has five variables. Apply real homogeneous duality to the perturbation inequality. [Thin](Thin.lean) removes a linearly dependent coefficient by the minimum positive-denominator ratio until the remaining forms are independent. This proves the cardinal bound without numerical rank assumptions. Substitute $uu^T-u_3^2 I$ to obtain the displayed identity. V13.Orbit.stressSigned recovers the earlier directional test. The path theorem also retains the previously proved central-section estimates. No completeness assumption on any external tree list is needed.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -393,6 +406,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 507 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 510 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.

@@ -1322,3 +1322,29 @@ fun H x y => inner ℝ x ((V13.Orbit.action H) y)
 'V13.Orbit.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.stationarity' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed MetricStep Tangent MetricAudit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2c3be85f42148debf0764fcc8b5e7a838a30dfa57dbac9126a517fcfcfaacae1  Thin.lean
+2a51ce9d882b4eef34166a1b48ea4693169fda010dd16c040d22e5e26307371a  Frame.lean
+cd145168ce8299649ad29915ca893a111ef0d068beaf03b07ba890c5a870c798  FiveCount.lean
+V13.Orbit.countFive (n : ℕ) : V13.attainable n ↔ ∃ v r p, V13.Orbit.weighted v r p
+V13.Orbit.pathsFive (k : Fin 7) :
+  (∃ v, V13.Shape v ∧ V13.works v (V13.pathRoot k) (V13.toward k)) ↔
+    ∃ v,
+      V13.Orbit.weighted v (V13.pathRoot k) (V13.toward k) ∧
+        V13.wide (V13.hull v) (v (V13.pathRoot k)) (V13.sectionRatio k)
+def V13.Orbit.weighted : {ι : Type} → (ι → V13.E) → ι → (ι → ι) → Prop :=
+fun {ι} v r p => V13.Shape v ∧ (∀ (i : ι), i ≠ r → p i ≠ i ∧ 0 ≤ V13.Orbit.slack v p i) ∧ V13.Orbit.stress v r p
+def V13.Orbit.stress : {ι : Type} → (ι → V13.E) → ι → (ι → ι) → Prop :=
+fun {ι} v r p =>
+  ∃ s q,
+    s.card ≤ 5 ∧
+      (∀ i ∈ s, i ∈ V13.Orbit.tight v r p ∧ 0 ≤ q i) ∧
+        ∀ (u : V13.E), V13.Orbit.contrast (V13.Orbit.spoke v r) u = ∑ i ∈ s, q i * V13.Orbit.loss v p u i
+'V13.Halfspace.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.stressSigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.fixedFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.countFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.pathsFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Thin Frame FiveCount
