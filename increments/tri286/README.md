@@ -4,6 +4,16 @@ Liuning Peng (@Magicalliuning), with OpenAI Codex (GPT-6) for mathematical devel
 
 [OEIS A286297](https://oeis.org/A286297) asks whether every column and both diagonal families are permutations of the nonnegative integers. The full conjecture remains open in this work.
 
+## Unified least-omission reduction for all column coverings (`R1.H2.R2`)
+
+[UnifiedLeastOmission.lean](UnifiedLeastOmission.lean) (checked with [UnifiedLeastOmissionGuard.lean](UnifiedLeastOmissionGuard.lean), CI-faithful standalone Lean 4.33.1 check against full `Mathlib` and the merged upstream parent `OMAReductions.R_oeis_a286297_R1`) unifies both the `v = 1` and `v ≥ 2` column-covering branches of `OMA.R_oeis_a286297_R1.H2` under a single least-omission and zero-cut flux non-integrality framework, directly incorporating the proved diagonals and unconditional column exclusions:
+
+* **`v = 0`** covers every column (`all_zero_columns_Q`); **`v = 1`** covers every nonpositive column (`nonpositive_one_Y`); **`v = 2`** covers at least one of any two nonpositive columns `c < e ≤ 0` (`two_nonpositive`) and forces `F(n)/n → 2` on any strictly negative omission (`two_negative_limit`).
+* **Two omissions (`H1`, any `v ≥ 1`, `c < e`, `d = (e - c).toNat > 0`)**: proves the `d`-periodic residue-rigid signature `s` (`10 · #{s = 0} < 3d`), even-gap parity balance (`two_omissions_parity_balance`), unified residue-density exclusion (`two_omissions_residue_exclusion`), full collapse `s ≡ 1` and `¬(¬U x ∧ ¬U (x + d))` past `H` for all spacings `d ∈ {1..6}` (`two_omissions_gap_le6_s_eq_one`), bounded tilt `|T(n)| ≤ K`, and positive integer flux `|F(n) - q₀ n| ≤ K` (`1 ≤ q₀`).
+* **Single omission (`H2`, any `v ≥ 1`, unique omitted column `c`)**: proves `F(n)/n → q` for an integer `1 ≤ q` (with `q = 2` when `v = 2` and `c < 0`), so staying bounded away from `q · n` on a subsequence suffices (`no_integer_limit`, `main`).
+
+All seven declarations (`two_nonpositive`, `two_negative_limit`, `two_omissions_parity_balance`, `two_omissions_residue_exclusion`, `two_omissions_gap_le6_s_eq_one`, `no_integer_limit`, `main`) compile in 127.2s with zero warnings under full `Mathlib` and depend only on `propext`, `Classical.choice`, and `Quot.sound`. Both `H1` and `H2` remain open.
+
 ## Relaxed zero-floor and first-moment ones reduction (`R1.H2.R1.H1.R3`)
 
 [WideOnes.lean](WideOnes.lean) (checked with [WideOnesGuard.lean](WideOnesGuard.lean), CI-faithful standalone Lean 4.33.1 check against full `Mathlib` and the merged upstream parent `OMAReductions.R_oeis_a286297_R1_H2_R1`) weakens **both** hypotheses of `oeis-a286297.R1.H2.R1.H1.R1` simultaneously for the positive-column ones step `oeis-a286297.R1.H2.R1.H1`:
