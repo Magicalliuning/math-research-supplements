@@ -654,6 +654,9 @@ Building Payment
 'Qutrit.U117.common_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
 Building Geometry
 'Qutrit.U117.complex_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building GramMark
+'Qutrit.U117.mark_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.mixed_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Angle
 replaying Angle
 Replaying Weights
@@ -666,4 +669,6 @@ Replaying Payment
 replaying Payment
 Replaying Geometry
 replaying Geometry
+Replaying GramMark
+replaying GramMark
 clean replay passed

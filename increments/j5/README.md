@@ -131,6 +131,14 @@ The sorted nine-vector with entries −9/20, −1/4 and seven copies of 17/70 pa
 
 The matrix-to-array step is still required. In particular the hypotheses on the marked mixed test, the joint two-row decomposition and its dual feasibility are not inferred from the scalar calculation. See Li–Wang's notes 7c9607b1, 858786cc, b98fc8ab and ce9c7402 in the [analytical archive](https://zenodo.org/records/25471971).
 
+## Marked matrix element via Gram factors
+
+[GramMark.lean](GramMark.lean) proves the marked entry estimate in U117, equation (18), for arbitrary finite complex matrix sizes. With the original and transposed terms in opposite order let Y = P₀P₁† + V₁V₀†, and assume ‖Pᵢ‖² + ‖Vᵢ‖² = 1 in Frobenius norm for i = 0,1. For marks u,v of Euclidean norm at most one, mixed_mark gives
+
+    |u†Yv|² ≤ (1 − ‖Y‖² + (‖Y†u‖² + ‖Yv‖²)/2)².
+
+The proof uses R = [P₀,V₁] and S = [P₁,V₀], so Y = RS† and ‖R‖²‖S‖² ≤ 1. The matrix RR† − ‖R‖²YY† is positive. Bounding its evaluation on u by its trace gives the first estimate in mark_gram. Swapping R and S gives the other. This proof avoids diagonalizing Y and imposes no restriction on the number of columns of either family.
+
 ## Reproduction
 
-Use Lean 4.33.1 and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies on LEAN_PATH. Run `bash replay.sh` in this directory in the full repository. The script checks the SHA-256 digest of BaseZ2.lean. Run `bash replay.sh --core` to build the 37 standalone modules through Geometry using only Mathlib and this directory. For just the six angle and cross-term modules use `bash replay.sh --angles`. The script builds each selected module in a fresh output tree and runs leanchecker on each one. [Verification output](verification.txt) records the type and axiom reports from the successful author runs. This is neither an upstream verdict nor an external review.
+Use Lean 4.33.1 and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies on LEAN_PATH. Run `bash replay.sh` in this directory in the full repository. The script checks the SHA-256 digest of BaseZ2.lean. Run `bash replay.sh --core` to build the 38 standalone modules through GramMark using only Mathlib and this directory. For just the seven angle and cross-term modules use `bash replay.sh --angles`. The script builds each selected module in a fresh output tree and runs leanchecker on each one. [Verification output](verification.txt) records the type and axiom reports from the successful author runs. This is neither an upstream verdict nor an external review.
