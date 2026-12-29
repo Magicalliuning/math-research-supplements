@@ -165,3 +165,11 @@ Compile `TraceCheck` after `Prior`. The first 78 [OEIS table entries](https://oe
 * After five terms, 2 fits at an even start but it already occurred at an odd start. The sixth term is 210.
 
 The diagnostic was motivated by the information-recovery requirement in the [OpenAI protocol definitions](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Protocol.lean). We test whether identical summaries force identical decisions. No entropy inequality or arithmetic cohomology theorem is used or imported.
+
+## Shared finite budgets at legal opportunities
+
+Compile `Budget` after `Powers`. For a positive target m at a slot with preceding tape length greater than its digit length, two fixed sets suffice to describe every smaller candidate. At parity p the set consists of all positive x < m agreeing with m at forced offsets. If x is shorter and its next position is forced, the next digit of m must be nonzero. Equal widths inherit the slot guard. The two sets intersect **exactly** in the proper prefixes of m with a nonzero following digit.
+
+The next choice is m precisely when it has not been used and the whole relevant set has been used. Every miss on a fresh target strictly decreases the unused union for any collection of parities containing the actual one. A batch of legal opportunities larger than this union at the initial cut forces a hit by the end of the batch, even allowing hits before it. This is a sufficient test on finite data. It does not assert that enough opportunities occur.
+
+The finite selection lemma `WindowBudget.force` needs injectivity, irreversible use of competitors and the local alternatives on the selected cuts. For comparison, the [guarded prefix rule of A301743](https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/sum301/Window.lean) also permits an earlier term to be deduced from an appropriate longer word. The digit matching and the two parity lists in the application here are specific to A303462. No assertion about the availability of A301743 slots is imported.
