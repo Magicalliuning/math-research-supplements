@@ -205,3 +205,23 @@ lake env lean -j1 Resets.lean
 ```
 
 The replay uses the hash-pinned public dependencies listed above. Linter suggestions from the earlier PR are retained in the combined log.
+
+## Congruences for every odd modulus
+
+For every odd positive integer $r$ there is a finite set $F_r$ such that, if a compact signed balanced table for $n$ is a multiple of four at each site of $F_r$, then
+$$2\mid n,\qquad r\mid 3n-2(c(n,0)-c(n,1)).$$
+The set may grow with $r$. This does not impose every divisibility condition on a single nonzero input. The proof does not assume H4. It applies to an actual reset by taking the actual departure table and also to arbitrary signed balance certificates.
+
+Here is the arithmetic argument. Put $Q_0=2$, $Q_1(x)=2(1-x)$ and $Q_{j+2}=2(1-x)Q_{j+1}-4Q_j$. Equivalently, $Q_j(x)=2^{j+1}T_j((1-x)/2)$ for the Chebyshev polynomial $T_j$. Write $W_j$ for the integer stencil on sequences with symbol $Q_j(\cos t)$, evaluated at zero. For odd $r=2k+1>1$,
+
+$$\int_0^\pi Q_r(\cos t)\sqrt{(2-\cos t)^2-1}\,dt=\frac{2^{r+2}(-1)^k}{r}.$$
+
+Use $u=\cos(t/2)$, then $u=\sqrt2\sin\theta$. The last integral involves the product of $1+\cos(2\theta)$ with $\cos(2r\theta)$ over $[0,\pi/4]$. Its two even nonzero side frequencies integrate to zero. Evaluating the first mode separately eliminates $\pi$.
+
+With $D=4\delta_0-\delta_{-1}-\delta_1$, this gives
+
+$$r(W_r D-2W_r q)=2^r(-1)^k(3-2(q(0)-q(1))).$$
+
+The corresponding expression with $D$ multiplied by $n$, $q$ replaced by the landing counts, and the scalar 3 replaced by $3n$ is an integer error. Odd modes kill constants, so bounded dipole differences give a bound for each fixed mode. The extremum argument in `Parity.lean` forces this error to vanish on a sufficiently large local reset. Removing the power of two gives the claimed divisibility.
+
+Liuning Peng with OpenAI Codex (GPT-6). The probability kernel and first substitution are from [Alper Ferudun §3](https://oeis.org/A402155/a402155.txt). The proof also draws on @kamn's trigonometric calculation and fixed-target comparison as credited above. `RotorBridge.reset_constraints` is checked with the comparison theorem instantiated. Run the previous three assembly scripts, then `python3 build_odd.py` and `lake env lean -j1 OddChecks.lean`. See `odd-check.txt` for the local checks including the linter suggestions inherited from PR 188176.
