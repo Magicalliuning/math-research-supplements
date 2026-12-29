@@ -185,3 +185,24 @@ OK split/Frame47LeftBottomCert4
 213983440ad90d4b73e4354671453777a05cb0516db192db1576295b539c66a8  Frame47LeftBottom.lean
 'DelacorteRadialBound.Eight.Frame47LeftBottom' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK split/Frame47LeftBottom
+0e6f9c420454a495466fbcc8b7d7957e18c60375463adaad586bea4495440ed0  Frame23LeftBottomCert0.lean
+OK split/Frame23LeftBottomCert0
+6f1e610b8248bfe6f64ab18d0767ad80dc47c29327e3d14dd503ca1dc4f22859  Frame23LeftBottomCert1.lean
+OK split/Frame23LeftBottomCert1
+d75d7c9ec6fd1e03cfc3686f1a8cfe89628de73a9ba220f46b7349ee35bbf32d  Frame23LeftBottomCert2.lean
+OK split/Frame23LeftBottomCert2
+80e196110e62443bbe4042adcc3c4337b6542c4b5c2b301c27323b67e5d02427  Frame23LeftBottomCert3.lean
+OK split/Frame23LeftBottomCert3
+59108094930f3faba491ccb9b0c9e9fd294a8f47016ffcac08142a45a30e211d  Frame23LeftBottomCert4.lean
+OK split/Frame23LeftBottomCert4
+9e5110c5f63601ad5d14c3ab282da8794b66971867c26863878a0d46e27a5630  Frame23LeftBottomCert5.lean
+OK split/Frame23LeftBottomCert5
+70292380db8aa95d436f0986fbfe3c7aab6e5eeaaad972b9c8cab7b5b0052e9a  Frame23LeftBottom.lean
+'DelacorteRadialBound.Eight.Frame23LeftBottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Frame23LeftBottom
+bc48736f9af7986ffdaab33a358ddd9b8d41d79c0b637ed68558897bd3c4a92d  LeftBottom.lean
+'DelacorteRadialBound.Eight.noFortyEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/LeftBottom
+c32c4b341a0c7f060d9d1d4cc72b38831fb72b6c1bd4424c31b779bb97da161f  LeftDone.lean
+'DelacorteRadialBound.Eight.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/LeftDone

@@ -66,5 +66,8 @@ The following branches all use the fixed printed labels 60,30,48,36,24 at seats 
 |23|8|10|[137,617](Frame23LeftTop.lean)|
 |47|8|15|[137,617](Frame47LeftTop.lean)|
 |47|48|15|[137,617](Frame47LeftBottom.lean)|
+|23|48|18|[137,617](Frame23LeftBottom.lean)|
 
 [LeftTop.lean](LeftTop.lean) joins the two rows for 42 at seat 8. Every completion in this subcase, for either of the allowed seats of 12, scores at most 137,617.
+
+[LeftBottom.lean](LeftBottom.lean) closes seat 48. The theorem [Eight.left](LeftDone.lean) therefore verifies the whole left-edge step for both seats of 42 and either seat of 12. There are 58 leaf certificates across the four cases. The score threshold applies to all completions of this frame.
