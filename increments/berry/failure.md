@@ -15,6 +15,22 @@ $$
 
 The posterior uses one ordinary failure. Even after that failure the first arm has smaller concentration. This differs from a comparison at fixed information or a change of horizon alone. The occurrence of such a reversal would defeat the sufficient test. It need not disprove Berry.
 
+## An unconditional bound on the loss of one trial
+
+[Bound.lean](Bound.lean) and [Barrier.lean](Barrier.lean) give an additional restriction. For arbitrary positive real parameters, let $X=(a,b)$, $Y=(c,d)$, $t=c+d$, $x=a/(a+b)$ and $y=c/t$. For every nonnegative integer $m$,
+
+$$
+ b+m\le t\quad\Longrightarrow\quad G_m(X^-,Y)\le G_{m+1}(X,Y).
+$$
+
+If $x\le y$, the positive parts satisfy the same comparison under $b+m\le t+1$. In particular the witness in the first section must have
+
+$$
+ j\ge3,\qquad r+1<c+d<(1-p)r+j-1.
+$$
+
+For the base case, a pull of the second arm raises the expected positive part of its advantage over $x$ by at most $x(1-x)/(t+1)$. This follows by splitting according to the locations of the posterior means relative to $x$. A pull of the first arm cannot reduce its expected positive part. Under $b\le t$ the loss $x/(a+b+1)$ from a failure is at least that second-arm information bound. For the induction, a success leaves $b$ unchanged, a failure increases it by one, and a pull of the other arm increases $t$ by one. The exchange identity preserves all four comparisons because success has the larger positive part and its probability is smaller after a failure. When $x\le y$, an initial string of first-arm failures cannot increase the first mean. At the terminal comparison the left positive part vanishes along this string. Every other path has at least one unit of extra slack. This proves the additional unit for positive parts.
+
 ## Why the test works
 
 1. [Shift.lean](Shift.lean) proves a comparison after success by matching future observations. When $(k+1)p\le1$, one initial success keeps the empirical success count at least as large as the original mean times the number of observations for all the next $k$ observations. Consequently the success child of $X_s$ has at least the action gap of the success child of $X_t$ for $s\le t$, against the same opponent.

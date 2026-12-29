@@ -32,7 +32,7 @@ The same $r\le r_*$ stays admissible at every shorter positive index. The thresh
 
 ## A further reduction at low means
 
-[The failure test](failure.md) derives a necessary event for a low-mean counterexample. At a shorter horizon there must be a tie between actions with unequal means at which an ordinary failure of the lower-mean arm makes that arm strictly optimal. The two residual cases remain open.
+[The failure test](failure.md) derives a necessary event for a low-mean counterexample. At a shorter horizon there must be a tie between actions with unequal means at which an ordinary failure of the lower-mean arm makes that arm strictly optimal. An unconditional bound on the cost of one failure restricts the concentration gap at that tie. The two residual cases remain open.
 
 ## Reproduction and credits
 

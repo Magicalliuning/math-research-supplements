@@ -10,6 +10,8 @@ d80dabf1e9cb636146a68542b579630445ee8bf20402bb2b49eda872e86d21e8 Shift.lean
 b6c6b463853a318d2048fe7cdc48617fd690855988a8fe7c5cb6acb11f4c1ddf Reversal.lean
 1ad36ebb371cca5a77f97a1d3c94ae9a14d4fb4c3eccc04af71c2c9804c790ce Transfer.lean
 8746d9b146a23e9b1106824ab757416cff9b703a48de35fe41260ff7c405602f FailureTest.lean
+3a0e887bc0646b41b0bd385cfd6f1f6e59dcedd1fb563993390fed803eb70aa2 Bound.lean
+129b6d456872866284834107ac9d10ce6aaab1efdd886ce727fd353802ad31c2 Barrier.lean
 
 'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -31,4 +33,8 @@ b6c6b463853a318d2048fe7cdc48617fd690855988a8fe7c5cb6acb11f4c1ddf Reversal.lean
 'BerryShift.same_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BerryShift.low_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BerryShift.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.one_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.weaker_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
