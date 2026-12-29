@@ -336,6 +336,24 @@ V13.Orbit.fixed handles a prescribed rooted tree. V13.Orbit.exactCount gives the
 
 After passing to this image, no further linear map preserving the steps and the ball bound at the new root radius can increase volume. This follows by composition. Every non-root vertex lies strictly inside that ball. This normalization and the preceding spanning test are separate existence results. Simultaneous attainment is not assumed.
 
+## A signed test for tight steps in every direction
+
+With the determinant normalization above put $R=x_r$ and $C(u)=\|u\|^2\|R\|^2-3(u\cdot R)^2$. Then for every $u$ with $C(u)\ne0$ there must be a tight step $i$ satisfying
+
+$$
+C(u)(u\cdot x_i)(u\cdot d_i)>0.
+$$
+
+This covers both a positive-product requirement in the transverse plane and a negative-product requirement on the root axis. The transition directions $C(u)=0$ are left unrestricted. In [Signed](Signed.lean) and [SignAudit](SignAudit.lean) imposing this test preserves existence for each parent map and each actual vertex count. It is a necessary condition in a suitable linear image, with no assertion that a given input has this property without a change of coordinates.
+
+For the argument take $a=C(u)$ and choose $b$ strictly between $a(u\cdot R)^2/\|R\|^2$ and $a\|u\|^2/3$. Apply $L_t=(1-t b)(I+t a uu^T)$. [Deform](Deform.lean) proves directly from polynomial identities that the determinant increases above one and the root moves strictly inside its old radius for all sufficiently small $t>0$. The non-root vertices already have strict radius gaps. Each strictly allowed step persists by continuity. On a tight step the new slack is exactly
+
+$$
+-(1-tb)^2 t(2+t a\|u\|^2) a (u\cdot x_i)(u\cdot d_i).
+$$
+
+If all these signed products were nonpositive the perturbation would be admissible, contradicting maximality. The proof uses finiteness to choose a common range of perturbations. This does not assume that equality in a step is itself a strict maximum.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -346,6 +364,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 495 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 498 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.

@@ -1244,3 +1244,24 @@ fun {ι} v p L i => inner ℝ (L (V13.Orbit.spoke v i)) (L (v (p i) - v i))
 'V13.Orbit.optimize' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.strictRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed MaxMap Optimum MaxAudit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+3f28a0fa2b2ad8ba8b2fc73fa5bb484f26c95f902851aa53f6fe34b33bbcdfa5  MaxMap.lean
+b6ea245a9db88147e44b57455ce04900cd55a28238fdd8f95a862dff9f143e33  Optimum.lean
+31b8041fa95db4f92322471e09b09daa0b1dc2ef7a47bc4d2916eace95e2b576  Deform.lean
+c628161a4f3edfdc5ea2a3c6fd484d6bfabbf1a086f3967957a8a886d8ba7dd5  Signed.lean
+de9dec8ba3c6ead05186bf462f67c4afe4049ba8f82169a2260c4bd446bf5f35  SignAudit.lean
+V13.Orbit.signedCount (n : ℕ) :
+  attainable n ↔ ∃ v r p, Shape v ∧ (∀ (i : Fin n), i ≠ r → p i ≠ i ∧ 0 ≤ slack v p i) ∧ signedTest v r p
+def V13.Orbit.signedTest : {ι : Type} → (ι → E) → ι → (ι → ι) → Prop :=
+fun {ι} v r p => ∀ (u : E), contrast (spoke v r) u ≠ 0 → ∃ i ∈ tight v r p, 0 < contrast (spoke v r) u * loss v p u i
+def V13.Orbit.contrast : E → E → ℝ :=
+fun x u => ‖u‖ ^ 2 * ‖x‖ ^ 2 - 3 * inner ℝ u x ^ 2
+def V13.Orbit.loss : {ι : Type} → (ι → E) → (ι → ι) → E → ι → ℝ :=
+fun {ι} v p u i => inner ℝ u (spoke v i) * inner ℝ u (v i - v (p i))
+'V13.Orbit.permitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.catches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.signLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.signFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.signedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed MaxMap Optimum Deform Signed SignAudit
