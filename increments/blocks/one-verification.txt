@@ -1,0 +1,17 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+09809ae11f7c6493d8cd8e830766ba79f891a15c158b766d6d4eb737b595d13d  Positive.lean
+eac4e41e3713ecc4459e677fbef68558f779a9146fa187a2abac2957d9222d61  Layers.lean
+745097beaa1bd18f2662994fcb6502ad25aa1c40c55f4e25b9b0ff6caca55bcd  GapEnergy.lean
+8d6dc66be4b893b5ba4a02fe6f16c46beaee14825289bc1e14489abbc09a86f6  GapCross.lean
+4fc42fbe3d76611dd52d58b2b3864466495c1cd72447f25777ccab03a1c16a47  Gap.lean
+c9dc9acd4cdbe8ca211ee21735253cd7fec1169b35983abf03894e686ca2c87d  CutWeight.lean
+2a2098f5b2c909929492e7cc4aeb9ae1e4144f87609259c8512d9725b1a75a1b  Fill.lean
+68aebab049f0b8e75d9de7e517dd216643050f25f5c03750b1373af8f9949724  Padding.lean
+7f013537d709a91d141ff3197167b2368a78a4eac8b011fde08fa3af155296fe  Chips.lean
+441ea0075411ea803f8bb80d789c459f5ceff25ea6f4b74aa5ad1a03b804cdc3  OneExtra.lean
+690c6aa77ca6bdf63e9de846e4bb5e5e8852a75f90598e6d58ea6eae59ee9164  OneCheck.lean
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveBlocks.carve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveBlocks.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveBlocks.one_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

@@ -1,0 +1,8 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+7b96ae5117352dc00d2780f9c6841c13f555eb3a32f93cb1e9fe28489f11fa9e  ThreeBlocks.lean
+96e4d2881d5fa875179e2cc5a631fef1bae08d3247f814939c6543f9bc660fef  ThreeBlocksCheck.lean
+'SmallBlocks.blocks_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBlocks.blocks_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBlocks.blocks_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBlocks.blocks_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

@@ -1,0 +1,18 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+09809ae11f7c6493d8cd8e830766ba79f891a15c158b766d6d4eb737b595d13d  Positive.lean
+745097beaa1bd18f2662994fcb6502ad25aa1c40c55f4e25b9b0ff6caca55bcd  GapEnergy.lean
+8d6dc66be4b893b5ba4a02fe6f16c46beaee14825289bc1e14489abbc09a86f6  GapCross.lean
+4fc42fbe3d76611dd52d58b2b3864466495c1cd72447f25777ccab03a1c16a47  Gap.lean
+e4eb5eb8957e9dba803f4d1014ab373b9c192208d2eed39a5f5af9fedb417c94  TwoSwitch.lean
+7e878bc3ca69bd6cb33507a1ceced371e2ebae702c3e102925f656ba3d298d0d  TwoConflict.lean
+e585f0dd36ad87514763c0021e98ca48293f14322c5187d718fcdfdd41d03102  TwoGaps.lean
+0a36b45407cb052b2cef283a4052de5837c191e9219273279550e8c23cb663a0  ThreeObstruction.lean
+0d0fa5d3522938bee926af29303209af5e694df2188c6116bbab4545ba5d3e8d  TwoCheck.lean
+'Hole.Two.Swap.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hole.Two.clash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hole.Two.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hole.Two.middle_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hole.Two.gapless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hole.Two.packets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hole.three_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

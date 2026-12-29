@@ -1,0 +1,15 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2ee26e4daf9e7b10d66a02e5362cd7bcad93473203081c5371fcf51cf32b2bd9  Threshold.lean
+2a2098f5b2c909929492e7cc4aeb9ae1e4144f87609259c8512d9725b1a75a1b  Fill.lean
+2cd8c25c6b5c0a4685dcccea89824e75b0407ccdc1b952ac7cecec41a4b9225d  High.lean
+d7077a4513046127ec13944edce52ec01829490756dfa86bfcdde4432c855fe8  SingleTail.lean
+80c3362ae97f9cf61d5385c325bebb4b0dfae3450994f650d20bc55cc7992049  Inventory.lean
+7d5c5c66b96d12a982dd3191b72b5ff1f3c8f6914ffb1e9cb7da2c5780138a1c  InventoryCheck.lean
+'DenewadeThreshold.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fill.distribute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fill.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fill.zero_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fill.odd_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fill.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fill.one_high_per_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

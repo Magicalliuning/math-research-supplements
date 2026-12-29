@@ -1,0 +1,5 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+a4c997477c39502db22955c5d6b723ce4ba744267764f8bc9e0eaf05c7991ece  Short.lean
+09f0836bdf9fb90995269d5cf6d6794ad30733a034fd6b0aaf1e16e2ff78106a  ShortCheck.lean
+'OMA.R_finance_monotone_count_vector_blocks_R3_H1_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

@@ -1,0 +1,11 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+09809ae11f7c6493d8cd8e830766ba79f891a15c158b766d6d4eb737b595d13d  Positive.lean
+745097beaa1bd18f2662994fcb6502ad25aa1c40c55f4e25b9b0ff6caca55bcd  GapEnergy.lean
+8d6dc66be4b893b5ba4a02fe6f16c46beaee14825289bc1e14489abbc09a86f6  GapCross.lean
+4fc42fbe3d76611dd52d58b2b3864466495c1cd72447f25777ccab03a1c16a47  Gap.lean
+7638acf371d45fa88e33cbe3be9646043367b5478740b47dcd6a2d9077480d63  GapCheck.lean
+'Hole.Optimal.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hole.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hole.gapless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hole.packets' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
