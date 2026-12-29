@@ -31,6 +31,9 @@ cef02166aa459fd60586ec08d82bcf1d5024eb4c334e2fd46914fe5c4108b919 AllowanceTest.l
 bfa5fd037cfbf490e3b47df7ad697a402f90ef4a68bcf4bea4bb9c146bfc48ef Runs.lean
 4b90f48e15cbbed44c7d96db4ff1af39cc2e827ef67d7d027befeac90a5f9cb8 Solo.lean
 d0eb8d213721cb45e926e0de80e69b0c0565bf8c96a6ec6a4a49c784c877d583 Pivot.lean
+7ae38a1d91ec7571ffc7a98b777990f15b771be2bcfcfe33f9b331e9eb6ae5c3 Rival.lean
+2911fd69bf7289012817ab746e0e8b2d2f0dea22fd1f227eaedca2209c09a022 RivalCount.lean
+f853a274378ac1c4101c49fc47f78f347ae9190344f39b8a5859e5d881fb5265 QuadraticLow.lean
 
 'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -106,4 +109,12 @@ d0eb8d213721cb45e926e0de80e69b0c0565bf8c96a6ec6a4a49c784c877d583 Pivot.lean
 'BerryRuns.exact_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BerryRuns.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BerryRuns.score_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.reach_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.no_squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.after_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.sampled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.low_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.lower_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.low_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0

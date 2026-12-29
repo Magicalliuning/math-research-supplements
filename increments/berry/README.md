@@ -12,7 +12,11 @@ Liuning Peng (@Magicalliuning), 29 December 2026. Mathematical development, draf
 
 [Posterior count spacing](mesh.md) gives a second quadratic bound. Whenever the means bracket $1-A/B$, the inequality $A(n-2)^2\le4(t+n-1)$ is sufficient. It includes a real interval version, and [Narrow.lean](Narrow.lean) combines the restrictions into an equivalence with the full problem.
 
-## Quadratic concentration bound at low means
+## A uniform quadratic bound at low means
+
+[QuadraticLow.lean](QuadraticLow.lean) proves the action order whenever $ny\le1$ and either $n\le9$ or $(3n-7)^2\le32(t+n-1)$. [Proof and example](low.md). The first mean can also be below $1/n$.
+
+## Earlier quadratic concentration bound at low means
 
 [Uniform.lean](Uniform.lean) proves optimality for all positive real beta parameters with $s\le t$, $n\ge7$, $y\le1/n\le x$ and $2t\ge n^2-5n-1$. Here $x,y$ are the two prior means, $s,t$ are the concentrations and $n+1$ is the total number of pulls. A more general [sufficient condition and proof](uniform.md) covers an interval of means. Both residual branches still have uncovered cases.
 
