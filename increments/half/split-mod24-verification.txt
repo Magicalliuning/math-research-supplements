@@ -1,0 +1,203 @@
+=== ENVIRONMENT ===
+START_UTC=2026-12-29T13:17:46Z HOST=k3s-compute LOCKED_CPU=0
+8.99 11.06 8.23 7/355 2206202
+MemTotal:       32859332 kB
+MemAvailable:   20511564 kB
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+SHA256_TRANSFER=OK (15 files)
+=== COMPILE TRANSITIVE MODULES (FROM EMPTY out/) ===
+START [ 1/15] Core.lean (2026-12-29T13:17:46Z)
+'OMA.S_half_connected_spanning_subgraphs.Join.joined_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.frame_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.joined_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.joined_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.split_plus_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.split_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK [ 1/15] Core.lean (2s)
+START [ 2/15] Assembly.lean (2026-12-29T13:17:48Z)
+'OMA.S_half_connected_spanning_subgraphs.Join.setup' depends on axioms: [propext, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.glue_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.glue_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK [ 2/15] Assembly.lean (5s)
+START [ 3/15] Prune.lean (2026-12-29T13:17:53Z)
+'OMA.S_half_connected_spanning_subgraphs.Join.pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.paired_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK [ 3/15] Prune.lean (2s)
+START [ 4/15] EdgeBundle.lean (2026-12-29T13:17:55Z)
+'OMA.S_half_connected_spanning_subgraphs.Bundle.bundle_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Bundle.bundle_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK [ 4/15] EdgeBundle.lean (1s)
+START [ 5/15] PartitionColors.lean (2026-12-29T13:17:56Z)
+'OMA.S_half_connected_spanning_subgraphs.Colors.respects_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Colors.partition_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Colors.potts' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK [ 5/15] PartitionColors.lean (2s)
+START [ 6/15] StarExtension.lean (2026-12-29T13:17:58Z)
+'OMA.S_half_connected_spanning_subgraphs.Stars.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Stars.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Stars.colored' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK [ 6/15] StarExtension.lean (1s)
+START [ 7/15] ColorResidue.lean (2026-12-29T13:17:59Z)
+'OMA.S_half_connected_spanning_subgraphs.Colors.component_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Colors.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK [ 7/15] ColorResidue.lean (1s)
+START [ 8/15] StarWeights.lean (2026-12-29T13:18:01Z)
+'OMA.S_half_connected_spanning_subgraphs.Stars.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Stars.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Stars.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK [ 8/15] StarWeights.lean (2s)
+START [ 9/15] ColorBudget.lean (2026-12-29T13:18:02Z)
+'OMA.S_half_connected_spanning_subgraphs.Colors.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK [ 9/15] ColorBudget.lean (1s)
+START [10/15] FactorCost.lean (2026-12-29T13:18:03Z)
+'OMA.S_half_connected_spanning_subgraphs.Colors.first_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Colors.weight_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK [10/15] FactorCost.lean (2s)
+START [11/15] FirstBit.lean (2026-12-29T13:18:05Z)
+'OMA.S_half_connected_spanning_subgraphs.Colors.first_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Colors.clique_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Colors.more_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK [11/15] FirstBit.lean (1s)
+START [12/15] StarFormula.lean (2026-12-29T13:18:06Z)
+'OMA.S_half_connected_spanning_subgraphs.Stars.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Stars.half_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK [12/15] StarFormula.lean (2s)
+START [13/15] JoinObstruction.lean (2026-12-29T13:18:08Z)
+'OMA.S_half_connected_spanning_subgraphs.Joins.properCount_join' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Joins.odd_join_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Joins.complete_odd_pow2_join_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Joins.odd_cycle_join_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OK [13/15] JoinObstruction.lean (4s)
+START [14/15] SplitClique.lean (2026-12-29T13:18:12Z)
+'OMA.S_half_connected_spanning_subgraphs.SplitClique.cost_add_bitSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitClique.ordCount_mul_prod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitClique.shapeCount_mul_denom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitClique.unique_pow2_shape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitClique.split_pow2_v2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitClique.clique_conn_three_fourths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitClique.split_conn_gt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitClique.k4_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitClique.split_pow2_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OK [14/15] SplitClique.lean (14s)
+START [15/15] SplitMod24.lean (2026-12-29T13:18:26Z)
+'OMA.S_half_connected_spanning_subgraphs.SplitMod24.split_mod8_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod24.V_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod24.U_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod24.V_mod8_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod24.U_mod8_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod24.oddTerm_mod8_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod24.k5_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod24.k6_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod24.split_mod6_v2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod24.split_mod24_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod24.split_mod24_odd_k_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OK [15/15] SplitMod24.lean (26s)
+COMPILE_ALL=OK modules=15 elapsed=66s
+=== TARGET SHA256S ===
+d0f4444bee8fae2c021a153257131c968cf53169e1d3f0f1e5ae5ae6ddf88611  SplitMod24.lean
+=== AXIOM AUDIT (ALL LOCAL MODULES + ALL PUBLIC TARGET THEOREMS) ===
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.U_coupled_rec -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.U_mod8_eq -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.U_mod8_period -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.U_rec -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.V_mod8_eq -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.V_mod8_period -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.V_rec -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.block_excess_ge_three -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.connectingCount_eq_sum_shapes -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.connectingCount_mod_AB -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.disjoint_image_AB -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.even_card_dvd_shapeTerm -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.f3_eq_f3Mod24 -> [propext, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.fibDiag_mod_two -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.fibDiag_rec -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.k5_count -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.k6_count -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.mem_shapes_iff -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.oddTerm_mod8_period -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.odd_high_excess_dvd_shapeTerm -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.odd_oddFact -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.pow_cost_mul_oddFact -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.rhs_mod_eight_eq_evalMod8 -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.shapeA_count_three -> [propext, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.shapeA_count_two -> [propext, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.shapeA_inj -> [propext, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.shapeA_mem_shapes -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.shapeB_count_three -> [propext, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.shapeB_count_two -> [propext, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.shapeB_inj -> [propext, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.shapeB_mem_shapes -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.shapeCoeff_ne_zero -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.shapeCoeff_shapeA_mul -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.shapeDenom_shapeA -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.shapeDenom_shapeB -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.shapeWeight_mod_two -> [propext, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.shape_outside_AB_vanishes -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.split_mod24_not_half -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.split_mod24_odd_k_not_half -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.split_mod6_v2 -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.split_mod8_congr -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.stateAt.eq_def -> [propext]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.stateAt_add_24 -> [propext, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.stateAt_eq_UV -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.stateAt_mod_24 -> [propext, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.sum_familyA_mod8 -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.sum_familyB_mod8 -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.sum_idxB_mod_two -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.three_mul_shapeCoeff_shapeB -> [propext, Classical.choice, Quot.sound]
+SplitMod24 :: OMA.S_half_connected_spanning_subgraphs.SplitMod24.v2_shapeCoeff_odd_ge -> [propext, Classical.choice, Quot.sound]
+AXIOM_SUMMARY checked_public_thms=50 custom_axiom_decls=0 bad_axiom_thms=0
+=== OMA STATEMENT DEFINITION COMPATIBILITY CHECK ===
+OMA_COMPAT=OK (rfl definitional equality confirmed)
+END_UTC=2026-12-29T13:18:56Z
+REPLAY_EXIT=0

@@ -1,0 +1,131 @@
+=== ENVIRONMENT ===
+START_UTC=2026-12-29T13:17:00Z HOST=k3s-compute LOCKED_CPU=0
+9.93 11.55 8.22 8/412 2204832
+MemTotal:       32859332 kB
+MemAvailable:   19241704 kB
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+SHA256_TRANSFER=OK (4 files)
+=== COMPILE TRANSITIVE MODULES (FROM EMPTY out/) ===
+START [ 1/ 4] Core.lean (2026-12-29T13:17:00Z)
+'OMA.S_half_connected_spanning_subgraphs.Join.joined_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.frame_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.joined_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.joined_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.split_plus_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.split_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK [ 1/ 4] Core.lean (2s)
+START [ 2/ 4] DegenerateBound.lean (2026-12-29T13:17:02Z)
+'OMA.S_half_connected_spanning_subgraphs.Degenerate.half_connected_two_le_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Degenerate.degenerate_edge_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Degenerate.degenerate_colorable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Degenerate.indep_isolated_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Degenerate.indep_card_lt_pow2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Degenerate.sparse_colorable_order_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Degenerate.degenerate_order_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Degenerate.max_degree_order_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Degenerate.two_degenerate_order_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Degenerate.five_degenerate_order_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Degenerate.planar_bound_order_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OK [ 2/ 4] DegenerateBound.lean (3s)
+START [ 3/ 4] GeneralStructure.lean (2026-12-29T13:17:05Z)
+'OMA.S_half_connected_spanning_subgraphs.Structure.half_no_cut_vertex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Structure.half_no_bridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Structure.half_min_deg_ge_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Structure.half_two_edge_cut_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Structure.half_no_adj_deg2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Structure.half_indep_small_deg_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Structure.half_indep_deg2_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Structure.half_indep_deg3_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Structure.half_indep_deg4_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Structure.half_at_most_two_deg2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Structure.half_deg2_del_gt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OK [ 3/ 4] GeneralStructure.lean (10s)
+START [ 4/ 4] EdgeConnectivityBound.lean (2026-12-29T13:17:15Z)
+'OMA.S_half_connected_spanning_subgraphs.EdgeConnectivity.karger_cut_count_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.EdgeConnectivity.edge_conn_disconn_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.EdgeConnectivity.edge_conn_gt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.EdgeConnectivity.half_edge_conn_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.EdgeConnectivity.diam_two_edge_conn_eq_min_deg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.EdgeConnectivity.half_diam_two_min_deg_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.EdgeConnectivity.half_vertex_cut_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OK [ 4/ 4] EdgeConnectivityBound.lean (18s)
+COMPILE_ALL=OK modules=4 elapsed=33s
+=== TARGET SHA256S ===
+65642a5616604acab6a9377488cb9540ca7a420ed764438e867023929564cb1d  EdgeConnectivityBound.lean
+=== AXIOM AUDIT (ALL LOCAL MODULES + ALL PUBLIC TARGET THEOREMS) ===
+EdgeConnectivityBound :: OMA.S_half_connected_spanning_subgraphs.EdgeConnectivity.canonCuts.congr_simp -> [propext, Classical.choice, Quot.sound]
+EdgeConnectivityBound :: OMA.S_half_connected_spanning_subgraphs.EdgeConnectivity.cutCountLe.congr_simp -> [propext, Classical.choice, Quot.sound]
+EdgeConnectivityBound :: OMA.S_half_connected_spanning_subgraphs.EdgeConnectivity.diam_two_edge_conn_eq_min_deg -> [propext, Classical.choice, Quot.sound]
+EdgeConnectivityBound :: OMA.S_half_connected_spanning_subgraphs.EdgeConnectivity.edge_conn_disconn_bound -> [propext, Classical.choice, Quot.sound]
+EdgeConnectivityBound :: OMA.S_half_connected_spanning_subgraphs.EdgeConnectivity.edge_conn_gt_half -> [propext, Classical.choice, Quot.sound]
+EdgeConnectivityBound :: OMA.S_half_connected_spanning_subgraphs.EdgeConnectivity.half_diam_two_min_deg_bound -> [propext, Classical.choice, Quot.sound]
+EdgeConnectivityBound :: OMA.S_half_connected_spanning_subgraphs.EdgeConnectivity.half_edge_conn_bound -> [propext, Classical.choice, Quot.sound]
+EdgeConnectivityBound :: OMA.S_half_connected_spanning_subgraphs.EdgeConnectivity.half_vertex_cut_bound -> [propext, Classical.choice, Quot.sound]
+EdgeConnectivityBound :: OMA.S_half_connected_spanning_subgraphs.EdgeConnectivity.karger_cut_count_pow -> [propext, Classical.choice, Quot.sound]
+AXIOM_SUMMARY checked_public_thms=9 custom_axiom_decls=0 bad_axiom_thms=0
+=== OMA STATEMENT DEFINITION COMPATIBILITY CHECK ===
+OMA_COMPAT=OK (rfl definitional equality confirmed)
+END_UTC=2026-12-29T13:17:36Z
+REPLAY_EXIT=0
