@@ -69,6 +69,24 @@ Here $Q$ is the quadratic score above, with no averaging over the four questions
 
 Now change a single marginal to $WW^*$. Use the four polar rotations in [Algebra.lean](Algebra.lean) at $D=D_x^{\rm in}$ to form a weighted sum $Y$ of the four adjacent factors times their right rotations. The real trace pairing with $W$ bounds the weighted sum of root fidelities from below, with equality at $W=D$. Therefore $D$ maximizes $2\operatorname{Re}\operatorname{Tr}(W^*Y)-q\|W\|_F^2$. Since $q>0$, [CellLaw.lean](CellLaw.lean) gives $Y=qD$. Multiplication by $D$ yields the displayed equation. The argument applies also at a zero cell and uses no matrix inverse.
 
+## Equal ranks and a common range of scales
+
+[Rank.lean](Rank.lean) gives a further necessary condition for a strict improvement. In the coupled test one may require
+$$
+\operatorname{rank} R_x=\operatorname{rank} B,\qquad
+(16Q)^2\operatorname{Tr} R_x\ge1
+$$
+for **every** cell $x$. More strongly, the selected witness has square factors $X_x X_x^*=R_x$, all in the same right coordinates, such that $\sum X_x=B$, $B^* X_x=\sqrt{B^*R_x B}$ and for every orthogonal projection $P$,
+$$
+\|X_xP\|_F^2 \le \operatorname{Re}\operatorname{Tr}((BP)^*X_xP),\qquad
+\|BP\|_F^2 \le 16Q\operatorname{Re}\operatorname{Tr}((BP)^*X_xP).
+$$
+In particular $\|X_xP\|_F\le\|BP\|_F\le 16Q\|X_xP\|_F$. Thus the right kernels coincide. The statements concern a witness selected from a violating array at fixed left measurements. They do not assert equality of the ranks of arbitrary game inputs or bound the common rank.
+
+[Derivation](Rigid.lean). At a fixed-measurement optimum the global factor maximizes the full-list squared norm. Align the cells with it by a polar rotation. The sum equals $B$ by equality of the trace pairing and maximality. The [first reflection](Reflect.lean) replaces $X_x$ by $X_x(I-2P)$ in the full sum. Its squared norm cannot increase. For the second reflection, in the local argument at cell $x$ retain the other three polar choices and change $B$ to $B(I-2P)$. The resulting linear coefficient $QX_x-BP/8$ cannot have greater Frobenius norm than $QX_x$, by testing the changed coefficient divided by $Q$ in the local variational inequality. Expansion proves the two estimates. Summing the first with $P=I$ gives $\|B\|_F^2\ge1$, hence the cell mass bound.
+
+The comparison is formalized in `Clone2.comparable`. The necessary restrictions are included in the exact equivalence `Clone2.rank_criterion`. The right kernel assertion is `Clone2.same_kernel`.
+
 ## Verification
 
 Use Lean 4.33.1 and Mathlib [v4.33.1](https://github.com/leanprover-community/mathlib4/tree/v4.33.1). From a built Mathlib workspace run `lake env bash /absolute/path/to/reproduce.sh`. The script builds the modules in order with fresh output and prints the axiom dependencies. The checked results use only `propext`, `Classical.choice`, and `Quot.sound`.

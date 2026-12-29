@@ -1,4 +1,4 @@
-import Coupled
+import Rank
 #print axioms Clone2.right_unitary
 #print axioms Clone2.overlap_bound
 #print axioms Clone2.upper_list
@@ -24,3 +24,12 @@ import Coupled
 #print axioms Clone2.simultaneous_cells
 #print axioms Clone2.improve_to_coupled
 #print axioms Clone2.coupled_criterion
+#print axioms Clone2.stable_upgrade
+#print axioms Clone2.common_frame
+#print axioms Clone2.reflect_cell
+#print axioms Clone2.reflect_global
+#print axioms Clone2.comparable
+#print axioms Clone2.same_kernel
+#print axioms Clone2.same_rank
+#print axioms Clone2.cell_floor
+#print axioms Clone2.rank_criterion
