@@ -686,6 +686,17 @@ Building RankMark
 'Qutrit.U117.normalized_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
 Building Unscaled
 'Qutrit.U117.dual_unscaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ConeImage
+'Qutrit.U117.cone_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OperatorDual
+'Qutrit.U117.operator_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.closed_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Feasibility
+'Qutrit.U117.pair_via_functionals' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Multipliers
+'Qutrit.U117.pair_via_multipliers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Primal
+'Qutrit.U117.primal_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Angle
 replaying Angle
 Replaying Weights
@@ -720,4 +731,14 @@ Replaying RankMark
 replaying RankMark
 Replaying Unscaled
 replaying Unscaled
+Replaying ConeImage
+replaying ConeImage
+Replaying OperatorDual
+replaying OperatorDual
+Replaying Feasibility
+replaying Feasibility
+Replaying Multipliers
+replaying Multipliers
+Replaying Primal
+replaying Primal
 clean replay passed

@@ -167,8 +167,19 @@ This is the normalized estimate used on the dual side of U117. The next step pas
 
 [RankMark.lean](RankMark.lean) converts an arbitrary cost multiplier 0 ≤ N ≤ T to a single mark. For reward vector z, choose u = Nz / √(z†Nz) when the denominator is positive, and u = 0 otherwise. The proof checks uu† ≤ N, exact reward and nonincrease of the penalty. The dual Gram factors themselves are unrestricted in rank.
 
-[Unscaled.lean](Unscaled.lean) proves dual_unscaled without a row normalization assumption. A zero total row mass forces both contributing factors to vanish. For a positive row mass the proof scales the matching row of each factor by the same number and its cost multiplier by the square of that number. This yields the required trace inequality in factor coordinates. A proof of the corresponding primal feasibility and the final assembly is still needed.
+[Unscaled.lean](Unscaled.lean) proves dual_unscaled without a row normalization assumption. A zero total row mass forces both contributing factors to vanish. For a positive row mass the proof scales the matching row of each factor by the same number and its cost multiplier by the square of that number. This yields the required trace inequality in factor coordinates. The following section proves the corresponding primal feasibility.
+
+## Exact simultaneous primal feasibility
+
+[Primal.lean](Primal.lean) proves **primal_pair** in arbitrary finite local dimension for the joint cost problem of Li–Wang U117, notes 7c9607b1 and 858786cc. With the preceding F,G and T, assume r > 0, a ≥ b > 0, ‖T‖² ≤ 4 and unit z. Let A₀,A₁ denote the first columns of F,G and y₀,y₁ the second columns. Set X = FG†, Kᵢ = r‖yᵢ‖²zz† − yᵢyᵢ†. There exist shared matrices S₀,S₁ such that
+
+* Sᵢ and Sᵢ − Kᵢ are positive semidefinite.
+* The two block matrices with diagonal blocks I + AᵢAᵢ† − Sᵢ and respective upper-right blocks X and X† are both positive semidefinite.
+
+[ConeImage.lean](ConeImage.lean) proves a closed-image alternative by minimizing the image norm on a compact cone section. [Feasibility.lean](Feasibility.lean) verifies the kernel condition for this six-block cone. [OperatorDual.lean](OperatorDual.lean) and [Multipliers.lean](Multipliers.lean) extract the positive matrices of the dual inequality. The remaining trace identity is proved by block multiplication, keeping the transpose convention of the first factor.
+
+This is a simultaneous feasibility result for the residual two rows. A complete proof of U117 must also handle the weak edges, choose the bases for an arbitrary input, cover the degenerate cases and assemble the factors.
 
 ## Reproduction
 
-Use Lean 4.33.1 and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies on LEAN_PATH. Run `bash replay.sh` in this directory in the full repository. The script checks the SHA-256 digest of BaseZ2.lean. Run `bash replay.sh --core` to build the 48 standalone modules through Unscaled using only Mathlib and this directory. For just the seventeen angle and cross-term modules use `bash replay.sh --angles`. The script builds each selected module in a fresh output tree and runs leanchecker on each one. [Verification output](verification.txt) records the type and axiom reports from the successful author runs. This is neither an upstream verdict nor an external review.
+Use Lean 4.33.1 and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies on LEAN_PATH. Run `bash replay.sh` in this directory in the full repository. The script checks the SHA-256 digest of BaseZ2.lean. Run `bash replay.sh --core` to build the 53 standalone modules through Primal using only Mathlib and this directory. For just the 22 modules through the joint feasibility theorem use `bash replay.sh --angles`. The script builds each selected module in a fresh output tree and runs leanchecker on each one. [Verification output](verification.txt) records the type and axiom reports from the successful author runs. This is neither an upstream verdict nor an external review.
