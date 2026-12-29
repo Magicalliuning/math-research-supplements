@@ -114,6 +114,25 @@ Conversely, $YP=0$ makes the linear term of the endpoint reflection vanish. Opti
 
 The Lean theorems `Clone2.Bell.same_ker` and `Clone2.Bell.rank_multiple` give $\ker X=\ker Y$ and $\operatorname{rank} X=4\operatorname{rank} Z$. This permits an unbounded private rank and does not assert attainment of the unrestricted supremum.
 
+## Quantitative endpoint control, including maximizing sequences
+
+The same endpoint model admits an estimate without any assumption that the input is optimal. Take $q>0$ bounding the unaveraged score for all input amplitudes and endpoint responses with the other three maps fixed. Set
+$$
+\Delta=q\|X\|_F^2-\tfrac14\|Z\|_F^2-\sum_k\|L_k X\|_F^2,
+\qquad E=\tfrac14 I_4\otimes Z.
+$$
+For any orthogonal projection $P$ on the tested player's whole register and any $e>0$, [Quantitative.lean](Quantitative.lean) proves
+$$
+\|EP\|_F^2\le (1+e)^2\left(q^2\|XP\|_F^2+\frac{q\Delta}{2e}\right).
+$$
+Here `robust_mass` uses the unnormalized matrix $Y=4E$ and clears the denominator. The theorem `optimal_mass` proves $\|EP\|_F^2\le q^2\|XP\|_F^2$ at zero deficit. For normalized inputs and $q=4\omega_2$ the deficit is four times the gap in winning probability. The bound applies along a maximizing sequence even if no finite dimension realizes the supremum.
+
+For the proof put $D=YP$, $b=\operatorname{Re}\operatorname{Tr}(D^*XP)$ and $m=\|D\|_F^2$. [Defect.lean](Defect.lean) compares $X+uD$ with response $I$ and $X-rD$ with response $I-2P$ for arbitrary $r,u\ge0$. Multiplying the two tangent inequalities by $r,u$ cancels the derivative contributed by the remaining terms and yields
+$$
+ru(1-q(r+u))m\le u b+(r+u)\Delta .
+$$
+Set $r=1/(2q(1+e))$ and $u=er$. Expanding $\|D-4q(1+e)XP\|_F^2\ge0$ gives the claimed estimate. No rank, invertibility or spectral separation hypothesis enters the comparison.
+
 ## Verification
 
 Use Lean 4.33.1 and Mathlib [v4.33.1](https://github.com/leanprover-community/mathlib4/tree/v4.33.1). From a built Mathlib workspace run `lake env bash /absolute/path/to/reproduce.sh`. The script builds the modules in order with fresh output and prints the axiom dependencies. The checked results use only `propext`, `Classical.choice`, and `Quot.sound`.

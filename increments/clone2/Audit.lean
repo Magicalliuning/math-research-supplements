@@ -1,4 +1,4 @@
-import PhysicalRank
+import Quantitative
 #print axioms Clone2.right_unitary
 #print axioms Clone2.overlap_bound
 #print axioms Clone2.upper_list
@@ -39,3 +39,7 @@ import PhysicalRank
 #print axioms Clone2.Bell.cross_vanish
 #print axioms Clone2.Bell.same_ker
 #print axioms Clone2.Bell.rank_multiple
+#print axioms Clone2.Bell.two_trials
+#print axioms Clone2.Bell.robust_pair
+#print axioms Clone2.Bell.robust_mass
+#print axioms Clone2.Bell.optimal_mass
