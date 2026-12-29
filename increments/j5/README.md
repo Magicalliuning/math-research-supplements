@@ -2,6 +2,26 @@
 
 Liuning Peng (Magicalliuning), 28–29 December 2026 UTC. AI disclosure: OpenAI Codex developed the Lean proofs, checked the builds and prepared this exposition. This is a partial formalization of the full problem. The complete unequal positive two-column branch U117, the U126 all-effect bound and their spectral consequences are proved here. The eight tests on general spectra have not all been discharged.
 
+## Exact reduction from density matrices
+
+[Mixture.lean](Mixture.lean) states **Qutrit.DensityQuestion** with an arbitrary positive semidefinite complex matrix of trace one on Fin 3 × Fin 3. On the left every global unitary conjugate has positive first partial transpose. On the right every global unitary conjugate has a convex decomposition into at most 81 unit product projectors. Both unitary identities occur in each quantifier. The equivalence with finite conic sums at trace one uses the support reduction in [BaseZ2.lean](../../two-qutrits/lean/BaseZ2.lean).
+
+* **density_eight** is an equivalence between this statement and the eight tests on genuine block-positive witnesses below.
+* **density_grid** proves that this statement fails if and only if there exists a GridContact. The parameters may be real and there is no uniform grid bound. **GridContact.density** returns the explicit counterexample V diag(x/Σx) V† from any such certificate. No such certificate is exhibited.
+
+[Physical.lean](Physical.lean) passes between density matrices and orbits. [Hildebrand.lean](Hildebrand.lean) proves both directions of [Roland Hildebrand's Corollary 4, equation (5)](https://arxiv.org/pdf/quant-ph/0502170#page=6) for two qutrits and proves the implication from separability to PPT. See also the existing Lean [sufficiency result in trureturing](https://github.com/the-omega-institute/trureturing/blob/909893afeaf489345ae562d7b914147c1cbecc4e/D5/S3/Quantum/Entanglement/AbsolutePPT/QutritHildebrandSufficiency.lean). This is an independent implementation for these orbit and witness definitions. [Schmidt.lean](Schmidt.lean) handles zero singular values. [PartialRay.lean](PartialRay.lean) constructs the nine eigenvectors of a partially transposed projector. [SchmidtBound.lean](SchmidtBound.lean) proves the two possible middle orderings of its eigenvalues and bounds each partial-transpose eigenvalue by a sorted pairing.
+
+For comparison, [Open Quantum Problem 15 in formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/41f94edbb756c2e95d2d0f6dd96ad4288c98ea31/FormalConjectures/OpenQuantumProblems/15.lean) uses products of local density matrices and partial transposition on the second factor. It includes a general proof of absolute separability implying absolute PPT. Our code uses pure local factors and first partial transposition throughout. It does not import that file.
+
+## Testing a pair of spectra
+
+[MomentLimit.lean](MomentLimit.lean) gives the two increasing lists
+
+    (−43,−25,−24,28,28,28,28,28,52)/100
+    (−21,0,0,0,0,2,15,21,983)/1000.
+
+They satisfy the strict scalar arc and purity tests in ScalarLaws, have the same purity 4837/5000 and pass the W333 inequality together. The first list exceeds the three-root score bound on the six-equal-tail face. [JointLimit.lean](JointLimit.lean) proves **no_joint**. For every orientation of the first list, every eigenvalue of its partial transpose is at most 971/1000. Thus the second list cannot be its partial transpose spectrum. The scalar tests alone allow spurious pairs.
+
 ## Cubic estimate for every complex block-positive witness
 
 [Marginal.lean](Marginal.lean) proves **Qutrit.Wick.W333**. For any trace-one Hermitian W nonnegative on all complex product vectors of two qutrits, let P = Tr(W²) and S be the first partial transpose. Then
@@ -34,7 +54,7 @@ The theorem **disk** gives 4(m²+n²) ≤ 1 for the negative parts of the two le
 
 ## Exact scope
 
-The [Left to Solve problem](https://github.com/lefttosolve2/open-math-agents/blob/0d6b8b3a04986ddcd470e84d5a2814847bc513d3/content/physics/problems/two-qutrit-absolutely-ppt-absolutely-separable.json) specifies [Hildebrand's two spectral tests](https://arxiv.org/abs/quant-ph/0502170). [Qutrit.lean](Qutrit.lean) uses their displayed normalization and zero-based indexing. Frame matrices have columns indexed by Fin 9 and rows by Fin 3 × Fin 3. Both unitary identities are required. Sep is the inductive cone of finite sums of nonnegative multiples of projectors on complex product vectors. The formal target starts from the two PSD conditions. It does not reprove Hildebrand's criterion from partial transposition.
+The [Left to Solve problem](https://github.com/lefttosolve2/open-math-agents/blob/0d6b8b3a04986ddcd470e84d5a2814847bc513d3/content/physics/problems/two-qutrit-absolutely-ppt-absolutely-separable.json) specifies [Hildebrand's two spectral tests](https://arxiv.org/abs/quant-ph/0502170). [Qutrit.lean](Qutrit.lean) uses their displayed normalization and zero-based indexing. Frame matrices have columns indexed by Fin 9 and rows by Fin 3 × Fin 3. Both unitary identities are required. Sep is the inductive cone of finite sums of nonnegative multiples of projectors on complex product vectors. The spectral target Problem starts from the two PSD conditions. The density-matrix reduction above now justifies them within the same development.
 
 [Eight.lean](Eight.lean) proves Qutrit.original_iff, Qutrit.eight and Qutrit.eight_exact. The universal implication for all ordered nonnegative unit-trace spectra is equivalent to testing the homogeneous cone on the following families. Indices in this list start at 1.
 

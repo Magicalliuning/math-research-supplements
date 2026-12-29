@@ -721,6 +721,48 @@ Building CubicWitness
 'Qutrit.Wick.spectral_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.Wick.exclude_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.Wick.remaining_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building MomentLimit
+'Qutrit.Cubic.exact_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Cubic.extra_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Cubic.separate_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Cubic.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Schmidt
+'Qutrit.Schmidt.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building PartialRay
+'Qutrit.Schmidt.eig_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Schmidt.pt_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SchmidtBound
+'Qutrit.Schmidt.partial_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Schmidt.sorted_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building JointLimit
+'Qutrit.Cubic.no_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Hildebrand
+'Qutrit.hildebrand_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.orbit_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Physical
+Qutrit.physical_grid : ¬PhysicalProblem ↔ ∃ V w x, GridContact V w x
+'Qutrit.physical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.physical_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.physical_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Mixture
+def Qutrit.DensityQuestion : Prop :=
+∀ (A : Op),
+  PosSemidef A →
+    trace A = 1 →
+      ((∀ (V : Op), Vᴴ * V = 1 → V * Vᴴ = 1 → PosSemidef (revA (V * A * Vᴴ))) ↔
+        ∀ (V : Op), Vᴴ * V = 1 → V * Vᴴ = 1 → Mixture (V * A * Vᴴ))
+Qutrit.density_eight :
+  DensityQuestion ↔
+    ∀ (x : Spec),
+      Feasible x →
+        Eight x → ∀ (V : Frame) (w : Spec), Unitary V → Monotone w → ∑ i, w i = 1 → Block V w → 0 ≤ ∑ i, x i * w i
+Qutrit.GridContact.density {V : Frame} {w x : Spec} (h : GridContact V w x) :
+  have A := orbit V ((total x)⁻¹ • x);
+  Density A ∧ AbsolutePPT A ∧ ¬Mixture A
+'Qutrit.sep_iff_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.density_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.density_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.GridContact.density' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Qutrit
 replaying Qutrit
 Replaying Faces
@@ -895,4 +937,20 @@ Replaying Marginal
 replaying Marginal
 Replaying CubicWitness
 replaying CubicWitness
+Replaying MomentLimit
+replaying MomentLimit
+Replaying Schmidt
+replaying Schmidt
+Replaying PartialRay
+replaying PartialRay
+Replaying SchmidtBound
+replaying SchmidtBound
+Replaying JointLimit
+replaying JointLimit
+Replaying Hildebrand
+replaying Hildebrand
+Replaying Physical
+replaying Physical
+Replaying Mixture
+replaying Mixture
 clean replay passed
