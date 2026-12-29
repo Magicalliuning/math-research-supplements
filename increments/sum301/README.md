@@ -9,6 +9,7 @@ Liuning Peng (@Magicalliuning), 29 December 2026. Developed and formalized with 
 | One fixed nonzero digit d occurs in arbitrarily late pairs a(j) = 10ᵗ (10 a(i) + d) with i < j | [greedy_fixed_digit](ReturnActual.lean) | Unconditional for the actual greedy sequence |
 | Removing all trailing zeroes leaves an unbounded set of values | [unbounded_parts](Significant.lean) | Every valid stream |
 | Every listed terminal alphabet is escaped arbitrarily late | [leave_row](RankCases.lean) | Ten checked carry-rank assignments |
+| Two arbitrarily late terms have equal trailing-zero counts | [greedy_collisions](ZeroActual.lean) | Unconditional |
 | No eventually constant nonzero residue modulo any power of ten | [greedy_residue](EndActual.lean) | Unconditional |
 | No permanent Fibonacci continuation | [actual_no_tail](ResultTail.lean) | Actual sequence and queue law |
 | Equal six-digit heads, parities and least unused value can give different choices | [no_summary](Collision.lean) | Kernel-checked real cuts after 548 and 606 terms |
@@ -284,3 +285,13 @@ If the raw stream contains all words but a positive value is omitted, arbitraril
 * The raw stream is disjunctive and one terminal residue class admits a strictly smaller representative with the same last d digits for every sufficiently wide member of P.
 
 Both criteria remain unproved for the actual trajectory. [AuditNarrow.lean](AuditNarrow.lean) checks the seven results.
+
+## Late terms must repeat their trailing-zero count
+
+[ZeroActual.lean](ZeroActual.lean) gives an unconditional obstruction. For every N, there are N ≤ i < j and t such that 10ᵗ divides both a(i) and a(j), while 10ᵗ⁺¹ divides neither. The repeated count t may depend on N. In particular the result neither specifies a recurring digit nor guarantees that any single count occurs infinitely often.
+
+Suppose to the contrary that trailing-zero counts are eventually distinct. After a longer finite delay each new count is unique in the entire sequence. At a cut immediately before a nonzero digit, the part since the preceding strict term boundary is a whole term or a guarded prefix and therefore an attained number. If the word before that cut has a unique trailing-zero count, the matching number pins the starting boundary of the word. See [ZeroOrder.lean](ZeroOrder.lean) and [CutSync.lean](CutSync.lean).
+
+A late adjacent sum has the zero count of its less divisible summand x. The end of that sum must therefore reproduce the entire word x at the start of a later term. The other summand is divisible by 10 to the length of x, so the two summands occupy disjoint positions. If the more divisible summand started with a late term followed by a nonzero digit, this prefix would survive unchanged at the start of the sum. Uniqueness would put that start on an exact term boundary, contradicting the preceding interior cut.
+
+The later terms containing the copies of x thus cannot be consecutive. Their indices advance by at least two per step, whereas the total length of the adjacent sums is at most twice the length of the input terms. This forces the total digit count at doubled indices, after a fixed offset, to grow at most twofold. Dyadic iteration contradicts the divergence of the average term length for an injective sequence. See [ZeroGaps.lean](ZeroGaps.lean), [DigitCount.lean](DigitCount.lean), [Twice.lean](Twice.lean) and [AuditZero.lean](AuditZero.lean).
