@@ -5,6 +5,6 @@ out=$(mktemp -d)
 echo "Build directory $out"
 export LEAN_PATH="$out${LEAN_PATH:+:$LEAN_PATH}"
 lean --version
-for module in Core Assembly Root Anchor Double Separation ProductGap Nested Prune Necessary Units Approximants Realization Verify Switch Contact Assignment Xor Trim Gain VerifySwitch Directed Cancellation Parity OddExchange Boxes ConicCost Triple Contrast Transpose RootLabels Rung Rails Consecutive Backlinks UnitHistory; do
+for module in Core Assembly Root Anchor Double Separation ProductGap Nested Prune Necessary Units Approximants Realization Verify Switch Contact Assignment Xor Trim Gain VerifySwitch Directed Cancellation Parity OddExchange Boxes ConicCost Triple Contrast Transpose RootLabels Rung Rails Consecutive Backlinks UnitHistory EdgeBundle SignSum MatchingFrame MatchCancel Alternating VerifyMatching; do
   lean -j1 -R "$src" -o "$out/$module.olean" "$src/$module.lean"
 done
