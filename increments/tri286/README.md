@@ -4,11 +4,20 @@ Liuning Peng (@Magicalliuning), with OpenAI Codex (GPT-6) for mathematical devel
 
 [OEIS A286297](https://oeis.org/A286297) asks whether every column and both diagonal families are permutations of the nonnegative integers. The full conjecture remains open in this work.
 
+## Residue-class balance for two omitted columns and positive-slope test for one (`R1.H2.R1.H2.R4`)
+
+[TwoOmissions.lean](TwoOmissions.lean) (checked with [TwoOmissionsGuard.lean](TwoOmissionsGuard.lean), standalone Lean 4.33.1 check against the merged upstream parent `OMAReductions.R_oeis_a286297_R1_H2_R1`) reduces the higher-value step `oeis-a286297.R1.H2.R1.H2` (`v ≥ 2`) to two open hypotheses (`H1`, `H2`), with no monotonicity assumption on `r(i) - i`:
+
+* **Two omissions (`c < e`, spacing `d = e - c > 0`, `U(i)` = `i + J < r(i) + C`)**: `two_omissions_structure` and `two_omissions_residue_rigidity` derive a `d`-periodic signature `s : ℕ → ℕ` (`s ≤ 2`) with `∑_{q<d} s(q) = d`, `#{s=0} = #{s=2}`, `10 · #{s=0} < 3d`, pure residue rigidity (`s = 0 ⇒ ¬U ∧ ¬M ∧ ¬Y`, `s = 2 ⇒ U ∧ ¬M ∧ Y`), bounded complementary discrepancy `|U_cnt + Y_cnt - N| ≤ K`, bounded tilt `|M_cnt + 2 Y_cnt - N| ≤ K`, positive integer flux `|F_c(n) - q n| ≤ K` (`1 ≤ q`), and `(√2/2) n²` input moment. As corollaries, `two_omissions_adj_no_RR` and `two_omissions_gap_le3_no_RR` prove `s ≡ 1` and forbid `(¬U x ∧ ¬U (x + d))` past `H` for every spacing `d ∈ {1, 2, 3}`.
+* **Single omission (`c`)**: `single_omission_pos_strip` proves the integer slope of the shifted negative-column strip `F(n) + c T(n) - q n` is strictly positive (`1 ≤ q`), strengthening the arbitrary-slope test of `R1.H2.R1.H2.R3`.
+
+All six declarations (`two_omissions_structure`, `two_omissions_residue_rigidity`, `two_omissions_adj_no_RR`, `two_omissions_gap_le3_no_RR`, `single_omission_pos_strip`, `main`) compile with zero warnings and depend only on `propext`, `Classical.choice`, and `Quot.sound` (verified independently on Lean 4.33.1). Both `H1` and `H2` remain open.
+
 ## Complementary-count reduction for the zero-label step
 
 For value zero, list the unique mark on each ray i = row + column at row r(i). At each cutoff t define L(t) = #{i < t : i ≤ r(i)}, R(t) = #{i < t : r(i) < i}, and L_Y(t) = #{i < t : i ≤ r(i) ∧ 2r(i) − i < t}. Since L(t) + R(t) = t and every opposite label occurs uniquely, L_Y(t) − R(t) also equals L(t) + L_Y(t) − t and L(t) − R_Y(t), where R_Y(t) counts positive-column zeros with y < t (`left_minus_rightY`).
 
-[LeftBalance.lean](LeftBalance.lean) (checked with [LeftBalanceGuard.lean](LeftBalanceGuard.lean), standalone Lean 4.33.1 check against the upstream parent at `OMAReductions.R_oeis_a286297_R1_H2_R1_H1_R1`) reduces the zero-label goal H1 of LRC07's reduction to two one-sided open inequalities with slope 1/10 in base-4 log:
+[LeftBalance.lean](LeftBalance.lean) (checked with [LeftBalanceGuard.lean](LeftBalanceGuard.lean), [PR #402615](https://github.com/lefttosolve2/open-math-agents/pull/402615), standalone Lean 4.33.1 check against the upstream parent at `OMAReductions.R_oeis_a286297_R1_H2_R1_H1_R1`) reduces the zero-label goal H1 of LRC07's reduction to two one-sided open inequalities with slope 1/10 in base-4 log:
 
 * 10 L_Y(t) ≤ 10 R(t) + 10 C + ⌊log₄ t⌋,
 * 10 R(t) ≤ 10 L_Y(t) + 10 C + ⌊log₄ t⌋.
