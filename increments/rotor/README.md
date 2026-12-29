@@ -56,3 +56,24 @@ For each $k\ge0$ set $u=0$ along the axis, prescribe $u(s)=4k+1$ at $s=(0,1)$ an
 **Exact comparison.** The departure counts at $T(k)$, zeroed below height one, realize the constraints and give $A(u,s)=R(k)$. For an arbitrary competing table, induct on the individual moves up to this stopping time. The prescribed value controls departures from the source. Elsewhere an imminent departure has been supplied by a previous arrival, and monotonicity of $A$ bounds all arrivals by the table. Hence the actual table is pointwise least, so $M(k)=R(k)$. This also proves attainability of the minimum.
 
 The Lean theorem `clock_test` gives $c(n,0)\ge k+1$ exactly when $n+M(k)\ge4k+1$. The theorem `static_iff` proves that the integer doubling step is equivalent to a uniform bound on $|M(2k)-2M(k)|$. This last static estimate remains open.
+
+## Signed comparison and a four-phase test
+
+`Residue.lean` extends `Lattice.lean` and can be checked separately with `lake env lean -j1 Residue.lean`. New signed comparison and residue arguments by Liuning Peng with OpenAI Codex (GPT-6). The earlier credits apply to the included dependencies.
+
+Extend $A$ to signed integers using floor division by four. The finite-support comparison `RotorCycles.cut` says that $A(z,s)\le A(w,s)$ if $z\le w$ on and below the axis and at $s$, and, at every other interior point where $z>w$,
+
+$$z-w\le A(z)-A(w).$$
+
+Indeed the four outgoing positive differences at a vertex sum to $(z-w)_+$ by monotonicity and the four floor formulas. The total positive incoming difference is at most this total after summation and translation. A strict reversal at the source would make the total strictly larger. The separate signed minimum principle follows by tracing the neighbor forced to share a negative minimum. The residue fixes the same direction at each step, contradicting finite support.
+
+Let $U_k$ be the actual departure table at the $(k+1)$st zero, zeroed on and below the axis, and put $p=U_k\bmod 4$. For a finite-support integer correction $w$ vanishing on and below the axis, with $w(s)=-1$, set
+
+$$B_p(w)=A(2p+w)-2A(p).$$
+
+Theorem `erase` cancels **every full turn** in $A(2U_k+w)-2A(U_k)$. Theorems `upper` and `lower` compare $J(k)=M(2k)-2M(k)$ using only this residue field and the correction.
+
+* If $w\ge B_p(w)$ everywhere above the axis except at $s$, then $J(k)\le B_p(w)(s)$.
+* If $w\le B_p(w)$ there, then $J(k)\ge B_p(w)(s)$.
+
+The two corrections may differ. The comparison is uniform in the support size and requires no lower bound on the entries of the correction. It leaves open the construction of witnesses with uniformly bounded source costs for every actual residue field.
