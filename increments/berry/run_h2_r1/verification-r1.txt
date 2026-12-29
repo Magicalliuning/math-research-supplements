@@ -10,3 +10,4 @@ OMA.R_finance_berry_two_armed_bandit_R3_H2_R2_H2_R1_H2_R1.main : OMA.R_finance_b
  Classical.choice,
  Quot.sound]
 AUDIT_ELAPSED=54.72s MAXRSS=6737688KB
+=== R3_H2_R2_H2_R1_H2_R1_PASSED ===
