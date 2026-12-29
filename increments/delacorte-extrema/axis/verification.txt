@@ -397,3 +397,9 @@ a2f339be3be3bde9c99516464147ea1d55e78d7f94300f4ab6b1c4b47328000d  SharpStep.lean
 'DelacorteRadialBound.Eight.exact_inherited' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DelacorteRadialBound.Eight.exact_site' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK split/SharpStep
+83f9b8504771bd99cbb84623b04eaba85aaa28b0f98213294407d788d2be88d9  West1x36.lean
+'DelacorteRadialBound.Pack.West1x36.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/West1x36
+6b1a6df38166f1ae7cb4257ded82f4649698cf787b268cbc72e42a6041088020  West9x36.lean
+'DelacorteRadialBound.Pack.West9x36.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/West9x36
