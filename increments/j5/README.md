@@ -13,6 +13,20 @@ Liuning Peng (Magicalliuning), 28–29 December 2026 UTC. AI disclosure: OpenAI 
 
 For comparison, [Open Quantum Problem 15 in formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/41f94edbb756c2e95d2d0f6dd96ad4288c98ea31/FormalConjectures/OpenQuantumProblems/15.lean) uses products of local density matrices and partial transposition on the second factor. It includes a general proof of absolute separability implying absolute PPT. Our code uses pure local factors and first partial transposition throughout. It does not import that file.
 
+## Two-phase product test and top-three-eigenvalue lower bounds (`lem:three`)
+
+[TwoPhaseBlock.lean](TwoPhaseBlock.lean) and [ThreeLargest.lean](ThreeLargest.lean) formalize `lem:product-test`, `lem:phase` and `lem:three` of `a22886/low-dim-ASEP-APPT` (commit `8bce4aa18923421a66d54f15960fe44b25f22a13`, `main.tex:475-595` and `checks/constants.py:42-57`), with zero certificates and exact rational comparisons discharged by `norm_num`.
+
+`TwoPhaseBlock.lean` proves **two_phase_product_test**, **rank_le_two_in_span**, **schmidt_rank_two_frame**, **two_qubit_floor**, **phase_avg_three_real**, **two_phase_weighted_test** and **ky_fan_three**. `ThreeLargest.lean` proves, for any trace-1 block-positive Hermitian operator on `ℂ³ ⊗ ℂ³` with ordered eigenvalues `w 0 ≤ … ≤ w 8` (`n = -w 0`),
+
+    three_largest_second_neg : -3 * w 1 ≤ w 6 + w 7 + w 8
+    three_largest_380        : 38/100 ≤ n → 3*n - (27/10)*(1 - 2*n)^2 ≤ w 6 + w 7 + w 8
+    three_largest_395        : 395/1000 ≤ n → 3*n - (22/10)*(1 - 2*n)^2 ≤ w 6 + w 7 + w 8.
+
+This establishes these top-three-eigenvalue lower bounds only — NOT the full two-qutrit APPT = ASEP conjecture. AI assistants (OpenAI Codex and Antigravity verifier) contributed to formalization, independent clean replay and exposition.
+
+For the exact 77-module dependency closure (including `BaseZ2.lean`, 74 earlier modules in this directory, and the 2 new modules), use `bash replay.sh --three`. The default `replay.sh` appends these 2 modules to the full list (190 modules total). [Verification output](verification.txt) records the independent clean replay of all 77 transitive modules plus a standalone `AuditThree` module with `leanchecker --verbose`; the remaining 113 modules in default `replay.sh` were untouched and not re-run in this pass.
+
 ## Zero-certificate fourth-moment inequality (`sec:fourth`)
 
 [FourthWick.lean](FourthWick.lean), [FourthGaussian.lean](FourthGaussian.lean) and [FourthMarginals.lean](FourthMarginals.lean) formalize `sec:fourth` of `a22886/low-dim-ASEP-APPT` (commit `8bce4aa18923421a66d54f15960fe44b25f22a13`): `lem:gaussian`, `lem:gram`, `lem:local` and all four bounds of `thm:fourth`, instantiated on both `Qutrit.Joint.Witness` and `Qutrit.Joint.ContactPair`.

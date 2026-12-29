@@ -1986,3 +1986,131 @@ CHECKED FourthMarginals (3s)
 CHECKED AuditFourth (3s)
 
 ALL_109_PLUS_AUDIT_CLEAN_REPLAY_PASSED
+
+=== Independent clean replay: lem:three two-phase product test and top-3-eigenvalue bounds (2026-12-29T10:38:01Z) ===
+Host: independent Linux x86_64 verifier host (single-core pinned, LEAN_NUM_THREADS=1, nice -n 19)
+Flags: lean -j1 -M6144 -DautoImplicit=false -DrelaxedAutoImplicit=false
+Lean version: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+lean binary SHA-256: e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550
+Mathlib lake-manifest.json SHA-256: 1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03
+Scope: Fresh isolated build directory with zero prior .olean files and pure Mathlib LEAN_PATH (no staged dirs).
+Replayed ALL 77 transitive non-Mathlib modules from source (BaseZ2.lean + 74 frozen increments/j5/*.lean deps + TwoPhaseBlock.lean, ThreeLargest.lean) plus standalone AuditThree.lean, followed by leanchecker --verbose on all 78 modules.
+The remaining 113 modules in default replay.sh are not imported by ThreeLargest.lean, were unchanged, and were not re-run in this pass.
+Timings: BUILD_TOTAL_SEC=325 (77 modules; AuditThree: 2s), CHECK_TOTAL_SEC=193 (all 78 modules), GRAND_TOTAL_SEC=520.
+
+Source SHA-256 digests (BaseZ2.lean + 2 new lem:three modules):
+e919510a3d38978144f6b734f5501dba8d3d9ead6101bdfe1350a8cba686781d  BaseZ2.lean
+26086aa5150b1017228d953a9c0bea06a867494593c829f8974a87bbff455211  TwoPhaseBlock.lean
+6a8f2e0f75a0ed636b08c8c03c4c59ad3d334b6d26c13d0aba5af68f87f4e0c0  ThreeLargest.lean
+
+Forbidden-token scan across the 2 new .lean files:
+- sorry / admit / axiom / unsafe / implemented_by / extern / native_decide / ofReduceBool / trustCompiler / skipKernelTC / opaque / partial / macro / elab / syntax / initialize / builtin_initialize / run_cmd / run_meta / run_tac / simproc / local instance / #eval / #reduce / set_option (incl. maxHeartbeats): 0 hits.
+
+Compiler diagnostics across all 77 modules:
+- Errors: 0.
+- Non-standard axioms (across all 603 '#print axioms' lines): 0 (every line is a subset of [propext, Classical.choice, Quot.sound]).
+- Harmless linter warnings only: 16 unused simp args, 2 unused tactic (ring), 2 unexecuted tactics, 1 unused variable (hq).
+
+Key build timings:
+BUILT BaseZ2 (51s)
+BUILT TwoPhaseBlock (21s)
+BUILT ThreeLargest (40s)
+BUILT AuditThree (2s)
+
+Standalone AuditThree (#check + #print axioms for 10 theorems):
+@Qutrit.Three.two_phase_product_test : ∀ {W : Qutrit.Op},
+  Matrix.IsHermitian W →
+    Qutrit.PositiveOnProducts (Qutrit.pairing W) →
+      ∀ (a₀ b₀ u v : Qutrit.LocalVec),
+        ‖Qutrit.Three.qform W (Qutrit.productVec a₀ b₀) (Qutrit.productVec u v)‖ +
+            ‖Qutrit.Three.qform W (Qutrit.productVec u b₀) (Qutrit.productVec a₀ v)‖ ≤
+          √(Qutrit.Three.qenergy W (Qutrit.productVec a₀ b₀) * Qutrit.Three.qenergy W (Qutrit.productVec u v)) +
+            √(Qutrit.Three.qenergy W (Qutrit.productVec a₀ v) * Qutrit.Three.qenergy W (Qutrit.productVec u b₀))
+@Qutrit.Three.rank_le_two_in_span : ∀ {x y : Qutrit.Ket},
+  (∀ (α β : ℂ), α • x + β • y = 0 → α = 0 ∧ β = 0) →
+    ∃ v, star v ⬝ᵥ v = 1 ∧ Matrix.det (Qutrit.Three.toLocalMat v) = 0 ∧ ∃ α β, v = α • x + β • y
+@Qutrit.Three.schmidt_rank_two_frame : ∀ {v : Qutrit.Ket},
+  star v ⬝ᵥ v = 1 →
+    Matrix.det (Qutrit.Three.toLocalMat v) = 0 →
+      ∃ U V p q,
+        (U.conjTranspose * U = 1 ∧ U * U.conjTranspose = 1) ∧
+          (V.conjTranspose * V = 1 ∧ V * V.conjTranspose = 1) ∧
+            0 ≤ q ∧
+              q ≤ p ∧
+                p + q = 1 ∧
+                  Matrix.mulVec (Qutrit.Three.kronOp U V) v = fun ij =>
+                    if ij = (0, 0) then ↑√p else if ij = (1, 1) then ↑√q else 0
+@Qutrit.Three.two_qubit_floor : ∀ {W : Qutrit.Op},
+  Qutrit.PositiveOnProducts (Qutrit.pairing W) →
+    ∀ {p q : ℝ},
+      0 ≤ p →
+        0 ≤ q →
+          p + q = 1 →
+            0 ≤
+              (W (0, 0) (0, 0)).re + (W (0, 1) (0, 1)).re + (W (1, 0) (1, 0)).re + (W (1, 1) (1, 1)).re +
+                2 * Qutrit.Three.qenergy W (Qutrit.Three.chiVec p q)
+@Qutrit.Three.phase_avg_three_real : ∀ {W : Qutrit.Op},
+  Qutrit.PositiveOnProducts (Qutrit.pairing W) →
+    ∀ {p q η : ℝ},
+      0 ≤ p →
+        0 ≤ q →
+          0 ≤ η →
+            0 ≤
+              Qutrit.Three.qenergy W (Qutrit.Three.phaseChiVec p q η) +
+                    √(p * q) * ((W (0, 1) (0, 1)).re + (W (1, 0) (1, 0)).re) +
+                  √p * η * ((W (0, 2) (0, 2)).re + (W (2, 0) (2, 0)).re) +
+                √q * η * ((W (1, 2) (1, 2)).re + (W (2, 1) (2, 1)).re)
+@Qutrit.Three.two_phase_weighted_test : ∀ {W : Qutrit.Op},
+  Matrix.IsHermitian W →
+    Qutrit.PositiveOnProducts (Qutrit.pairing W) →
+      ∀ {p q : ℝ},
+        0 < q →
+          q ≤ p →
+            p + q = 1 →
+              have k := √(p * q);
+              have χ := Qutrit.Three.chiVec p q;
+              have T := fun ij => if ij.1 ≠ 2 ∧ ij.2 ≠ 2 then W ij (2, 2) else 0;
+              have d := (W (2, 2) (2, 2)).re;
+              have c := (W (0, 0) (0, 0)).re + (W (0, 1) (0, 1)).re + (W (1, 0) (1, 0)).re + (W (1, 1) (1, 1)).re;
+              have L := ((W (2, 0) (2, 0)).re + (W (2, 1) (2, 1)).re + (W (0, 2) (0, 2)).re + (W (1, 2) (1, 2)).re) / 2;
+              have D₀ := c + Qutrit.Three.qenergy W χ / k;
+              0 ≤ d ∧ 0 ≤ D₀ ∧ 0 ≤ L ∧ √(∑ ij, ‖T ij‖ ^ 2 + ‖star χ ⬝ᵥ T‖ ^ 2 / k) ≤ √(d * D₀) + √(1 + p / k) * L
+@Qutrit.Three.ky_fan_three : ∀ {V : Qutrit.Frame},
+  Qutrit.Unitary V →
+    ∀ {w : Qutrit.Spec},
+      Monotone w →
+        ∀ (f : Fin 3 → Qutrit.Ket),
+          (∀ (i j : Fin 3), star (f i) ⬝ᵥ f j = if i = j then 1 else 0) →
+            ∑ j, Qutrit.Three.qenergy (Qutrit.orbit V w) (f j) ≤ w 6 + w 7 + w 8
+@Qutrit.Three.three_largest_second_neg : ∀ {V : Qutrit.Frame},
+  Qutrit.Unitary V → ∀ {w : Qutrit.Spec}, Monotone w → Qutrit.Block V w → -3 * w 1 ≤ w 6 + w 7 + w 8
+@Qutrit.Three.three_largest_380 : ∀ {V : Qutrit.Frame},
+  Qutrit.Unitary V →
+    ∀ {w : Qutrit.Spec},
+      Monotone w →
+        Qutrit.total w = 1 →
+          Qutrit.Block V w → 38 / 100 ≤ -w 0 → 3 * -w 0 - 27 / 10 * (1 - 2 * -w 0) ^ 2 ≤ w 6 + w 7 + w 8
+@Qutrit.Three.three_largest_395 : ∀ {V : Qutrit.Frame},
+  Qutrit.Unitary V →
+    ∀ {w : Qutrit.Spec},
+      Monotone w →
+        Qutrit.total w = 1 →
+          Qutrit.Block V w → 395 / 1000 ≤ -w 0 → 3 * -w 0 - 22 / 10 * (1 - 2 * -w 0) ^ 2 ≤ w 6 + w 7 + w 8
+'Qutrit.Three.two_phase_product_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Three.rank_le_two_in_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Three.schmidt_rank_two_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Three.two_qubit_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Three.phase_avg_three_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Three.two_phase_weighted_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Three.ky_fan_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Three.three_largest_second_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Three.three_largest_380' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Three.three_largest_395' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+leanchecker --verbose timings (key modules; all 78/78 passed):
+CHECKED BaseZ2 (4s)
+CHECKED TwoPhaseBlock (3s)
+CHECKED ThreeLargest (4s)
+CHECKED AuditThree (2s)
+
+ALL_77_PLUS_AUDIT_CLEAN_REPLAY_PASSED
