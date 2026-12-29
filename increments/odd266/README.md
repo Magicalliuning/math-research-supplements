@@ -70,6 +70,15 @@ From each small product, the next three terms are at most $4^{H_d}$ by the three
 
 [Supply.lean](Supply.lean) deduces that if $M_d\ge 10^d$ for arbitrarily large $d$, then for **every** $K$ there are arbitrarily large common $d$ with both $A_{d,1}>K9^d$ and $A_{d,3}>K9^d$. Even a single residue in the supply hypothesis of #392646 implies this premise. Its separate byte-extension hypothesis is unnecessary here. The premise remains open and the conclusion alone gives no specified odd target.
 
+## A sufficient condition on individual terms for the old supply hypothesis
+
+[Tails.lean](Tails.lean) targets [R1.H1.R1.H1](https://lefttosolve.com/p/oeis-a266191.R1.H1.R1.H1), the small-product estimate in #392646. It is independent of our midpoint reduction and assumes two open estimates.
+
+* For arbitrarily large $d$, at most $5^d$ distinct odd numbers among the first $11^d+3$ terms are at least $16^d$.
+* For every sufficiently large $d$, at most $10^d$ positions from 2 through $11^d+3$ have two-adic valuation at least $2^d$ in their value.
+
+These conditions do not refer to adjacent pairs. The first counts new large odd values and the second counts extremely high powers of two. At a common scale, every term with odd part at least $16^d$ and valuation below $2^d$ is encoded injectively by its odd part and valuation. Its odd part appears as an actual term by greedy halving. This costs at most $5^d 2^d=10^d$ positions. The second estimate adds at most another $10^d$. Each deleted position spoils at most two adjacent pairs. In either residue class at least $\lfloor11^d/3\rfloor-4\cdot10^d$ pairs remain below the required product threshold $256^d$. Dividing by $10^d$ gives an unbounded lower bound.
+
 ## Verification
 
-Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches four hash-pinned upstream sources, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1 and R2. It builds in a fresh temporary directory. [Audit.lean](Audit.lean), [CheckComparison.lean](CheckComparison.lean), [CheckSwitch.lean](CheckSwitch.lean), [CheckRatio.lean](CheckRatio.lean) and [CheckCount.lean](CheckCount.lean) print the axiom dependencies. The expected set is propext, Classical.choice and Quot.sound.
+Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches four hash-pinned upstream sources, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1 and R2. It builds in a fresh temporary directory. [Audit.lean](Audit.lean), [CheckComparison.lean](CheckComparison.lean), [CheckSwitch.lean](CheckSwitch.lean), [CheckRatio.lean](CheckRatio.lean), [CheckCount.lean](CheckCount.lean) and [CheckTails.lean](CheckTails.lean) print the axiom dependencies. The expected set is propext, Classical.choice and Quot.sound.
