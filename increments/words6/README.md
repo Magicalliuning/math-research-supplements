@@ -40,6 +40,24 @@ This increment proves the track reduction. The finite-word bridge, the
 eight-vertex obstruction and the seven-vertex coverage are separate steps.
 No minimum is claimed here.
 
+## Endpoints of three permutations
+
+[Ends.lean](Ends.lean) uses three orders on six letters in which every
+pair changes order. A slot is a first or last position in one order.
+For a given letter x, suppose that for each of three distinct partners
+there is a slot where only that partner can lie closer to the end than x.
+Then x is an endpoint (`end_of_three`). Otherwise those partners must
+occupy the three slots in question. Two are on the same side, in two
+different orders. Every letter outside x and these two partners must
+precede x from that side in the third order. This rules out the third
+partner on either side, using a spare letter when needed.
+
+If all six letters have endpoints, `slots` gives a bijection with the
+six slots. Then `own_slot` says that if x and its partner lead on the
+same side, x can approach that side with only its partner ahead of it
+only at x's own slot. These are implications for ordered layers. The
+application to the eight right vertices requires the remaining steps above.
+
 ## Replay
 
 Use Lean 4.33.1 with Mathlib for that toolchain. From a Mathlib project with
@@ -47,6 +65,7 @@ the files in its root, run
 
 ```sh
 lake env lean -o Alignment.olean Alignment.lean
+LEAN_PATH=. lake env lean -o Ends.olean Ends.lean
 ```
 
 The clean build printed only subsets of `propext`, `Classical.choice`,
