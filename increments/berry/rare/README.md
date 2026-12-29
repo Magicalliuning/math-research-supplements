@@ -21,12 +21,13 @@ This is a **partial reduction** of Berry (1972) Conjecture B. `H1`, `H2`, and `R
 
 ## Verification
 
-- File: `RareSuccess.lean` (SHA256 `769f5c9f0a9f03cabff3a24294012e001e50bbac3953bba5a6fc458f61fd3a54`, 2464 lines)
+- File: `RareSuccess.lean` (`R1` namespace, SHA256 `769f5c9f0a9f03cabff3a24294012e001e50bbac3953bba5a6fc458f61fd3a54`, 2464 lines) and `RareSuccessR2.lean` (`R2` namespace, 2-line rename `_R1` → `_R2`, SHA256 `62b226a162eaf3471402380893c42821965ebce46b458267183d55770592489d`)
 - Toolchain: Lean 4.33.1 (`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`) + matching Mathlib
 - Forbidden tokens check: zero `sorry`, `admit`, `axiom`, `unsafe`, `implemented_by`, `extern`, `set_option`, or `#`-commands
-- `#print axioms OMA.R_finance_berry_two_armed_bandit_R3_H2_R1_H1_R1.main`: `[propext, Classical.choice, Quot.sound]`
-- Upstream `lint.py` (`tools/lint.py reductions/finance-berry-two-armed-bandit.R3.H2.R1.H1.R1.lean data/catalog.json`): `ok: true`, `errors: []`
-- Full clean standalone replay log (`S_finance_berry_two_armed_bandit` → `R3` → `R3_H2_R1` → `R3_H2_R1_H1_R1` → `CheckMain`): see `verification.txt`.
+- `#print axioms OMA.R_finance_berry_two_armed_bandit_R3_H2_R1_H1_R1.main` and `#print axioms OMA.R_finance_berry_two_armed_bandit_R3_H2_R1_H1_R2.main`: `[propext, Classical.choice, Quot.sound]`
+- Upstream `lint.py`: `ok: true`, `errors: []` (`lint.json` for `R1`, `lint-r2.json` for `R2`)
+- Full clean standalone replay log (`S_finance_berry_two_armed_bandit` → `R3` → `R3_H2_R1` → `R3_H2_R1_H1_R{1,2}` → `CheckMain`): see `verification.txt` and `verification-r2.txt`.
+- Upstream PR note: submitted as `R2` (`reductions/finance-berry-two-armed-bandit.R3.H2.R1.H1.R2.lean`) to avoid colliding with `@CainMinami`'s open PR #402700 (`R1`, `k ≤ 16` + quadratic no-switch region). The two results are orthogonal: `16 * N * y ≤ 1` holds for all `N : ℕ` and all positive real Beta prior masses (including arbitrarily large `k` and close concentrations).
 
 ## Proof outline (1D Beta `intervalIntegral`)
 
