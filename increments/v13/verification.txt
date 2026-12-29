@@ -1194,3 +1194,34 @@ V13.Gram.checkPivot {n : ℕ} (r : Fin n) (ts : List (V13.Gram.Term n)) (M : V13
 'V13.Partition.chargedFans' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Gram.checkPivot' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed MultiMoment AdjustMany Pivot GeometryAudit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+6e4807cfd8b27e87ac55c5a2b0bdc49f7fae7578b448b72d978ec5b5771cbc5f  Stretch.lean
+158a1e4f2073feee822f32c07494446aae013f77fe2f09b3896208bbe58e283d  Stops.lean
+7082a7f3e6b0bca4ccc194b499e22c54a481d4e1788e809874b6a05c4a61acf6  Saturate.lean
+4b8f95ff21aa99128dfbde6747847987dc7eada38fa686dc3205051a1f99f125  TightSpan.lean
+9939d1a36acf588865bd08476bc7186a751922d12ca96e888bb86c853d4eded8  StretchAudit.lean
+V13.Orbit.exactCount (n : ℕ) : attainable n ↔ ∃ v r p, reduced v r p
+V13.Orbit.allPaths (k : Fin 7) :
+  (∃ v, Shape v ∧ works v (pathRoot k) (toward k)) ↔
+    ∃ v, reduced v (pathRoot k) (toward k) ∧ wide (hull v) (v (pathRoot k)) (sectionRatio k)
+def V13.Orbit.reduced : {ι : Type} → (ι → E) → ι → (ι → ι) → Prop :=
+fun {ι} v r p => Shape v ∧ (∀ (i : ι), i ≠ r → p i ≠ i ∧ 0 ≤ slack v p i) ∧ 3 ≤ Nat.card ↑(tight v r p) ∧ spanTest v r p
+def V13.Orbit.spanTest : {ι : Type} → (ι → E) → ι → (ι → ι) → Prop :=
+fun {ι} v r p =>
+  ∀ (f : ↑(tight v r p) → E),
+    (∀ (i : ↑(tight v r p)), f i = spoke v ↑i ∨ f i = v ↑i - v (p ↑i)) → Submodule.span ℝ (Set.range f) = ⊤
+def V13.Orbit.tight : {ι : Type} → (ι → E) → ι → (ι → ι) → Set ι :=
+fun {ι} v r p => {i | i ≠ r ∧ slack v p i = 0}
+def V13.Orbit.slack : {ι : Type} → (ι → E) → (ι → ι) → ι → ℝ :=
+fun {ι} v p i => inner ℝ (spoke v i) (v (p i) - v i)
+'V13.Orbit.linearCentroid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.span_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.allPaths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.exactCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Stretch Stops Saturate TightSpan StretchAudit
