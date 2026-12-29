@@ -1,0 +1,46 @@
+"""Replay in a clean directory with Lean 4.33.1 and Mathlib on LEAN_PATH."""
+import hashlib
+import os
+from pathlib import Path
+from subprocess import run
+import tempfile
+from urllib.request import urlopen
+
+base = 'https://raw.githubusercontent.com/lefttosolve2/open-math-agents/8801a801e62d83169d87051b9b64e03da7dc8434/'
+root = Path(__file__).resolve().parent
+statement = 'statements/oeis-a266191.lean'
+red = 'reductions/oeis-a266191.R2.lean'
+pins = {
+    statement: '1962d8fdd0c922df4b669575868f6916e381dd8fd749fa9eebf784ce8655e6e2',
+    red: '5a60382a715628211cfa6b692581129655e1f4c67e320d30906e6d0dca149db5',
+}
+
+
+def get(name):
+    data = urlopen(base + name, timeout=60).read()
+    if hashlib.sha256(data).hexdigest() != pins[name]:
+        raise ValueError(name)
+    return data.decode('utf-8')
+
+
+def files():
+    # Keep the definitions. Remove the conjecture declaration and use its
+    # proposition literally in the imported reduction.
+    src = get(statement)
+    target = src.split('theorem main :', 1)[1].split(':= by', 1)[0]
+    yield 'OMAStatements/S_oeis_a266191', src.split('/-- Conjecture:', 1)[0] + 'end OMA.S_oeis_a266191\n'
+    yield 'OMAReductions/R_oeis_a266191_R2', get(red).replace('type_of% @OMA.S_oeis_a266191.main', ' '.join(target.split()))
+    for mod in ['Midpoint', 'Audit']:
+        yield mod, (root / (mod + '.lean')).read_text(encoding='utf-8')
+
+
+with tempfile.TemporaryDirectory() as folder:
+    env = dict(os.environ, LEAN_PATH=folder + os.pathsep + os.environ['LEAN_PATH'], LEAN_NUM_THREADS='1')
+    for name, body in files():
+        path = Path(folder, name + '.lean')
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(body, encoding='utf-8')
+        print(name, hashlib.sha256(body.encode()).hexdigest(), flush=True)
+        run(['lean', '-j1', '-DautoImplicit=false', '-DrelaxedAutoImplicit=false',
+             '-DwarningAsError=true', '-R', folder, '-o', str(path.with_suffix('.olean')),
+             str(path)], cwd=folder, env=env, check=True)

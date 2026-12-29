@@ -1,0 +1,19 @@
+# A midpoint criterion for OEIS A266191
+
+Liuning Peng (@Magicalliuning) · 29 December 2026 · OpenAI Codex (GPT-6) contributed to the mathematics, Lean proofs and exposition.
+
+**Conditional reduction.** [OEIS A266191](https://oeis.org/A266191) asks for a permutation of the positive integers. Both estimates below remain open. The Lean theorem proves their implication for [R2.H3](https://github.com/lefttosolve2/open-math-agents/pull/344571). Its single-multiplier version needs no previous visit.
+
+For an odd multiplier $u$, take the index window of [PR 392646 by @MonMothma1ABY](https://github.com/lefttosolve2/open-math-agents/pull/392646). Use $0\le i<16^d$ and let $P_i$ be the odd part of $a(i+2)a(i+3)$. Retain $P_i<256^d$ and $P_i\equiv u\pmod4$. Put $k=\lfloor d/2\rfloor$, $D=d-k$, $L=1+\lfloor\log_{256}u\rfloor$. Let $f_j$ count retained indices for which $uP_i$ modulo $4\cdot256^{k+j}$ has no adjacent set bits.
+
+1. Require $f_0/10^D$ to be unbounded as $d$ varies. This tests one modulus between $16^d/4$ and $4\cdot16^d$.
+2. For some $C=C(u)$ and every $d$, require
+   $$2\sum_{j=0}^{D+L-1}10^j\max(f_j-10 f_{j+1},0)\le f_0+C10^D.$$
+
+The second test charges only losses beyond tenfold attrition. It allows a poor individual byte. Later gains never erase past charges. If the final count is at most $B$, telescoping bounds $f_0/10^D$ by $2B10^L+C$. At the final depth there is no truncation, so a count above $B$ supplies an index at least $B$. This proves arbitrarily late compatibility. The greedy fairness lemma in R2 then forces every $2^e u$, including $u$ itself. For the R2.H3 application only, both estimates are restricted to odd values already seen.
+
+[Midpoint.lean](Midpoint.lean) imports R2. R2 credits @JensFred ([#138224](https://github.com/lefttosolve2/open-math-agents/pull/138224)) and @AtTheGallows ([#240814](https://github.com/lefttosolve2/open-math-agents/pull/240814)). The new proof uses the product windows of #392646 and replaces its comparisons among 256 multipliers by a single weighted sum for the given multiplier.
+
+## Verification
+
+Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches two hash-pinned upstream sources, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R2. It builds in a fresh temporary directory. [Audit.lean](Audit.lean) prints the axiom dependencies. The expected set is propext, Classical.choice and Quot.sound.
