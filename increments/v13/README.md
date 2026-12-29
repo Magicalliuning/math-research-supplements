@@ -529,6 +529,20 @@ The last root representative, [root 6](Orbit6.lean), uses the five Arm6Part modu
 
 [Unlabelled](Unlabelled.lean) assigns each vertex to a covering ball and adds one point of the solid per ball. Every added point that is not the unique maximum admits a genuine blocking vertex. This follows by inserting it in the finite generating list and applying the strict boundary criterion to the unchanged hull. Choose a farthest point among each ball's finite assigned set. The representative in a non-root group either leads to a strictly larger group maximum or equals the true root itself. The latter group can point directly to the chosen root group by equality. A tie-breaking rank gives a rooted map in both cases. The previously certified pair tests then yield a contradiction.
 
+## An exact four-variable LP at a planar solution
+
+[PlanarLift.lean](PlanarLift.lean) removes the remaining positive-semidefinite test on the planar boundary. Fix a full-dimensional solid, its original uniform centroid and a parent map with no self-loops off the root. Suppose $a,b,c$ span three-space and the two rows $a,b$ satisfy every projected step. Put $L_i(u)=(u\cdot x_i)(u\cdot d_i)$ and $M_i(u,z)=L_i(u+z)-L_i(u)-L_i(z)$.
+
+Then an invertible linear image satisfying all steps exists **if and only if** there are four real numbers $A,B,C,D$ satisfying
+
+$$
+ A L_i(a)+ B M_i(a,b)+ C M_i(a,c)+ D M_i(b,c)+L_i(c)\le0
+$$
+
+for every off-root index with $L_i(a)+L_i(b)=0$. There are no inequalities from strictly allowed steps. The planar input has to be feasible first. This result concerns existence of a suitable metric and does not prescribe arbitrary lifts of the original two rows.
+
+For necessity and sufficiency, use the projected five-term alternative. A nonnegative quadratic obstruction vanishing on the planar metric vanishes at both $a$ and $b$. Polarization forces both to be null directions. In the given basis the only possible remaining term is a strictly positive multiple of the square of the third coordinate. Thus the obstruction is equivalent to nonnegative weights on at most five tight steps annihilating the four variable columns and giving a positive sum on the constant column. This is precisely infeasibility by homogeneous real duality after including a scale coordinate. V13.Orbit.fromHeightLP also works on the normalized cube allowing redundant labels.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -539,6 +553,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 559 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 560 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.

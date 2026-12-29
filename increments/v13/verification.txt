@@ -1648,3 +1648,35 @@ fun P X i x => ‖x - V13.Gram.lin X (P i)‖ ≤ 3 * V13.Tube.size X
 'V13.Tube.originTests' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Tube.unlabelled' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed Unlabelled Unmatched
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+1c23d17e87961d80a03fb1291a476ea01f0d64278d0d795de573ce73cc2a68de  PlanarLift.lean
+V13.Orbit.planeLP {ι : Type} {v : ι → E} {p : ι → ι} {r : ι} {a b c : E} [Fintype ι] (h : Shape v)
+  (diff : ∀ (i : ι), i ≠ r → p i ≠ i) (span : generates a b c) (nz : a ≠ 0) (ok : flatSteps v r p a b) :
+  (∃ L, works (⇑L ∘ v) r p) ↔ heightLP v r p a b c
+V13.Orbit.fromHeightLP {ι : Type} {v : ι → E} {p : ι → ι} {r : ι} {a b c : E} [Fintype ι] (bx : box v r)
+  (tree : rooted r p) (span : generates a b c) (nz : a ≠ 0) (ok : flatSteps v r p a b) (sat : heightLP v r p a b c) :
+  ∃ m ≤ Fintype.card ι, attainable m
+def V13.Orbit.heightLP : {ι : Type} → (ι → E) → ι → (ι → ι) → E → E → E → Prop :=
+fun {ι} v r p a b c =>
+  ∃ A B C D,
+    ∀ (i : ι),
+      activeOnly v r p a b i →
+        A * loss v p a i + B * mix v p a b i + C * mix v p a c i + D * mix v p b c i + loss v p c i ≤ 0
+def V13.Orbit.activeOnly : {ι : Type} → (ι → E) → ι → (ι → ι) → E → E → ι → Prop :=
+fun {ι} v r p a b i => i ≠ r ∧ (testRow v p i) (shadow a b) = 0
+def V13.Orbit.vertical : {ι : Type} → (ι → E) → ι → (ι → ι) → E → E → E → Prop :=
+fun {ι} v r p a b c =>
+  ∃ s q,
+    s.card ≤ 5 ∧
+      (∀ i ∈ s, i ≠ r ∧ (testRow v p i) (shadow a b) = 0 ∧ 0 ≤ q i) ∧
+        Q v p s q a = 0 ∧ B v p s q a b = 0 ∧ B v p s q a c = 0 ∧ B v p s q b c = 0 ∧ 0 < Q v p s q c
+'V13.Orbit.standardBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.zeroMixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.vertical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.heightDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.heightIncompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.linearLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.planeLP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.fromHeightLP' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed PlanarLift
