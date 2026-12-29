@@ -186,6 +186,15 @@ For a general target $x$, let $R_m(x)$ be the number of smaller unused positive 
 $$|A|+R_n(x)\le R_m(x).$$
 Each unsuccessful opportunity spends a distinct member of the initial competitor set. The final competitors are disjoint from all of those winners. Thus a strict violation certifies an occurrence. The argument applies to any set of stages independently certified to be compatible. It refines the greedy fairness and counting arguments of #344571 and #392646. The open issue is still the supply of opportunities on the actual orbit.
 
+## A legal continuation that passes every fixed depth and misses 5
+
+[Continued.lean](Continued.lean) and [NoFull.lean](NoFull.lean) give a counterexample to an inference about weakened rules. **This is not a counterexample to A266191.** Start with the verified first 13 terms of A266191. For $n=0,1,\ldots$, append three terms
+$$x_n=32\cdot 2^n,\qquad y_n=\begin{cases}44\cdot2^n&n<5,\\11+3\cdot2^{n+3}&n\ge5,\end{cases}\qquad z_n=48\cdot2^n.$$
+
+Every new term is positive, unused and makes a fibbinary triple. Every new even term has its half already present. Across successive blocks each coordinate grows by at most a factor of two. The first departure from the greedy rule is explicit. The true next term is 5 but this extension chooses 32 and never uses 5.
+
+For $n\ge5$ the odd part of $y_nz_n$ times the missing target 5 is $165+45\cdot2^{n+3}$. For any fixed bit depth its truncations eventually pass because 165 is fibbinary. The full product always fails because the high block 45 has adjacent ones. The other two pair phases also fail. Thus arbitrarily late matches at each fixed depth, even in a single phase with genuine compatible triples and a consistent inventory, cannot justify exchanging the depth and time quantifiers. A proof in the original problem must use more of the greedy dynamics.
+
 ## Verification
 
 Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches four hash-pinned Open Math Agents sources and the OpenAI protocol definitions, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1, R2 and a local copy of Sparse.lean called SparseLiteral.lean. It builds in a fresh temporary directory. [Audit.lean](Audit.lean), [CheckComparison.lean](CheckComparison.lean), [CheckSwitch.lean](CheckSwitch.lean), [CheckRatio.lean](CheckRatio.lean), [CheckCount.lean](CheckCount.lean), [CheckTails.lean](CheckTails.lean), [CheckTrace.lean](CheckTrace.lean), [CheckReflect.lean](CheckReflect.lean), [CheckJoin.lean](CheckJoin.lean) and [CheckSparse.lean](CheckSparse.lean) print the axiom dependencies. The expected set is propext, Classical.choice and Quot.sound.

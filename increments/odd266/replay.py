@@ -54,7 +54,8 @@ def files():
     # Protocol definitions by OpenAI (Apache 2.0). Replace the module header for Lean 4.33.1.
     body = get(protocol)
     yield 'Protocol266', 'import Mathlib\n' + body[body.index('noncomputable section'):].rstrip() + '\n\nend\n'
-    for mod in ['State', 'PrefixCheck', 'Information', 'CheckState', 'Rank', 'Minimal', 'CheckRank']:
+    for mod in ['State', 'PrefixCheck', 'Information', 'CheckState', 'Rank', 'Minimal', 'CheckRank',
+                'Continued', 'NoFull', 'CheckContinued']:
         yield mod, (root / (mod + '.lean')).read_text(encoding='utf-8')
 
 
