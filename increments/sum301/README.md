@@ -8,6 +8,7 @@ Liuning Peng (@Magicalliuning), 29 December 2026. Developed and formalized with 
 | --- | --- | --- |
 | One fixed nonzero digit d occurs in arbitrarily late pairs a(j) = 10ᵗ (10 a(i) + d) with i < j | [greedy_fixed_digit](ReturnActual.lean) | Unconditional for the actual greedy sequence |
 | Removing all trailing zeroes leaves an unbounded set of values | [unbounded_parts](Significant.lean) | Every valid stream |
+| No eventually constant nonzero residue modulo any power of ten | [greedy_residue](EndActual.lean) | Unconditional |
 | No permanent Fibonacci continuation | [actual_no_tail](ResultTail.lean) | Actual sequence and queue law |
 | Single-width finite certificates characterize the conjecture | [permutation_iff](Finite.lean) | Equivalence |
 | Ordinary prefixes and attained values have equivalent power-scale growth | [queue_growth_iff](Actual.lean) | Equivalence |
@@ -199,3 +200,17 @@ The criterion works with the attained terms plus zero or with all their ordinary
 For the first implication, seek a padded double occurrence of a number with the desired residue followed by 1. A whole copy lies inside a late term. The guard yields an actual earlier term with that residue, and a large leading part puts its index beyond any specified cutoff. Conversely a residue class meeting every refinement can encode any word to the left of its fixed ending.
 
 Theorem `failure_everywhere` gives the obstruction if the raw stream is disjunctive but a positive value is omitted. For *every* intermediate family, the failed shifts then include arbitrarily large values in *every* residue class modulo every power of ten. Hence `word_test` allows a finite number of failures on just one class. Neither disjunctivity nor a class with finitely many failures has been established for the actual sequence. See [AuditWords.lean](AuditWords.lean).
+
+## No nonzero eventual terminal residue
+
+For each k and each r with 0 < r < 10ᵏ, arbitrarily late terms have residue **different from r**. Consequently, if the sequence converges in the topology of congruences modulo powers of ten, the only possible limit is zero. [EndActual.lean](EndActual.lean) does not assert convergence or rule out eventual divisibility by any power. It does not show that every nonzero residue occurs.
+
+The argument applies to every valid stream with the guarded cut property after a finite seed. A hypothetical nonzero constant residue fixes a terminal block R = d·10ᵗ, in base B = 10ᵗ⁺¹. Cutting just before d recovers an earlier term. The recovered quotient tends to infinity, so repeated cutting forces every power of B to divide (B−1)a(i)+R eventually, with the threshold initially depending on the power.
+
+At a sufficiently late sum boundary, write the sum string value as S = p + fT where T is the preceding whole-term string value and f is ten to the length of the incomplete prefix p. The aligned case uses p = 0 and f = 1. Each positive p is an earlier term. If it were a late term, the conflicting congruences for R and 2R would imply B divides R. Hence p and f are bounded, and at sufficiently high precision the congruences become the exact identity
+
+    (B−1)S + 2R = f ((B−1)T + R).
+
+This forces B to divide f. The identity then lifts divisibility one power further at a fixed threshold by backward induction. A fixed positive integer cannot be divisible by all these powers.
+
+[BlockArithmetic.lean](BlockArithmetic.lean) handles lengths and divisibility. [EndLifting.lean](EndLifting.lean) and [EndStability.lean](EndStability.lean) handle the two streams and the uniform threshold. [AuditEnds.lean](AuditEnds.lean) checks the sixteen results.
