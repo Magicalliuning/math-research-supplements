@@ -1,6 +1,8 @@
 # Equal-size equal-sum integer blocks
 
-**Latest range.** [Lean proof of the entire c ≤ 2n branch](twice.md), with arbitrary block count, support size and nonincreasing inventory subject to the original hypotheses. The proof follows the hand arguments of @Alex-Bouchet. The unrestricted c > 2n range remains open here.
+**Additional range.** [c = 2n+1 for every n≥127](beyond.md) uses a uniform integer price comparison and a separate repair for the one-unit row.
+
+**Full range through twice the block size.** [Lean proof of the entire c ≤ 2n branch](twice.md), with arbitrary block count, support size and nonincreasing inventory subject to the original hypotheses. The proof follows the hand arguments of @Alex-Bouchet. The unrestricted c > 2n range remains open here.
 
 **Earlier step.** [Complete Lean proof for c ≤ n](long-rows.md), including the single-set prescribed-sums theorem. This discharges the premise used by the earlier layer scan below. The full Denewade conjecture remains open.
 
