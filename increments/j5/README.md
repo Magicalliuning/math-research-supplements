@@ -161,8 +161,14 @@ The joint trace inequality is an intermediate estimate in the U117 proof. Derivi
 
 [TwoRows.lean](TwoRows.lean) takes complex two-column matrices F,G. Let a,b be the squared norms of their respective second columns and let r be the squared norm in the weak row. Set T = F†F + G†G + diag(0,r). The proof uses ‖T‖² ≤ 4 directly and derives both row norm budgets and the cross Frobenius estimate. It needs no column orthogonality. For r > 0 and a ≥ b > 0, twin_nonnegative proves a simultaneous inequality for the normalized mixed test and arbitrary real row scales s,t, including zero scales.
 
-This is the normalized estimate used on the dual side of U117. One must still pass from arbitrary unnormalized dual blocks to this form and establish the required primal decomposition in the original problem.
+This is the normalized estimate used on the dual side of U117. The next step passes from unnormalized dual factors to this estimate.
+
+## Arbitrary row scales and ranks
+
+[RankMark.lean](RankMark.lean) converts an arbitrary cost multiplier 0 ≤ N ≤ T to a single mark. For reward vector z, choose u = Nz / √(z†Nz) when the denominator is positive, and u = 0 otherwise. The proof checks uu† ≤ N, exact reward and nonincrease of the penalty. The dual Gram factors themselves are unrestricted in rank.
+
+[Unscaled.lean](Unscaled.lean) proves dual_unscaled without a row normalization assumption. A zero total row mass forces both contributing factors to vanish. For a positive row mass the proof scales the matching row of each factor by the same number and its cost multiplier by the square of that number. This yields the required trace inequality in factor coordinates. A proof of the corresponding primal feasibility and the final assembly is still needed.
 
 ## Reproduction
 
-Use Lean 4.33.1 and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies on LEAN_PATH. Run `bash replay.sh` in this directory in the full repository. The script checks the SHA-256 digest of BaseZ2.lean. Run `bash replay.sh --core` to build the 46 standalone modules through TwoRows using only Mathlib and this directory. For just the fifteen angle and cross-term modules use `bash replay.sh --angles`. The script builds each selected module in a fresh output tree and runs leanchecker on each one. [Verification output](verification.txt) records the type and axiom reports from the successful author runs. This is neither an upstream verdict nor an external review.
+Use Lean 4.33.1 and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies on LEAN_PATH. Run `bash replay.sh` in this directory in the full repository. The script checks the SHA-256 digest of BaseZ2.lean. Run `bash replay.sh --core` to build the 48 standalone modules through Unscaled using only Mathlib and this directory. For just the seventeen angle and cross-term modules use `bash replay.sh --angles`. The script builds each selected module in a fresh output tree and runs leanchecker on each one. [Verification output](verification.txt) records the type and axiom reports from the successful author runs. This is neither an upstream verdict nor an external review.

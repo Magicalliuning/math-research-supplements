@@ -680,6 +680,12 @@ Building TwoRows
 'Qutrit.U117.basic_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.U117.twin_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.U117.twin_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RankMark
+'Qutrit.U117.mark_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.mark_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.normalized_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Unscaled
+'Qutrit.U117.dual_unscaled' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Angle
 replaying Angle
 Replaying Weights
@@ -710,4 +716,8 @@ Replaying LowerAngle
 replaying LowerAngle
 Replaying TwoRows
 replaying TwoRows
+Replaying RankMark
+replaying RankMark
+Replaying Unscaled
+replaying Unscaled
 clean replay passed
