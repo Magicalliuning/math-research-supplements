@@ -223,3 +223,32 @@ V13.Cut.cutsOffExample : ¬Cut.pairLimits Relax.Counter.pts Relax.Counter.refPoi
 'V13.Cut.pairNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Cut.cutsOffExample' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed Boundary Tiles Cover Moment Blocking Simultaneous Main Cuts Support Chain Reach Coefficients Section Short Six Reference Fan Facet FanCheck Exact Mattioni Minimum Escape Deep Fork Long Gram GramSeven Eight RelaxCore ProjectionOnly Mirrors Counter CutGeometry CutMoment Shear Second Audit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0793bfd88c4fef1f858081654396c603a0e2a421d30c1e20e3d9af3ef8388b9f  Positions.lean
+ce6a88cf820da21b758e7e73e1a80b7b47629bd56f2af26e47e3206d1e5e5dc9  FinalAudit.lean
+V13.Chart.classify {v : V13.Chart.Idx → V13.E} {r : V13.Chart.Idx} (h : V13.Shape v)
+  (m : V13.monoAt (V13.hull v) (v r)) : V13.Chart.patterns v r
+V13.TwoStep.obstruction {ι : Type} [Fintype ι] [Nontrivial ι] {v : ι → V13.E} {r a b : ι} (h : V13.Shape v)
+  (nr : v r ≠ V13.centroid (V13.hull v)) (ra : V13.edge v r a) (ab : V13.edge v a b) (y : ι) (tip : V13.within v b y 3)
+  (rest : ∀ (i : ι), i ≠ y → V13.within v r i 2 ∨ V13.within v b i 2) : False
+V13.TwoStep.withPredecessor {ι : Type} [Fintype ι] {v : ι → V13.E} {p r a b : ι} [Nontrivial ι] (h : V13.Shape v)
+  (np : v p ≠ V13.centroid (V13.hull v)) (pr : V13.edge v p r) (ra : V13.edge v r a) (ab : V13.edge v a b) (y : ι)
+  (tip : V13.within v b y 3) (rest : ∀ (i : ι), i ≠ y → i = p ∨ V13.within v r i 2 ∨ V13.within v b i 2) : False
+V13.Chart.sevenShapes {v : V13.Chart.Idx → V13.E} {r : V13.Chart.Idx} (h : V13.Shape v)
+  (m : V13.monoAt (V13.hull v) (v r)) : V13.Chart.sixAndLeaf v r
+V13.Chart.three {v : V13.Chart.Idx → V13.E} {r : V13.Chart.Idx} (h : V13.Shape v) (m : V13.monoAt (V13.hull v) (v r)) :
+  V13.Chart.remaining v r
+def V13.Chart.remaining : (V13.Chart.Idx → V13.E) → V13.Chart.Idx → Prop :=
+fun v r =>
+  ∃ l,
+    Function.Surjective l ∧
+      l 0 = r ∧
+        V13.Chart.chain5 v (l 0) (l 1) (l 2) (l 3) (l 4) (l 5) ∧
+          V13.edge v (l 5) (l 6) ∧ (V13.edge v (l 0) (l 7) ∨ V13.edge v (l 5) (l 7) ∨ V13.edge v (l 6) (l 7))
+'V13.Chart.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.TwoStep.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.TwoStep.withPredecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Chart.sevenShapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Chart.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Positions FinalAudit

@@ -153,6 +153,14 @@ For $u=X_0+X_2$, some $j$ satisfies $u\cdot(X_0+3X_j)\le0$. For $w=X_2+X_4-X_5$,
 
 The search used Clarabel and rational completion of squares. Only the integer certificates enter the theorem. This gives a formal proof of a known interval. For other routes to the same or stronger numerical bounds see [PR 288843](https://github.com/lefttosolve2/open-math-agents/pull/288843), [PR 323083](https://github.com/lefttosolve2/open-math-agents/pull/323083) and [PR 298458](https://github.com/lefttosolve2/open-math-agents/pull/298458).
 
+## Three possible placements at eight vertices
+
+[Positions.lean](Positions.lean) proves V13.Chart.three. A hypothetical eight-vertex example has a labeling with steps $0\to1\to2\to3\to4\to5\to6$, starting at the unstable vertex, and an additional step to vertex 7 from **0, 5 or 6**. This is a necessary condition. The theorem imposes no adjacency condition on the steps. It proves existence of a labeling and does not assume a list of trees.
+
+The proof first extracts a shortest five-step path. The three-mark test requires another vertex outside its first three neighborhoods. Using the two available extra labels gives either a six-step path and a leaf or a five-step and a two-step arm at the root. For $R\to A\to B$, apply the two-lowest projection inequality along $R+B$. The quadratic estimates rule out covering all vertices by two-step neighborhoods of $R$ and $B$ with a single additional three-step descendant of $B$. This disposes of the five-plus-two case. The version with one predecessor of $R$ then excludes four leaf placements on the six-step path.
+
+This is a step toward formalizing stronger known lower bounds. It does not yet rule out eight vertices or narrow the verified interval above.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -163,6 +171,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 38 local modules in order into an empty output directory. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled the first 38 local modules in order into an empty output directory, then compiled Positions and FinalAudit into a fresh output directory against that clean build after checking all 38 source hashes. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.
