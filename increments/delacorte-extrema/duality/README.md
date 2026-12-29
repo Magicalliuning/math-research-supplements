@@ -37,3 +37,9 @@ In a separate test, swap 1 and 2 in the original grid and keep the composites in
 ## Every minimal certificate is a matching
 
 [Decode.lean](Decode.lean) proves both margins of any certificate equal its positive budget multiplier. With k+1 nonzero entries, the remaining k entries must meet every row and every column. Consequently the matrix of these entries is a positive scalar multiple of a permutation matrix, and the scalar equals the budget coefficient. The theorem `read_board` pins the matching directly to the given nonzero pattern and proves its strict score improvement. The earlier `extend` lemma then fills the free sites. No further search for a matching is required at this support size.
+
+## Direct numbered matrix interface
+
+[Interface380.lean](Interface380.lean) numbers both finite index sets, preserving feasibility, transpose annihilation, the dot product, support and rank. Its theorem `original_format` uses the two exact declarations from [OpenAI's specification](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/Optimization/LinearProgramming/Specification.lean) as described in [NOTICE.md](NOTICE.md). The rest of the proof runs locally on the rational assignment system. It does not invoke a general LP solver.
+
+[CertifiedGrid.lean](CertifiedGrid.lean) proves the direct equivalence for any fixed injection of composites and any natural threshold. At side nine, each of the five frame families leaves a choice of placements of 58 composite labels, three of them fixed. For **each** such placement there are exactly 530 rows and 46 columns. An improvement is equivalent to a certificate with exactly 24 nonzero entries for at least one of these matrices. The support of such a certificate identifies the 23 matching edges. The theorem `numbered_nine` is an equivalence with the original upper bound, which remains open.

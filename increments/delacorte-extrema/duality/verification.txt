@@ -36,3 +36,20 @@ Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c
 OK duality/Decode
 Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 replaying Decode
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+e4dacf22ab77c60e96062c95ad3a7007c2350e9f9ce8314bc4f4e88efd035b2e  Interface380.lean
+'DelacorteSparse.primal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSparse.spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSparse.original_format' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK duality/Interface380
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+replaying Interface380
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+10335f96eb0202654a8e02f9a0c00232d1db102ad65731866f4ece150c2d01e8  CertifiedGrid.lean
+'DelacorteSparse.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSparse.direct_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSparse.shape9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSparse.numbered_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK duality/CertifiedGrid
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+replaying CertifiedGrid

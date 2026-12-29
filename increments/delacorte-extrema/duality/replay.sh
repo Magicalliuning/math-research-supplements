@@ -23,7 +23,13 @@ mod=OMAReductions/R_oeis_a261177_R1_H1_R1_H4_R2
 cp "$src/../composite/oeis-a261177.R1.H1.R1.H4.R2.lean" "$work/$mod.lean"
 lean -j1 -R "$work" -o "$work/$mod.olean" "$work/$mod.lean"
 if [[ "${2:-}" != --assignment-only ]]; then
-  read -r -a submods < "$src/../axis/modules.txt"
+  submods=()
+  read -r -a axes < "$src/../axis/modules.txt"
+  for entry in "${axes[@]}"; do
+    submods+=("$entry")
+    if [[ "$entry" == Five ]]; then break; fi
+  done
+  [[ ${submods[-1]} == Five ]]
   deps=(DelacorteDivisorVariance DelacorteRadialBound DelacorteRadialGroupSize DelacorteRadialPairs Orbit Triples Ledger PerBoard Off60 Off72 Inner80 Locations Swap Split Outer Score Anchors Counting GcdCore Threshold Public Rank Grid Frame9 "${submods[@]}")
   for m in "${deps[@]}"; do
     folder="$src/../axis"
