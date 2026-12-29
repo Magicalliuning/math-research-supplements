@@ -1,0 +1,35 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0c432a0c70dbff4925906623841f2d04361fce7edd2f061436af51d02d7c5db0  WeightBound.lean
+'OMA.S_half_connected_spanning_subgraphs.Tests.four_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Tests.product_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+f220eb239fe6e456ca9327313a1f9d8dcb4e2b859c4ee1260bdafddd800336f3  Exceptional.lean
+'OMA.S_half_connected_spanning_subgraphs.Tests.tests_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Tests.half_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+10e1713eebcc1f9259271e673b425be1072b87668be6e82d59c63df60284cb4b  PartCost.lean
+'OMA.S_half_connected_spanning_subgraphs.Tests.hit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Tests.clean_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Tests.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+55ab2b969c743db8007cf861149061cff36cb9ad6da4413dcc6b294c022fb0fa  TwoFailures.lean
+'OMA.S_half_connected_spanning_subgraphs.Tests.except_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Tests.two_failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+cda50c00cfeae0716e4e5a4e0dcbebcb9235eeea2e316d50d2d0b3a7463eeac1  TwicePrecision.lean
+'OMA.S_half_connected_spanning_subgraphs.Tests.four_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Tests.full_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Tests.twice_precision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+46b6fbb0071f3303dbf840faf9a0b4a09ea79e213f808b9b175727b17a28846d  ValuationGap.lean
+'OMA.S_half_connected_spanning_subgraphs.Tests.special_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Tests.forced_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Tests.special_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Tests.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+4104b028d85c55af90e99287ba7e78aa6ec292de21ea2e6ede745ed6f0b32eaf  MissingHalf.lean
+'OMA.S_half_connected_spanning_subgraphs.Tests.big_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Tests.need_exception' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Tests.regular_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T03:04:58Z
+exit 0

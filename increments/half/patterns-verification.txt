@@ -1,0 +1,45 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+885ec23adceafe448ba14570a40a1aae9141b07d60f9ca81189b31d59cc58d8e  CommonSets.lean
+'OMA.S_half_connected_spanning_subgraphs.Pattern.frequent_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Pattern.sum_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Pattern.heavy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+d007e928fb7d8a18c46b11c4e3305f8b2fef41558b964b5b155b9bd6119b4b7b  ShrinkOverlap.lean
+'OMA.S_half_connected_spanning_subgraphs.Pattern.choose_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Pattern.share_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Pattern.sparse_selection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+433ad74dd961776836b76181c089117c39b59f1cecbf03f0b27c23927b301bc6  PatternSplit.lean
+OMA.S_half_connected_spanning_subgraphs.Pattern.alternatives :
+  {n | ∃ G, IsHalfConnected G}.Infinite ↔ CommonFamily ∨ SeparateFamily
+'OMA.S_half_connected_spanning_subgraphs.Pattern.common_of_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Pattern.alternatives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Pattern.private_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+821b33be5d0e238f007a707cdcbd83942f290421a9ccc6387e7f9c41180072a8  PatternArray.lean
+'OMA.S_half_connected_spanning_subgraphs.Pattern.array_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Pattern.realize_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+a2097d79460e0a07f0db3c91cea5685f2831342049005e489337a5124277cbb7  TwoArrays.lean
+OMA.S_half_connected_spanning_subgraphs.Pattern.arrays_iff :
+  {n | ∃ G, IsHalfConnected G}.Infinite ↔ CommonArrays ∨ SeparateArrays
+'OMA.S_half_connected_spanning_subgraphs.Pattern.complement_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Pattern.common_arrays' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Pattern.separate_arrays' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Pattern.arrays_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T03:42:12Z
+exit 0

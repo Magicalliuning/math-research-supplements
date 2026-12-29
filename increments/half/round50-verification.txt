@@ -1,0 +1,623 @@
+=== ENVIRONMENT ===
+START_UTC=2026-12-29T22:04:45Z HOST=DESKTOP-3AICI8F LOCK=/root/数学笔记/2026-12-28-Codex分层研究/新流程/执行/locks/cpu-31.lock
+ 06:04:45 up 12:29,  1 user,  load average: 35.92, 36.12, 35.70
+MemTotal:       74099840 kB
+MemAvailable:   25214940 kB
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+34ff1b94321ec492029c0a371bc13e17e25b2443fa1642a262747044257037b9  SplitMod48.lean
+e0af12c51038a5a0fa0738e7c21d0295eddede5a88bae4a1056313dc3a401e55  SparseEdgeAndWheels.lean
+fd6953d63fb09f753e8737e599ec6731f1e6c5776775ed41f9ca59777c307790  MatchingJoinMod24.lean
+bf3638ece1294d03da86c5afe2f747435c715f17099e9b722998279127cd2e88  DiameterMooreAndJohnsonKneser.lean
+START [1/29] Core.lean
+'OMA.S_half_connected_spanning_subgraphs.Join.joined_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.frame_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.joined_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.joined_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.split_plus_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.split_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED=34.64s MAXRSS=1958104KB
+OK [1/29] Core.lean (34s)
+START [2/29] Assembly.lean
+'OMA.S_half_connected_spanning_subgraphs.Join.setup' depends on axioms: [propext, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.glue_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.glue_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED=157.70s MAXRSS=1972220KB
+OK [2/29] Assembly.lean (158s)
+START [3/29] Prune.lean
+'OMA.S_half_connected_spanning_subgraphs.Join.pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.paired_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED=37.86s MAXRSS=1976816KB
+OK [3/29] Prune.lean (38s)
+START [4/29] EdgeBundle.lean
+'OMA.S_half_connected_spanning_subgraphs.Bundle.bundle_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Bundle.bundle_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED=26.53s MAXRSS=1964012KB
+OK [4/29] EdgeBundle.lean (27s)
+START [5/29] PartitionColors.lean
+'OMA.S_half_connected_spanning_subgraphs.Colors.respects_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Colors.partition_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Colors.potts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED=27.60s MAXRSS=1996740KB
+OK [5/29] PartitionColors.lean (28s)
+START [6/29] StarExtension.lean
+'OMA.S_half_connected_spanning_subgraphs.Stars.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Stars.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Stars.colored' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED=20.47s MAXRSS=1997032KB
+OK [6/29] StarExtension.lean (20s)
+START [7/29] ColorResidue.lean
+'OMA.S_half_connected_spanning_subgraphs.Colors.component_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Colors.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED=20.84s MAXRSS=1995180KB
+OK [7/29] ColorResidue.lean (21s)
+START [8/29] ColorBudget.lean
+'OMA.S_half_connected_spanning_subgraphs.Colors.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED=19.67s MAXRSS=1994640KB
+OK [8/29] ColorBudget.lean (20s)
+START [9/29] FactorCost.lean
+'OMA.S_half_connected_spanning_subgraphs.Colors.first_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Colors.weight_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED=26.24s MAXRSS=1858808KB
+OK [9/29] FactorCost.lean (27s)
+START [10/29] FirstBit.lean
+'OMA.S_half_connected_spanning_subgraphs.Colors.first_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Colors.clique_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Colors.more_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED=25.93s MAXRSS=2007296KB
+OK [10/29] FirstBit.lean (26s)
+START [11/29] StarWeights.lean
+'OMA.S_half_connected_spanning_subgraphs.Stars.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Stars.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Stars.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED=22.18s MAXRSS=1995384KB
+OK [11/29] StarWeights.lean (22s)
+START [12/29] StarFormula.lean
+'OMA.S_half_connected_spanning_subgraphs.Stars.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Stars.half_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED=30.39s MAXRSS=2001140KB
+OK [12/29] StarFormula.lean (31s)
+START [13/29] JoinObstruction.lean
+'OMA.S_half_connected_spanning_subgraphs.Joins.properCount_join' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Joins.odd_join_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Joins.complete_odd_pow2_join_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Joins.odd_cycle_join_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ELAPSED=104.77s MAXRSS=2084548KB
+OK [13/29] JoinObstruction.lean (105s)
+START [14/29] ChromaticJoin.lean
+'OMA.S_half_connected_spanning_subgraphs.ChromaticJoin.atLeast_edges_ge_choose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.ChromaticJoin.graphJoin_atLeast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.ChromaticJoin.properCount_join_general' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.ChromaticJoin.odd_pow2_chromatic_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.ChromaticJoin.unique_pow2_colorable_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.ChromaticJoin.odd_join_pair_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.ChromaticJoin.complete_multipartite_pow2_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+'OMA.S_half_connected_spanning_subgraphs.ChromaticJoin.complete_join_oddCycle_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.ChromaticJoin.complete_join_two_oddCycles_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ELAPSED=59.43s MAXRSS=2040244KB
+OK [14/29] ChromaticJoin.lean (59s)
+START [15/29] DegenerateBound.lean
+'OMA.S_half_connected_spanning_subgraphs.Degenerate.half_connected_two_le_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Degenerate.degenerate_edge_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Degenerate.degenerate_colorable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Degenerate.indep_isolated_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Degenerate.indep_card_lt_pow2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Degenerate.sparse_colorable_order_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Degenerate.degenerate_order_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Degenerate.max_degree_order_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Degenerate.two_degenerate_order_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Degenerate.five_degenerate_order_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Degenerate.planar_bound_order_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ELAPSED=57.51s MAXRSS=2011972KB
+OK [15/29] DegenerateBound.lean (58s)
+START [16/29] GeneralStructure.lean
+'OMA.S_half_connected_spanning_subgraphs.Structure.half_no_cut_vertex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Structure.half_no_bridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Structure.half_min_deg_ge_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Structure.half_two_edge_cut_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Structure.half_no_adj_deg2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Structure.half_indep_small_deg_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Structure.half_indep_deg2_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Structure.half_indep_deg3_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Structure.half_indep_deg4_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Structure.half_at_most_two_deg2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Structure.half_deg2_del_gt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ELAPSED=204.13s MAXRSS=2115328KB
+OK [16/29] GeneralStructure.lean (204s)
+START [17/29] ReliabilityMonotonicity.lean
+'OMA.S_half_connected_spanning_subgraphs.Monotonicity.connCount_add_edge_strict_gt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Monotonicity.rel_strict_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Monotonicity.half_antichain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Monotonicity.half_add_edge_gt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Monotonicity.half_del_edge_lt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Monotonicity.supergraph_gt_half_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Monotonicity.subgraph_lt_half_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ELAPSED=45.12s MAXRSS=1999420KB
+OK [17/29] ReliabilityMonotonicity.lean (45s)
+START [18/29] BipartiteApex.lean
+'OMA.S_half_connected_spanning_subgraphs.BipartiteApex.bipartite_connCount_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.BipartiteApex.bipartite_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.BipartiteApex.half_connected_bipartite_order_eq_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.BipartiteApex.pow2_sub_two_join_bipartite_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.BipartiteApex.k2_join_bipartite_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.BipartiteApex.avg_degree_order_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.BipartiteApex.edge_density_order_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.BipartiteApex.avg_deg_le_two_order_le_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.BipartiteApex.avg_deg_le_three_order_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.BipartiteApex.avg_deg_le_four_order_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.BipartiteApex.apex_connCount_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.BipartiteApex.apex_connCount_mod_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.BipartiteApex.apex_bipartite_v2_one_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.BipartiteApex.complete_tripartite_one_v2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.BipartiteApex.complete_tripartite_one_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ELAPSED=214.00s MAXRSS=2153288KB
+OK [18/29] BipartiteApex.lean (214s)
+START [19/29] EdgeConnectivityBound.lean
+'OMA.S_half_connected_spanning_subgraphs.EdgeConnectivity.karger_cut_count_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.EdgeConnectivity.edge_conn_disconn_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.EdgeConnectivity.edge_conn_gt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.EdgeConnectivity.half_edge_conn_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.EdgeConnectivity.diam_two_edge_conn_eq_min_deg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.EdgeConnectivity.half_diam_two_min_deg_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.EdgeConnectivity.half_vertex_cut_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+ELAPSED=333.97s MAXRSS=2252548KB
+OK [19/29] EdgeConnectivityBound.lean (334s)
+START [20/29] VertexTransitiveDirac.lean
+'OMA.S_half_connected_spanning_subgraphs.VertexTransitiveDirac.cutEdges_submodular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.VertexTransitiveDirac.vertexTransitive_edge_conn_eq_deg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.VertexTransitiveDirac.vertexTransitive_high_deg_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.VertexTransitiveDirac.half_vertexTransitive_deg_sandwich' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.VertexTransitiveDirac.ore_diam_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.VertexTransitiveDirac.half_ore_min_deg_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.VertexTransitiveDirac.dirac_gt_half_of_order_ge_23' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.VertexTransitiveDirac.half_dirac_order_le_22' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.VertexTransitiveDirac.regular_diam_two_sandwich' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.VertexTransitiveDirac.half_density_diam_two_order_le_25' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ELAPSED=70.45s MAXRSS=2041476KB
+OK [20/29] VertexTransitiveDirac.lean (70s)
+START [21/29] SplitClique.lean
+'OMA.S_half_connected_spanning_subgraphs.SplitClique.cost_add_bitSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitClique.ordCount_mul_prod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitClique.shapeCount_mul_denom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitClique.unique_pow2_shape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitClique.split_pow2_v2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitClique.clique_conn_three_fourths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitClique.split_conn_gt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitClique.k4_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitClique.split_pow2_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ELAPSED=246.39s MAXRSS=2295956KB
+OK [21/29] SplitClique.lean (247s)
+START [22/29] SplitMod24.lean
+'OMA.S_half_connected_spanning_subgraphs.SplitMod24.split_mod8_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod24.V_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod24.U_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod24.V_mod8_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod24.U_mod8_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod24.oddTerm_mod8_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod24.k5_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod24.k6_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod24.split_mod6_v2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod24.split_mod24_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod24.split_mod24_odd_k_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ELAPSED=416.30s MAXRSS=2438692KB
+OK [22/29] SplitMod24.lean (416s)
+START [23/29] MatchingJoin.lean
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+'OMA.S_half_connected_spanning_subgraphs.MatchingJoin.joinMatching_edge_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.MatchingJoin.joinMatching_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.MatchingJoin.matching_mod12_v2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.MatchingJoin.matching_conn_gt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.MatchingJoin.matching_mod12_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ELAPSED=590.80s MAXRSS=2589224KB
+OK [23/29] MatchingJoin.lean (591s)
+START [24/29] EdgeTransitiveAndSmallOrders.lean
+ELAPSED=940.72s MAXRSS=2598640KB
+OK [24/29] EdgeTransitiveAndSmallOrders.lean (941s)
+START [25/29] CartesianProductBound.lean
+ELAPSED=240.47s MAXRSS=2145092KB
+OK [25/29] CartesianProductBound.lean (241s)
+START [26/29] SplitMod48.lean
+'OMA.S_half_connected_spanning_subgraphs.SplitMod48.split_mod16_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod48.S2_coupled_rec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod48.S3_coupled_rec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod48.E0_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod48.E1_coupled_rec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod48.split_mod48_not_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod48.split_mod48_pairs_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod48.split_mod48_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SplitMod48.split_mod48_zero_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ELAPSED=407.04s MAXRSS=2342036KB
+OK [26/29] SplitMod48.lean (407s)
+START [27/29] SparseEdgeAndWheels.lean
+'OMA.S_half_connected_spanning_subgraphs.SparseEdgeAndWheels.connected_edge_card_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SparseEdgeAndWheels.edge_le_2n_sub_3_rel_lt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SparseEdgeAndWheels.half_edge_card_ge_two_n_sub_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SparseEdgeAndWheels.two_degenerate_edge_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SparseEdgeAndWheels.two_degenerate_rel_lt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SparseEdgeAndWheels.two_degenerate_half_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SparseEdgeAndWheels.avg_deg_le_three_half_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SparseEdgeAndWheels.max_deg_le_three_half_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SparseEdgeAndWheels.fanGraph_rel_lt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SparseEdgeAndWheels.fanGraph_half_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SparseEdgeAndWheels.prismGraph_rel_lt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SparseEdgeAndWheels.prismGraph_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SparseEdgeAndWheels.mobiusLadder_rel_lt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SparseEdgeAndWheels.mobiusLadder_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SparseEdgeAndWheels.ge_half_del_deg_le_two_gt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SparseEdgeAndWheels.half_has_three_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SparseEdgeAndWheels.cycleGraph_connCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SparseEdgeAndWheels.wheelGraph_v2_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.SparseEdgeAndWheels.wheelGraph_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ELAPSED=282.64s MAXRSS=2292264KB
+OK [27/29] SparseEdgeAndWheels.lean (283s)
+START [28/29] MatchingJoinMod24.lean
+'OMA.S_half_connected_spanning_subgraphs.MatchingJoinMod24.friendship_connectingCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.MatchingJoinMod24.friendship_half_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.MatchingJoinMod24.k2_matching_connectingCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.MatchingJoinMod24.k2_matching_half_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.MatchingJoinMod24.k3_matching_connectingCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.MatchingJoinMod24.k3_matching_half_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.MatchingJoinMod24.pascalMod8_rec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.MatchingJoinMod24.matching_mod4_congr_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.MatchingJoinMod24.matching_mod4_congr_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.MatchingJoinMod24.matching_mod24_not_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.MatchingJoinMod24.matching_mod24_pairs_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.MatchingJoinMod24.matching_mod24_not_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ELAPSED=668.61s MAXRSS=2467088KB
+OK [28/29] MatchingJoinMod24.lean (668s)
+START [29/29] DiameterMooreAndJohnsonKneser.lean
+'OMA.S_half_connected_spanning_subgraphs.DiameterMooreJohnsonKneser.diam_two_order_le_one_add_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.DiameterMooreJohnsonKneser.regular_diam_two_moore_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.DiameterMooreJohnsonKneser.half_regular_diam_two_deg_le_21' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.DiameterMooreJohnsonKneser.half_srg_order_le_442' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.DiameterMooreJohnsonKneser.half_diam_two_bounded_ratio_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.DiameterMooreJohnsonKneser.ball_card_le_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.DiameterMooreJohnsonKneser.half_vertexTransitive_diam_moore_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.DiameterMooreJohnsonKneser.half_vertexTransitive_diam_three_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.DiameterMooreJohnsonKneser.johnsonGraph_vertexTransitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.DiameterMooreJohnsonKneser.johnsonGraph_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.DiameterMooreJohnsonKneser.half_johnsonGraph_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.DiameterMooreJohnsonKneser.half_triangularGraph_order_le_8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.DiameterMooreJohnsonKneser.half_johnsonGraph_order_le_8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.DiameterMooreJohnsonKneser.kneserGraph_vertexTransitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.DiameterMooreJohnsonKneser.kneserGraph_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.DiameterMooreJohnsonKneser.half_kneserGraph_sandwich' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.DiameterMooreJohnsonKneser.half_oddGraph_le_4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.DiameterMooreJohnsonKneser.half_kneserGraph_k2_le_7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.DiameterMooreJohnsonKneser.half_kneserGraph_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.DiameterMooreJohnsonKneser.half7Graph_isHalfConnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.DiameterMooreJohnsonKneser.exists_half_order_seven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ELAPSED=1195.21s MAXRSS=3210512KB
+OK [29/29] DiameterMooreAndJohnsonKneser.lean (1196s)
+=== AUDIT ===
+OMA_COMPAT=OK
+=== PATTERN CHECK (sorry / axiom / native_decide) ===
+PATTERN_CHECK=CLEAN custom_axiom_decls=0 sorry_hits=0 native_decide_hits=0
+END_UTC=2026-12-29T23:57:56Z
+CLEAN_REPLAY_50=PASS

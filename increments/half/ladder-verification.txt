@@ -1,0 +1,43 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+52feca075408a574b97c0327737b18872491000e030b534b9f930cb783384247  RootLabels.lean
+'OMA.S_half_connected_spanning_subgraphs.Join.Rails.total_sprout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.Rails.old_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.Rails.new_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.Rails.root_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+6e7feef5a96e1b300955f1fa1ddb218cdca665c0d20bf5fcda98f6e7e5503cc8  Rung.lean
+'OMA.S_half_connected_spanning_subgraphs.Join.Rails.turn_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.Rails.rung_both' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.Rails.rung_delta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+fa65f245310d87eebf1a1d50564efcda2d38c50ec4e9c63e6512220838a9b7a1  Rails.lean
+'OMA.S_half_connected_spanning_subgraphs.Join.Rails.Network.grow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.Rails.Network.eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+10ca1caa08140d3877704b87bdd7f99c2cac43cc2193574ea7aa91aac7d29553  Consecutive.lean
+'OMA.S_half_connected_spanning_subgraphs.Join.Rails.Network.close_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.Rails.Network.consecutive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.Rails.Network.no_partner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+2026-12-29T00:45:11Z
+exit 0

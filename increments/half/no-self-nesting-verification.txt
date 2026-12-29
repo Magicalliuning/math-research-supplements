@@ -1,0 +1,59 @@
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+=== ENVIRONMENT ===
+START_UTC=2026-12-29T14:30:51Z HOST=DESKTOP-3AICI8F LOCK=/root/数学笔记/2026-12-28-Codex分层研究/新流程/执行/locks/cpu-24.lock
+ 22:30:51 up  4:55,  1 user,  load average: 33.65, 31.52, 30.82
+MemTotal:       74099840 kB
+MemAvailable:   51886072 kB
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+8295ff23ff17bb44a2d867964c6993efe611749ee0fcc33e2b84d802c4fc6456  Core.lean
+73c81a4a59c1be9860d5545f34acb7e4db85ff50fad00ba34082339a2646887e  NoSelfNesting.lean
+START Core.lean
+'OMA.S_half_connected_spanning_subgraphs.Join.joined_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.frame_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.joined_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.joined_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.split_plus_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Join.split_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Core.lean (36s)
+START NoSelfNesting.lean
+OK NoSelfNesting.lean (39s)
+'OMA.S_half_connected_spanning_subgraphs.NoSelfNesting.touchCount_singleton_eq_connectingCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.NoSelfNesting.touchCount_eq_sum_stateCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.NoSelfNesting.reliabilityTwin_touchCount_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.NoSelfNesting.exists_separating_touch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.NoSelfNesting.selfNesting_touchCount_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.NoSelfNesting.selfNesting_touchCount_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.NoSelfNesting.selfNesting_touchCount_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.NoSelfNesting.no_self_nesting_reliability_twin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.NoSelfNesting.selfNesting_singleton_rel_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.NoSelfNesting.no_self_nesting_half_cut_vertex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OMA_COMPAT=OK
+sorry_count=0
+native_decide_count=0
+custom_axiom_decls=0
+CLEAN_REPLAY_47_NSN_OK total_elapsed=92s
