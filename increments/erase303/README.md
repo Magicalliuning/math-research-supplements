@@ -182,3 +182,20 @@ Two actual-orbit tests were proved in Lean.
 
 * With the inventory fixed at 12 terms, target 41 fits at the cut after 14 and target 50 fits after 20. Their respective unused competitor sets are **both {40}**, at opposite parities. Each single budget allows one miss. Together they imply that 41 or 50 occurs by term 21. The deduction `pair_test` does not assume the choices at the selected cuts. The window premises are checked separately using the verified orbit.
 * For 73 at odd starts the unfinished set is {43,63} after 63 terms. Term 64 consumes 43. Term 68 consumes 63 at an even start where 73 does not fit. The set is empty when the same odd window recurs after 77 terms, and term 78 is 73.
+
+## Certificates without observing future cuts
+
+Compile `Frozen` after `Batch`, then `FrozenTrace` with `TraceCheck` available. The input consists of the first B terms, a target family T and a finite set R of possible smaller selections. All calculations use the same initial inventory and digit tape. Write L for its length.
+
+For every subset S of R, test the candidate position L plus the sum of the digit lengths of S. At that position exhibit an initially unused target m that fits, with every smaller initially unused fitting number in T or R. The test requires the digit length of m to be smaller than the position, and the position plus that length to be strictly less than 2L. This keeps every forced slot and guard on the known tape. For blockers of one common width w, it suffices to test the |R|+1 positions L+iw.
+
+If a target has not appeared, each step consumes a distinct member of R and advances by exactly its width. After |R|+1 steps this is impossible. This is `frozen_hit`. The sufficient condition `frozen_forest` applies the certificate to the smaller starters of the ten-block trees. The missing general step is producing such certificates, or otherwise proving descent.
+
+Two kernel-checked forecasts use no later cuts or later terms as inputs.
+
+| Initial terms | Initial tape length | R | Positions checked | Targets in order | Forced conclusion |
+|---|---:|---|---|---|---|
+| 52 | 107 | {103} | 107, 110 | 104, 113 | 104 or 113 occurs at index 53 or 54 |
+| 96 | 217 | {131,132} | 217, 220, 223 | 133, 141, 133 | 133 or 141 occurs at an index from 97 to 99 |
+
+The finite certificates are sufficient implications. They do not amount to an assumption of infinite recurrence. The examples were selected by inspecting finite data, then independently proved from the indicated starting prefixes by Lean.
