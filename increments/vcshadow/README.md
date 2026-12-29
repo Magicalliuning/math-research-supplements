@@ -4,6 +4,16 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization 
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Explicit finite tests at a prescribed missing-degree cap
+
+[**Sections.cap_iff_window**](FiniteThree.lean) gives a finite equivalence for each $t$. Test only families on $\mathrm{Fin}(n)$ with
+
+$$9\le n\le 98t^2+84t+4$$
+
+whose union is the entire test ground set. The test additionally requires at least seven members of size above four, vertex cover number at least four for pairs sharing a four-set, at least one missing triple through each pair, and two distinct missing triples through at least one pair. All the original antichain, minimum-size and VC hypotheses remain in force.
+
+[PointRemoval](PointRemoval.lean) transfers a failure to its actual support by relabeling. It checks shattering, the actual shadow, complete layers on arbitrary subsets and the missing-degree cap. Hence no condition on unused points is imposed on the original question. The equivalence holds without passing to a minimal subfamily. There are still infinitely many possible caps, and the test ranges have not been exhaustively searched.
+
 ## Improved bound from one high-incidence point
 
 [**Sections.dense_shadow**](TighterSupport.lean) proves both conclusions in dimension three when the actual support has more than
