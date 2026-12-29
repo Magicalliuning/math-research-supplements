@@ -10,6 +10,12 @@ For a finite Mathlib `SimpleGraph`, [ClassificationByOrder.lean](ClassificationB
 
 The [main proof](AllTrees.lean) is an induction on **every** ordered full binary tree with at least two leaves. A tree with n leaves in this encoding represents a graph on 2n vertices, since we restore one marked leaf. No fixed bound on order or height is used. The [earlier replacement theorem](../README.md) concerned the stronger extension requirement of respecting a prescribed colouring on the exterior. Here both child colourings can be chosen freely.
 
+## Direct definition with the leaf cycle
+
+[Contour.lean](Contour.lean) gives a second definition, `ByContour`, on the given vertex names. Traverse the characteristic tree in child order starting at the neighbour of a removed leaf. Record the parent-child edges and the leaf list separately. Every vertex must occur once, counting the marked leaf. Join consecutive leaves in the list with the marked leaf prepended and appended. The theorem `Contour.contour_iff` proves both directions of the equivalence with the recursive graph presentation.
+
+[Standard.lean](Standard.lean) uses a symmetric colour function on adjacent ordered pairs, requires distinct colours at each vertex, and excludes alternating four-edge paths and four-cycles explicitly. It proves equivalence with the incidence formulation. Its main theorem `Halin.Whole.full_classification` states that for a graph supplied by the tree and cycle definition the minimum number q of colours equals 6 when the vertex set has size 6 and equals 5 otherwise. This statement mentions no boundary data.
+
 ## How the finite induction works
 
 A fan is the rooted tree together with the path through its leaves. Give the root and both endpoint leaves a stub each. Even if we restore the final leaf with three different colours, the stubs of intermediate fans at distinct vertices can have the same colour. The proof uses this freedom.

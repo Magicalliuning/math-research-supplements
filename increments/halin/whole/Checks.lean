@@ -1,4 +1,5 @@
 import LineBlocks
+import Standard
 
 #print axioms Halin.seenL
 #print axioms Halin.seenR
@@ -243,3 +244,22 @@ import LineBlocks
 #print axioms Halin.Whole.halin_five_line
 #print axioms Halin.Whole.halin_six_line
 #print axioms Halin.Whole.h3_hosted
+#print axioms Halin.Whole.Contour.next_append
+#print axioms Halin.Whole.Contour.path_append
+#print axioms Halin.Whole.Contour.path_cycle
+#print axioms Halin.Whole.Contour.tree_cons
+#print axioms Halin.Whole.Contour.tree_append
+#print axioms Halin.Whole.Contour.map_fork
+#print axioms Halin.Whole.Contour.draw_leaf
+#print axioms Halin.Whole.Contour.fork_nodup
+#print axioms Halin.Whole.Contour.draw_node
+#print axioms Halin.Whole.Contour.to_tree
+#print axioms Halin.Whole.Contour.from_tree
+#print axioms Halin.Whole.Contour.map_close
+#print axioms Halin.Whole.Contour.closed_edges
+#print axioms Halin.Whole.Contour.marked_bijective
+#print axioms Halin.Whole.Contour.contour_iff
+#print axioms Halin.Whole.standard_iff
+#print axioms Halin.Whole.standard_index_iff
+#print axioms Halin.Whole.full_classification
+#print axioms Halin.Whole.star_index_five_iff

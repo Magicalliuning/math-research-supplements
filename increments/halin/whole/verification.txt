@@ -30,7 +30,9 @@ a25665879d827bc636293a43e0d04cadbaff5bb61523db146102958df5f5ec7a  Row9.lean
 462d540afbea24bdf2a14acd61abf2fe71857a1825f90bb6e2b64941f8fdf2e0  Order.lean
 6d276b114e5669a4591e48dc481e6a0b76a002629cc4110b05fba983ab968e2d  ClassificationByOrder.lean
 ade41f314e508bc2c3924e6dd1af09fedd6c916b3ac740e2d0bf8ea06ef1fed8  LineBlocks.lean
-67117e1ec940061b17f3cfdd4a3ebc56d41f86245a6f47503ef854d058768224  Checks.lean
+f89d9900fd52fc2ca2b1180c8e675ab3889f635a0731b5e0f60e3ec02cfd6c41  Contour.lean
+d1cf048b4f66ed067e2469d390fd7991c21214d9ba58b90403c2d1fb8586c508  Standard.lean
+fcb84175c70854e86ad3e5ca3465a4f657dc9cc048d72499626bdaeab7350812  Checks.lean
 
 'Halin.seenL' does not depend on any axioms
 'Halin.seenR' does not depend on any axioms
@@ -275,3 +277,22 @@ ade41f314e508bc2c3924e6dd1af09fedd6c916b3ac740e2d0bf8ea06ef1fed8  LineBlocks.lea
 'Halin.Whole.halin_five_line' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Halin.Whole.halin_six_line' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Halin.Whole.h3_hosted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halin.Whole.Contour.next_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halin.Whole.Contour.path_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halin.Whole.Contour.path_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halin.Whole.Contour.tree_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halin.Whole.Contour.tree_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halin.Whole.Contour.map_fork' does not depend on any axioms
+'Halin.Whole.Contour.draw_leaf' depends on axioms: [propext, Quot.sound]
+'Halin.Whole.Contour.fork_nodup' depends on axioms: [propext, Quot.sound]
+'Halin.Whole.Contour.draw_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halin.Whole.Contour.to_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halin.Whole.Contour.from_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halin.Whole.Contour.map_close' does not depend on any axioms
+'Halin.Whole.Contour.closed_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halin.Whole.Contour.marked_bijective' depends on axioms: [propext]
+'Halin.Whole.Contour.contour_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halin.Whole.standard_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halin.Whole.standard_index_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halin.Whole.full_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halin.Whole.star_index_five_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
