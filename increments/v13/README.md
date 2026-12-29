@@ -6,7 +6,7 @@ For a full-dimensional convex polytope in Euclidean three-space with uniform vol
 
 ## Verified interval and the remaining question
 
-[Nine.lean](Nine.lean) proves $9 \le V_U \le 14$ for the least attainable count defined in [Minimum.lean](Minimum.lean). Both numerical bounds were known. This is a Lean proof under the original strict boundary-maximum and volume-centroid definitions. It does not certify stronger lower bounds proposed elsewhere.
+[Ten.lean](Ten.lean) proves $10 \le V_U \le 14$ for the least attainable count defined in [Minimum.lean](Minimum.lean). Both numerical bounds were known. This is a Lean proof under the original strict boundary-maximum and volume-centroid definitions. It does not certify stronger lower bounds proposed elsewhere.
 
 * [Six.lean](Six.lean) gives a short proof of the lower bound of Bozóki, Domokos, Papp and Regős.
 * [Mattioni.lean](Mattioni.lean) verifies [Claudio Mattioni's 14-vertex example](https://doi.org/10.5281/zenodo.24286668), using the vertex array from V14_integer.json under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The data are translated by $(242,454,-13)$ so that vertex 6 becomes the cone apex. The vertex order is unchanged. The decomposition, arithmetic certificates and Lean verification are separate work.
@@ -269,7 +269,7 @@ $$
 t q=\sum_i (a_i-b_i)v_i.
 $$
 
-The proof uses only the common first moments of five-point decompositions. [Omission](Omission.lean) records how much of each decomposition omits a given label. In a list of five points these five numbers sum to one, and their weighted point is independent of the apex. Some decomposition must contain $S$. Otherwise all these vectors of weights would be supported on the four affinely independent corners. They would all be equal, but each corner has zero omitted weight in its own decomposition. This contradicts the sum. Subtract the weights from a decomposition containing $S$ from those of the fan with apex $q$, then rescale to the ambient volume. No assumption about which facets are visible is needed. This supplies a geometric lemma for the exceptional tree numbered 114 in the earlier calculation. It leaves the certificate verification for that calculation open in this development.
+The proof uses only the common first moments of five-point decompositions. [Omission](Omission.lean) records how much of each decomposition omits a given label. In a list of five points these five numbers sum to one, and their weighted point is independent of the apex. Some decomposition must contain $S$. Otherwise all these vectors of weights would be supported on the four affinely independent corners. They would all be equal, but each corner has zero omitted weight in its own decomposition. This contradicts the sum. Subtract the weights from a decomposition containing $S$ from those of the fan with apex $q$, then rescale to the ambient volume. No assumption about which facets are visible is needed. This supplies a geometric lemma for the exceptional tree numbered 114 in the earlier calculation. The certificate for that tree is verified below.
 
 ## A two-apex reduction with one exceptional tetrahedron
 
@@ -303,6 +303,14 @@ The first five two-fan files verify five of the preceding fifteen statements. Ea
 
 The next five proofs cover [254](C254Result.lean), [272](C272Result.lean), [273](C273Result.lean), [279](C279Result.lean) and [280](C280Result.lean) by the same procedure. They add 565 checked forms. The uncovered members of the conjunction at this stage are 281 through 285.
 
+The final five results cover [281](C281Result.lean), [282](C282Result.lean), [283](C283Result.lean), [284](C284Result.lean) and [285](C285Result.lean). All 15 two-fan tests are now proved. [Ten.lean](Ten.lean) assembles them as V13.Registry.dualComplete and discharges the remaining hypothesis of V13.Registry.dualTen. The total number of checked forms for the 24 matrix cases on nine vertices is $8\cdot56+15\cdot113+121=2264$.
+
+## The lower bound of ten for uniform solids
+
+[V13.noNine](Ten.lean) excludes nine actual vertices. The earlier [lower bound of nine](Nine.lean) rules out all smaller counts. V13.intervalTen uses both proofs and Mattioni's upper witness. [TenFullAudit.lean](TenFullAudit.lean) checks the type with the assumptions expanded to a list of distinct points exhausting the extreme points of its convex hull, nonempty interior, the normalized volume integral and the unique strict local maximum on the frontier. No numerical search or tree census is assumed.
+
+This is a formalization of a known numerical bound. See [NotoriousPyro's earlier moment method](https://github.com/lefttosolve2/open-math-agents/pull/271385) and [Peng's earlier integer certificate](https://gist.github.com/Magicalliuning/6d54f71fb8e9b816896f052b8c7ccf47). The leaf-extension argument, geometric reductions and Lean replay were developed separately. The matrix data for the remaining types come from the latter source.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -313,6 +321,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 406 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 483 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.

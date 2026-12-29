@@ -1028,3 +1028,133 @@ db078bbbddfb014173b43be0d68a6601c5cd36113e3a0038acc420eb3d09c792  C280X10.lean
 96c0beb1da780f6d4d0aa12ca06bd11c63275bbd332701204307b9bd43c63852  C280Result.lean
 'V13.Registry.C280.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed C280Data C280X00 C280X01 C280X02 C280X03 C280X04 C280X05 C280X06 C280X07 C280X08 C280X09 C280X10 C280X11 C280X12 C280Result
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0aa8fe21b274c76614b928f2aa39d05d32f3b35a046e7d6ab29bcb636b270e3f  C281Data.lean
+1ca19ff8935673798bb7afeb8a1fb5e3c3635b27e91618bde2c0fd46ceec3ff0  C281X00.lean
+85c9f105df438185465f4512943cb78fb225015ab9556d772d0bd127ff026a65  C281X01.lean
+b257248dd16d63b0794f208e13bf1154a92d4ed2b329ddcaa2893a272fc39f2a  C281X02.lean
+7045b38eeb69d45e8e1b219b9f29485a77ce90c7df96617915dcdf3145416e59  C281X03.lean
+1c42d0c3d1e2bfedb25a77954a11cb6e2aeede3e71534d0d2bbc5728cde70719  C281X04.lean
+69f90d04a45cae00b91c342664deaf4ad2d0499d91cfc7d0a163fb8351a18c23  C281X05.lean
+4c1598d76e44cf3d72893bb1f57f4c90d2a22d059c0499e56965093d23f25986  C281X06.lean
+3e27691af46147c270a97b38d400abc6935e8d72219454c5e0c73b93baf4ba9b  C281X07.lean
+6eef8fd8f8a9a07fa05c42fab696dcc3d40a18b541c63daa4026d859aa9f7664  C281X08.lean
+b03994ab0c452b52b44dd576ea692f03dc534c22da7b65edb1303431d0434907  C281X09.lean
+cb0f65192caf9ec179709df3ce587c95b314ee4f4e209ab044fc503009c0dbf0  C281X10.lean
+58936a508aa8fb7c1d7a782a5b529cf263ba4b4ed86a36aab5835f70d3627a2f  C281X11.lean
+5354a0709317950c91e3f87ae09725e7c1e16ce05f68ba295e596a1b01453df1  C281X12.lean
+ce9052ee763faa38c779f1516725500893f9f918771431f854a1a22a499ceaf4  C281Result.lean
+'V13.Registry.C281.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed C281Data C281X00 C281X01 C281X02 C281X03 C281X04 C281X05 C281X06 C281X07 C281X08 C281X09 C281X10 C281X11 C281X12 C281Result
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+f73f0c856bbf6416231eaf1996b9e2b008315e3ff7a2884b4c8d0e1c1495f829  C282Data.lean
+83a537c5ec16218af6ca5c95c0a3e1e7b98f4f734b56b772ebe9b646c3f4e87e  C282X00.lean
+f6025b71f8e54d7eb8d302dab4b31e2349f1b15ceadb1236ef03128a65427025  C282X01.lean
+2de6fa8b950a409b6e7baaddafbc405003d4869929cf6db76370e4c75394e30b  C282X02.lean
+d77702d6918372cc4fcac1f393afd48e44985f0a0218e3bb224ece9d18426915  C282X03.lean
+fc2be4e864a4d1ad68b6925834bba1dd8868ff4206d1ef01eb00e2b4d2136330  C282X04.lean
+cc8379fe1bb02ccedf1a665e78d973470f35ede4920e868a1ab8185945ef7fc4  C282X05.lean
+2f2b623b8d0bd0f9c5f67a331f5d81642f1badcc49245bceed852ec32b5da3de  C282X06.lean
+891b0888dbb938670f6553fb032893326fe023c33bee650e53ad8f0fcf37e2e7  C282X07.lean
+393e4f7a056b1655fecda6398fed7a6ae84265814475116f94951f9dd0cd7dfd  C282X08.lean
+57546f3dd025d0b611db72b890ab58db33822a678c97a1535c83f14bfd0ef96d  C282X09.lean
+1a18a761428b92a4853021fee55e9a96b246c226d136da5a2779569727056d00  C282X10.lean
+15ffb278a5bb271ef3ab6207238d54affe66680f3ad2751d97e9376f34b508d1  C282X11.lean
+8ae5be4621606812038bd763b9560c25a23f637f9491276fe91ed6669ff9945d  C282X12.lean
+a3fa73b7368b0dfab22d419f45429f5a485db23bbae5fc8860f95878b60d3037  C282Result.lean
+'V13.Registry.C282.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed C282Data C282X00 C282X01 C282X02 C282X03 C282X04 C282X05 C282X06 C282X07 C282X08 C282X09 C282X10 C282X11 C282X12 C282Result
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+7aa5826b33cbbd386f98333df06e02407ee2e202377561ac6c875920c3593a65  C283Data.lean
+178f4c1b14901695315e99a3afcb42e04d303ba6a978c0890a69f45b03ff1e0e  C283X00.lean
+f19385cc35738c6deb2bc0f3e6689bf96f16981ccee644486e7f0c444c67c56f  C283X01.lean
+3d63b29a68c34feb72e32fc243fd91c692fc962b42790fa83af35651c9be8acb  C283X02.lean
+3ec2424fe01ffed4c2854033f4014496b78f690a5239335bebd4b8158f0ecb88  C283X03.lean
+527e0b3b86bc14b2fa473c20cfaaceeb6ecfb84901a6054e9338ff3b30a5bbde  C283X04.lean
+3537b3ceb92933804146c8974cd0909cdba77e927305ba399e9b25e5e3f3458b  C283X05.lean
+94cba316700c50ca5fa8b034cd8d30d518049e791b4a7e5d38ed6f9062258f4b  C283X06.lean
+18f0416c5ad83841d51e0d17f764d93bc6ec87736bcb57203e3b0e928394c1b2  C283X07.lean
+f9154441bb3284cb8f0ddd3931b2b762477c6fd067e5f301138e4d989ad3d985  C283X08.lean
+d9aa07f902cb1aa36e8110deb282ee7701f48dd797ff4da17a05b1ce42408559  C283X09.lean
+9303389c1523e9cb3666bbceb6cdd75cfdb495259f392c9c5e8e554861892054  C283X10.lean
+bc92bb6cdd2f0496a0832bd135c749382e9a84bbec2009a540f20b0d489234fa  C283X11.lean
+0668f7dec56a6361ec53f1c8b4af789c8ad4dbbe6b0149687fdd4ad8277992e8  C283X12.lean
+632bfd33b3b7c154d6b63bbb73916df70309a50a19201c4824970fc19c0fcf3e  C283Result.lean
+'V13.Registry.C283.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed C283Data C283X00 C283X01 C283X02 C283X03 C283X04 C283X05 C283X06 C283X07 C283X08 C283X09 C283X10 C283X11 C283X12 C283Result
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+5424b2dbdffbef0f9644fc904d0dbd42e98d4ccb21000cecc6271d83c396a339  C284Data.lean
+5a9900a1aed319edaf6ee0af1b2db9b6ce710d9cea6b042101960a078c903c4e  C284X00.lean
+ff5fe9855819e02b575e8336b6dc3cf5aabf4619d6ba56edbc0c0548f567018a  C284X01.lean
+8f9d6a88f126b838889af0ec09793c859a98649a95ecd17cd154c7b280f42f69  C284X02.lean
+bc5ffc0467d7c298bded054ae9499faf648c34a1da61aeea5b8cf3c486bacd70  C284X03.lean
+698ef54c0da73496a2c303114f4ce87a6aca727a3dc52049647c46a7b6226343  C284X04.lean
+0df5e83730d93f9a3614348bcd57faca85e7f50b3717c0f8ef10ff5f6b2212fc  C284X05.lean
+4b70ed8900d457e0a619c8c62e1c505a4feca98f5131fb3ece7b9169c2590363  C284X06.lean
+8c5f0452db6590125fdc09221e7b5314e4241dc3f6d9cba2b3f09178b70c8fa8  C284X07.lean
+2da438d6dd2340e6cc5303d0b49e855a6528b8340adeb70cc61b5f05d475a9c2  C284X08.lean
+97c744a6de5477580984a67b462bd5072d5625b099ee05ae76f351af3bce2eaa  C284X09.lean
+e23907807ac1ba137106400c83d22ac7e1adb6d2f8c1d5067af773b996bde78c  C284X10.lean
+f368efd78cf47605ce9e01754cc5da1eeba3838fb4d05e0f1e0f5fad7ab0377d  C284X11.lean
+20627f4f60bb791e29fe453d56aef2f9ad79118921a54a608b92e0a2f684ccc0  C284X12.lean
+586c2d28e32d5651da60f4d11de500abe6d907a415e424316ad0c9f222d39c46  C284Result.lean
+'V13.Registry.C284.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed C284Data C284X00 C284X01 C284X02 C284X03 C284X04 C284X05 C284X06 C284X07 C284X08 C284X09 C284X10 C284X11 C284X12 C284Result
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+f0fb52a7d4d065d1439488c854ef6eefa341e32730b8352022dde084a3226491  C285Data.lean
+f65515aa97e9b9118e561a085bca3d19909e28f504ada0c82c20473b63edd13a  C285X00.lean
+2d8f7fc7c62a652ace890fa8293a8b74ab8be8d39844c9df5c3e6c93c0bf673d  C285X01.lean
+15fc18bd0fed438e44ef08952edfdf6f5aa822e5f623561c81d5838fbce424a0  C285X02.lean
+b018a59cd9094ec55956b058bd8054ecb5f9fb6adcb72e860df030b5dd8388fe  C285X03.lean
+a715d474ebb5e0621b91b4da60747e022ab0e3c45eca054c656c7be46cdde786  C285X04.lean
+329cbd9866cb8356bd941c2178c83ffafb9ac72de5e0a4faf0b48a8490f4b4c7  C285X05.lean
+0cb9533b634e7e77a4dd64b374b1f064048c5f589375315ff01228d300882219  C285X06.lean
+12488033fcd11058e524c7184a7fedc48998f309056b020e65baa09e8e7c9d24  C285X07.lean
+5a7efa5ce2227397522c79c457238da65b28d12216063ae184ac203ff43be4e5  C285X08.lean
+f29a90e3adeb3afde2c3a5e43e9d7ed7a78ab99ba28a612e6abbd38bee1d92e6  C285X09.lean
+cc29baf0baaf538dc07e93d4c9aa21d3a13ad97dbc244a66322aaffa7b0e0bd6  C285X10.lean
+8db6cae136733dbc3bb1debecabc46552b7321eabc6c9880c71ee0b16a54f391  C285X11.lean
+a430bd0c1e1d55328aefe35b24f3ba9e9c84e286aaf3b88e9c841fba3ec4247b  C285X12.lean
+dba5c08f46c220c611a91df06783dff6b4c9035d11945e45306f9cfd5ca32ce1  C285Result.lean
+'V13.Registry.C285.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed C285Data C285X00 C285X01 C285X02 C285X03 C285X04 C285X05 C285X06 C285X07 C285X08 C285X09 C285X10 C285X11 C285X12 C285Result
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+dbcb4a31d27e910867884a4459dfbaec21f3356fbc0c92e44758d398be054491  Ten.lean
+V13.noNine : ¬V13.attainable 9
+V13.intervalTen : 10 ≤ V13.minimum ∧ V13.minimum ≤ 14
+V13.tenOfSolid {n : ℕ} {v : Fin n → EuclideanSpace ℝ (Fin 3)} (h : V13.Shape v)
+  (m : ∃! x, V13.unstable (V13.hull v) (V13.centroid (V13.hull v)) x) : 10 ≤ n
+'V13.Registry.dualComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.noNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.intervalTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.tenOfSolid' depends on axioms: [propext, Classical.choice, Quot.sound]
+fd74f52ad4f2488336f47cf117cea232c92a35ba08bc4bd262cb3a972e98c10d  TenFullAudit.lean
+V13.intervalTen : 10 ≤ minimum ∧ minimum ≤ 14
+def V13.attainable : ℕ → Prop :=
+fun n => ∃ v, Shape v ∧ centroid (hull v) ∈ interior (hull v) ∧ ∃! x, unstable (hull v) (centroid (hull v)) x
+structure V13.Shape {ι : Type} (v : ι → E) : Prop
+number of parameters: 2
+fields:
+  V13.Shape.inj : Function.Injective v
+  V13.Shape.exactVertices : extremePoints ℝ (hull v) = range v
+  V13.Shape.full : (interior (hull v)).Nonempty
+constructor:
+  V13.Shape.mk {ι : Type} {v : ι → E} (inj : Function.Injective v) (exactVertices : extremePoints ℝ (hull v) = range v)
+    (full : (interior (hull v)).Nonempty) : Shape v
+def V13.unstable : Set E → E → E → Prop :=
+fun K g x => x ∈ frontier K ∧ ∃ ε, 0 < ε ∧ ∀ y ∈ frontier K, y ≠ x → dist y x < ε → ‖y - g‖ < ‖x - g‖
+def V13.mass : Set E → ℝ :=
+fun K => volume.real K
+def V13.centroid : Set E → E :=
+fun K => (mass K)⁻¹ • ∫ (x : E) in K, x
+def V13.minimum : ℕ :=
+Nat.find nonempty
+'V13.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.intervalTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Ten TenFullAudit
