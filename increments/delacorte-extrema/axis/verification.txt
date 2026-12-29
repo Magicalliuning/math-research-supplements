@@ -331,3 +331,28 @@ OK split/Finish61
 'DelacorteRadialBound.Eight.eliminate61' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DelacorteRadialBound.Eight.only58' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK split/Eliminate61
+9a0b07af3ece2635529fcb71802d184902a5019066ee4a889f9f395fcbe20e22  Root58x27n.lean
+'DelacorteRadialBound.Pack.Root58x27n.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Root58x27n
+0fc47bb6c5ce3027626072fd7cc2b54a1c6a912b58e7e5d646a345773bacdff6  Root58x15n.lean
+'DelacorteRadialBound.Pack.Root58x15n.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Root58x15n
+cc2b564965881f6ec8ec926208f458bbe5563c12c26f371989d52ac967a9bc71  Root58x25t46.lean
+'DelacorteRadialBound.Pack.Root58x25t46.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Root58x25t46
+7667a789469f9d6d3b1fe154de6dd633854e17ae7d851391aa2a8ec09a2a6557  Root58x25n.lean
+'DelacorteRadialBound.Pack.Root58x25n.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Root58x25n
+2323722f8657b092472d2a8b313a38d76f1f5fba98c12904f06741b2727bb541  Root58x50n.lean
+'DelacorteRadialBound.Pack.Root58x50n.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Root58x50n
+67262d1482aa0c9e89a0419586d0dad193cb737d4db1797c6a92f602ec98ac4a  Root58x10n.lean
+'DelacorteRadialBound.Pack.Root58x10n.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Root58x10n
+40af170e1f5e6c9cbf2377e87dc9ab27835a97d0a7393ddf571f5a808d8cba20  Chain58.lean
+'DelacorteRadialBound.Eight.chain58' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteRadialBound.Eight.included58' depends on axioms: [propext, Quot.sound]
+OK split/Chain58
+28bc1983bec9ebed8f2ce8607e067ce5580d5bf64b2c1a3e883596eb14693204  Chains.lean
+'DelacorteRadialBound.Eight.both_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Chains

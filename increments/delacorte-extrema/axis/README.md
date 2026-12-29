@@ -101,3 +101,7 @@ By `exact_residual`, the upper bound over the original branch is equivalent to t
 [Finish61.lean](Finish61.lean) bounds **every** completion of `frame61` by 137,617. The four final certificates distinguish whether label 35 occupies seat 59 and whether label 6 occupies seat 17. The four bounds range from 137,616 to 137,617. The other ordered family, where 20 is at 58, is outside the scope of this file.
 
 [Eliminate61.lean](Eliminate61.lean) returns this result to the initial 24-at-57 problem. Even without ordering 32 and 64 in advance, **every** completion with 20 at 61 has objective at most 550,468. In particular every hypothetical strict improvement has 20 at 58. The recorded order-eight maximum is still possible in the latter branch.
+
+[Chain58.lean](Chain58.lean) treats the other family, with (20,32,64) at (58,2,61). Printed **27, 15, 25, 50, 10** must also occupy **54, 14, 22, 40, 4** in any hypothetical strict improvement in this family. The definitions of both frames specify only seat equalities. There are no extra ordering or price constraints on their free positions.
+
+[Chains.lean](Chains.lean) verifies both directions of the reduction of the original 24-at-57 upper bound to the conjunction of the upper bounds over the 23-pin and 25-pin frames. By [Finish61.lean](Finish61.lean), only the first of these two upper bounds remains to be checked.
