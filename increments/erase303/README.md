@@ -234,3 +234,29 @@ For the proof, let P(n) count ordinary decimal prefixes of size below 10^n, incl
     P(n+k+1) + P(n) ≤ 10^(k+1) · P(n).
 
 Overlapping intervals cost a factor k+1. Each 10^(k+1) disjoint losses forces a factor of two decrease in the normalized prefix count. This is incompatible with more than logarithmically many such losses because of the unconditional polynomial lower bound on |A(2q)| for odd q.
+
+## Consecutive integers that all fail descent
+
+Compile `Propagation`, `Descendants`, and `Thick` in that order after `LogWindows`. The conclusion concerns consecutive **values**, regardless of how far apart their indices may be.
+
+If even one positive integer is omitted, then for every h ≥ 0 there is an attained and stuck x such that all numbers
+
+    10^(h+1) · x + w,    10^h ≤ w < 10^(h+1),
+
+occur and are themselves stuck. This gives an aligned interval of 9·10^h consecutive failures. Thus `bounded_run_iff` reduces surjectivity to a single uniform bound on the lengths of such runs. No such bound is proved here.
+
+### Propagation
+
+If a right extension begins with a nonzero digit, a smaller representative for the extension has to end in exactly the same appended digits. Remove them by guarded truncation. The result is a smaller representative for the original lower digits, a contradiction. The term with the appended digits must still be shown to occur.
+
+### Counting complete extensions
+
+Let P(n) count ordinary prefixes below 10^n, with zero included. Let I(n,t) count these prefixes for which at least one of the 10^t possible t-digit continuations, padded with leading zeros when necessary, fails to give an attained value (zero is allowed in this count). Distinct incomplete prefixes cost distinct slots, so
+
+    P(n+t+1) + 9 I(n,t) ≤ 10^(t+1) P(n).
+
+The argument uses P(n+t+1) ≤ P(n+t) + 9 |A(n+t)|, together with the ordinary prefix bound and the missing slots at width n+t. The logarithms of 10^n/P(n) telescope. The unconditional `total_incomplete` bounds the sum of I(n,t)/P(n) for n < N by
+
+    10^(t+1) (t+1) log(300 (2(N+t)+3)^2) / 9.
+
+In a counterexample, with k and C(k) as above, `root_bound` shows that for any fixed t, at all but O_{k,t}(log N) widths below N there are more than P(n)/(4 C(k)) stuck values below 10^n with **all** t-digit continuations attained. Use t = h+1 and propagate along the continuations with nonzero first digit. This proves the interval assertion without guessing a distribution for the chosen cuts.
