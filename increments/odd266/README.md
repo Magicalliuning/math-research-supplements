@@ -7,6 +7,7 @@ Liuning Peng (@Magicalliuning) · 29 December 2026 · OpenAI Codex (GPT-6) contr
 | Question | Lean entry point |
 | --- | --- |
 | When do odd numbers four apart share a multiplier? | [the complete classification](FourApps.lean) and [the repaired carry map](Four.lean) |
+| What is the shortest radius connecting both classes? | [connected and sharp](Radius.lean) |
 | Which pairs can be reached by legal choices? | [connected](PairGraph.lean) and [forced_finish](PairLift.lean) |
 | What remains after allowing one alternative choice? | [door_iff](Door.lean), [seen_criterion and seed_criterion](Propagation.lean) |
 | Which static conditions are equivalent to odd coverage? | [main and necessary](OddSet.lean) |
@@ -307,6 +308,19 @@ $$(a,b)\longmapsto(8a+2,8b+1).$$
 Appending 010 and 001 preserves fibbinary words. The identity $2n+(2k-1)=8(k+1)+m$ verifies the carry. The resulting map is a permutation in all odd cases. This permits the same small-carry descent to $P(1)$, which supplies the common multiplier $b-a$. For $m\le200$ a finite table gives witnesses, each checked by the Lean kernel.
 
 **A266191 application.** At any real prefix let $m$ be the odd part of the older of the last two entries. One fresh legal choice at the lowest unused level of its ray can make $m+4$ compatible at the following step exactly when $m\notin\{9,11\}$. If 1 and 3 recur but full coverage fails, let $y$ be the first nonrecurrent odd target. Its recurrent predecessor can be taken to be $y-4$ except at 13 and 15, where 1 and 3 work respectively. Every sufficiently late occurrence of that predecessor offers a legal route, yet the actual greedy rule would have to strictly undercut every intermediate choice opening $y$. The recurrence of the two seeds and the exclusion of such behavior remain open.
+
+## The least radius for local propagation is eight
+
+[Radius.lean](Radius.lean) considers the graph on odd positive integers within each residue modulo four. Distinct vertices are joined if they share a positive multiplier giving fibbinary products and their absolute difference is at most the radius. Both residue classes are connected at radius 8. At radius 7 neither class is connected. This is a statement about the graph independent of any conjectural recurrence on the sequence.
+
+The four-apart theorem supplies the consecutive edges except at $(9,13)$ and $(11,15)$. The two bypasses $5\leftrightarrow13$ and $7\leftrightarrow15$ use multipliers 13 and 39. With radius 7 any crossing of either gap within its residue class must traverse the prohibited edge itself.
+
+The following pair of statements is equivalent to [R1.H1](https://lefttosolve.com/p/oeis-a266191.R1.H1), coverage of all positive even numbers.
+
+1. In each residue class 1 and 3 modulo 4, some odd $x$ has every $2^{e+1}x$ present.
+2. For each ordered edge $x\to y$ of radius 8, if every positive even level on the ray of $x$ occurs then $y$ has arbitrarily late compatible pairs on the actual greedy orbit.
+
+Greedy fairness turns arbitrarily late compatibility into all levels of $y$, so paths propagate the seeds through both classes. Necessity follows by taking a large enough even level of the required target. Both dynamical hypotheses remain open. The reduction is independent of the earlier small-product estimate. It uses the carry and list arguments credited in the source and the ratio-gap obstruction from #163224.
 
 ## Verification
 
