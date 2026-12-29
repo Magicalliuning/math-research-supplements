@@ -11,6 +11,9 @@ Liuning Peng (@Magicalliuning), 29 December 2026. Developed and formalized with 
 | No permanent Fibonacci continuation | [actual_no_tail](ResultTail.lean) | Actual sequence and queue law |
 | Single-width finite certificates characterize the conjecture | [permutation_iff](Finite.lean) | Equivalence |
 | Ordinary prefixes and attained values have equivalent power-scale growth | [queue_growth_iff](Actual.lean) | Equivalence |
+| One residue class separates a family from its failed shifts | [local_test](LocalTest.lean) | Exact equivalence, no growth assumption |
+| Failed shifts must have full growth under a permanent omission and full growth of the family | [permutation_test](Dichotomy.lean) | Exact equivalence |
+| Complete intervals retain the growth condition | [queue_complete_iff](IntervalActual.lean) | Equivalence at every fixed depth |
 | Disjunctivity of the raw stream and exact shift closure for one ending imply insertion | [Marker](Marker.lean) | Both conditions remain open |
 | Three finite sample estimates imply the exact permutation statement | [three_estimates](Combined.lean) | All three estimates remain open |
 
@@ -173,3 +176,13 @@ For any target m choose a marker consisting of a long positive run of ones follo
 Cut before the final 1. The guarded prefix must already be a term, and it ends in w. Repeatedly delete the leading nonzero digit and any zeroes that follow it until the digits of m are exposed. The same terminal word survives each deletion. The marker keeps this term longer than any seed term and supplies a nonzero digit immediately after m. A final guarded cut yields the required occurrence.
 
 The guarded cut argument and first-nonzero split are adapted from [PR 385781](https://github.com/lefttosolve2/open-math-agents/pull/385781). [AuditMarker.lean](AuditMarker.lean) checks the six results.
+
+## A single residue class is enough for an exact test
+
+[LocalTest.lean](LocalTest.lean) allows the same intermediate family P as the growth test. A family meets every refinement of c modulo 10ᵏ if, for each n ≥ k, every r below 10ⁿ congruent to c modulo 10ᵏ is the remainder of at least one member modulo 10ⁿ. This is local density in the decimal congruence topology, with no assumption on sampling frequencies.
+
+The conjecture is equivalent to finding **one** class in which P meets every refinement and the failed shifts L(P) do not. Equivalently, after shrinking that class, P meets every refinement there and no member there fails the one-digit deletion test.
+
+The key observation in [ResidueClasses.lean](ResidueClasses.lean) applies in every base greater than one. If y below bⁿ is missing from P but has a representative in P modulo bⁿ, the **least** such representative must fail a leading-digit shift. Otherwise deleting its first digit would produce a smaller representative. Thus a class with all refinements occupied and no failures is an entire arithmetic progression in P. Such a progression realizes every positive leading block, contradicting the forbidden block forced by even one omitted value in A301743.
+
+The criterion works with the attained terms plus zero or with all their ordinary prefixes. No specific class has been proved to meet these conditions. See [AuditLocal.lean](AuditLocal.lean).
