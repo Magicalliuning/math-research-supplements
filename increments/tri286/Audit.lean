@@ -31,6 +31,14 @@ import PairTail
 import Remaining
 import BothWays
 import FourGaps
+import Offset
+import Streams
+import IntegerSlope
+import SlopeTest
+import PeriodMean
+import ResidueCost
+import FiveGaps
+import UniformReturn
 
 #print axioms OMA.solution
 #print axioms Tri286.term
@@ -303,3 +311,49 @@ import FourGaps
 #print axioms Tri286.Pairing.wider_excursion
 #print axioms Tri286.Pairing.four_pair
 #print axioms Tri286.Pairing.four_cover
+#print axioms Tri286.Offset.count
+#print axioms Tri286.Offset.cone
+#print axioms Tri286.Offset.count_succ
+#print axioms Tri286.Offset.cone_succ
+#print axioms Tri286.Offset.short_window
+#print axioms Tri286.Offset.short_area
+#print axioms Tri286.Offset.shared_tail
+#print axioms Tri286.Offset.move
+#print axioms Tri286.Offset.move_eventual
+#print axioms Tri286.Offset.src
+#print axioms Tri286.Offset.mid
+#print axioms Tri286.Offset.far
+#print axioms Tri286.Offset.src_le
+#print axioms Tri286.Offset.mid_le
+#print axioms Tri286.Offset.far_le
+#print axioms Tri286.Offset.image_sum
+#print axioms Tri286.Offset.at_center
+#print axioms Tri286.Offset.cone_identity
+#print axioms Tri286.Offset.align
+#print axioms Tri286.Offset.change_cut
+#print axioms Tri286.Offset.line_at_zero
+#print axioms Tri286.Offset.sublinear_tilt
+#print axioms Tri286.Offset.Slope
+#print axioms Tri286.Offset.line_limit
+#print axioms Tri286.Offset.integer_slope
+#print axioms Tri286.Offset.unique_slope
+#print axioms Tri286.Offset.two_lines
+#print axioms Tri286.Offset.no_integer_limit
+#print axioms Tri286.Offset.permutation_of_nonintegrality
+#print axioms Tri286.Offset.unbounded_tilt
+#print axioms Tri286.Offset.pair
+#print axioms Tri286.Offset.count_add
+#print axioms Tri286.Offset.count_same
+#print axioms Tri286.Offset.pair_count
+#print axioms Tri286.Offset.period_sum
+#print axioms Tri286.Offset.period_exact
+#print axioms Tri286.Offset.balanced_period
+#print axioms Tri286.Pairing.no_thin_sequence
+#print axioms Tri286.Pairing.two_classes
+#print axioms Tri286.Pairing.extremes
+#print axioms Tri286.Pairing.residue_stable
+#print axioms Tri286.Pairing.no_extremes
+#print axioms Tri286.Pairing.five_pair
+#print axioms Tri286.Pairing.persistent_pair
+#print axioms Tri286.Pairing.no_short_pair
+#print axioms Tri286.Pairing.sign_test

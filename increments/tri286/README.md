@@ -4,6 +4,23 @@ Liuning Peng (@Magicalliuning), with OpenAI Codex (GPT-6) for mathematical devel
 
 [OEIS A286297](https://oeis.org/A286297) asks whether every column and both diagonal families are permutations of the nonnegative integers. The full conjecture remains open in this work.
 
+## Integer slope forced by even one omission
+
+Fix a value v and let r(i) be its row on ray i = row + column. Within i < n use only marks in strictly negative columns, so i < r(i). Put y(i) = 2r(i)−i. Write u₊ = max(u,0), and set
+
+    F(n) = Σ [(n−i) − (n−r(i))₊ − (n−y(i))₊]
+    T(n) = Σ [1{r(i)<n} + 2·1{y(i)<n}] − n.
+
+If column c omits v, there are integers q ≥ 1 and B such that for every n
+
+    |F(n) + c T(n) − q n| ≤ B.
+
+Moreover T(n) = o(n), so F(n)/n must converge to the **positive integer** q. Thus, to cover every column, it suffices to find for each candidate positive integer q a subsequence bounded away from q. The subsequence and the positive separation may depend on q and v. It is also enough to prove that the ratio fails to converge. The estimates for the actual greedy triangle remain open.
+
+If two different columns omit v, both yield the same q. Subtracting their estimates proves T(n) = O(1) and F(n) = q n + O(1). Hence an unbounded T rules out a double omission at any spacing.
+
+[Offset.lean](Offset.lean) proves the integer correction for shifted weighted sums. [Streams.lean](Streams.lean) accounts for the different origins of the three projections. [IntegerSlope.lean](IntegerSlope.lean) and [SlopeTest.lean](SlopeTest.lean) derive the necessary bounds and a sufficient test for the original permutation statement. The argument uses our earlier fixed-cut and tangent estimates together with the parent exact-cover identity. The integer at the missing cut itself was already central in the [earlier reduction for ones](https://github.com/lefttosolve2/open-math-agents/blob/8801a801e62d83169d87051b9b64e03da7dc8434/reductions/oeis-a286297.R1.H2.R1.H1.R1.lean). Here F and T are independent of the location of the putative omission.
+
 ## Relaxing the two rank bounds
 
 [MeanCover.lean](MeanCover.lean) gives a second sufficient condition for the whole problem. For each positive v, list the marks of v in increasing x = row + column. Count earlier marks separately on the two sides, with the center included on the nonpositive side. Use zero-based ranks. The two conditions may have constants depending on v.
@@ -27,7 +44,7 @@ Fix a positive value v. Read its unique marks on successive rays x = row + colum
 
 Related [root notes 2809114 and 2809278](https://lefttosolve.com/api/desk/board?problem=oeis-a286297&since=2809113) discuss other sufficient rank estimates, including less restrictive average bounds. The contribution here is the direct row-count proof and Lean assembly under uniform bounds, without an assumption that every column is eventually reached.
 
-## Recurrence by parity and paired omissions at gaps up to four
+## Recurrence by parity and paired omissions at gaps up to five
 
 [Pairing.lean](Pairing.lean) proves a quantitative recurrence for every value with no displacement assumption. Choose H,C ≥ 0 and a parity. There is a mark in a column below −C with x in [2H,6H+4C+3] of this parity. There is also a mark in a column above C with y in the same interval and of this parity. Here x and y are row plus and minus column.
 
@@ -36,6 +53,12 @@ The two diagonal labels give a parity-preserving permutation with distinct signe
 [PairTail.lean](PairTail.lean) uses this fact in the pairing restriction of [vavo, root note 3141498](https://lefttosolve.com/api/desk/board?problem=oeis-a286297&since=3141497). For two omissions at c and c+d with d = 1 or 2, the sum of the shifted left indicator and the opposite output indicator is eventually one. The calculation bypasses asymptotic projection densities by testing both directions in each residue class. In particular, arbitrarily late pairs of marks to the right of c with input labels x and x+d ensure that at least one of the two columns contains the value. The recurrence for individual marks alone does not guarantee these pairs.
 
 [FourGaps.lean](FourGaps.lean) extends the same complement identity and paired-cover criterion to spacings **3 and 4**. For a step d ≤ 4 set w = 2 at d = 4 and w = 1 otherwise. On the progression b+id, suppose a parity-preserving permutation f with distinct signed differences satisfies f(x) ≤ x+2C throughout. The lists A = ⌊f(x)/w⌋ and B = (x+2C−f(x))/2 are injective, with wA+2B ≤ (w+2)i+b+2C. The method of adding their triangular lower bounds now forces A to omit only finitely many numbers. Excursions of f on the same parity supply arbitrarily many omissions, a contradiction. Apply the argument to f and its inverse to exclude the two extreme constants in the paired identity. This proves a restriction on double omissions, not their impossibility.
+
+**Gap five.** [PeriodMean.lean](PeriodMean.lean) proves the exact integer sum over a period for any gap d. For cut c let U(t) indicate a mark strictly to its left on ray t. Write M and Y for the indicators of the row plus c and the opposite label plus 2c of these left marks. The parent gives U = M+Y eventually. Under two omissions at c and c+d the tail sequence P(t) = U(t+d)+Y(t) has period d and its sum over one period equals d.
+
+If d = 5 and a nonunit constant occurs, then both 2 and 0 occur. Let a and b be their respective residue classes. The entire late class a has Y=1 and M=0. Class b has U=M=0. For any sufficiently late output z of class a write z=i+2D, where i is the input and D is the positive distance to the cut. The midpoint z−D cannot belong to a or b, and the input z−2D cannot belong to b. This forbids three distinct classes of D modulo 5. [ResidueCost.lean](ResidueCost.lean) rules out supplying such a progression from just two classes by adding lower bounds for the sums of distinct inputs and compressed distances. [FiveGaps.lean](FiveGaps.lean) proves the resulting identity P(t) = 1 on a tail.
+
+**Any gap.** [UniformReturn.lean](UniformReturn.lean) provides a sufficient condition stated entirely on the sign word of the original, unshifted triangle. If two columns separated by d are missing, any sufficiently late two consecutive strictly positive marks along a progression of step d force all its later marks to be nonnegative. Therefore arbitrarily late strictly positive, strictly positive, strictly negative triples of that spacing suffice to preclude the pair of omissions. Only the first two signs are required if d ≤ 5. These are implications, with no proof that the required patterns recur arbitrarily late. They do not address a single omission on their own.
 
 [BothWays.lean](BothWays.lean) converts the recurrence into actual row bounds. For every v, C and parity, there is a mark of that parity in a column below −C by row 14C+11+v and another in a column above C before row 1024(12C+10+v). The columns are not specified in advance. This proves recurrence on each side without giving a deadline for an individual target column.
 
