@@ -9,6 +9,7 @@ Liuning Peng (@Magicalliuning), 29 December 2026. Developed and formalized with 
 | One fixed nonzero digit d occurs in arbitrarily late pairs a(j) = 10ᵗ (10 a(i) + d) with i < j | [greedy_fixed_digit](ReturnActual.lean) | Unconditional for the actual greedy sequence |
 | Removing all trailing zeroes leaves an unbounded set of values | [unbounded_parts](Significant.lean) | Every valid stream |
 | Every listed terminal alphabet is escaped arbitrarily late | [leave_row](RankCases.lean) | Ten checked carry-rank assignments |
+| More than n/128 positions share a trailing-zero count within the same prefix, for arbitrarily large n | [repeated_frequency](Frequency.lean) | Unconditional |
 | Two arbitrarily late terms have equal trailing-zero counts | [greedy_collisions](ZeroActual.lean) | Unconditional |
 | No eventually constant nonzero residue modulo any power of ten | [greedy_residue](EndActual.lean) | Unconditional |
 | No permanent Fibonacci continuation | [actual_no_tail](ResultTail.lean) | Actual sequence and queue law |
@@ -295,3 +296,13 @@ Suppose to the contrary that trailing-zero counts are eventually distinct. After
 A late adjacent sum has the zero count of its less divisible summand x. The end of that sum must therefore reproduce the entire word x at the start of a later term. The other summand is divisible by 10 to the length of x, so the two summands occupy disjoint positions. If the more divisible summand started with a late term followed by a nonzero digit, this prefix would survive unchanged at the start of the sum. Uniqueness would put that start on an exact term boundary, contradicting the preceding interior cut.
 
 The later terms containing the copies of x thus cannot be consecutive. Their indices advance by at least two per step, whereas the total length of the adjacent sums is at most twice the length of the input terms. This forces the total digit count at doubled indices, after a fixed offset, to grow at most twofold. Dyadic iteration contradicts the divergence of the average term length for an injective sequence. See [ZeroGaps.lean](ZeroGaps.lean), [DigitCount.lean](DigitCount.lean), [Twice.lean](Twice.lean) and [AuditZero.lean](AuditZero.lean).
+
+## Positive proportions of repeated trailing-zero counts
+
+In the first n terms call a position repeated if **a different position among those same n terms** has the same number of trailing decimal zeroes. [Frequency.lean](Frequency.lean) proves that for arbitrarily large n, more than n/128 positions are repeated. This is a statement about the actual finite prefix, with no future observations. It gives no fixed count that has positive frequency and no bound on how large the repeated counts can be.
+
+The proof uses the local version of the unique-cut argument. Write T(n) for the number of digits in the first n terms. If 4 T(n) < T(M), take the least m with T(m) > 2 T(n). Adjacent inputs whose counts are singletons within the first M terms determine distinct marked term positions below m. Except for the last possible position, neighboring marks require a repeated count among the three neighboring positions. All comparisons fit inside the first M terms. With b such repeated positions, the count gives
+
+    2 n ≤ m + 2 R + 6 + 7 b,
+
+where R is the fixed starting index for the cut argument. This is [congestion](Frequency.lean) together with [enough_starts](SparseCost.lean). For large n ≤ M ≤ 3n and b ≤ M/128, this forces T(floor(9n/5)) ≤ 2 T(n). If the claimed percentage failed eventually, applying that bound twice when T(3n) > 8 T(n) would give a contradiction. Hence T(3n) ≤ 8 T(n) eventually. But nearly all zero counts being unique gives T(3n) ≥ n², incompatible with this threefold growth rate. See [Quadratic.lean](Quadratic.lean) and [AuditFrequency.lean](AuditFrequency.lean).
