@@ -1,6 +1,6 @@
 # Half-connected graphs via terminal assignments and double copies
 
-Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical development, Lean code and checking. Research increment 30, 29 December 2026 (UTC+8).
+Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical development, Lean code and checking. Research increment 31, 29 December 2026 (UTC+8).
 
 [Philip Weiss, MathOverflow 516850](https://mathoverflow.net/questions/516850) asks for infinitely many distinct orders of finite simple graphs with exactly half their spanning subgraphs connected. **The unbounded-order question remains open here.** The fixed graph and the idea of using two copies are due to [yuka30240, Left to Solve note 3296440](https://lefttosolve.com/api/desk/board?problem=half-connected-spanning-subgraphs&since=3296439). That note supplies the conic and discusses approximation. This increment gives a checked construction, an obstruction in the interior of the graph, and a spacing theorem for the arithmetic candidates.
 
@@ -104,6 +104,11 @@ One of y ± z is divisible by 2U, since their product is divisible by 4U and one
     p U d² + p d v + v² = U² r².
 
 Since v is odd, v + p d = U w for an integer w, forcing d odd. Substitute once more to obtain U w² − p d w + p d² = U r², so U divides w − d. Consequently U² divides y + (U+q)d. This positive number is below 4·2^j because U d ≤ y and 4q < U. This proves the claimed bound.
+
+
+## Simultaneous near-half precision, low binary digits, and fault tolerance
+
+[obstruction.md](obstruction.md) tests the strength of the necessary conditions in [robust.md](robust.md), [sublists.md](sublists.md), and [faults.md](faults.md). The five modules [DenseLoss](DenseLoss.lean), [RowOrder](RowOrder.lean), [DenseNear](DenseNear.lean), [DenseFamily](DenseFamily.lean), and [DenseObstruction](DenseObstruction.lean) construct tripartite-core graphs with `j` pairwise distinct high-degree marker neighborhoods `L` that simultaneously satisfy global `(t+1)`-edge-connectivity, `Good`, `Joined`, `Protected`, `Invariant`, `pr (Dom.changes I) < ε`, every sublist proximity bound `|rel(HW) − 1/2| ≤ 2^(−m) < 1/(2q)`, and `2^(p+2)` divisibility of both `2 score` and `stateCount` on every sublist `W` (or any prescribed even residue `2z mod 2^(p+1)` in any chosen interval `[y − 2^(−m), y + 2^(−m))` for `y ∈ (1/3, 1]`), while strictly failing exact half on every sublist. Author checks are recorded in [obstruction-verification.txt](obstruction-verification.txt).
 
 ## Reproduction
 

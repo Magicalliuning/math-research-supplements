@@ -1,0 +1,42 @@
+2026-12-29T08:15:22Z k3s-compute
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+b38cce7fecf26159f6f86f3c21d8016c694e302504e93d5e212edc40dd76b6be  DenseLoss.lean
+'OMA.S_half_connected_spanning_subgraphs.Dense.error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Dense.near_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Dense.large_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+0bd5dbee4568d08c34106ff25287ebacbeabfb1766cfea125af5a0c507fd9bc7  RowOrder.lean
+'OMA.S_half_connected_spanning_subgraphs.Dense.exact_reorder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Dense.unit_marker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Dense.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+5711870f670827f368301c6e88f4711c8289bd4d04f7cdf2f450fdbfd0071959  DenseNear.lean
+'OMA.S_half_connected_spanning_subgraphs.Dense.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Dense.choose_tune' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Dense.select_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+4f0f8c23d2b5148791a08af2b862895ce16dcbd77b469439da66e923b420c27b  DenseFamily.lean
+'OMA.S_half_connected_spanning_subgraphs.Dense.optional_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Dense.optional_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Dense.changes_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Dense.core_protected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Dense.core_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Dense.core_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Dense.global_edge_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Dense.distinct_markers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+2c7de11f61a03458416370e976da037c847baf24e312392960451ad1af9214b1  DenseObstruction.lean
+'OMA.S_half_connected_spanning_subgraphs.Dense.assoc_attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Dense.choose_param' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Dense.simultaneous_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Dense.misses_all_conditions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+2026-12-29T08:15:34Z
+exit 0
