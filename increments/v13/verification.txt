@@ -570,3 +570,40 @@ V13.Partition.widthBound {ι : Type} [Fintype ι] [DecidableEq ι] {v : ι → V
 'V13.Partition.volumeCompare' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Partition.widthBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed Omission Compare CompareAudit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+a96fcf1fe7331ec5a6db3265e5f372aaf8847b9440fb8b1a3cb5d6ba2401cdce  Omission.lean
+bb25180759d77efbc74c45a7df3e760626907fe4a9bd23d1231153798227fe69  Compare.lean
+044a726d03b279b451269616189167fe0191a896345ef419f2eb791974cc1c15  RadialMean.lean
+d3b55cdfdab35928bea8da2425e03e724b093ab0e3bd03aa2809f00ff98cd37c  FanAdjustment.lean
+4e515fcdbb10497f954d62bda4d004f1a00f7366657dcd9db446d451648e4a3e  FanAudit.lean
+def V13.Partition.expr : {ι : Type} → (ι → V13.E) → V13.E → ℝ → Finset ι → ℝ :=
+fun {ι} X d t s => 2 * inner ℝ d (V13.Partition.total X s) + 2 * t * V13.Partition.radial X s
+V13.Partition.sumRadial {ι : Type} [Fintype ι] {v : ι → V13.E} (h : V13.Body (V13.hull v)) (r : ι) :
+  ∑' (s : V13.Partition.Cells v r),
+      V13.Partition.fraction v ↑s * V13.Partition.radial (V13.Partition.centerLabel v) ↑s =
+    V13.Partition.energy v
+V13.Partition.twoFans {ι : Type} [Fintype ι] {v : ι → V13.E} (h : V13.Body (V13.hull v)) (r p : ι) (d e : V13.E)
+  (t A B : ℝ) (fst : ∀ (s : Finset ι), s.card = 4 → r ∈ s → A ≤ V13.Partition.expr (V13.Partition.centerLabel v) d t s)
+  (snd : ∀ (s : Finset ι), s.card = 4 → p ∈ s → B ≤ V13.Partition.expr (V13.Partition.centerLabel v) e (-t) s) :
+  A + B ≤ 0
+V13.Partition.compensated {ι : Type} [Fintype ι] {v : ι → V13.E} [DecidableEq ι] (h : V13.Body (V13.hull v)) (r p q : ι)
+  (d e z : V13.E) (t A B C D : ℝ) (T : Finset ι) (has : r ∈ T)
+  (lo : ∀ i ∈ T, D ≤ 2 * inner ℝ z (V13.Partition.centerLabel v i))
+  (hi : ∀ i ∈ T, 2 * inner ℝ z (V13.Partition.centerLabel v i) ≤ -C)
+  (fst :
+    ∀ (s : Finset ι),
+      s.card = 4 →
+        r ∈ s →
+          A ≤
+            V13.Partition.expr (V13.Partition.centerLabel v) d t s +
+              if s = T then 2 * inner ℝ z (V13.Partition.centerLabel v q) - D else 0)
+  (snd : ∀ (s : Finset ι), s.card = 4 → p ∈ s → B ≤ V13.Partition.expr (V13.Partition.centerLabel v) e (-t) s) :
+  A + B + C + D ≤ 0
+'V13.Partition.sumRadial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Partition.exprMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Partition.fanBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Partition.twoFans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Partition.cellWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Partition.compensated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Omission Compare RadialMean FanAdjustment FanAudit

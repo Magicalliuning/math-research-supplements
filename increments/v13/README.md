@@ -271,6 +271,14 @@ $$
 
 The proof uses only the common first moments of five-point decompositions. [Omission](Omission.lean) records how much of each decomposition omits a given label. In a list of five points these five numbers sum to one, and their weighted point is independent of the apex. Some decomposition must contain $S$. Otherwise all these vectors of weights would be supported on the four affinely independent corners. They would all be equal, but each corner has zero omitted weight in its own decomposition. This contradicts the sum. Subtract the weights from a decomposition containing $S$ from those of the fan with apex $q$, then rescale to the ambient volume. No assumption about which facets are visible is needed. This supplies a geometric lemma for the exceptional tree numbered 114 in the earlier calculation. It leaves the certificate verification for that calculation open in this development.
 
+## A two-apex reduction with one exceptional tetrahedron
+
+[RadialMean](RadialMean.lean) sums the mixed-moment formula over an orthonormal basis. [FanAdjustment](FanAdjustment.lean) gives V13.Partition.compensated, which turns local inequalities for four-label subsets into a global inequality. The quantities here match the two-fan setup of [Peng's earlier certificate](https://gist.github.com/Magicalliuning/6d54f71fb8e9b816896f052b8c7ccf47). All coordinates below are relative to the volume centroid.
+
+For a cell $S$ put $v_S=\sum_{i\in S}v_i$ and $J(S)=\|v_S\|^2+\sum_{i\in S}\|v_i\|^2$. In a fan with apex $r$, require a lower bound $A$ on $2d\cdot v_S+2tJ(S)$ for every four-set containing $r$. For another apex $p$ use a lower bound $B$, direction $e$ and parameter $-t$. Then $A+B\le0$ by averaging over the actual cells. The radial second moments cancel.
+
+One may also add $2z\cdot v_q-D$ to the first expression only at a specified four-set $T$ containing $r$. If every corner of $T$ satisfies $D\le 2z\cdot v_i\le-C$, then $A+B+C+D\le0$. Indeed, when $T$ is present the preceding five-point comparison bounds its weighted correction by $-C-D$. When absent its correction vanishes, which suffices since $C+D\le0$. No assumption about the realization of the special four-set is needed.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -281,6 +289,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 137 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 140 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.
