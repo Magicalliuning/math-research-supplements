@@ -1,6 +1,7 @@
 """Replay in a clean directory with Lean 4.33.1 and Mathlib on LEAN_PATH."""
 import hashlib
 import os
+import re
 from pathlib import Path
 from subprocess import run
 import tempfile
@@ -60,6 +61,22 @@ def files():
         yield mod, (root / (mod + '.lean')).read_text(encoding='utf-8')
 
 
+def audit(body, log):
+    expected = set(re.findall(r"^#print axioms (\S+)", body, re.M))
+    reported = {name: set(filter(None, deps.split(', '))) for name, deps in
+                re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", log)}
+    for name in re.findall(r"'([^']+)' does not depend on any axioms", log):
+        reported[name] = set()
+    if expected - reported.keys():
+        raise RuntimeError(f"Missing axiom reports: {expected - reported.keys()}")
+    for name in expected:
+        extra = reported[name] - {'propext', 'Classical.choice', 'Quot.sound'}
+        if extra:
+            raise RuntimeError(f"Unexpected axioms for {name}: {extra}")
+    return expected
+
+
+verified = set()
 with tempfile.TemporaryDirectory() as folder:
     env = dict(os.environ, LEAN_PATH=folder + os.pathsep + os.environ['LEAN_PATH'], LEAN_NUM_THREADS='1')
     for name, body in files():
@@ -67,6 +84,11 @@ with tempfile.TemporaryDirectory() as folder:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(body, encoding='utf-8')
         print(name, hashlib.sha256(body.encode()).hexdigest(), flush=True)
-        run(['lean', '-j1', '-DautoImplicit=false', '-DrelaxedAutoImplicit=false',
+        result = run(['lean', '-j1', '-DautoImplicit=false', '-DrelaxedAutoImplicit=false',
              '-DwarningAsError=true', '-R', folder, '-o', str(path.with_suffix('.olean')),
-             str(path)], cwd=folder, env=env, check=True)
+             str(path)], cwd=folder, env=env, capture_output=True, text=True)
+        print(result.stdout, end='')
+        print(result.stderr, end='')
+        result.check_returncode()
+        verified.update(audit(body, result.stdout + '\n' + result.stderr))
+print(f"Checked {len(verified)} distinct axiom reports")
