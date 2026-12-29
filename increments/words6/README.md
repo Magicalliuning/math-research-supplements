@@ -102,13 +102,29 @@ forces alternation, contrary to right independence.
 The finite cases are checked by kernel reduction. No table of
 permutations or search log enters the proof.
 
+## Three-copy templates
+
+[Bank.lean](Bank.lean) proves soundness of a position checker for three
+copies. [Templates.lean](Templates.lean) contains all 26 explicit
+templates and the kernel proof `all_templates`. Right letters are
+identified by six-bit adjacency masks. Each template includes the
+empty mask, all six singleton masks and the full mask. The low degrees
+are included directly by inserting an isolated triple and, for each
+left letter, placing a leaf just before and after its first copy and
+just after its second copy. All pairs are rechecked.
+
+[Masks.lean](Masks.lean) proves that every subfamily after any permutation
+of the six labels also has a three-copy word. The proof allows a different
+permutation for each family. This step certifies the templates themselves.
+A separate coverage argument is required to settle the minimum.
+
 ## Replay
 
 Use Lean 4.33.1 with Mathlib for that toolchain. From a Mathlib project with
 the files in its root, run
 
 ```sh
-for module in Alignment Ends Eight Conflict Period Finite Four Bridge Witness; do
+for module in Alignment Ends Eight Conflict Period Finite Four Bridge Witness Bank Templates Masks; do
   LEAN_PATH=. lake env lean -o "$module.olean" "$module.lean" || exit 1
 done
 ```
