@@ -94,6 +94,8 @@ end FibbinaryScale
     yield 'OMAReductions/R_oeis_a266191_R2_H3_R1', get(r2h3)
     yield 'OMAReductions/R_oeis_a266191_R2_H3_R1_H2_R1', (root / 'MidOneBit.lean').read_text(encoding='utf-8')
     yield 'CheckMidOneBit', (root / 'CheckMidOneBit.lean').read_text(encoding='utf-8')
+    yield 'OMAReductions/R_oeis_a266191_R2_H3_R1_H1_R1', (root / 'MidLowOneBit.lean').read_text(encoding='utf-8')
+    yield 'CheckMidLowOneBit', (root / 'CheckMidLowOneBit.lean').read_text(encoding='utf-8')
 
 
 def audit(body, log):
