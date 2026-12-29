@@ -486,3 +486,40 @@ done'
 ```
 
 The clean cold-start replay transcript, SHA256 hashes, and `#print axioms` audit for all 22 theorems are recorded in `LogBoundCapacity.txt`.
+
+## Zero-gap continuous convex relaxation, sharp deficit/Cesàro bounds, non-divergence, and exact Pythagorean capacity-excess law
+
+Liuning Peng (@Magicalliuning), 30 December 2026, with Antigravity (Gemini). Extending the nine-module Green/capacity stack above, the two new strict modules `RelaxedCap.lean` and `Tauberian.lean` establish the following unconditional theorems on the actual all-south A402155 rotor walk (all 11 strict modules `GreenBase..Tauberian` verified end-to-end from a clean cold start in Lean 4.33.1 with `-DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false`, zero `sorry`, zero warnings, and only `[propext, Classical.choice, Quot.sound]` across all 53 audited main theorems; see `CleanReplayW4P2.txt`). **H4 (`O(1)` discrepancy) itself remains open.**
+
+1. **Zero-gap continuous convex relaxation (`RelaxedCap.lean`).** Define the piecewise-linear convex envelope $\phi(t) = (2\lfloor t\rfloor + 1)t - \lfloor t\rfloor(\lfloor t\rfloor + 1)$ of $m \mapsto m^2$ on $\mathbb Z$ (`RotorLog.phi_convex`). Integrating the random shift-rounding $u_\theta(p) = \lfloor w(p) + \theta\rfloor$ over $\theta\in(0,1)$ yields **exact zero-gap continuous relaxations** for both integer capacity and rotor energy:
+   $$\Phi(k) \le \sum_{e\in\mathrm{edges}(R)} \phi(\nabla w(e)) \quad (w(0,1)=k),\qquad 2nw(0,1) - \sum_{e\in\mathrm{edges}(R)} \phi(\nabla w(e)) \le E_n - n$$
+   for every compact real potential $w:\mathbb Z^2\to\mathbb R$, even with non-integer $w(0,1)$ (`RotorLog.relaxed_capacity_exact`, `RotorLog.relaxed_energy_exact`).
+2. **Fenchel–Young dual deficit lower bound and 51× sharper linear upper bound (`RelaxedCap.lean`).** Combining Fenchel–Young duality for $\phi$ (`RotorLog.fenchel_young_phi`) with $G_\infty \ge 0$ (`RotorLog.Ginf_nonneg`) gives the explicit fractional-part lower bound
+   $$\sum_{e\in\mathrm{edges}(R+1)} \bigl(n\nabla G_R(e) - \mathrm{round}(n\nabla G_R(e))\bigr)^2 \le D(n)$$
+   (`RotorLog.dual_deficit_lower`), while testing $w = n G_R$ at $R = \lfloor\sqrt{144n}\rfloor + 2$ directly in `relaxed_energy_exact` improves the Hardy-based upper bound from $20608n$ to
+   $$D(n) \le 400n \qquad (\forall n\in\mathbb N)$$
+   (`RotorLog.energyDeficit_sharp_upper`).
+3. **Exact left-right symmetry and amplitude-scaling slope control (`RelaxedCap.lean`).** Every $\Phi(k)$ ($k\ge 0$) is attained by a clamped, left-right symmetric integer potential $u(-x,y)=u(x,y)$ with $0\le u\le k$ (`RotorLog.capacity_attained_clamped_sym`), and any clamped minimizer $u$ satisfies the zero-constant slope inequality
+   $$\left|(\Phi(k+1)-\Phi(k)) - \frac{2\Phi(k)}{k}\right| \le \frac{\|\nabla u\|_1}{k} \qquad (k\ge 1)$$
+   (`RotorLog.capacity_scaling_bounds`).
+4. **Discrete Tauberian identities, sharp Cesàro bounds, and non-divergence to $\pm\infty$ (`Tauberian.lean`).** With $\mathrm{price}(n) = c(n,0) - \mathbf 1_{a(n+1)>0}$, exact summation gives
+   $$2\sum_{j=N}^{N+L-1}(\mathrm{price}(j)-jq(0)) = D(N) - D(N+L) + Lq(0)$$
+   (`RotorLog.price_sum_exact`), yielding exact forward/backward Tauberian windows (`price_tauberian_upper`, `price_tauberian_lower`), the exact step equivalence $|c(n,0)-nq(0)|=O(1) \iff |D(n+1)-D(n)|=O(1)$ (`deficit_step_exact`, `deficit_step_iff_bounded`), the linear-oscillation criterion $|D(n)-\alpha n|\le A \Rightarrow |c(n,0)-nq(0)|=O(1)$ (`deficit_linear_osc_implies_bounded`), the sharp Cesàro bracket
+   $$-200 + \frac{q(0)}{2} \le \frac{1}{N}\sum_{j=0}^{N-1}(\mathrm{price}(j)-jq(0)) \le \frac{q(0)}{2} - \frac{1}{2\cdot 10^{11}} \qquad (N\ge 1)$$
+   (`RotorLog.cesaro_price_sharp`), and unconditional non-divergence: on every dyadic/geometric block $[N,1001N)$ there exists $j$ with $c(j,0)-jq(0)\le 2$, and on every $[N,2N)$ there exists $j$ with $c(j,0)-jq(0)\ge -400$, so $c(N,0)-Nq(0)$ tends neither to $+\infty$ nor to $-\infty$ (`discrepancy_frequently_bounded`, `discrepancy_not_tendsto_top`, `discrepancy_not_tendsto_bot`).
+5. **Exact Pythagorean capacity-excess law and $\Theta(k)$ scaling (`Tauberian.lean`).** At the exact jump time $n_k = (\Phi(k+1)-\Phi(k))/2$ (`jumpTime_legendre_exact`), the Legendre excess satisfies the exact Pythagorean identity
+   $$\left(\Phi(k) - \frac{k^2}{q(0)}\right) + q(0)\left(n_k - \frac{k}{q(0)}\right)^2 = D(n_k)$$
+   (`RotorLog.capacity_excess_identity`), proving $\Phi(k) \ge k^2/q(0)$ for all $k\in\mathbb Z$ (`capacity_excess_nonneg`) and exact linear two-sided scaling $c_1 k \le \Phi(k) - k^2/q(0) \le C_1 k$ for all $k\ge 1$ (`RotorLog.capacity_excess_theta`).
+
+To reproduce all 11 strict modules from a clean directory inside a Lean 4.33.1 Mathlib project:
+
+```sh
+python3 build_work.py
+lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"
+for m in WorkCheck Matching Primitive Scalar Optimal; do lean -j1 -o "$m.olean" "$m.lean"; done
+for m in GreenBase GreenBounds GreenGrad GreenInf LogBound LogBoundAll Capacity CapacityCurvature DeficitLower RelaxedCap Tauberian; do
+  lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o "$m.olean" "$m.lean"
+done'
+```
+
+The full 16-module cold-start replay transcript and `#print axioms` audit for all 53 main theorems are recorded in `CleanReplayW4P2.txt`.
