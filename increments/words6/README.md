@@ -16,6 +16,10 @@ subsets of those letters as right vertices. For every integer k ≥ 3,
 
 **R(U(2k)) = k + 1.**
 
+The list-based Lean statement is [EvenList.lean](EvenList.lean),
+`Words6.EvenSide.main`. It applies to the ordinary representation
+number with no permutation restriction.
+
 [Even.lean](Even.lean) proves the following results in the namespace
 `Words6.EvenSide` for ordinary uniform word representation.
 
@@ -84,6 +88,22 @@ and [Witness.lean](Witness.lean).
 
 These references give context for the argument. No priority claim is made.
 All proofs below depend only on the listed Lean modules and Mathlib.
+
+## Equivalence with list words
+
+[Ordinary.lean](Ordinary.lean) uses the list definition in the
+[Left to Solve crown statement](https://github.com/lefttosolve2/open-math-agents/blob/main/statements/wp-bipartite-graph.lean).
+A witness is a list in which every vertex has count k. For distinct
+vertices the two-letter filter has unequal consecutive letters exactly
+on edges. The representation number is the infimum of the positive
+admissible k in the extended natural numbers.
+
+[ListOrder.lean](ListOrder.lean) characterizes each orientation of
+alternation by prefix counts. [Positions.lean](Positions.lean) constructs
+occurrence positions from those counts and reads a list back from a
+bijection of positions. Hence `ListWord.packed_iff` is a two-way
+equivalence at every multiplicity. [SixList.lean](SixList.lean) gives
+the six-left minimum with this same list convention.
 
 ## Finite words and periodic extension
 
@@ -312,8 +332,8 @@ the path by the location of this directory.
 bash /path/to/increments/words6/verify.sh
 ```
 
-[verify.sh](verify.sh) compiles all 48 modules in dependency order into
-a fresh directory. Append `even` to the command to check just the 11 modules
-for the general even-side theorem. All case data are included in the Lean sources.
+[verify.sh](verify.sh) compiles all 54 modules in dependency order into
+a fresh directory. Append `even` to the command to check just the 17 modules
+for the general even-side theorem including the list equivalence. All case data are included in the Lean sources.
 The reported axiom sets are subsets of `propext`, `Classical.choice`
 and `Quot.sound`. These are author-side checks.
