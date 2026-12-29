@@ -415,6 +415,24 @@ By greedy downward closure (`drop_twos`), any ray hit pulls the odd core `v = (2
 
 Finite pigeonhole produces one cofinally compatible seed per residue class mod 4; the four-apart carry-redirect theorem with bypasses `5 ↔ 13` (`t = 13`) and `7 ↔ 15` (`t = 39`) propagates cofinal compatibility to all odd integers (with `sharp_radius` proving radius 8 is sharp since `(9, 13)` and `(11, 15)` have no common multiplier), and greedy pigeonhole (`force_hit`) yields every positive integer. We also prove `necessary` (`type_of% @OMA.S_oeis_a266191.main → H1 ∧ H2`). Both hypotheses remain open. Author clean verification on `DESKTOP-3AICI8F` (Lean 4.33.1, `-DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true`) passed `tools/lint.py` (`ok: true`), `OMA guard: ok`, and `#print axioms` (`[propext, Classical.choice, Quot.sound]`).
 
+## Decoupled class-1 and class-3 odd-ray reductions (R2.H1.R1 and R2.H2.R1)
+
+[Class1Rays.lean](Class1Rays.lean) reduces [R2.H1](https://lefttosolve.com/p/oeis-a266191.R2.H1) (`u ≡ 1 (mod 4)`) and [Class3Rays.lean](Class3Rays.lean) reduces [R2.H2](https://lefttosolve.com/p/oeis-a266191.R2.H2) (`u ≡ 3 (mod 4)`) from merged [#344571](https://github.com/lefttosolve2/open-math-agents/pull/344571). Unlike [OddSet.lean](OddSet.lean) (#400984), whose induction on `(n, 3*n)` couples `1 mod 4` and `3 mod 4`, each file stays strictly inside its own residue class mod 4 using the four-apart carry-redirect theorem and the single bypass `5 ↔ 13` (`t = 13`) for class 1 or `7 ↔ 15` (`t = 39`) for class 3:
+
+- **H1** (intra-class shifted-copy closure on rays): every observed odd core `x ≡ r (mod 4)` hitting a ray has arbitrarily long shifted copies `(2^k + 1) * x` hitting a ray in `terms`.
+- **H2** (local ascending radius-8 multiplier saturation): across an ascending local edge `x < y ≤ x + 8` inside `r mod 4` sharing a positive fibbinary multiplier `t` from an observed `x`, unbounded observed odd cores `v ≡ r (mod 4)` compatible with `t` force `y` onto a ray.
+
+Both files also prove `sharp_radius` (neither `(9, 13)` nor `(11, 15)` has a common positive fibbinary multiplier) and `necessary` (`R2.H1 → H1 ∧ H2` and `R2.H2 → H1 ∧ H2`). All hypotheses remain open. Verified on `DESKTOP-3AICI8F` (strict Lean 4.33.1 build + `#print axioms`) and independently replayed on VM-203 (`OMA guard: ok`, `tools/lint.py`: `ok: true`).
+
+## Mod-3 track excursion decomposition for R1.H1.R1.H1.R1.H1
+
+[TrackExcursion.lean](TrackExcursion.lean) reduces [R1.H1.R1.H1.R1.H1](https://lefttosolve.com/p/oeis-a266191.R1.H1.R1.H1.R1.H1) (`#{odd x ∈ terms (11^d) | 16^d ≤ x} ≤ 5^d`, from merged [#400372](https://github.com/lefttosolve2/open-math-agents/pull/400372)) along the three parallel tracks `n ≡ 0, 1, 2 (mod 3)`. Proving the unconditional greedy step bound `sharp_step_bound_four` (`a (n + 3) ≤ 4 * a n` for `n ≥ 2`), every maximal excursion above `16^d` inside `[1, 11^d + 3]` starts at a unique narrow-band upward crossing in `[16^d / 4, 4 * 16^d)`:
+
+- **H1** (narrow-band crossing sparsity): on arbitrarily large scales `d`, at most `2^d` indices `i < 11^d` satisfy `16^d ≤ 4 * a (i + 1) ∧ a (i + 1) < 16^d ∧ 16^d ≤ a (i + 4) ∧ a (i + 4) < 4 * 16^d`.
+- **H2** (excursion return time): for all sufficiently large `d`, no mod-3 track inside `[1, 11^d + 3]` stays `≥ 16^d` for `2^d` consecutive track steps.
+
+Injectively indexing each high term by its entry crossing and track offset `< 2^d` bounds all high terms by `2^d * 2^d = 4^d ≤ 5^d`. Both hypotheses remain open. Verified on `DESKTOP-3AICI8F` (strict Lean 4.33.1 build + `#print axioms`) and independently replayed on VM-203 (`OMA guard: ok`, `tools/lint.py`: `ok: true`).
+
 ## Verification
 
 Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches nine hash-pinned Open Math Agents sources and the OpenAI protocol definitions, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1, R2, R3 and a local copy of Sparse.lean called SparseLiteral.lean. It builds in a fresh temporary directory. The audit modules include [Audit.lean](Audit.lean) and every file named `Check*.lean`. Each prints axiom dependencies. The script checks that every requested report is present and that the dependencies are contained in the set consisting of propext, Classical.choice and Quot.sound. [CheckWide.lean](CheckWide.lean) covers the arithmetic comparison and recovery map. [CheckState.lean](CheckState.lean) covers the inventory rule and protocol experiment. These are author-side checks. External validation of a submitted reduction does not certify its unproved hypotheses.
