@@ -87,4 +87,12 @@ RadialCore
 CoreFrame
 TripleRigidity
 RadialBoundary
+PolyWidth
+TurnExistence
+TurnUnique
+TurnVolume
+FiniteMotion
+TurnDomain
+TurnMotion
+PolygonPerimeter
 Audit

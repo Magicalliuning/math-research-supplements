@@ -4,6 +4,14 @@ Liuning Peng · 29 December 2026 · Lean 4
 
 We prove results for several families of asymmetric convex bodies and give an equivalent formulation of [Wang's Open Problem 5](https://arxiv.org/pdf/1411.6190#page=16). **The general case remains open in this development.** The [formal statement](https://github.com/lefttosolve2/open-math-agents/blob/cf4f644a8c586c1be922c73d55e6c4e995d32dd1/statements/finance-convex-body-complete-mixability.lean) asks for every dimension $d\ge2$ and every $n\ge d+1$. All results below use a single joint probability law. The uniform marginal is normalized ambient Lebesgue measure.
 
+## A period-three construction with prescribed perimeter
+
+Take $p$ to be the maximum of a nonempty finite family of real linear forms on $\mathbb R^2$ and assume $C=\{x:p(x)+p(-x)\le2\}$ is compact. The function $p$ can be asymmetric. [Wang.Perimeter.Fan.period_three](src/PolygonPerimeter.lean) constructs a measurable volume-preserving map $T$ on $C\times[0,2]$ up to null sets. Almost surely $T^3$ is the identity, and the planar projections $X,Y,Z$ of a uniform state and its next two iterates satisfy
+
+$$ X+Y+Z=0,\qquad p(X)+p(Y)+p(Z)=2. $$
+
+[polygon_perimeter](src/PolygonPerimeter.lean) gives the resulting joint probability law with all three marginals uniform on $C$. The marginal body is symmetric even when $p$ is asymmetric. [Construction and provenance](Perimeter.md).
+
 ## One coupling with simultaneous bounds in every coordinate
 
 [Wang.Radial.capacity_coupling](src/SpareRows.lean) applies to different compact convex bodies $K_i\subseteq\mathbb R_+^d$, each containing the solid coordinate simplex $\{x\ge 0:\sum_j x_j\le1\}$. Let $d\ge1$, $T>0$, $0\le w_i\le T$ and $\sum_iw_i=(d+1)T$. There is a joint law of $Y_i\sim U(K_i)$ and scalar reserves $S_i\sim\mathrm{Beta}(1,d)$ satisfying, almost surely,
@@ -133,7 +141,7 @@ The project was developed with OpenAI Codex, which contributed mathematical argu
 
 The first twelve modules in [build order](modules.txt) reproduce dependencies from [Peng's simplex-cone development](https://github.com/Magicalliuning/convex-body-complete-mixability-bounds/tree/c78a11b3a7e0f7b791958259a5fac28674249b93/formalization/src/simplex-cone). The [statement definitions](src/Original.lean) and [ConeBase](src/ConeBase.lean) retain the three definitions from the statement credited to @nlhoahiep, blob `fb61d0ccf836f8178ab660908eee1d3d68f49f6c`. The expectation argument is from Peng's earlier Quadrature development. No unfinished upstream theorem is imported.
 
-All 90 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 238 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
+All 98 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 252 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
 
 With that Lean version and a prepared checkout of the pinned Mathlib and its compiled dependencies, run the following from this directory. Use absolute library paths.
 

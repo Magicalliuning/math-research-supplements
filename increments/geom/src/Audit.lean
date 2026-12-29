@@ -3,6 +3,7 @@ import AtomLimit
 import ReserveChoice
 import MonotonePlane
 import RadialBoundary
+import PolygonPerimeter
 
 #print axioms Wang.fiber_lift
 #print axioms Wang.joint_fibers
@@ -238,6 +239,20 @@ import RadialBoundary
 #print axioms Wang.Radial.square_mix
 #print axioms Wang.Radial.square_no_fit
 #print axioms Wang.Radial.square_contrast
+#print axioms Wang.Perimeter.finite_motion
+#print axioms Wang.Perimeter.involution_volume
+#print axioms Wang.Perimeter.chart_volume
+#print axioms Wang.Perimeter.Fan.Face.shorten
+#print axioms Wang.Perimeter.Fan.turn_exists
+#print axioms Wang.Perimeter.Fan.turn_unique
+#print axioms Wang.Perimeter.Fan.chart_bijective
+#print axioms Wang.Perimeter.Fan.turn_patch
+#print axioms Wang.Perimeter.Fan.good_ae
+#print axioms Wang.Perimeter.Fan.incoming
+#print axioms Wang.Perimeter.Fan.motion
+#print axioms Wang.Perimeter.Fan.three_cycle
+#print axioms Wang.Perimeter.Fan.period_three
+#print axioms Wang.Perimeter.Fan.polygon_perimeter
 #print axioms SimplexCone.interval_mix
 #print axioms SimplexCone.choose_lengths
 #print axioms SimplexCone.contacts
