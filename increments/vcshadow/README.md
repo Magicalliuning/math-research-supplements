@@ -4,6 +4,18 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization 
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Arbitrarily many larger members with private omissions
+
+[**VCShadow.private_omissions_shadow**](OmissionClassification.lean) proves both conclusions when every larger member misses a point present in every other larger member. No condition of this kind is imposed on the $(d+1)$-members. In the same file, **fixed_differences_shadow** gives both conclusions under the weaker assumption that whenever $B,C$ are larger members and $|B\setminus C|\ge2$, every larger member other than $C$ contains $B\setminus C$. The latter case reduces to private omissions or a star.
+
+The quantitative step [FrameOn.shadow_defect](OmissionBound.lean) applies if on $q>d+1$ points $Q$ the larger members realize every one-point deletion, each uniquely. Let $L$ be the family of $(d+1)$-members and $M=H_d(F)\setminus H_d(L)$. Then
+
+$$|L|+\binom{q}{d+1}\le |H_d(F)|+\binom{|M|}{2}.$$
+
+Keep those $(d+1)$-subsets of $Q$ containing at most one member of $M$. Every discarded set is a union of two members of $M$. On any kept set $X$, each kept row $Y$ has a trace realized by $F$. For an adjacent pair use the one-point deletion omitting the point in $X\setminus Y$. Otherwise at least one deletion from $Y\setminus X$ leaves a $d$-face covered by a member of $L$. Its extra point must lie outside $Q$ by incomparability. This gives the desired trace. See [ManyOmissions](ManyOmissions.lean). Consequently all kept rows are independent modulo the bottom rows.
+
+For private omissions take $q$ equal to the number of larger members. In a minimal tight family with $d\ge2$ and $q\ge d+4$, one has $|M|\le q-1$ by strictness on $L$, which cannot be empty since $\binom qd>q$. The displayed bound contradicts $\binom q{d+1}\ge\binom q3>q+\binom{q-1}2$. The smaller cases follow from the results below.
+
 ## At most $d+3$ larger members
 
 [**VCShadow.few_large_three_shadow**](FewLargeThree.lean) proves the actual-shadow inequality and the full equality equivalence on arbitrary support when at most $d+3$ members have size greater than $d+1$. This includes arbitrarily many $(d+1)$-members. The small parameter $d=1$ uses the earlier link result. Here are the steps for $d\ge2$.
