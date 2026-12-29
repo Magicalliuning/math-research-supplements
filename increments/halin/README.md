@@ -21,3 +21,11 @@ Related work includes [Hu and Tang, Lemma 3.1](https://www.aimspress.com/aimspre
 `transfer` proves a sufficient condition for extension including an optional directional exception. Every internal port must see only primary colours (the three cut colours) and alternating continuations with a different primary colour must stop after at most one step, except at pairs where the exterior has no continuation. `strict_fixed` handles the case with no exceptions. The permutation of the five colours is constructed for arbitrary old cut colours. No old edge changes colour.
 
 For multi-file builds, use `lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -o Seam.olean Seam.lean && lean -o Model.olean Model.lean'` in a Mathlib workspace with these files.
+
+## Explicit upper bounds and genuine tests
+
+[Audit.lean](Audit.lean) proves soundness of finite checks for the directed edges of the tree with its leaf path. [Certificates.lean](Certificates.lean) uses kernel reduction to check four old inputs, two six-leaf templates, and six seven-leaf templates. All tables are explicit, with zero-based colours. The comments give the corresponding one-based words, sorting edges by preorder endpoint pairs including the three cut edges last among edges of their respective first endpoint. Each internal table is checked at the actual tree and the old inputs are checked after attaching the single leaf.
+
+[Upper.lean](Upper.lean) proves `six_yes` on `(((xx)x)(x(xx)))`. Its two preassigned templates work with the given wiring. Ask whether the old successor sees the predecessor's cut colour. A negative answer allows A, a positive answer allows B because the reverse incidence would give a forbidden turn. `seven_yes` gives a fixed template on each of three shapes and their reflections. Here x is a leaf, parentheses are ordered binary branching. The shapes include the earlier [seven-leaf construction](../../research-20261229/supplements/F-星边着色/02-七叶替换与无限族.md).
+
+Compile Audit, Certificates and Upper after Model, in that order, using the same command pattern. A clean check on Lean 4.33.1 passed with only the standard axioms propext, Classical.choice and Quot.sound.
