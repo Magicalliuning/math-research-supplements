@@ -4,6 +4,8 @@ Liuning Peng · [ORCID](https://orcid.org/0009-0004-2819-1782) · 29 December 20
 
 **[The improved strict upper bound is 0.57488965756](gram)** for arbitrary finite strategies and the commuting relaxation. The additional Gram squares and 3,641 identities are checked by exact arithmetic. Lean verifies the comparison under the stated inputs.
 
+[All-degree normal forms, Vieta-Helly-Sion minimax, and finite-mixture obstructions](normal) characterize every cycle-tight polynomial majorant of degree $k=n+2$, prove that a single common majorant exists exactly when every $\lfloor n/2\rfloor+1$ instances admit one (with an explicit mixture of at most $\lfloor n/2\rfloor+2$ instances otherwise), and unify this with occupied-point duality and matching quadrature.
+
 [A common polynomial in every fixed degree](duality) exists exactly when adaptive majorants on occupied spectral points suffice. Matching quadrature gives an equivalent test.
 
 [A single pair of parameters](minimax) suffices whenever the two-parameter sixth-degree test works separately on all instances. The proof combines a compact parameter bound, Helly and minimax.
