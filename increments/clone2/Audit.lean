@@ -1,6 +1,6 @@
 import Reverse
 import UniformFamily
-import GateThreshold
+import Reserve
 #print axioms Clone2.right_unitary
 #print axioms Clone2.overlap_bound
 #print axioms Clone2.upper_list
@@ -99,3 +99,20 @@ import GateThreshold
 #print axioms Clone2.Witness.moment4
 #print axioms Clone2.Witness.exclude
 #print axioms Clone2.Witness.survives
+#print axioms Clone2.Quartic.response_residual
+#print axioms Clone2.Quartic.gap_exact
+#print axioms Clone2.Quartic.lower_le
+#print axioms Clone2.Quartic.residual_power
+#print axioms Clone2.Quartic.gap_rate
+#print axioms Clone2.Quartic.level_zero
+#print axioms Clone2.Quartic.enclosure
+#print axioms Clone2.Quartic.rate
+#print axioms Clone2.Quartic.exact_test
+#print axioms Clone2.Quartic.shrink
+#print axioms Clone2.Quartic.lift_point
+#print axioms Clone2.Quartic.step_mono
+#print axioms Clone2.Quartic.cycle_reserve
+#print axioms Clone2.Quartic.swap_reserve
+#print axioms Clone2.Quartic.gate_reserve
+#print axioms Clone2.Quartic.mix_reserve
+#print axioms Clone2.Quartic.six_and_above
