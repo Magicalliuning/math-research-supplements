@@ -1,0 +1,6 @@
+Unified carry-automaton and cubic lower bound for A402459 R3
+Copyright 2026 Liuning Peng
+Licensed under Apache License 2.0.
+
+TernarySum.lean, PairedSum.lean, PrefixBound.lean, and EveryCarry.lean are reused verbatim
+from ../cubic-prefix. Pure Mathlib, Lean 4.33.1.
