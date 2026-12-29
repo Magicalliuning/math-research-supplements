@@ -2,7 +2,7 @@
 
 Liuning Peng (Magicalliuning), with Antigravity/Gemini assistance. Research increment 42, 29 December 2026 (UTC+8).
 
-This extends the 2-adic Potts analysis of complete split graphs `K_r ∨ I_k` from `r = 2^s` ([SplitClique.lean](SplitClique.lean)) to **20 of the 24 residue classes of `r` modulo `24`** (plus odd `k` in 2 further classes) for [Philip Weiss's problem](https://mathoverflow.net/questions/516850). **The full unbounded-order conjecture remains open.**
+This extends the 2-adic Potts analysis of complete split graphs `K_r ∨ I_k` from `r = 2^s` ([SplitClique.lean](SplitClique.lean)) to **21 of the 24 residue classes of `r` modulo `24`** (plus odd `k` in 2 further classes) for [Philip Weiss's problem](https://mathoverflow.net/questions/516850). **The full unbounded-order conjecture remains open.**
 
 ## What is proved
 
@@ -12,7 +12,7 @@ One new Lean 4.33.1 module ([SplitMod24.lean](SplitMod24.lean)), building on [Sp
 2. **`V_rec`, `U_rec`, `V_mod8_period`, `U_mod8_period`, `oddTerm_mod8_period`**: second-order linear recurrences modulo `8` giving exact period `24` in `r` for the normalized odd-block sum modulo `8`.
 3. **`split_mod6_v2`**: for every `r ≥ 4` with `r % 6 ∈ {1, 2, 3, 4}` and every `k ≥ r`, `v_2(C(K_r ∨ I_k)) = cost r` (exact 2-adic valuation).
 4. **`k5_count` and `k6_count`**: exact closed-form exponential-sum formulas for `C(K_5 ∨ I_k)` and `C(K_6 ∨ I_k)` for all `k : ℕ`, handling small `k < r` alongside the dense lower-bound exclusion `r ≥ 7, k < r`.
-5. **`split_mod24_not_half`**: for **every** `r ≥ 4` with `r % 24 ∉ {0, 11, 12, 23}` (20 of 24 residue classes modulo `24`) and **every** `k : ℕ`, `¬ IsHalfConnected (K_r ∨ I_k)`.
+5. **`split_mod24_not_half`**: for **every** `r ≥ 4` with `r % 24 ∉ {0, 11, 12}` (21 of 24 residue classes modulo `24`) and **every** `k : ℕ`, `¬ IsHalfConnected (K_r ∨ I_k)`.
 6. **`split_mod24_odd_k_not_half`**: for `r ≥ 4` with `r % 24 ∈ {11, 12}` and every **odd** `k : ℕ`, `¬ IsHalfConnected (K_r ∨ I_k)`.
 
 ## Verification
