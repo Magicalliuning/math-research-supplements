@@ -4,6 +4,16 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization 
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Dimension three with one complete link
+
+[**Sections.hub_shadow**](HubClassification.lean) proves both parts at $d=3$ whenever there is a point $x$ on the support such that **every triple through $x$** belongs to the actual shadow. No coverage of triples avoiding $x$ is assumed. Consequently every point of a residual family at $d=3$ must lie in a missing triple.
+
+Fix another point $y$. In the projection deleting $x,y$, every remaining singleton comes from a triple containing both endpoints and every remaining pair comes from a triple containing $x$. Every shattered triple is automatically a projected shadow face. Thus the projected Sauer bound is at most one above the projected shadow count.
+
+Suppose the family has at least as many members as shadow faces, and at least five support points are used. The exchange family on the shadow side consists of pairs and its union contains all remaining points, so it has at least two members. The projection identity therefore forces a nonempty double section on the original side. The [cube argument](TripleProjection.lean) removes the potential extra unit in the Sauer bound. Using the formalized dimension-two theorem now gives an exact complete layer in the double section, on all support points except $x,y$. See [TripleHub](TripleHub.lean).
+
+Varying $y$ fills the original layer, both for sets containing $x$ and those avoiding it. Smaller supports follow from the earlier one-interior-rank theorem. The known ambient binomial bound in dimension three goes back to [Anstee and Sali (1997)](https://doi.org/10.1016/S0012-365X%2896%2900137-9). Here the right-hand side counts only the triples actually present.
+
 ## Two equivalent counting problems
 
 [**conjecture_iff_projections** and **conjecture_iff_swaps**](ProjectionReduction.lean) each reduce **both** parts of Zhao–Ge 4.1 to a single counting inequality. These are equivalences, with the new inequalities still open here.
