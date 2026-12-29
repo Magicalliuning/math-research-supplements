@@ -101,3 +101,18 @@ c031a57c6cbeb43f604bdb2823b49b7c7cc32f24510d43c3de8f3ec8ed105f53  Five.lean
 'DelacorteRadialBound.Nine.east_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DelacorteRadialBound.Nine.five' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK split/Five
+4ae961403ecf49fea02e82b58d466ce72ed32d03da5a31a537a11982da228942  R47away.lean
+'DelacorteRadialBound.Pack.R47away.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/R47away
+195dc7ec5072f7958c157b5917ef3d3dbd397dbba8143cf9b63abb7dcf082468  R47at58.lean
+'DelacorteRadialBound.Pack.R47at58.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/R47at58
+7a04138f6e579a1603bf6b7987d76ae68a4c1a97cdde304ac9ada4ddcadf90d5  R47at61.lean
+'DelacorteRadialBound.Pack.R47at61.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/R47at61
+7755e6e4edb7a4de07f18c437ae832239c8d675e75d600b5ee2625b549f115cb  R47except.lean
+'DelacorteRadialBound.Pack.R47except.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/R47except
+91b8ab87ae504ba260ff3f2b7c80bc20cdfc33d5be7889a1696a8768421af923  Right47.lean
+'DelacorteRadialBound.Eight.right47' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Right47

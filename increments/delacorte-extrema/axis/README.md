@@ -50,3 +50,7 @@ Keep 60 at (0,0) and 72 at (0,8). If 80 is at (0,7), the upper bound is [298,845
 If 80 is at (1,8), then depending on the position of printed label 48 the bounds are [298,814 at (8,8)](Sub9t17k80.lean), [298,812 at (8,7)](Sub9t17k79.lean) and [298,850 elsewhere](Sub9t17k0.lean).
 
 [Theorem Nine.five](Five.lean) joins both splits with the earlier seven-frame equivalence. Only five placements remain. With 60 at (0,0) and 72 at (0,8), the remaining positions of 80 are (0,1), (1,0), (8,0) and (8,8). With 72 at (8,8), only (0,8) remains for 80. There is no restriction on the placements of the other 78 labels. The bounds do not settle the whole maximum.
+
+## Side eight, the branch with 42 at 62 and 12 at 47
+
+[Right47.lean](Right47.lean) proves the parent fourfold upper bound 550,468, or 137,617 in the original units, whenever printed labels (60,30,48,36,24,12,42) occupy row-major seats (0,63,7,56,57,47,62). If 54 is off seat 1 we get at most 137,607. When 54 is at 1, the three cases for 32 are seats 58, 61 and all others. Each has an exact upper certificate at 137,617. These are bounds, not assertions of attainment.
