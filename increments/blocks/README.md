@@ -1,5 +1,7 @@
 # Equal-size equal-sum integer blocks
 
+- **Small block count (unrestricted n, K, c).** [All m ≤ 3](three-blocks.md), with unrestricted `n ≥ 2`, `K ≥ 1`, `c ≥ K` and nonincreasing inventory. [Lean theorem](ThreeBlocks.lean) · [clean replay](three-blocks-verification.txt).
+
 **Bounded-support range.** [All 2K ≤ n and c ≤ 3n](full-three.md), with the original m, cardinality, weight and inventory. [Lean theorem](FullThreeRange.lean) · [clean replay](full-three-verification.txt). This removes the `c + 4 ≤ 3n` boundary gap of [wide.md](wide.md) ([Lean theorem](WideRange.lean) · [clean replay](wide-verification.txt)) and the `c + K ≤ 3n + 1` gap of [support.md](support.md) ([Lean theorem](SupportRange.lean) · [clean replay](support-verification.txt)), and settles all `K = 5, n ≥ 10` and `K = 6, n ≥ 12` instances via `2c ≤ Kn`. The unrestricted problem remains open here.
 
 **Uniform range.** [All c ≤ 2n+floor(n/19)](shift.md), with the original m, cardinality, weight and inventory. [Lean theorem](ShiftRange.lean) · [clean replay](shift-verification.txt). The unrestricted problem remains open here.
