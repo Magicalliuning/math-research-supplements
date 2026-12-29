@@ -44,3 +44,8 @@ OK bounds/Inner80
 05ee4adb966ed11d6e541633bfc51a3b98579c5abe27536fc0edc975cc3c1f48  Locations.lean
 'DelacorteRadialBound.location9' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK bounds/Locations
+699f6cf611d0508b768069072a77e5d9e4a555d48c5f80b63c919fa4db19075f  Frame9.lean
+'DelacorteRadialBound.Nine.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteRadialBound.Nine.exact_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteRadialBound.Nine.count_frames' depends on axioms: [propext, Quot.sound]
+OK bounds/Frame9

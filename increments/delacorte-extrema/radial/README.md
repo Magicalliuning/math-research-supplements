@@ -49,3 +49,14 @@ The side-eight row illustrates the same formal method on a smaller board. [Pavlo
 |[80 outside all twelve indicated cells](Inner80.lean)|298,534|
 
 The certificate tests only the allowed edges of each restricted problem. The search script uses a large penalty to find proposals. No penalty magnitude or optimization assumption is required by the Lean proofs. `PerBoard.lean` uses the original OMA natural-number objective evaluated on the inverse of the label-to-site layout.
+
+## Fifteen placements of the three landmarks suffice at side 9
+
+[Frame9.lean](Frame9.lean) imports the [simultaneous symmetry theorem](../../qa/Grid.lean) and [the three position certificates](Locations.lean). The equality connecting the two original score conventions is proved in `unordered`. The kernel checks `Nine.exact_reduction` in both directions on the OMA objective.
+
+In zero-based coordinates place printed 60 at (0,0). There are two cases.
+
+* Put 72 at (0,8). Label 80 can be in ten specified cells.
+* Put 72 at (8,8). Transposition still fixes both corners, leaving five specified cells for 80.
+
+The same normalization works for every score at or above the contest record. The residual universal upper bound still has to treat all arrangements of the other labels. The replay script uses the sibling directory `increments/qa` for the earlier result.
