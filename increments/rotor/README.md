@@ -42,3 +42,17 @@ This fixes the input at the three neighbors before estimating the response. Defi
 The reverse implication brackets an arbitrary $n$ by the two consecutive zero landings around it, with a separate argument before the first hit. Thus no time between hits is discarded. The existence of either bound is still open.
 
 Run `lake env lean -j1 Events.lean` separately. This file and `Envelope.lean` both include the statement definitions. The verification record is in `Events.txt`.
+
+## A static minimum over integer tables
+
+`Lattice.lean` extends the source cycle proof. Run it separately with `lake env lean -j1 Lattice.lean`. The same credits and license apply. This section and the new comparison proof are by Liuning Peng with OpenAI Codex (GPT-6). See also the least action method in [the merged sign proof](https://github.com/lefttosolve2/open-math-agents/blob/2297210169477f398f5c13ab96d9801c164cf052/proofs/oeis-a402155.R1.H2.lean) and the stack formulas in [Ferudun's notes](https://oeis.org/A402155/a402155.txt).
+
+At an interior site $v$, let $u_N,u_W,u_S,u_E$ be the four neighboring entries of a nonnegative integer table $u$. Define
+
+$$A(u,v)=\lfloor (u_N+3)/4\rfloor+\lfloor (u_W+2)/4\rfloor+\lfloor (u_S+1)/4\rfloor+\lfloor u_E/4\rfloor.$$
+
+For each $k\ge0$ set $u=0$ along the axis, prescribe $u(s)=4k+1$ at $s=(0,1)$ and require $u(v)\ge A(u,v)$ at every other interior site. Let $M(k)$ be the minimum of $A(u,s)$ over these tables. No trajectory, support cutoff, symmetry or condition at infinity appears in this definition.
+
+**Exact comparison.** The departure counts at $T(k)$, zeroed below height one, realize the constraints and give $A(u,s)=R(k)$. For an arbitrary competing table, induct on the individual moves up to this stopping time. The prescribed value controls departures from the source. Elsewhere an imminent departure has been supplied by a previous arrival, and monotonicity of $A$ bounds all arrivals by the table. Hence the actual table is pointwise least, so $M(k)=R(k)$. This also proves attainability of the minimum.
+
+The Lean theorem `clock_test` gives $c(n,0)\ge k+1$ exactly when $n+M(k)\ge4k+1$. The theorem `static_iff` proves that the integer doubling step is equivalent to a uniform bound on $|M(2k)-2M(k)|$. This last static estimate remains open.
