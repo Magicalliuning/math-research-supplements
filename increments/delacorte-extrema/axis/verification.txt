@@ -4,3 +4,8 @@ Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c
 'DelacorteRadialBound.Dual.Band.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DelacorteRadialBound.Dual.oneRow_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK tariff/Price
+edd89d05e00ec76e2d309bf58e0047435dd3b95aaf506a43d899e55b7df16201  Frame9_80_1.lean
+DelacorteRadialBound.Dual.Frame9_80_1.cap (q : DelacorteRadialBound.Label 9 ≃ DelacorteRadialBound.Cell 9)
+  (h59 : q 59 = (0, 0)) (h71 : q 71 = (8, 8)) (h79 : q 79 = (0, 1)) : DelacorteRadialBound.siteScore q ≤ 298766
+'DelacorteRadialBound.Dual.Frame9_80_1.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK tariff/Frame9_80_1

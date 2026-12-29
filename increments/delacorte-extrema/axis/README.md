@@ -9,3 +9,11 @@ The theorem `Dual.account` bounds the original natural score of the inverse fill
 The method builds on @thehalvo's divisor identity and @damred's [eight-square coordinate and assignment bounds](https://github.com/lefttosolve2/open-math-agents/blob/5f73127882de7fa99ba0ef8b43f070bfea2f1195/proofs/oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H2.lean). The formulation here uses supplied nonnegative prefix potentials on variable-length grids with integer margins. The underlying moment method has earlier contest precedents, including Pavlovsky. No priority claim.
 
 To replay, run `lake env bash /path/to/axis/replay.sh /path/to/open-math-agents` with prepared Mathlib and the upstream statement from 5f73127882de7fa99ba0ef8b43f070bfea2f1195. The script uses neighboring folders in this repository.
+
+## Excluded side-nine frames
+
+Coordinates start at zero. Printed label 60 is fixed at (0,0). All remaining labels outside these three are unrestricted. A ceiling strictly below 298,864 excludes even a tie. See [the exact fifteen-frame reduction](../radial/Frame9.lean). Each certificate contains all the integers that Lean checks.
+
+| Position of 72 | Position of 80 | Ceiling |
+|---|---|---:|
+|(8,8)|(0,1)|[298,766](Frame9_80_1.lean)|
