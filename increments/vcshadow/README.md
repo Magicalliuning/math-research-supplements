@@ -48,6 +48,12 @@ Indeed the marked estimate gives $|K|\le |D|+1$. If $D$ attained its own shadow 
 
 The more general [degree obstruction](DegreeObstruction.lean) uses [double counting](NearGraph.lean) to find a neighbor $a$ of $z$ in more members than its graph degree. For any neighbor $w$ of $z$ not adjacent to $a$, the common neighborhood of $z,w$ must be a clique. Otherwise the double section at $z,w$ spends the entire available unit, forcing its complementary projection to be shattering-extremal. [The section at $a$](LinkExcess.lean) inherits extremality and has no three-term inclusion chain, since $w$ cannot occur with $a$ and only $z$ is left to restore. Thus it has VC dimension at most one, contradicting the choice of $a$.
 
+### A finite obstruction at bounded complement degree
+
+[**Sections.near_size**](NearSize.lean) gives a uniform estimate. Let $U$ contain the support of an antichain of VC dimension at most two, with member sizes at least three and at most one more shadow pair than members. Suppose every point of $U$, with one possible exception, has a nonneighbor in the pair-shadow graph. If the maximum number of nonneighbors, excluding the point itself, is at most $m$, then $|U|\le 2m^2+3$.
+
+The proof uses [distance two in the complement](DistanceCover.lean). Otherwise the exceptional point has at least three neighbors. Double counting gives another point $a$ in more members than its degree. Take a nonneighbor $w$ of $a$ and a point $b$ outside the closed radius-two ball around $w$ in the complement. The edge $bw$ dominates the original graph, so the projection argument above forces its common neighborhood to be a clique. Every point except possibly the exceptional one then lies in the radius-two ball of $b$ or $w$, each of size at most $m^2+1$.
+
 ## Two equivalent counting problems
 
 [**conjecture_iff_projections** and **conjecture_iff_swaps**](ProjectionReduction.lean) each reduce **both** parts of Zhao–Ge 4.1 to a single counting inequality. These are equivalences, with the new inequalities still open here.
