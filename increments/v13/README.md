@@ -434,6 +434,15 @@ Here $x_i=v_i-G$, $d_i=v_i-v_{p(i)}$. The second condition asks for a nonzero po
 
 V13.Orbit.boxedPaths is the specialized equivalence for any of the seven paths. This gives a bounded domain, not a completed cover. The extreme-point condition may fail on the boundary of a family of lists, and no uniform conditioning bound on the metric is assumed.
 
+## The entire lower-bound question on a closed cube
+
+[Through.lean](Through.lean) proves for every $n$ that $n<V_U$ is equivalent to V13.Orbit.cleared $n$. For each rooted map on $n$ labels take **all** lists in the cube with the root at zero and each coordinate unit vector present. Require a six-step certificate of failure for each such list. There is no additional extremality, separation, conditioning, volume or face-lattice hypothesis on the lists. The unit coordinate tetrahedron already guarantees nonempty interior.
+
+* A rooted map admits a natural number rank strictly decreasing towards the parent off the root. A genuine blocking tree satisfies this by strict radius growth on distinct vertices. When the input has fewer than $n$ vertices, duplicate labels to fill the list. Route every duplicate to the original parent, or to the original root when duplicating that root. This preserves the generating hull, the metric inequalities and the existence of a decreasing rank.
+* If the six-term certificate fails for any list, [Arbitrary.lean](Arbitrary.lean) recovers an invertible linear image satisfying all weak steps. Every nonempty set of labels closed under steps contains the root by rank descent, even if some labels coincide. [Cuts.lean](Cuts.lean) then gives a single strict local maximum on the actual boundary. Removing redundant generators leaves a genuine witness with at most $n$ vertices and exactly the same mass distribution.
+
+Consequently $V_U=14$ is equivalent to clearing the single size 13. Also $V_U=13$ is equivalent to clearing size 12 and failing to clear size 13. Failure at size 13 alone gives an upper bound of 13. It need not give exactly thirteen extreme points. These are reductions, with no claim that either cube has been cleared.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -444,6 +453,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 520 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 523 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.

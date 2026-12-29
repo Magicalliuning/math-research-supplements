@@ -1416,3 +1416,36 @@ fun {ι} v r p =>
 'V13.Orbit.boxedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.boxedPaths' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed Anchor MaxTriple Box BoxAudit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+9daa42a02baa0d851a0f6b8fb99684482f135ed59d42a995069554b12bc46074  Arbitrary.lean
+4e91c6d3fd31d01a2f86909c795ca662b06ef1561967073086e43601f8f9c63a  Through.lean
+2c760cdc03628910d56d0adbc6673865acb432138f5b2ad1e2273aaf067e461a  ThroughAudit.lean
+V13.Orbit.recover {ι : Type} {v : ι → E} {p : ι → ι} {r : ι} [Fintype ι] (b : box v r) (paths : rooted r p)
+  (none : ¬excludes v r p) : ∃ m ≤ Fintype.card ι, attainable m
+V13.Orbit.through (n : ℕ) : n < minimum ↔ cleared n
+V13.Orbit.fourteen : minimum = 14 ↔ cleared 13
+V13.Orbit.thirteen : minimum = 13 ↔ cleared 12 ∧ ¬cleared 13
+V13.Orbit.fromPathFailure (k : Fin 7) {v : Fin 13 → E} (b : box v (pathRoot k))
+  (no : ¬excludes v (pathRoot k) (toward k)) : minimum ≤ 13
+def V13.Orbit.cleared : ℕ → Prop :=
+fun n => ∀ (r : Fin n) (p : Fin n → Fin n), rooted r p → ∀ (v : Fin n → E), box v r → excludes v r p
+def V13.Orbit.rooted : {ι : Type} → ι → (ι → ι) → Prop :=
+fun {ι} r p => ∃ rank, ∀ (i : ι), i ≠ r → rank (p i) < rank i
+def V13.Orbit.box : {ι : Type} → (ι → E) → ι → Prop :=
+fun {ι} v r => v r = 0 ∧ (∀ (j : Fin 3), axis j ∈ Set.range v) ∧ ∀ (i : ι) (k : Fin 3), |(v i).ofLp k| ≤ 1
+def V13.Orbit.excludes : {ι : Type} → (ι → E) → ι → (ι → ι) → Prop :=
+fun {ι} v r p =>
+  ∃ s q,
+    s.card ≤ 6 ∧
+      (∀ i ∈ s, i ≠ r ∧ 0 ≤ q i) ∧
+        0 < ∑ i ∈ s, q i * inner ℝ (spoke v i) (v i - v (p i)) ∧ ∀ (u : E), 0 ≤ ∑ i ∈ s, q i * loss v p u i
+'V13.Orbit.trueCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.fullBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.padLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.fromPathFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Arbitrary Through ThroughAudit
