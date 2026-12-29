@@ -16,6 +16,7 @@ Liuning Peng (@Magicalliuning), 29 December 2026. Developed and formalized with 
 | Single-width finite certificates characterize the conjecture | [permutation_iff](Finite.lean) | Equivalence |
 | Ordinary prefixes and attained values have equivalent power-scale growth | [queue_growth_iff](Actual.lean) | Equivalence |
 | Raw disjunctivity is equivalent to arbitrarily late terms in every terminal residue class | [words_iff_endings](WordsResidues.lean) | Exact equivalence |
+| One terminal class permits strict descent while preserving the other digits | [descent_test](Narrow.lean) | Equivalent when the raw stream is disjunctive |
 | One residue class separates a family from its failed shifts | [local_test](LocalTest.lean) | Exact equivalence, no growth assumption |
 | Failed shifts must have full growth under a permanent omission and full growth of the family | [permutation_test](Dichotomy.lean) | Exact equivalence |
 | Complete intervals retain the growth condition | [queue_complete_iff](IntervalActual.lean) | Equivalence at every fixed depth |
@@ -270,3 +271,16 @@ The proof exhibits a single target 4075 at two **pre-decision** opportunities. A
 [PairRanks.lean](PairRanks.lean) applies this at width two. Each of the ten listed alphabets A gives all two-digit words with both digits in A. When A excludes zero, a tail with units in A has every fixed suffix eventually in A, by guarded truncation. The kernel checks that each resulting two-digit graph admits a strictly increasing rank, excluding that tail. Each exclusion also applies to every subset. In particular, if the stream were eventually even, zero would have to occur as a units digit arbitrarily late. If eventually odd, nine would have to occur arbitrarily late.
 
 For example, on {2,4,6,8}, an even output tens digit requires no carry from the units position, so the output units digit increases strictly. For {1,3,5,7}, an odd output tens digit forces a carry from the units position, and the output units digit decreases strictly. These two alphabets are not ruled out by treating the two incoming carries as independent choices.
+
+## Smaller representatives and the cost of a failed shift
+
+[Narrow.lean](Narrow.lean) transfers the distinction in [A303462 Average.lean](https://github.com/Magicalliuning/math-research-supplements/blob/3089333880abb3ed4954e238f787849bb808a7ff/increments/erase303/Average.lean) to every intermediate family P for A301743. A value with d+1 digits is stuck if no smaller member of P agrees with it modulo 10ᵈ. Changing the leading digit is permitted. With zero included, a zero remainder never causes this obstruction.
+
+The least attained representative of the suffix of a failed deletion is stuck at exactly the same width. The original leading digit and the lower d positions of the replacement recover the original value. Thus below **every** cutoff X, the count of failed deletions is at most nine times the count of stuck values. The two sets satisfy the same full-growth test.
+
+If the raw stream contains all words but a positive value is omitted, arbitrarily wide stuck values have to occur in every terminal residue class. This gives two exact tests for the original conjecture.
+
+* P has full growth and its stuck members do not.
+* The raw stream is disjunctive and one terminal residue class admits a strictly smaller representative with the same last d digits for every sufficiently wide member of P.
+
+Both criteria remain unproved for the actual trajectory. [AuditNarrow.lean](AuditNarrow.lean) checks the seven results.
