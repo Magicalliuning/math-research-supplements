@@ -2,6 +2,10 @@
 
 Liuning Peng (@Magicalliuning), 29 December 2026. Mathematical development, drafting and Lean proofs with OpenAI Codex. Partial result. The full conjecture remains open in this work.
 
+## Stronger results
+
+[The two-arm moment bound](moment.md) improves the sufficient condition below in both remaining regions. It also restricts the opponent mean at a necessary low-mean failure reversal to below $3/7$.
+
 ## The bound
 
 Use the [Weber formulation](https://www.dpmms.cam.ac.uk/~rrw1/research/unsolved.html) of [Berry's conjecture B](https://doi.org/10.1214/aoms/1177692553). The two independent beta priors have equal mean $p$ and arbitrary positive real concentrations $s,t$. Put $S=s/(s+1)$ and $T=t/(t+1)$. With $n+1$ total pulls, $n\ge1$, define

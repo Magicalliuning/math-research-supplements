@@ -36,7 +36,7 @@ r = r.replace('type_of% @OMA.S_finance_berry_two_armed_bandit.main', target)
 files = {'OMAStatements/S_finance_berry_two_armed_bandit.lean': s,
          'OMAReductions/R_finance_berry_two_armed_bandit_R3.lean': r,
          'Established.lean': h}
-for name in ['Reduction.lean','Guard.lean','Bridge.lean','Shift.lean','Reversal.lean','Transfer.lean','FailureTest.lean','Bound.lean','Barrier.lean','Offset.lean','Wide.lean']:
+for name in ['Reduction.lean','Guard.lean','Bridge.lean','Shift.lean','Reversal.lean','Transfer.lean','FailureTest.lean','Bound.lean','Barrier.lean','Offset.lean','Wide.lean','Witness.lean','Harmonic.lean','Seven.lean','Gain.lean']:
     files[name] = Path(__file__).with_name(name).read_text()
 if '(' + target + ') ↔ H1 ∧ H2' not in files['Bridge.lean']:
     raise ValueError('Target mismatch')

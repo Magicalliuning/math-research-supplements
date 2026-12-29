@@ -14,6 +14,10 @@ b6c6b463853a318d2048fe7cdc48617fd690855988a8fe7c5cb6acb11f4c1ddf Reversal.lean
 129b6d456872866284834107ac9d10ce6aaab1efdd886ce727fd353802ad31c2 Barrier.lean
 c5deee5bfa6b1d75ef98949a426feea38e5465ceda307d7e3f6f7c5a10f15483 Offset.lean
 122486acfee07929dd6ff9dcb100c9b4d46dc6b93fd1961f9cb52df91f20a175 Wide.lean
+fe13e78b22a915630abd7d20449a7f62a0b57e7c01997b2cba6c6b544fd70135 Witness.lean
+b64c0b5bc4da8873c427f689a1a6eb31e1e89f2a0fc1b1c7a559ad3e60319b97 Harmonic.lean
+74bf3599deb7a39c50c09c9a29254d14f804b612e4b665cb4eac3726a309e300 Seven.lean
+d854a378ceccac5c474a1c7d2d967011d8ed86848ef1b3b603f8255371c5e4b3 Gain.lean
 
 'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -46,4 +50,16 @@ c5deee5bfa6b1d75ef98949a426feea38e5465ceda307d7e3f6f7c5a10f15483 Offset.lean
 'BerryShift.plus_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BerryShift.tighter' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BerryShift.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.reach_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.improved_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.limited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.improved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.inside1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.inside2' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
