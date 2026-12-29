@@ -133,4 +133,8 @@ GridLimit
 GridWidths
 LogRoundedHull
 PureLattice
+MultiplicativeBM
+MilmanPajor
+MonotoneFiber
+PlanarQuad
 Audit

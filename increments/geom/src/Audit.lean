@@ -10,6 +10,10 @@ import DenseCylinder
 import FiniteAlphabet
 import GridWidths
 import PureLattice
+import MultiplicativeBM
+import MilmanPajor
+import MonotoneFiber
+import PlanarQuad
 
 #print axioms Wang.fiber_lift
 #print axioms Wang.joint_fibers
@@ -423,4 +427,28 @@ import PureLattice
 #print axioms Wang.Grid.pureLattice_planar_22
 #print axioms Wang.Grid.pureLattice_spatial_192
 #print axioms Wang.Grid.pureLattice_four_1540
+#print axioms Wang.BM.prekopa_leindler_one
+#print axioms Wang.BM.prekopa_leindler
+#print axioms Wang.BM.mult_bm
+#print axioms Wang.milman_pajor
+#print axioms Wang.milman_pajor_explicit
+#print axioms Wang.four_631
+#print axioms Wang.five_2076
+#print axioms Wang.six_5825
+#print axioms Wang.MonotoneFiber.antitone_density_test
+#print axioms Wang.MonotoneFiber.antitone_density_joint
+#print axioms Wang.MonotoneFiber.frustum_coupling
+#print axioms Wang.MonotoneFiber.frustum_exact
+#print axioms Wang.MonotoneFiber.simplex_frustum
+#print axioms Wang.MonotoneFiber.product_frustum
+#print axioms Wang.MonotoneFiber.ball_weighted_two
+#print axioms Wang.MonotoneFiber.cube_weighted_two
+#print axioms Wang.MonotoneFiber.cube_frustum
+#print axioms Wang.MonotoneFiber.monotone_fiber_two
+#print axioms Wang.MonotoneFiber.revolution_exact
+#print axioms Wang.MonotoneFiber.spherical_cap_all_dim
+#print axioms Wang.MonotoneFiber.hemisphere_all_dim
+#print axioms Wang.MonotoneFiber.curved_box_all_dim
+#print axioms Wang.Quad.quad_exact
+#print axioms Wang.Quad.convex_quadrilateral_three
 
