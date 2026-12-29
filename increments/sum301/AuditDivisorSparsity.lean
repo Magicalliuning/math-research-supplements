@@ -1,0 +1,21 @@
+import DivisorSparsity
+
+#print axioms Sum301.DivisorSparsity.card_digitRestricted_le
+#print axioms Sum301.DivisorSparsity.levels_le_of_tail_digits_in
+#print axioms Sum301.DivisorSparsity.not_fullGrowth_of_four_pow
+#print axioms Sum301.DivisorSparsity.greedy_dvd_seven_levels_le
+#print axioms Sum301.DivisorSparsity.greedy_dvd_nine_levels_le
+#print axioms Sum301.DivisorSparsity.greedy_dvd_three_levels_le
+#print axioms Sum301.DivisorSparsity.greedy_dvd_three_seven_nine_not_fullGrowth
+#print axioms Sum301.DivisorSparsity.greedy_dvd_seven_forces_div70
+#print axioms Sum301.DivisorSparsity.greedy_dvd_nine_forces_div90
+#print axioms Sum301.DivisorSparsity.greedy_dvd_five_forces_div10
+#print axioms Sum301.DivisorSparsity.greedy_dvd_two_forces_div10
+#print axioms Sum301.DivisorSparsity.greedy_eventual_dvd_forces_div10_or_eq_three
+#print axioms Sum301.DivisorSparsity.no_adj_nz_of_div10
+#print axioms Sum301.DivisorSparsity.maxZeroRun_add_le_of_no_adj_nz
+#print axioms Sum301.DivisorSparsity.v10_add_le_succ_of_no_adj_nz
+#print axioms Sum301.DivisorSparsity.div10_sumZeroRun_step
+#print axioms Sum301.DivisorSparsity.div10_linear_zeroRun
+#print axioms Sum301.DivisorSparsity.div10_linear_v10
+#print axioms Sum301.DivisorSparsity.div10_quad_len

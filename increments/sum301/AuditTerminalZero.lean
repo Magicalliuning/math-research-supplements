@@ -1,0 +1,8 @@
+import TerminalZero
+
+#print axioms Sum301.TerminalZero.even_tail_no_odd_before_nz
+#print axioms Sum301.TerminalZero.even_tail_carry_hits_seed
+#print axioms Sum301.TerminalZero.vanishes_trailing_gap
+#print axioms Sum301.TerminalZero.vanishes_close_val_forces_small_term
+#print axioms Sum301.TerminalZero.vanishes_close_val_forces_small_term_down
+#print axioms Sum301.TerminalZero.vanishes_equal_val_carry_forces_term

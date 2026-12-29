@@ -1,0 +1,14 @@
+import ModObstructions
+
+#print axioms Sum301.ModObstructions.guarded_mod_dag_bounds_nz
+#print axioms Sum301.ModObstructions.no_eventually_mod_9m_mul_m
+#print axioms Sum301.ModObstructions.greedy_no_eventually_mod_9m_mul_m
+#print axioms Sum301.ModObstructions.greedy_no_eventually_repunit_mul_m
+#print axioms Sum301.ModObstructions.no_eventually_mod_27_mul_3
+#print axioms Sum301.ModObstructions.greedy_no_eventually_mod_27_mul_3
+#print axioms Sum301.ModObstructions.greedy_div3_forces_mod27_oscillation
+#print axioms Sum301.ModObstructions.no_eventually_mod_21_mul_7
+#print axioms Sum301.ModObstructions.greedy_div7_forces_mod3_oscillation
+#print axioms Sum301.ModObstructions.greedy_div7_avoid_mod3_bounds_nz
+#print axioms Sum301.ModObstructions.greedy_mod9_const_rules_out_mod7_0_and_4
+#print axioms Sum301.ModObstructions.greedy_no_eventually_mod99_ne10

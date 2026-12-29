@@ -1,0 +1,19 @@
+import ZeroActual
+#print axioms Sum301.ZeroOrder.exists_order
+#print axioms Sum301.ZeroOrder.unique
+#print axioms Sum301.ZeroOrder.low_sum
+#print axioms Sum301.ZeroOrder.preserved
+#print axioms Sum301.ZeroOrder.separate
+#print axioms Sum301.ZeroOrder.keep
+#print axioms Sum301.ZeroOrder.unique_tail
+#print axioms Sum301.ZeroOrder.read_cut
+#print axioms Sum301.ZeroOrder.pin
+#print axioms Sum301.ZeroOrder.split_pair
+#print axioms Sum301.ZeroOrder.cannot_align
+#print axioms Sum301.ZeroOrder.high_forbidden
+#print axioms Sum301.ZeroOrder.add_width
+#print axioms Sum301.ZeroOrder.sum_length
+#print axioms Sum301.ZeroOrder.no_double
+#print axioms Sum301.ZeroOrder.no_regime
+#print axioms Sum301.ZeroOrder.collisions
+#print axioms Sum301.ZeroOrder.greedy_collisions

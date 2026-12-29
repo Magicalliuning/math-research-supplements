@@ -1,0 +1,28 @@
+import Div9AndDualStuck
+
+#print axioms Sum301.Div9AndDualStuck.carries_le_zeroCarries_add_carryContinueOverlap_add_carryStarts
+#print axioms Sum301.Div9AndDualStuck.carries_le_nzDeficit_add_carryStarts
+#print axioms Sum301.Div9AndDualStuck.carries_le_nzDeficit_add_freeCarryDeaths_add_carryAbsorbs
+#print axioms Sum301.Div9AndDualStuck.queue_zeroRun_le_sumZeroRun
+#print axioms Sum301.Div9AndDualStuck.queue_len_amgm_sum_nz
+#print axioms Sum301.Div9AndDualStuck.queue_len_le_quartic_sharp
+#print axioms Sum301.Div9AndDualStuck.v10_add_nz_le_len
+#print axioms Sum301.Div9AndDualStuck.v10_add_eq_min_of_tail_div3_7_9
+#print axioms Sum301.Div9AndDualStuck.v10_add_eq_min_of_tail_div3_7_9_of_nz
+#print axioms Sum301.Div9AndDualStuck.greedy_div3_7_9_v10_eq_min_of_nz
+#print axioms Sum301.Div9AndDualStuck.bad9_eq_sum_digit
+#print axioms Sum301.Div9AndDualStuck.tail_zero_nine_bad9_le
+#print axioms Sum301.Div9AndDualStuck.bad9_queue_conservation
+#print axioms Sum301.Div9AndDualStuck.noCarryOverlap_le_of_tail_zero_nine
+#print axioms Sum301.Div9AndDualStuck.carryAbsorbs_le_of_tail_zero_nine
+#print axioms Sum301.Div9AndDualStuck.carryStarts_add_freeCarryDeaths_le_bad9_of_tail_zero_nine
+#print axioms Sum301.Div9AndDualStuck.carries_le_nzDeficit_add_bad9_of_tail_zero_nine
+#print axioms Sum301.Div9AndDualStuck.div9_linear_noCarryOverlap_and_carryAbsorbs
+#print axioms Sum301.Div9AndDualStuck.div9_sum_carryStarts_freeDeaths_le_queue_bad9
+#print axioms Sum301.Div9AndDualStuck.div9_sum_carries_le_nzDeficit_add_queue_bad9
+#print axioms Sum301.Div9AndDualStuck.stBelow_eq_S0_add_S1
+#print axioms Sum301.Div9AndDualStuck.stBelow_le_failedShiftBelow
+#print axioms Sum301.Div9AndDualStuck.S1_step_bound
+#print axioms Sum301.Div9AndDualStuck.S0_and_R_vanishing_implies_S1_vanishing
+#print axioms Sum301.Div9AndDualStuck.stuck_four_way_equivalence
+#print axioms Sum301.Div9AndDualStuck.S0_and_R_exp9_implies_stBelow_n_mul_exp9

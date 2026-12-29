@@ -1,0 +1,16 @@
+import Div7Collapse
+
+#print axioms Sum301.Div7Collapse.bad7_eq_sum_digit
+#print axioms Sum301.Div7Collapse.tail_zero_seven_bad7_le
+#print axioms Sum301.Div7Collapse.zeroCarries_le_of_tail_zero_seven
+#print axioms Sum301.Div7Collapse.carries_le_bad7_add_of_tail_zero_seven
+#print axioms Sum301.Div7Collapse.v10_add_eq_min_of_tail_zero_seven
+#print axioms Sum301.Div7Collapse.bad7_queue_conservation
+#print axioms Sum301.Div7Collapse.div7_zeroCarries_le
+#print axioms Sum301.Div7Collapse.div7_linear_zeroRun
+#print axioms Sum301.Div7Collapse.div7_linear_v10
+#print axioms Sum301.Div7Collapse.div7_quad_len
+#print axioms Sum301.Div7Collapse.div7_sum_carries_le_queue_bad7
+#print axioms Sum301.Div7Collapse.div7_sum_nz_le_queue_len
+#print axioms Sum301.Div7Collapse.div7_linear_queue_forces_bounded_avg_nz_and_poly_v10
+#print axioms Sum301.Div7Collapse.div7_incompatible_with_subpoly_v10_and_linear_queue
