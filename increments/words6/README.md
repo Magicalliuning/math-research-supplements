@@ -225,6 +225,37 @@ Two right letters with a common neighbour cannot have a strict forced
 order at every boundary. This statement does not require a universal
 right vertex or any prior permutation decomposition.
 
+## All even left sides, lower bound
+
+[Facing.lean](Facing.lean) and [Forced.lean](Forced.lean) prove
+`Words6.EvenSide.lower`. For every k ≥ 3, suppose the left part L has
+2k letters. For each nonempty D ⊆ L with |D| < k, require a right vertex
+with neighbourhood L ∖ D. Then no positive uniformity below k+1 is
+possible. This already applies to the incidence graph of all subsets
+of L. Only the stated smaller collection of neighbourhoods is used.
+
+Here is the argument. In a putative k-copy representation, each
+singleton omission must be crossed at a slot. At any one slot all cuts
+are nested, so two different singleton cuts cannot share it. Hence the
+2k letters correspond bijectively to the 2k slots, and every nonempty
+cut contains its slot's letter.
+
+At each boundary take the right vertex missing the two facing letters.
+Its cuts can only occur at this boundary, and both letters must be
+crossed on one side. Mark this side. A cut there reaching another
+letter from outside the pair must include the opposite letter too,
+by nesting.
+
+If all marks point the same way, reverse just one. Take the two right
+vertices missing exactly the marked letters on their respective sides.
+These missing sets are nonempty and smaller than k. Each chosen letter
+must be crossed at its own slot. Indeed another cut on the same side
+would have to include the opposite letter, and the only possibly
+reversed mark is alone on its side. No cut on the other side is possible.
+Consequently the two right letters have the same strict order at every
+boundary. They share an unmarked left neighbour, so they alternate, a
+contradiction. Lifting smaller positive multiplicities rules them out too.
+
 ## Replay
 
 Use Lean 4.33.1, Mathlib for that toolchain, Bash and Python 3. With
@@ -235,7 +266,7 @@ the path by the location of this directory.
 bash /path/to/increments/words6/verify.sh
 ```
 
-[verify.sh](verify.sh) compiles all 42 modules in dependency order into
+[verify.sh](verify.sh) compiles all 44 modules in dependency order into
 a fresh directory. All case data are included in the Lean sources.
 The reported axiom sets are subsets of `propext`, `Classical.choice`
 and `Quot.sound`. These are author-side checks.
