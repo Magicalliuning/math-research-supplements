@@ -384,3 +384,25 @@ Strengthens [MissingEnding.lean](MissingEnding.lean) from power-of-ten moduli `1
 * **Density and coupled-window corollaries.** `reverse_deficit_le_ten_missing` proves `(B n M).card ≤ 10 * (10ⁿ - (A n M).card)` for any `S ⊆ range (10ⁿ)`; `perm_of_limsup_density_one` derives surjectivity if `Prefixes a 12` has upper decimal density `1`; `leading_block_coupled` weakens `Window.lean` so `H1` and `H2` only need to hold simultaneously at arbitrarily large windows `(n, n + k)`.
 
 [AuditModDensity.lean](AuditModDensity.lean) checks 16 theorems, [AuditQueueCarry.lean](AuditQueueCarry.lean) checks 10 theorems, and [AuditReverseShift.lean](AuditReverseShift.lean) checks 6 theorems (32 total). All depend only on `propext`, `Classical.choice`, and `Quot.sound` under Lean 4.33.1 with `-DautoImplicit=false -DrelaxedAutoImplicit=false` (verified in a clean 45-module replay on 29 December 2026).
+
+## Weakened marker reductions, sharp 1/24 repeated-zero frequency, and vanishing-tail valuation-gap laws
+
+None of the results below prove or refute the permutation conjecture.
+
+### 1. Weakened marker and interior-marker reductions ([WeakMarker.lean](WeakMarker.lean))
+
+Strictly weakens the terminal-marker hypothesis `R1.H2.R3.H2` of [Marker.lean](Marker.lean) (PR 400589) and bridges `FullGrowth` directly into the disjunctive-stream route:
+
+* **`WeakMarkerH2` and `WeakInteriorMarkerH2`.** Allows the marker `w` and finite exception cutoff `I` to depend on the target `m`, permits empty `w`, and replaces exact whole-term shifts with prefix witnesses (`peel_to_prefix`, `peel_marked_prefix`).
+* **Implication and full-growth bridges.** `weak_of_marker` recovers `WeakMarkerH2` from `R1.H2.R3.H2`; `main_weak_marker` and `main_weak_interior_marker` derive `R1.H2` from `R1.H2.R3.H1`; `growth_implies_r3_h1`, `perm_of_growth_and_weak_marker`, and `perm_of_growth_and_weak_interior_marker` conclude surjectivity under `FullGrowth` plus either weakened marker condition.
+
+### 2. Even-tail carry obstructions and vanishing-residue valuation-gap laws ([TerminalZero.lean](TerminalZero.lean))
+
+* **Eventual evenness constraints.** `even_tail_no_odd_before_nz` shows that if `2 ∣ a i` eventually on a guarded stream, no odd digit precedes a nonzero digit past seed length; `even_tail_carry_hits_seed` shows that on A301743 every late non-multiple-of-10 term has an even tens digit, and any carrying adjacent pair of such terms forces a finite early seed term with odd tens digit and units digit in `{2, 4, 6}`.
+* **Vanishing-tail valuation-gap laws.** `vanishes_trailing_gap` enforces `10ᵏ ∣ (b / 10)` on long significant parts `b` under eventual `10ᵏ` divisibility; `vanishes_close_val_forces_small_term`, `vanishes_close_val_forces_small_term_down`, and `vanishes_equal_val_carry_forces_term` force explicit two-nonzero-digit terms and early seed witnesses whenever adjacent late long terms have close trailing-zero counts or carry at equal trailing-zero count.
+
+### 3. Sharpened unconditional frequency of repeated trailing-zero counts: `1/128 → 1/24` ([SharpFrequency.lean](SharpFrequency.lean))
+
+* `quadratic_third`, `upper_24`, `clash_pell_or` (using the Pell convergent `99/70` of `√2`, `99² = 2 · 70² + 1`), `positive_upper_24`, `greedy_frequency_24`, and `repeated_frequency_24` prove unconditionally that for every `N` there exists `n ≥ N` with `n < 24 * (repeated a n).card` (density `> 4.167%`, a `5.33×` improvement over `1/128` in [Frequency.lean](Frequency.lean)).
+
+[AuditWeakMarker.lean](AuditWeakMarker.lean) checks 8 theorems, [AuditTerminalZero.lean](AuditTerminalZero.lean) checks 6 theorems, and [AuditSharpFrequency.lean](AuditSharpFrequency.lean) checks 6 theorems (20 total). All depend only on `propext`, `Classical.choice`, and `Quot.sound` under Lean 4.33.1 with `-DautoImplicit=false -DrelaxedAutoImplicit=false` (verified cleanly with zero warnings in a 54-module replay on 29 December 2026).
