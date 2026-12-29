@@ -391,3 +391,32 @@ By Liuning Peng with OpenAI Codex (GPT-6). For the complete compilation, assembl
 * H3 asks for one absolute bound on $M(n,0)+M(n,1)-n$. This is the remaining open inequality.
 
 Run `python3 build_work.py`, then `python3 build_triple.py` and check `TripleSmall.lean`, `TripleFirst.lean` and `TripleSecond.lean` separately with `lake env lean -j1`. The first checks the reduction, the next two include independent proofs of H1 and H2. The script verifies the exact assembled source hashes. The inherited proof of the dipole estimate emits linter suggestions. See `triple-check.txt` for the summaries.
+
+## Compact binary calibration and an exact integer Dirichlet principle
+
+Liuning Peng (@Magicalliuning), 29 December 2026, with OpenAI Codex (GPT-6). [Ho2ru's parent-board notes 2743439 and 2743559](https://lefttosolve.com/api/desk/board?problem=oeis-a402155&since=2743438) give the two minimization problems and an absolute comparison by 1. Building on the last-exit argument credited in `Dual.lean`, the new statements identify the exact optimal values, characterize *all* scalar optimizers, and give a one-sided readout.
+
+Take any finitely supported integer potential $u$ on the positive half-plane, zero on and below the axis. Write $p_e$ for its drop along an east or south edge, $s=(0,1)$, and
+
+$$F_n(u)=2n u(s)-\sum_e p_e^2.$$
+
+Then $\max_u F_n(u)=E_n-n$. The maximum is attained. A compact $u$ is a maximizer **exactly when**, on every edge of the original lattice, $J_n(e)-p_e\in\{0,1\}$. Consequently for **every** maximizer and every integer $m$,
+$$u(m,1)\le c(n,m)\le u(m,1)+1.$$
+This includes the unvisited region. Thus the previous two-site test is equivalent to bounding $|2(u(0,1)+u(1,1))-n|$ over all $n$ and all such optimizers. The remaining bound is open.
+
+The main point is compactness. In the dual rectangle fix the northeast root. The free-edge matching now selects **one** endpoint of each edge independently of the test function. The multiset of selected endpoints consists of all rotor markers and one copy of each nonroot face. In the empty configuration this multiset counts each edge base once. Comparing them against arbitrary face weights, including weights on the outer boundary, gives a zero-curl current $J_n-t$ with $t$ binary. Extend both by zero, then integrate up each column from the axis. The outer curl equations imply that the primitive vanishes above the rectangle as well as to its sides. This constructs a compact optimizer without a condition at infinity.
+
+For any compact $u$, summation by parts gives the exact gap
+$$E_n-n-F_n(u)=\sum_e (J_n(e)-p_e)(J_n(e)-p_e-1).$$
+All summands are nonnegative integers. This proves the characterization and shows why the correction is one-sided.
+
+**A sign constraint.** The first differences of the optimum are $2(c(n,0)-\mathbf1_{a(n+1)>0})$, by the preceding single-walker identity. Testing the optimizers at consecutive times brackets half this difference between their source values, hence it is nondecreasing. Therefore any negative landing and any subsequent positive landing have a zero landing strictly between them. Equivalently, in each gap between zero landings, all positives precede all negatives. See `RotorDual.separated`.
+
+Run `python3 build_work.py` as above, then in the source directory of a matching Mathlib project use
+
+```sh
+lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"
+for m in WorkCheck Matching Primitive Scalar Optimal; do lean -j1 -o "$m.olean" "$m.lean"; done'
+```
+
+The independent clean replay and axiom summary is in `Compact.txt`.
