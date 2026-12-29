@@ -494,3 +494,50 @@ V13.Partition.integralSplit {ι : Type} [Fintype ι] {v : ι → V13.E} {F : Typ
 'V13.Partition.integralSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Partition.apexDecomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed LexWeights LexCells Pull PullInt PullAudit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+1f42130cc554dd1906fd24e5c6781fa61c1158517be5d430a8650a4a8bf0c57e  Fibre.lean
+5b079c2671db2e88982b1eaca5e911e012338cf04ac5034c9d1db2ea399b051d  Coefficient.lean
+fbca6896fb6189458a066253d4257e09532492cc6d97e3e3cbec5f5bc3a2e4d3  Triple.lean
+f9210c38f022fe6bbfeb36f1d19363a5d27a01088e7e2ca9b076d13d3d13c2c8  ThreeLowest.lean
+0e4659f1ef6492b0bfaf43ed349fce4f62343fb01cee20040dd5174e5a3bc371  WeightedSpace.lean
+ac1659225e4159776b5967f3dd90532b0853b5d73765ccbbc5ba974f530a3ffd  LexWeights.lean
+0495d81fcda92b12ad8725b4905efe9d3552fb418e9a9a856dc2417c30f66ecd  LexCells.lean
+5a9414b449a9b914b2df6521f5f479d2ebf2431120ff0b4f9c94aa7f5244fc60  Pull.lean
+0df0dbc724ddb289eeb4bb0f09594e54ec5121652c6efd77c9ae8b1434aa0bb8  PullInt.lean
+ca87dfad7d470f126799e1a616ee0fb5615b38d3216551c92723575834b63bc6  SimplexWeights.lean
+1129552a62a2f4d9e7effecb953e7dc6bad27d8f4dc948ff653594d5563fe0c6  Moments.lean
+2ee7d9461d3407ec15af3a20bee7735c66c8e82c6e09d4d0bd49803972d08807  MomentAudit.lean
+def V13.Partition.trace2 : {ι : Type} → (ι → V13.E) → Finset ι → (V13.E → ℝ) → (V13.E → ℝ) → ℝ :=
+fun {ι} v s f g => V13.Partition.trace1 v s f * V13.Partition.trace1 v s g + ∑ i ∈ s, f (v i) * g (v i)
+def V13.Partition.fraction : {ι : Type} → (ι → V13.E) → Finset ι → ℝ :=
+fun {ι} v s => V13.mass (V13.Partition.region v s) / V13.mass (V13.hull v)
+V13.Partition.fractionSum {ι : Type} [Fintype ι] {v : ι → V13.E} (h : V13.Body (V13.hull v)) (r : ι) :
+  ∑' (s : V13.Partition.Cells v r), V13.Partition.fraction v ↑s = 1
+V13.Partition.firstMoment {ι : Type} [Fintype ι] {v : ι → V13.E} (h : V13.Body (V13.hull v)) (r : ι) (b : ℝ)
+  (u : V13.E) :
+  ∑' (s : V13.Partition.Cells v r), V13.Partition.fraction v ↑s * V13.Partition.trace1 v (↑s) (V13.aff b u) =
+    4 * V13.aff b u (V13.centroid (V13.hull v))
+V13.Partition.secondMoment {ι : Type} [Fintype ι] {v : ι → V13.E} (h : V13.Body (V13.hull v)) (r : ι) (b c : ℝ)
+  (u z : V13.E) :
+  ∑' (s : V13.Partition.Cells v r),
+      V13.Partition.fraction v ↑s * V13.Partition.trace2 v (↑s) (V13.aff b u) (V13.aff c z) =
+    20 / V13.mass (V13.hull v) * ∫ (x : V13.E) in V13.hull v, V13.aff b u x * V13.aff c z x
+V13.Partition.sameMixedMoment {ι : Type} [Fintype ι] {v : ι → V13.E} (h : V13.Body (V13.hull v)) (r p : ι)
+  (u z : V13.E) :
+  ∑' (s : V13.Partition.Cells v r),
+      V13.Partition.fraction v ↑s *
+        V13.Partition.trace2 v (↑s) (V13.aff (-inner ℝ u (V13.centroid (V13.hull v))) u)
+          (V13.aff (-inner ℝ z (V13.centroid (V13.hull v))) z) =
+    ∑' (s : V13.Partition.Cells v p),
+      V13.Partition.fraction v ↑s *
+        V13.Partition.trace2 v (↑s) (V13.aff (-inner ℝ u (V13.centroid (V13.hull v))) u)
+          (V13.aff (-inner ℝ z (V13.centroid (V13.hull v))) z)
+'V13.Partition.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Partition.tetraMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Partition.tetraProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Partition.fractionSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Partition.firstMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Partition.secondMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Partition.sameMixedMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Fibre Coefficient Triple ThreeLowest WeightedSpace LexWeights LexCells Pull PullInt SimplexWeights Moments MomentAudit

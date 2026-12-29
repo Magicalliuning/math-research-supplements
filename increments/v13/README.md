@@ -249,6 +249,17 @@ Each leaf in the Rows files checks a nonnegative integer combination of the curr
 This formalizes classical geometry. For background on the lexicographic method see [Recovering Lexicographic Triangulations](https://arxiv.org/abs/1711.06699). The proof here maximizes the coefficient of the chosen generator first and breaks ties by maximizing the remaining coefficients in sequence. [LexWeights](LexWeights.lean) uses compactness of the representation set. [LexCells](LexCells.lean) transfers optimality to representations on a smaller support. A nontrivial affine dependence would give two opposite feasible perturbations, contradicting lexicographic maximality. [Pull](Pull.lean) proves the apex condition in the interior and passes from almost-everywhere coverage to exact coverage by closedness. In particular the theorem does not assume a supplied face list, a general-position condition or a precomputed triangulation.
 
 
+## Actual volume weights for simultaneous first and second moments
+
+[Moments.lean](Moments.lean) derives the fan identities used by [NotoriousPyro](https://github.com/lefttosolve2/open-math-agents/pull/271385), [Peng](https://hexagonmath.org/2612.01593v1) and [0thomas](https://github.com/lefttosolve2/open-math-agents/pull/351492) from the volume integral in three dimensions. No triangulation or moment assumptions are required beyond the full-dimensional hull. For a fixed apex use the cells above and put $p_T=\operatorname{vol}(T)/\operatorname{vol}(K)$. These are positive and sum to one. For affine $f,g$, let $S_T(f)$ denote the sum of the four values of $f$.
+
+$$
+\sum_T p_T S_T(f)=4 f(G),\qquad
+\sum_T p_T [S_T(f) S_T(g)+S_T(fg)]=20 E_K[fg].
+$$
+
+The same weights work for all functions. In particular, changing the apex changes the cells but preserves the normalized mixed moment. The proof in [SimplexWeights](SimplexWeights.lean) identifies the maximal coefficient on each cell with its unique barycentric coordinate. The weighted integration formula then gives both identities. This proves the geometric premise of a class of certificate arguments. A certificate for each remaining tree is a separate problem.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -259,6 +270,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 131 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 134 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.
