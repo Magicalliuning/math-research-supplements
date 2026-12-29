@@ -293,6 +293,10 @@ The coverage argument is internal to Lean. Start with the root. Among labels not
 
 At size nine the Terminal files handle 191 entries by depth, 54 by the three-mark test, 17 by two projection levels, and one by the exceptional matrix argument. The remaining 23 correspond to the earlier numerical data. The proof only needs coverage and does not rely on an external isomorphism oracle or the numerical count of representatives.
 
+## Eight one-fan cases
+
+[SingleNine.lean](SingleNine.lean) reduces the preceding list from 23 tests to 15. The eliminated entries are 47, 84, 102, 109, 141, 142, 215 and 262 in the ordering of the original nine-label data. For each, one integer direction gives a positive projection of every four-corner sum through the root. Lean checks all 448 local forms by sums of squared norms, then uses the vanishing averaged first moment. The coefficients are from [the same earlier verification](https://gist.github.com/Magicalliuning/6d54f71fb8e9b816896f052b8c7ccf47). The remaining two-fan conjunction is explicit in V13.Registry.dualCases. At this stage V13.Registry.dualTen is still conditional on that conjunction.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -303,6 +307,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 199 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 256 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.
