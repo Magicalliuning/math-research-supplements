@@ -1289,3 +1289,18 @@ fun v w => ∀ (k : Fin 3), ∃ σ, ∀ (i : Fin 13) (j : Fin 3), j ≠ k → (v
 'V13.Parity.countExact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Parity.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed CloudA CloudB CloudCount CloudView
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+b13b07d17af4a0dbbf2d81ee834f45d554f239d30278bef5d1b2c55a7509833f  RealDual.lean
+29337d740bd54500653300c32c6599625f44a505af577216a5659f9f318716f2  DualAudit.lean
+V13.Halfspace.dual {ι V : Type} [AddCommGroup V] [Module ℝ V] (s : Finset ι) (f : ι → V →ₗ[ℝ] ℝ) (b : V →ₗ[ℝ] ℝ)
+  (h : ∀ (x : V), V13.Halfspace.accepts s f x → b x ≤ 0) : V13.Halfspace.represents s f b
+def V13.Halfspace.represents : {ι V : Type} →
+  [inst : AddCommGroup V] → [inst_1 : Module ℝ V] → Finset ι → (ι → V →ₗ[ℝ] ℝ) → (V →ₗ[ℝ] ℝ) → Prop :=
+fun {ι V} [AddCommGroup V] [Module ℝ V] s f b => ∃ w, (∀ i ∈ s, 0 ≤ w i) ∧ ∀ (x : V), b x = ∑ i ∈ s, w i * (f i) x
+def V13.Halfspace.accepts : {ι V : Type} →
+  [inst : AddCommGroup V] → [inst_1 : Module ℝ V] → Finset ι → (ι → V →ₗ[ℝ] ℝ) → V → Prop :=
+fun {ι V} [AddCommGroup V] [Module ℝ V] s f x => ∀ i ∈ s, (f i) x ≤ 0
+'V13.Halfspace.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Halfspace.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed RealDual DualAudit
