@@ -1,0 +1,11 @@
+Atomically acquired lock: /root/数学笔记/2026-12-28-Codex分层研究/新流程/执行/locks/cpu-22.lock at 23:27:46Z
+6ad2ab706011e0395f6d137039e5591556c909ed15ad80e8ab6ccad4230d2dc3  /root/数学笔记/2026-12-29-Berry双臂归约/power_r2/OMAReductions/R_finance_berry_two_armed_bandit_R3_H2_R1_H2_R2_H2_R1.lean
+=== STRICT COMPILE R3_H2_R1_H2_R2_H2_R1 ===
+H2R1_ELAPSED=670.41s MAXRSS=7003184KB
+OMA.R_finance_berry_two_armed_bandit_R3_H2_R1_H2_R2_H2_R1.main : OMA.R_finance_berry_two_armed_bandit_R3_H2_R1_H2_R2_H2_R1.H1 →
+  OMA.R_finance_berry_two_armed_bandit_R3_H2_R1_H2_R2_H2_R1.H2 → OMA.R_finance_berry_two_armed_bandit_R3_H2_R1_H2_R2.H2
+'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1_H2_R2_H2_R1.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+H2R1_AUDIT=193.58s MAXRSS=6739240KB
+=== POWER_H2_R1_STRICT_PASSED ===
