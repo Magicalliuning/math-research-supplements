@@ -1540,3 +1540,14 @@ V13.Tube.Actual.certificates (k : V13.Tube.Labels) : V13.Orbit.excludes V13.Tube
 'V13.Tube.Actual.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Tube.Actual.certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed Actual SampleFit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+a455b8287bf05f3a5b145964500e6e8752dd07f789b616bb0d260cac2e6e9f88  RadiusTest.lean
+9e879f630d239afa0ebad3fd52d5a07c3973d9d393dc18d721880865ea294e23  Branches.lean
+ba3520c8afa0272429249fc1d42cf076a22eeb128cd4c4237c111933b9f45915  Orbit3.lean
+'V13.Tube.reject3' depends on axioms: [propext, Classical.choice, Quot.sound]
+91a3f2089a8b3c69bcecb8cd7361a8fbc4c2be2df4e8b5bdbf9aaec965ab3a5b  Orbit2.lean
+'V13.Tube.reject2' depends on axioms: [propext, Classical.choice, Quot.sound]
+9769bd17e5a6c7f95fbe700d52537e1371fa27058f6d51fe79359ff251fa75f4  Orbit4.lean
+'V13.Tube.reject4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed RadiusTest Branches Orbit3 Orbit2 Orbit4

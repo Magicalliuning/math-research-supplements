@@ -497,6 +497,14 @@ $$
 
 [SampleFit.lean](SampleFit.lean) proves that after centering, every invertible linear image meets the preceding neighborhood condition even at $h=1$. Thus all thirteen cuts are excluded for every such image. This is a nonempty family of real full-dimensional solids. The claim concerns the specified parent maps at root 0 only. For a different ordering or root this check by itself says nothing.
 
+## Dropping the prescribed path for three roots
+
+[RadiusTest](RadiusTest.lean) and [Branches](Branches.lean) now allow a parent at **any other label**. Use the same centered sample and error model as above with $h=3$. The smaller radius allows the test to use every pair, including the longest displacements, and all the comparisons of vertex radius against root radius.
+
+At an internal node, choose a non-root vertex and try every parent. A cycle is impossible because every step between distinct vertices strictly increases radius towards the parent. Otherwise a branch may close by a weighted sum of its step constraints and root comparisons. Triples $(i,j,w)$ represent step weights if $i\ne j$ and radius comparisons $\|x_i\|^2\le\|x_r\|^2$ if $i=j$. Each integer matrix uses twice the quadratic form, subtracting $2400040 I$ per unit weight to cover the errors before checking positive definiteness. All selections, cycle paths, sums and pivots are checked in Lean.
+
+The first three checks, [root 3](Orbit3.lean), [root 2](Orbit2.lean) and [root 4](Orbit4.lean), exclude all parent maps for those roots throughout the specified neighborhood. The search used Clarabel only to propose branches and weights. It does not require an adjacency assumption or prescribed face lattice.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -507,6 +515,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 535 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 540 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.
