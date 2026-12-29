@@ -23,6 +23,9 @@ Liuning Peng (@Magicalliuning), 29 December 2026. Developed and formalized with 
 | One terminal class permits strict descent while preserving the other digits | [descent_test](Narrow.lean) | Equivalent when the raw stream is disjunctive |
 | One residue class separates a family from its failed shifts | [local_test](LocalTest.lean) | Exact equivalence, no growth assumption |
 | Failed shifts must have full growth under a permanent omission and full growth of the family | [permutation_test](Dichotomy.lean) | Exact equivalence |
+| Vanishing terminal residues force subpolynomial range counts, superpolynomial digit length, forbidden close zero blocks, and zero nonzero-digit density | [subpower_of_vanishes, superpoly_digit_length, no_close_zero_block, nz_density_zero](ZeroSparse.lean) | Conditional on `Guarded` and `Vanishes` (and `Valid` for length/density) |
+| Under full growth, every residue class mod 10ᵏ crosses both below and above 1/10ᵏ arbitrarily late, and every class mod any q > 0 recurs arbitrarily late | [full_growth_limsup_residue, full_growth_liminf_residue, full_growth_to_all_mod](MissingEnding.lean) | Conditional on `Guarded` and `FullGrowth` |
+| For the actual greedy sequence, full growth implies disjunctivity (and `Loss` in every terminal class under a permanent omission) | [greedy_full_growth_to_disjunctive, greedy_full_growth_failure_everywhere](MissingEnding.lean) | Conditional on `FullGrowth` |
 | Complete intervals retain the growth condition | [queue_complete_iff](IntervalActual.lean) | Equivalence at every fixed depth |
 | Disjunctivity of the raw stream and exact shift closure for one ending imply insertion | [Marker](Marker.lean) | Both conditions remain open |
 | Three finite sample estimates imply the exact permutation statement | [three_estimates](Combined.lean) | All three estimates remain open |
@@ -332,3 +335,25 @@ The resulting `ordinary_progression_test` asks, under full growth, for just one 
 * At every n ≥ max(12,10ᵏ), the pre-decision tape extends strictly more than k digits beyond the cut. For all 0 < m < 10ᵏ at once, a guarded match on the resulting infinite stream equals the match on the already known tape. An unused such m admits an infinite continuation exactly on that match.
 
 [QueueLaw.lean](QueueLaw.lean) exposes the existing proof of the finite rule and its continuation witness, adapted from [PR 385781](https://github.com/lefttosolve2/open-math-agents/pull/385781). The application uses the actual lexicographic definition and handles the full-word cut separately. The quantitative horizon says how much is visible. It does not say which words the queue will later offer. [AuditLook.lean](AuditLook.lean) checks the nine results.
+
+## Quantitative costs of stabilizing residues and density constraints for full growth
+
+None of the results below prove or refute the permutation conjecture. They strengthen the unconditional theory around the two endpoints of the growth spectrum: the vanishing-residue tail (`Crossings.Vanishes a`) and full power-scale growth (`FullGrowth (Set.range a)`).
+
+### 1. Vanishing terminal residues ([ZeroCost.lean](ZeroCost.lean), [SlowGrowth.lean](SlowGrowth.lean), [ZeroSparse.lean](ZeroSparse.lean))
+
+* **Subpolynomial range count.** `subpower` (from eventual constancy of every residue mod 10ᵏ, via `Ends.only_zero_limit`) and `subpower_of_vanishes` (directly from `Guarded` and `Vanishes`) show that for every positive integer d there is a constant C with `|range(a) ∩ [0, 10ⁿ)|ᵈ ≤ C · 10ⁿ` for all n.
+* **Superpolynomial digit length.** `superpoly_digit_length` deduces that for every d, eventually `d · n · log₁₀(n) ≤ |digitStr a n|`.
+* **Sparsity of nonzero digits and forbidden patterns.** If `10ᵏ ∣ a i` for all `i ≥ N`, then `k_sparse_cut` bounds every guarded prefix not divisible by 10ᵏ by the finite seed `< N` (maximum digit length `L_k`). Consequently `no_close_zero_block` rules out `[z] ++ 0ᵐ ++ [x] ++ 0ᵗ ++ [y]` (`z, x, y ≠ 0`, `t < k`, `L_t ≤ m < k`) across any term boundaries past `max r (max N_t N_k) + 1`; in particular for `t = 0`, `z 0ᵐ x y` is forbidden for all `L₁ ≤ m < k` with `L₁` independent of `k`. Summing across terms, `nz_density_zero` proves that the proportion of nonzero digits in `digitStr a n` tends to `0`.
+* **Unconditional greedy bounds.** `nz_le_index` proves every post-seed term `a j` has at most `j + 1` nonzero digits (by `Guarded`), and `queue_length_bound` proves `|digitStr a (n + 2)| ≤ |digitStr (sums a) n|` for all `n ≥ 11` (from `actual_queue`).
+
+### 2. Residue-class density constraints for full growth ([MissingEnding.lean](MissingEnding.lean))
+
+For any guarded sequence `a` with `FullGrowth (Set.range a)`, omitting or skewing even a single residue class produces an explicit shifted linear recurrence whose characteristic value at `10` lies strictly below `10`, refuting `FullGrowth`:
+
+* `rare_ending_not_full_growth` and `full_growth_limsup_residue`: every residue class `c mod 10ᵏ` exceeds any rational density `u/v < 1/10ᵏ` at arbitrarily large decimal cutoffs `10ⁿ`.
+* `dense_ending_not_full_growth` and `full_growth_liminf_residue`: every residue class `c mod 10ᵏ` falls below any rational density `u/v > 1/10ᵏ` at arbitrarily large decimal cutoffs `10ⁿ`.
+* `not_full_growth_of_missing_mod` and `full_growth_to_all_mod`: every residue class `c` modulo **any** positive integer `q` recurs arbitrarily late (not only powers of ten).
+* `full_growth_to_all_endings`, `greedy_full_growth_to_disjunctive`, and `greedy_full_growth_failure_everywhere`: for the actual greedy A301743 stream, `FullGrowth (Set.range a)` implies `AllEndings a` and hence `Disjunctive a` (bridging the growth route of [PR 385781](https://github.com/lefttosolve2/open-math-agents/pull/385781) to the disjunctivity input in [PR 400589](https://github.com/lefttosolve2/open-math-agents/pull/400589)). Under a permanent omission it also forces `Loss` to occur in every terminal residue class arbitrarily high up.
+
+[AuditSlow.lean](AuditSlow.lean) checks 10 theorems and [AuditZeroSparse.lean](AuditZeroSparse.lean) checks 27 theorems. All depend only on `propext`, `Classical.choice`, and `Quot.sound` under Lean 4.33.1 with `-DautoImplicit=false -DrelaxedAutoImplicit=false` (verified in a clean 38-module replay on 29 December 2026).
