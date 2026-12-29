@@ -467,6 +467,14 @@ The proof allows any finite number of other rows and does not assume the factor 
 
 For 13 labels the constant is 1944. In particular, on normalizing the sum of all squared row norms to one, at least $1/1945$ remains outside any single row. This controls approach to a line, without ruling out collapse to a plane.
 
+## A five-step alternative at a planar limit
+
+Keep the original full-dimensional uniform solid and its volume centroid. Suppose two rows $a,b$, with $a\ne0$, give a projected metric $aa^T+bb^T$ satisfying the weak steps of the prescribed map. Then all invertible images fail **if and only if** the six-step obstruction exists with at most **five** terms, all tight in that projection. This is an exclusion test, distinct from the five-term optimality identity for realizable maps.
+
+[ActiveRows](ActiveRows.lean) shows that any nonnegative obstruction evaluates to zero on the given projected metric. Its value is a sum of nonpositive terms, so every positive multiplier is on a tight step. Sparsifying these rows gives linearly independent forms annihilating the same nonzero vector in a six-dimensional space. This leaves at most five. The converse follows directly from the six-step test.
+
+[PlaneRows](PlaneRows.lean) proves the specialization without any nonsingularity requirement on the projected metric. In a normalized cube with a rooted map, failure of the restricted obstruction gives a genuine mono-unstable witness at or below the label count. The two rows project centered vectors from the same three-dimensional body. A centroid computed using uniform planar area would change the test.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -477,6 +485,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 528 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 531 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.

@@ -1481,3 +1481,28 @@ V13.Orbit.remainder {ι : Type} [Fintype ι] {v : ι → E} {p : ι → ι} {r :
 'V13.Orbit.nearLine13' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.normalized13' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed Remainder RowAudit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+ac8cff927d13fe915855cc1f7e3a20b27e46dfe0eed96aaa39b49a08da47d17b  ActiveRows.lean
+b9409f557d2074c318d4b07b4833887346281aded4f2c1126a6d7aa2df307989  PlaneRows.lean
+c49e077af83cbb494a78c63a3effdbb4572bf31e7b3d773a9e4f9be900b80291  PlaneAudit.lean
+V13.Orbit.planeImages {ι : Type} {v : ι → V13.E} {p : ι → ι} {r : ι} [Fintype ι] (h : V13.Shape v)
+  (diff : ∀ (i : ι), i ≠ r → p i ≠ i) {a b : V13.E} (nz : a ≠ 0) (ok : V13.Orbit.flatSteps v r p a b) :
+  (∀ (L : V13.E ≃ₗ[ℝ] V13.E), ¬V13.works (⇑L ∘ v) r p) ↔ V13.Orbit.activeReject v r p (V13.Orbit.shadow a b)
+V13.Orbit.liftBox {ι : Type} {v : ι → V13.E} {p : ι → ι} {r : ι} [Fintype ι] (b : V13.Orbit.box v r)
+  (tree : V13.Orbit.rooted r p) {x y : V13.E} (nz : x ≠ 0) (ok : V13.Orbit.flatSteps v r p x y)
+  (no : ¬V13.Orbit.activeReject v r p (V13.Orbit.shadow x y)) : ∃ m ≤ Fintype.card ι, V13.attainable m
+def V13.Orbit.flatSteps : {ι : Type} → (ι → V13.E) → ι → (ι → ι) → V13.E → V13.E → Prop :=
+fun {ι} v r p a b => ∀ (i : ι), i ≠ r → V13.Orbit.loss v p a i + V13.Orbit.loss v p b i ≤ 0
+def V13.Orbit.activeReject : {ι : Type} → (ι → V13.E) → ι → (ι → ι) → V13.Orbit.Six → Prop :=
+fun {ι} v r p z =>
+  ∃ t w,
+    t.card ≤ 5 ∧
+      (∀ i ∈ t, i ≠ r ∧ (V13.Orbit.testRow v p i) z = 0 ∧ 0 ≤ w i) ∧
+        0 < ∑ i ∈ t, w i * inner ℝ (V13.Orbit.spoke v i) (v i - v (p i)) ∧
+          ∀ (u : V13.E), 0 ≤ ∑ i ∈ t, w i * V13.Orbit.loss v p u i
+'V13.Orbit.fiveIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.planeAlternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.planeImages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.liftBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed ActiveRows PlaneRows PlaneAudit
