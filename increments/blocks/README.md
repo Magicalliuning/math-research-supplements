@@ -108,3 +108,7 @@ This proves existence of gapless sums, without asserting that all sums are equal
 ## Prescribed sums, finite closure
 
 [Fixed-set argument](PrescribedSums.md) bounds the virtual labels and proves that a matching closes without exceeding the available real labels.
+
+## A reversible reduction for the original inventory
+
+[Typed binary mergers](network.md) are equivalent to an exact partition, including simultaneous realizability from local rules with global integer multiplicity balance. The reverse trace recovers the original multiset of rules.
