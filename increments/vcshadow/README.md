@@ -4,7 +4,17 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization 
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
-## A mixed family with few members larger than the minimum allowed size
+## Unrestricted support with at most $d+1$ larger members
+
+[**VCShadow.few_large_shadow**](FreeSupport.lean) proves the actual-shadow bound and the equality equivalence whenever at most $d+1$ members have size greater than $d+1$. There is **no restriction** on the support, sizes of these larger members, or number of $(d+1)$-members. This supersedes the transversal requirement in the earlier argument below.
+
+The main tool is [adjoin_facets](PrivateFace.lean). Take a $(d+2)$-set $U$ contained in a member of $F$. Suppose for each $d$-subset $P$ of $U$ there is a member containing $P$ but missing some point of $U$. Start with independent $(d+1)$-rows whose traces on $U$ occur in $F$. Adjoining all $(d+1)$-subsets of $U$ preserves independence on the $d$-columns.
+
+Indeed, in the support of a row dependence every participating facet $X$ of $U$ would be shattered by that support. Choose a missing trace on $X$ in $F$. Only another facet $Y$ in the support could supply it. Their intersection $P$ has size $d$. By hypothesis a member containing $P$ misses a point of $U$. Since it cannot have trace $P$ on $X$, its trace on $U$ must be exactly $X$. This works for every participating facet. Now all traces of the support on $U$ occur in $F$, contradicting shattering of $X$. A dependence on the initial rows alone was excluded.
+
+Apply this in an inclusion-minimal subfamily with at least as many members as shadow faces. Deleting a member preserves the shadow. If there is a larger member $B$, pick one point in $B$ outside each other larger member by incomparability. Extend these at most $d$ points to a $(d+2)$-set $U$ in $B$. Only $B$ contains $U$, so deletion of $B$ provides the required witnesses for every $P$. The original $(d+1)$-members give independent rows. Adjoining the $d+2$ facets now exceeds the size of the actual shadow, a contradiction. The uniform theorem and saturation conclude the classification. The local lemma itself places no limit on the number of larger members.
+
+## Earlier proof using external transversals
 
 **Both the inequality and the equality classification hold** if there are at most $d+1$ members of size greater than $d+1$ and all but at most one of these larger members $C$ have a set $E_C$ of at most $d+1$ points outside $C$ meeting every other member. The number of members of size $d+1$ is unrestricted. In particular, on at most $2d+3$ points the second assumption is automatic by taking $E_C=Q\setminus C$. Opposite pairs are allowed. In the general version the ground set can be arbitrarily large.
 

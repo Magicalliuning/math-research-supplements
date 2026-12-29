@@ -19,6 +19,7 @@ def larger (d : ℕ) (F : Finset (Finset α)) :=
 def CoveredExcept (d : ℕ) (F : Finset (Finset α)) (B : Finset α) : Prop :=
   ∀ C ∈ larger d F, C ≠ B → ∃ E, Blocker d F C E
 
+omit [DecidableEq α] in
 theorem larger_mono (hg : G ⊆ F) : larger d G ⊆ larger d F :=
   fun _ h => mem_filter.mpr ⟨hg (mem_filter.mp h).1,(mem_filter.mp h).2⟩
 
