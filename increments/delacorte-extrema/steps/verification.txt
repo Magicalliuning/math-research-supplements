@@ -18,3 +18,27 @@ f5d8e772ee6b4df4efa96a806cbfc0a59c68bc680f97294cc821493e00821dde
 OMA guard: ok
 OMA.solution : OMA.R_oeis_a261177_R1_H1_R1_H4_R2_H1_R1.H2
 'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+1647609d65663c656edb41b2d224a5ae8b5db1259b2f02f97c3e2f4df38df6fb  oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3.R1.H1.lean
+OMA guard: ok
+OMA.solution : OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H4_R1_H3_R1.H1
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=115.33 peakAnonKiB=1414512 HWM_KiB=7560172
+
+0b09c89a4af47f758d00ce18a0aff54bf237873458c1fe7c6944bbcdf0ccc959  oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3.R1.H2.lean
+OMA guard: ok
+OMA.solution : OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H4_R1_H3_R1.H2
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=172.35 peakAnonKiB=1799828 HWM_KiB=7945352
+
+4e9df9a31d8921e894a98b191f536027600a964e858899e907d2e64fa2da20dc  oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3.R1.H3.lean
+OMA guard: ok
+OMA.solution : OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H4_R1_H3_R1.H3
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=224.43 peakAnonKiB=2077576 HWM_KiB=8220480
+
+9015a69c9d1a8be602e57d4e0fe5da9b0f0411d1645154bd39f10cdc5559f752  oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3.R1.H4.lean
+OMA guard: ok
+OMA.solution : OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H4_R1_H3_R1.H4
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=183.32 peakAnonKiB=1824516 HWM_KiB=7967864

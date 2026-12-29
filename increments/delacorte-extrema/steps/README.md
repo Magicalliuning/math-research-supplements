@@ -9,3 +9,12 @@ The verification file records source SHA-256, target confirmation from the offic
 - [Side eight, six-seat restriction for 42 in the 24-at-57 branch](oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H1.lean). The proof handles both permitted locations of 12.
 - [Side eight, close the three outer positions of 42](oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H2.lean). Under the 24-at-57 frame, seats 1, 6 and 55 cannot yield a strict improvement. This leaves only 8, 48 and 62. The local single-file build used about 20 GB of resident memory including mapped dependencies. Remote resource requirements remain to be tested.
 - [Side nine, rule out eight landmark placements in a single file](oeis-a261177.R1.H1.R1.H4.R2.H1.R1.H2.lean). One conditional price table simultaneously controls the four diagonal exclusions, and four individual tables handle the others. The local check used about 14 GiB peak resident memory including mapped dependencies.
+
+## Left-edge single-file checks
+
+The following are the separate hypotheses of [LeftStep](../axis/LeftStep.lean). Each file has the standard guard checked with that parent present locally. The data are packed with natural-number shifts, and the check for each price table is local to the corresponding bound. The four cases together contain 58 price tables. These source files are available for reproduction even if the aggregate proof is submitted directly. No child is being claimed as accepted upstream.
+
+- [12 at 23 and 42 at 8](oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3.R1.H1.lean)
+- [12 at 47 and 42 at 8](oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3.R1.H2.lean)
+- [12 at 23 and 42 at 48](oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3.R1.H3.lean)
+- [12 at 47 and 42 at 48](oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3.R1.H4.lean)
