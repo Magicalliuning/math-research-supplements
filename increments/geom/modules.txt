@@ -80,4 +80,11 @@ OrderTransport
 SimplexDomination
 RowGluing
 SpareRows
+FaceMoment
+ShiftedFace
+TripleSupport
+RadialCore
+CoreFrame
+TripleRigidity
+RadialBoundary
 Audit

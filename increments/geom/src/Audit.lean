@@ -2,7 +2,7 @@ import Curved
 import AtomLimit
 import ReserveChoice
 import MonotonePlane
-import SpareRows
+import RadialBoundary
 
 #print axioms Wang.fiber_lift
 #print axioms Wang.joint_fibers
@@ -211,6 +211,33 @@ import SpareRows
 #print axioms Wang.Radial.spare_rows
 #print axioms Wang.Radial.rows_capacity
 #print axioms Wang.Radial.capacity_coupling
+#print axioms Wang.Radial.affine_cap_moment
+#print axioms Wang.Radial.base_moment
+#print axioms Wang.Radial.cap_moment
+#print axioms Wang.Radial.base_subset
+#print axioms Wang.Radial.strict_volume
+#print axioms Wang.Radial.shifted_volume
+#print axioms Wang.Radial.cap_bound
+#print axioms Wang.Radial.strict_offset
+#print axioms Wang.Radial.Fits.partners
+#print axioms Wang.Radial.RadialTriple.partners
+#print axioms Wang.Radial.RadialTriple.mean_eq
+#print axioms Wang.Radial.RadialTriple.image
+#print axioms Wang.Radial.RadialTriple.ray
+#print axioms Wang.Radial.RadialTriple.central
+#print axioms Wang.Radial.ratio_extremes
+#print axioms Wang.Radial.pair_frame
+#print axioms Wang.Radial.RadialTriple.frame
+#print axioms Wang.Radial.forced_triangle
+#print axioms Wang.Radial.RadialTriple.alternatives
+#print axioms Wang.Radial.fits_base
+#print axioms Wang.Radial.base_triple
+#print axioms Wang.Radial.radial_triple_iff
+#print axioms Wang.Radial.Capacity.fits
+#print axioms Wang.Radial.capacity_rigidity
+#print axioms Wang.Radial.square_mix
+#print axioms Wang.Radial.square_no_fit
+#print axioms Wang.Radial.square_contrast
 #print axioms SimplexCone.interval_mix
 #print axioms SimplexCone.choose_lengths
 #print axioms SimplexCone.contacts

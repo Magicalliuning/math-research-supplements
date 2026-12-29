@@ -12,6 +12,16 @@ $$ \sum_i w_iY_{ij}\ge T \ \text{for every }j,\qquad \sum_i w_iS_i=T,\qquad Y_i\
 
 All these inequalities hold on the same sample. The coordinate slices of $K_i$ may start above zero. For equal weights at the critical count $d+1$, every coordinate sum is at least one. The remaining problem is to attain prescribed vector sums. [Proof and limits](Orthant.md).
 
+## Which planar triples can also satisfy the radial constraint?
+
+Let $K\subset\mathbb R^2$ be compact and convex with nonempty interior, $0\in K$. Suppose $K\ne -K$. [Wang.Radial.radial_triple_iff](src/TripleRigidity.lean) classifies triples of uniform points with prescribed sum $b$ that also satisfy
+
+$$ X_i\in r_i K,\quad 0\le r_i\le 1,\quad r_1+r_2+r_3\le2\quad\text{almost surely}.$$
+
+Such a triple exists exactly when an invertible linear map takes $K$ to the solid coordinate triangle and $b$ to $(1,1)$. The scales may depend on the entire sample. No distribution of the scales is prescribed. When $K=-K$ the necessary alternative in the proof allows $b=0$.
+
+The extra condition is forced by the preceding reserve construction at three unit weights. [Wang.Radial.square_contrast](src/RadialBoundary.lean) proves that the square $[0,1]^2$ has ordinary complete mixes for every $n\ge3$ and also has a three-row reserve coupling, yet no constant-sum triple satisfies that radial constraint about its corner. [Geometric proof](Rigidity.md).
+
 ## All counts for planar bodies with monotone half-width
 
 [Wang.Strip.monotone_plane](src/MonotonePlane.lean) treats every invertible affine image of
@@ -123,7 +133,7 @@ The project was developed with OpenAI Codex, which contributed mathematical argu
 
 The first twelve modules in [build order](modules.txt) reproduce dependencies from [Peng's simplex-cone development](https://github.com/Magicalliuning/convex-body-complete-mixability-bounds/tree/c78a11b3a7e0f7b791958259a5fac28674249b93/formalization/src/simplex-cone). The [statement definitions](src/Original.lean) and [ConeBase](src/ConeBase.lean) retain the three definitions from the statement credited to @nlhoahiep, blob `fb61d0ccf836f8178ab660908eee1d3d68f49f6c`. The expectation argument is from Peng's earlier Quadrature development. No unfinished upstream theorem is imported.
 
-All 83 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 211 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
+All 90 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 238 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
 
 With that Lean version and a prepared checkout of the pinned Mathlib and its compiled dependencies, run the following from this directory. Use absolute library paths.
 
