@@ -133,3 +133,19 @@ This extension by Liuning Peng with OpenAI Codex (GPT-6) imports `Readout.lean`.
 lake env lean -j1 -o Readout.olean Readout.lean
 lake env bash -c 'LEAN_PATH="$PWD:$LEAN_PATH" lean -j1 Reverse.lean'
 ```
+
+## Direct reduction to a four-digit inequality
+
+[PR 400170](https://github.com/lefttosolve2/open-math-agents/pull/400170) gives a direct route from H4. The first step compares $4(c(n,m)-nq(m))$ with the integer score. The second identifies every column count by the finite sweep. The third asks for one constant bounding the absolute score on all accepted digit arrays. Only this third estimate remains mathematically open in the reduction.
+
+The combined theorem `RotorBridge.last_step` identifies the exact four-conjunct statement with that third step in both directions. The older two-site identity is due to @kamn in PR 188176. The new finite test and assembly are by Liuning Peng with OpenAI Codex (GPT-6). The script uses the pinned dependencies of the full equivalence above, with the same credits. Replaying locally does not assert any platform decision.
+
+In a fresh directory containing this supplement, run
+
+```sh
+python3 build_equivalence.py
+python3 build_digits.py
+lake env lean -j1 DigitReplay.lean
+```
+
+The three files with names starting with `Digit` and ending in `.lean.in` are source fragments used by the assembly. `digit-check.txt` records the combined source hash, inherited linter messages and axiom reports.
