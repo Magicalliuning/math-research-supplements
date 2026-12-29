@@ -350,3 +350,20 @@ This yields the general recoverability counting bound `free_fiber_bound`: any pr
 * `multiscale_bad_bound` and `multiscale_dense_good`: combining `projection_density` with `free_fiber_bound` over all depths `j < J` shows that for any family `Bad v` with exponentially small free fibers (`M v ≤ 2 * 10^(v - 1) * ρ^(v - 1)` for some `ρ < 1`), arbitrarily late dyadic scales `s` have at least `atScale s / (2*C)` terms in `inside J (atScale s)` whose projections at every depth `j < J` avoid `Bad (Nat.sqrt s + 2)`.
 
 Lean 4.33.1 author builds (clean, zero `sorry`, zero warnings, axioms `[propext, Classical.choice, Quot.sound]`; `Repaint.lean` SHA-256 `7abfce76b028dd95916cc0c8a5a672f475c7c2f389b73ce905c69f61458f50de`, `WindowCounts.lean` SHA-256 `624c291dd8887cf2f4fe59b8a01af6515ddc8181400ae89d7f31571dcb2a4c9c`). These results alone do not resolve `H2`.
+
+## Unconditional full base-10 normality and sharp decimal length upper bound
+
+Compile `LongPrefix`, `Normality`, and `BlockNormality` after `WindowCounts` (clean end-to-end replay in Lean 4.33.1 from `Rows` + `Repaint` through `BlockNormality`, zero errors, zero warnings, zero `sorry`, all exported theorems using only `[propext, Classical.choice, Quot.sound]`).
+
+* `LongPrefix.lean` (SHA-256 `6952d30e6a0cc2a0c773c795534c63c196b3cddfa68cf0a57605c8da77c1b078`):
+  * `forced_prefix_saturation_bound`: at any offset `o` and half-window length `v ≥ 1`, at most `2 * N / 10^(v - 1)` distinct pairs `(forcedWindow p o v, (cut p + o) % 2)` appear among terms `p < N` with room `o + 2*v + 2 ≤ (W p).length`.
+  * `length_le_two_log10` and `cut_le_log10`: every term `p ≥ 1` has digit length at most `2 * Nat.log 10 p + 5` (improving the binary bound `2 * Nat.log 2 p + 7`), and `cut N ≤ N * (2 * Nat.log 10 N + 5)`.
+* `Normality.lean` (SHA-256 `f5c6d4be093f15c1bf2eda980d2b145706fc76430df5f724810e501f3ddda13a`):
+  * `exp_markov_disjoint`: exact exponential Markov concentration bound for disjoint `k`-blocks in `Fin n → Fin 10`, uniform in `n` and the block-start set `T`.
+  * `oddDigitCount_close`: tiling each term below `M` into windows of length `2 * (Nat.sqrt (Nat.log 2 M) + 2)` and applying `free_fiber_bound` yields `oddDigitCount d M / (M / 2) → 1 / 10`.
+  * `simple_normality`: combining with `D (2 * t) = D t` (`digitCount_split`) proves `Tendsto (fun M => (digitCount d M : ℝ) / M) atTop (nhds (1 / 10))` for every `d : Fin 10`.
+* `BlockNormality.lean` (SHA-256 `b13acbaad24df23aebf5b1c852eb5060eccfd7e895ac5fae9ad6ee7915ac8aad`):
+  * `mixed_pattern_close`: conditional concentration on every tiled window gives `#{t < M/2 | D(2(t+a)+1) = uf a ∧ D(t+shift+b) = ud b} = #{t < M/2 | D(t+shift+b) = ud b} / 10^kf + o(M)` for any `kf ≥ 1`, `shift : ℕ`, `uf : Fin kf → Fin 10`, `ud : Fin kd → Fin 10`.
+  * `base10_normality`: strong induction on word length `k` (splitting start positions by parity so both halves shrink to `⌈k/2⌉, ⌊k/2⌋ < k`) proves unconditionally that for every `k : ℕ` and every decimal word `u : Fin k → Fin 10`, `Tendsto (fun M => (wordCount u M : ℝ) / M) atTop (nhds (1 / 10^k))` on the actual greedy digit stream `D` of OEIS A303462 (`D i = (tape (terms (i+1))).getD i 0`).
+
+Honest status: these are unconditional author-verified Lean 4.33.1 theorems (not yet reviewed by any external PR or platform adjudication). They do **not** resolve `H2` (full surjectivity of A303462 onto all positive integers), because normality along all digit positions does not yet control the sparse subset of term-start positions `cut p`.
