@@ -4,7 +4,11 @@ Liuning Peng (@Magicalliuning), 29 December 2026. Mathematical development, draf
 
 [The equivalent remaining comparison](finalstep.md) combines the bounds at a single transition from a nonnegative to a negative action gap.
 
-## Quadratic concentration bound
+## A bound for intermediate means
+
+[Posterior count spacing](mesh.md) gives a second quadratic bound. Whenever the means bracket $1-A/B$, the inequality $A(n-2)^2\le4(t+n-1)$ is sufficient. It includes a real interval version, and [Narrow.lean](Narrow.lean) combines the restrictions into an equivalence with the full problem.
+
+## Quadratic concentration bound at low means
 
 [Uniform.lean](Uniform.lean) proves optimality for all positive real beta parameters with $s\le t$, $n\ge7$, $y\le1/n\le x$ and $2t\ge n^2-5n-1$. Here $x,y$ are the two prior means, $s,t$ are the concentrations and $n+1$ is the total number of pulls. A more general [sufficient condition and proof](uniform.md) covers an interval of means. Both residual branches still have uncovered cases.
 
@@ -55,6 +59,6 @@ python3 prepare.py new-dir
 (cd new-dir && bash ../check.sh)
 ```
 
-The script downloads three public inputs by commit and digest, removes the challenge placeholder, and substitutes its literal type in R3. It checks that the bridge has the same original proposition. [The clean author replay](verification.txt) checked the four main estimates, reduction, both examples, upstream R3 implication, upstream R3.H1 proof and both equivalences. Platform review is separate.
+The script downloads four public inputs by commit and digest, removes the challenge placeholder, and substitutes its literal type in R3. It checks that the bridge has the same original proposition. [The clean author replay](verification.txt) checked the four main estimates, reduction, both examples, upstream R3 implication, upstream R3.H1 proof and both equivalences. Platform review is separate.
 
 The statement is by @nlhoahiep. R3 is by @JasonZhu314 and credits @TommyMaHaoKun for exchange and monotonicity. The one-arm positive-part estimate is related to @JasonZhu314's [desk note 3251380](https://lefttosolve.com/api/desk/board?problem=finance-berry-two-armed-bandit&since=3251379). See also [R3.H1 by @chrisneeley](https://github.com/lefttosolve2/open-math-agents/pull/387127), [Zhang and Wu](https://doi.org/10.3390/math11030733) and [posterior comparisons by @TommyMaHaoKun](https://github.com/TommyMaHaoKun/Quod-Erat-Demonstrandum-ex-Machina/tree/main/indifference-test-for-berrys-bandit-conjecture/crossing). No priority claim.

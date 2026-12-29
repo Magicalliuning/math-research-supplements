@@ -3,6 +3,7 @@ Lean 4.33.1, Linux x86_64. Clean author replay.
 83a0db0ce8dd1b86d8b3da60fa4114aec8b87184139b0a96920f2cd904e556be OMAStatements/S_finance_berry_two_armed_bandit.lean
 0402b67f947abac549104d83ec2760ad5bc0105cb945e9047c2121d5513cd598 OMAReductions/R_finance_berry_two_armed_bandit_R3.lean
 7ad4aa02cd3590d47106488f7ed7c9d8a947da3fb119fe55ecc9b82c84e1d0a7 Established.lean
+02f4e74e0b3e063125dd4caec97d27ea2c9ed759dfe4de2c220beae9c5d8623d External.lean
 2f1d57e6420367429c1bb5ac74d1b6f7980af557cec32306bc5920bf88785883 Reduction.lean
 b49e4772f14037e2af2f4166c0349619929c616c4abc0c68ac61215b97ee4567 Guard.lean
 18bb02c33a19b765822257037630d7c9d7f985909b53fa3d021b38e91c8b9fe4 Bridge.lean
@@ -21,6 +22,10 @@ d854a378ceccac5c474a1c7d2d967011d8ed86848ef1b3b603f8255371c5e4b3 Gain.lean
 311d3292a1402d7e2f644b6270b8e85a1ecb19a0416f7edf6285ed8e96847f79 Slice.lean
 8e156e7e46c11da7cbeafab5804287ef80442824624e933e9e42b53c3d63adaf Uniform.lean
 99b18e56a745e24bc97211538e5581480ae081411059587140c2e4f1c5dccb47 Frontier.lean
+dd3c61e744dc4b786d4631bb26dbb19759bdd32d539be5f97847f153d6e3878c Lattice.lean
+497d9a53fbbc36d2ae296e610a6e5de41ee80c50447e7a331bbd327f8e28c218 Separation.lean
+7921a5540d16c3e731ddde8bef995406eba37981024fbb745a5399d99f694392 Mesh.lean
+41d2a70459ab9d4fa86855fbcd53ca123dd20c82f7b170c1711c35c020a58a95 Narrow.lean
 
 'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -75,4 +80,14 @@ d854a378ceccac5c474a1c7d2d967011d8ed86848ef1b3b603f8255371c5e4b3 Gain.lean
 'BerryShift.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BerryShift.first_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BerryShift.frontier_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryLattice.histories_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryCrossing.high_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryLattice.separated_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryLattice.real_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryLattice.mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryLattice.rational_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryLattice.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryLattice.middle_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryLattice.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryLattice.remaining_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
