@@ -38,3 +38,9 @@ In `Residue.lean`, every residue modulo every power of ten occurs arbitrarily la
 The two conditions are separate even for infinite sets. All positive integers above nine meet every residue class but fail the local requirement at 11. The powers of ten meet the requirement vacuously and miss residue 2 modulo 10. The local requirement remains unproved for A303462.
 
 Continue the commands above with `Residue` and `Connect` in that order. The latter contains the reduction and its application to the unconditional suffix theorem, with the same three axioms. `Descent.lean` is the standalone version of the reduction for the Open Math Agents parent module. It was also compiled separately with the same audit.
+
+## Projected starts in families of digit strings
+
+Compile `Growth` after `Suffix`. The theorem `Suffix303.projected` works for any nonempty family of one-sided decimal strings closed under shifts, provided each member f has a member g with g(2j+1) = f(j) for every j. For any prescribed length h and lower bound B, some term index k ≥ B (zero-based) has a matching length-h prefix from the family at ceil(L/2), where L counts the digits before this term. The member can depend on k. No finiteness, periodicity or asymptotic frequency hypothesis is needed.
+
+The periodic case was argued informally by @Ho2ru in [parent note 2663211](https://lefttosolve.com/api/desk/board?problem=oeis-a303462&since=2663210). The proof here instead uses finite inventory growth. If every such head misses, a matching block of length 2c+d with c fixed contains a large subinterval in a single projected chunk. Its binary free fillings yield at least 2^d earlier terms. An inverse decimation of the shifted ray gives a new match of length 2c+2d with endpoint at most twice the original endpoint. Iteration contradicts the inventory bound. A seed of any required length comes from `every_suffix`.
