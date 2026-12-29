@@ -19,7 +19,10 @@ cousin = 'https://raw.githubusercontent.com/lefttosolve2/open-math-agents/b931e7
 cstat = cousin + 'statements/oeis-a269363.lean'
 cred = cousin + 'reductions/oeis-a269363.R2.lean'
 cproof = cousin + 'proofs/oeis-a269363.R2.H1.lean'
+r2h3 = ('https://raw.githubusercontent.com/lefttosolve2/open-math-agents/'
+        'f58c686a30b6a73065508bdcce9e1fb0c10bc501/reductions/oeis-a266191.R2.H3.R1.lean')
 pins = {
+    r2h3: '38492a1c70aa58521c86d88c8183b4fee7144d8e4dc16f6021c7f2c48d9db8f1',
     cstat: '810570d1edf9dcf05499c08a65bec269eddbb88db4cdff70073d0696bf5f97d4',
     cred: '3f9cf1fcbd3316b3925aa5567c9b8c7e0c0522b35b16df5a1845a5e574fcca20',
     cproof: '6a6e98c9541ff1cdc46fb9594d1dc5855a6866f32d9bf785399a8f3969529da3',
@@ -88,6 +91,9 @@ end FibbinaryScale
         yield mod, (root / (mod + '.lean')).read_text(encoding='utf-8')
     yield 'OMAReductions/R_oeis_a266191_R1_H1_R1_H2_R1', (root / 'OneBit.lean').read_text(encoding='utf-8')
     yield 'CheckOneBit', (root / 'CheckOneBit.lean').read_text(encoding='utf-8')
+    yield 'OMAReductions/R_oeis_a266191_R2_H3_R1', get(r2h3)
+    yield 'OMAReductions/R_oeis_a266191_R2_H3_R1_H2_R1', (root / 'MidOneBit.lean').read_text(encoding='utf-8')
+    yield 'CheckMidOneBit', (root / 'CheckMidOneBit.lean').read_text(encoding='utf-8')
 
 
 def audit(body, log):
