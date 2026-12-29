@@ -1,0 +1,29 @@
+import sos_l1x1.Theorem
+
+#print axioms Clone2.SOS.Fast.IntTree.eval_add
+#print axioms Clone2.SOS.Fast.IntTree.eval_merge
+#print axioms Clone2.SOS.Fast.IntTree.eval_le_max_add_l1
+#print axioms Clone2.SOS.Fast.packAB_injective
+#print axioms Clone2.SOS.Fast.symMom_eq_applyOrbitWit
+#print axioms Clone2.SOS.Fast.keyTree_find_sound
+#print axioms Clone2.SOS.Fast.eval_relOrbitN
+#print axioms Clone2.SOS.Fast.addRawMoment_sound
+#print axioms Clone2.SOS.Fast.addPairOrbit_sound
+#print axioms Clone2.SOS.Fast.addChunkRows_append_merge
+#print axioms Clone2.SOS.Fast.evalFastBlock_nonneg
+#print axioms Clone2.SOS.Fast.evalFastObj_sound
+#print axioms Clone2.SOS.Fast.omega2_le_of_fast_cert
+#print axioms Clone2.SOS.Fast.omega2_le_of_fast_cert_keyed
+#print axioms Clone2.SOS.L1x1.hkeys
+#print axioms Clone2.SOS.L1x1.hcerts
+#print axioms Clone2.SOS.L1x1.hobj
+#print axioms Clone2.SOS.L1x1.hblk0_eval
+#print axioms Clone2.SOS.L1x1.hblk1_eval
+#print axioms Clone2.SOS.L1x1.hblk2_eval
+#print axioms Clone2.SOS.L1x1.hblk3_eval
+#print axioms Clone2.SOS.L1x1.hblk4_eval
+#print axioms Clone2.SOS.L1x1.hblk5_eval
+#print axioms Clone2.SOS.L1x1.hmerge_final
+#print axioms Clone2.SOS.L1x1.omega2_le_l1x1
+#print axioms Clone2.SOS.L1x1.omega2_lt_057594
+#print axioms Clone2.SOS.L1x1.omega2_two_sided_bracket_l1x1
