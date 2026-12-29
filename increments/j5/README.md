@@ -223,6 +223,22 @@ Another [computer-assisted full-spectrum claim from 22 December](https://github.
 
 For a ≥ b ≥ d ≥ 0 and the spectrum (1+a,1+b,1+d,1,…,1), triple_test gives the exact test a²+b²+d²+abd ≤ 4. Theorem range_failure forces 0 < d < b, 2 < a+b² and a²+b² < 4 in a counterexample, together with a normalized block-positive witness whose third smallest eigenvalue is strictly negative. These are necessary conditions. The joint exclusion of such data would be a stronger result. See the A1116 discussion in the same archive, note 8fbcfe23.
 
+## Exact negative-root test on that face
+
+[NegativeTriple.lean](NegativeTriple.lean) proves **face_gate**. The implication for all feasible spectra with λ₄ = λ₉ is equivalent to the following single test on genuine block-positive witnesses. Let −m,−n,−ℓ be the three smallest roots of a trace-one witness, with m ≥ n ≥ ℓ > 0. When ℓ > 2mn require
+
+    mn/ℓ + mℓ/n + nℓ/m ≤ 1.
+
+This uses the three-root quantities of Li–Wang note 99d04970 (PA). Testing the state pencil at (1,2m,2n) and using the U117 disk bound gives the threshold ℓ > 2mn for a negative pairing. Testing at (n/ℓ,1,n/m) gives the displayed score bound in the other direction. If the score exceeds one, write u = n/ℓ and v = n/m. Then u² < 1+v². The explicit ordered increments
+
+    a = (u²+1−v²)/u,  b = (u²+v²−1)/(uv),  d = (1+v²−u²)/v
+
+saturate the state determinant and give weighted sum am + bn + dℓ equal to the score. Theorem witness_to_counterexample returns a trace-one failure in the very same frame. The hard part is proving the inequality for all genuine witnesses.
+
+[ScalarLimit.lean](ScalarLimit.lean) proves that the estimates from the two arcs and the purity bound are insufficient on their own. The ordered vector (−43,−25,−24,32,32,32,32,32,32)/100 satisfies those scalar bounds strictly and has a negative pairing with a feasible three-increment spectrum. There is no claim that it is the spectrum of a block-positive operator.
+
+[CubicScalar.lean](CubicScalar.lean) proves the final scalar step of Li–Wang W333, note ea453ba3. [CubicObstruction.lean](CubicObstruction.lean) proves that the scalar example cannot meet the W333 cubic lower bound with any partner spectrum of the same purity. Applying this exclusion to a real witness still needs a proof of the matrix and marginal hypotheses of W333. The cubic inequality itself is not asserted here.
+
 ## Reproduction
 
 Use Lean 4.33.1 and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies on LEAN_PATH. Run `bash replay.sh` in this directory in the full repository. The script checks the SHA-256 digest of BaseZ2.lean. Run `bash replay.sh --core` to build the 60 standalone modules through RowDirections using only Mathlib and this directory. For just the 25 modules through the prepared-basis decomposition use `bash replay.sh --angles`. The script builds each selected module in a fresh output tree and runs leanchecker on each one. [Verification output](verification.txt) records the type and axiom reports from the successful author runs. This is neither an upstream verdict nor an external review.

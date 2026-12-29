@@ -666,6 +666,21 @@ Building TailSix
 'Qutrit.TailSix.third_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.TailSix.completion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.TailSix.range_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NegativeTriple
+'Qutrit.TailSix.negative_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.gate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.all_effect_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qutrit.TailSix.face_gate : OnFace FaceSix ↔ WitnessGate
+'Qutrit.TailSix.face_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.witness_to_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ScalarLimit
+'Qutrit.TailSix.sample_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.scalar_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building CubicScalar
+'Qutrit.Cubic.scalar_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Cubic.marginal_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building CubicObstruction
+'Qutrit.Cubic.sample_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Qutrit
 replaying Qutrit
 Replaying Faces
@@ -806,4 +821,12 @@ Replaying EffectSpectra
 replaying EffectSpectra
 Replaying TailSix
 replaying TailSix
+Replaying NegativeTriple
+replaying NegativeTriple
+Replaying ScalarLimit
+replaying ScalarLimit
+Replaying CubicScalar
+replaying CubicScalar
+Replaying CubicObstruction
+replaying CubicObstruction
 clean replay passed
