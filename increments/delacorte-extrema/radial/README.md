@@ -17,3 +17,16 @@ For N/3 < d ≤ N/2 the labels d and 2d form a disjoint pair. We price their two
 With Lean 4.33.1 and prepared Mathlib (archive 0df444a360eaa60ab8c11dca51a86af692955474), run `lake env bash /path/to/replay.sh /path/to/open-math-agents`. Use the upstream statement at commit 5f73127882de7fa99ba0ef8b43f070bfea2f1195. It contains the open goal. No theorem here uses that placeholder. The audit of the new cap reports only propext, Classical.choice and Quot.sound. Optional `--kernel` replays each module with leanchecker. The initial nine-square check used about 21 GB of peak resident memory including mapped dependencies.
 
 The optional Python price search uses NumPy and SciPy. To regenerate one example in a scratch copy, run `python3 radial.py 10` then `python3 emit.py 10`. Equivalent dual optima need not have identical prices. The later Orbit module proves the geometry by sorting absolute coordinates and checks each pair on its own. The Lean code is standalone apart from the listed imports, with no dependency on the LP solver.
+
+## Stronger bounds allowing shared labels
+
+| Side | Attained | Comparison bound | Joint bound | Gap |
+|---:|---:|---:|---:|---:|
+|9|298,864|299,386|[299,214](Joint9.lean)|350|
+<!-- more rows -->
+
+[Triples](Triples.lean) and [Ledger](Ledger.lean) allow all divisors d with two or three multiples. For example, on side 9, label 66 belongs to both (22,44,66) and (33,66). Each occurrence of a label receives a separate nonnegative allowance. Their total is checked against the slack of that label on the chosen orbit. This prevents double counting. For each group the allowances and the totient penalty must together reach the certified charge. The unallocated divisors retain their ordinary parity bound. The example files use exact integer arithmetic throughout.
+
+A triple has only a few relevant combinations of orbits. If any one of its allowances reaches the charge, all other terms are nonnegative. Otherwise [the checker](Triples.lean) proves all three orbits are in the supplied short lists and considers every remaining triple. The geometric bound minimizes over coordinate interchanges and relative signs. The solver need not supply a proof of optimality of the prices, since any feasible set of charges yields a valid upper bound.
+
+Use `python3 cluster.py 9` and then `python3 tri_emit.py 9` in a scratch copy to generate an example. The comparison values are from the earlier pair table when available, and from prior local radial calculations including parity otherwise. The numerical checks do not assume an optimal board has any particular symmetry.
