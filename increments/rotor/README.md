@@ -118,3 +118,18 @@ Let $b=b_{H+1}$. Accept the array if $b(x,0)=n\mathbf1_{x=0}$ for **every** $x$.
 $$c(n,m)=b(m,1)+\lfloor(d(m,1)+3)/4\rfloor.$$
 
 Indeed $4b+d$ above the axis and zero elsewhere is an exact signed balance solution. Comparing any two such solutions in both orders using the finite cut fixes the inflow at every axis site. There is no requirement that the candidate array itself be attainable as the actual final arrows. The radius bounds the input digits only and creates no artificial sink.
+
+### Completeness of the digit test
+
+`Reverse.lean` proves that every $n$, including zero, has an accepted finite array. Divide the actual departure counts by four at each vertex. The remainders are the digits. For every positive row, once the recursion has reached above the support the sweep recovers the quotient there. One more equation at height one recovers the prescribed input $n$ at column zero.
+
+Consequently `RotorCycles.exact_range` identifies the entire landing profile for each $n$ with the readouts of the accepted arrays for that $n$. The theorem `RotorCycles.score_iff` transfers the boundedness of the integer score from [@kamn's reduction](https://github.com/lefttosolve2/open-math-agents/pull/188176) in both directions. All four assertions are therefore equivalent to boundedness of
+$|2(\mathrm{exitValue}(0)+\mathrm{exitValue}(1))-n|$
+over **all** accepted finite digit arrays. Proving that bound remains open.
+
+This extension by Liuning Peng with OpenAI Codex (GPT-6) imports `Readout.lean`. Run
+
+```sh
+lake env lean -j1 -o Readout.olean Readout.lean
+lake env bash -c 'LEAN_PATH="$PWD:$LEAN_PATH" lean -j1 Reverse.lean'
+```
