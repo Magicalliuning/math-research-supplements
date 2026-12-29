@@ -29,6 +29,18 @@ For the converse, [SwapSections](SwapSections.lean) uses the antichain identity 
 
 For a co-occurring pair the latter family is nonempty. Thus $D$ is a complete layer and its shadow is the entire exchange family on the shadow side. [SwapClosure](SwapClosure.lean) shows that the union of all members containing the pair is exactly the support of this complete layer together with the two endpoints. Replacing one endpoint by any third point of that union leaves the union unchanged. [SwapRigidity](SwapRigidity.lean) then fills a complete layer on this union. Saturation and passage to minimal tight subfamilies finish the reverse implication. This generalizes the two-point method in [Zhao and Ge, Appendix A](https://arxiv.org/pdf/2611.24505#page=10).
 
+### A bound for projections without tightness
+
+[**Sections.cut_allowance**](CutAllowance.lean) gives a quantitative bound for every two-point projection, including those outside the tight case. For $d\ge2$, put $P=\pi_{xy}F$, $V=\pi_{xy}H_d(F)$ and let $L_j(P)$ contain all faces of members of $P$ of sizes at most $j$. Then
+
+$$|P|\le |V|+|L_{d-2}(P)\setminus V|.$$
+
+In particular, for $d=3$ if every triple through the chosen pair is present on the support, the excess is at most one. This estimate alone does not eliminate the last unit in the tight case.
+
+[**Sections.face_marks_bound**](MarkedProjection.lean) formalizes the [earlier hand argument](../../partial-results-20261228/shadows/投影与跨层核对.md), generalizing Zhao–Ge Lemma A.2. In a family of VC dimension at most $d$, one can subtract a whole antichain of faces below size $d$ from the face-count version of the Sauer bound, provided each marked face occurs and the members containing it are mutually incomparable and strictly larger. Upon deleting one marked coordinate, the unextended marks stay with the projection. Marks using the coordinate can descend to its double section. The two other classes of marks use disjoint parts of the unoccupied link shadow by incomparability. See [MarkedFaces](MarkedFaces.lean).
+
+Apply this to the $(d-1)$-faces of $P$ absent from $V$. Every original member containing such a face avoids both deleted points, so its local antichain condition is inherited. This pays for the entire missing $(d-1)$-layer.
+
 ### A missing face is necessary for a bad projection
 
 [**Sections.unpaid_witness**](ProjectionWitness.lean) proves the following at any $d\ge3$ for an admissible minimal tight family. Suppose $x,y$ occur together and $p_{xy}(F)>p_{xy}(H_d(F))$. The projected family must shatter some nonempty set $S$ of size strictly less than $d$ that is absent from the projected shadow.
