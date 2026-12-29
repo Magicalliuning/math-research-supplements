@@ -1,5 +1,9 @@
 # Equal-size equal-sum integer blocks
 
+**Uniform range.** [All c ≤ 2n+floor(n/63)](linear.md), with the original m, cardinality, weight and inventory. [Lean theorem](LinearRange.lean) · [clean replay](linear-verification.txt). The unrestricted problem remains open here.
+
+## Earlier results
+
 **Additional range.** [c = 2n+1 for every n≥127](beyond.md) uses a uniform integer price comparison and a separate repair for the one-unit row.
 
 **Full range through twice the block size.** [Lean proof of the entire c ≤ 2n branch](twice.md), with arbitrary block count, support size and nonincreasing inventory subject to the original hypotheses. The proof follows the hand arguments of @Alex-Bouchet. The unrestricted c > 2n range remains open here.
