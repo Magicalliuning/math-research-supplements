@@ -98,3 +98,7 @@ This proves existence of gapless sums, without asserting that all sums are equal
 ## At most two of each positive value
 
 [Two-copy inventory](thin.md) gives exact blocks for y₁ ≤ 2 and 4c+1 < (n+2)². For grouping without a length bound the inequality on c is unnecessary.
+
+## Prescribed sums, endpoint comparison
+
+[Prefix characterization and simultaneous monotonicity](response.md) for two sorted displacement lists, towards the one-layer theorem.
