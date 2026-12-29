@@ -6,6 +6,7 @@ Liuning Peng (@Magicalliuning), with OpenAI Codex assistance in research and Lea
 |---:|---:|---:|---:|---:|
 |9|298,864|299,686|[299,386](Pair9.lean)|522|
 |10|593,378|594,674|[594,160](Pair10.lean)|782|
+|11|1,101,739|1,104,084|[1,103,324](Pair11.lean)|1,585|
 
 With N = n² and doubled centered coordinates, four times the score is a radial reward minus the weighted squared sums of the coordinate vectors of each divisor group. The earlier divisor formula is due to @thehalvo in the project notes, with prior contest work on centered moments by Pavlovsky. We reuse our Delacorte variance, group-size and disjoint-pair lemmas from earlier work including the eight-square bound. Related work includes [the existing normalization and price reduction](https://github.com/lefttosolve2/open-math-agents/blob/5f73127882de7fa99ba0ef8b43f070bfea2f1195/reductions/oeis-a261177.R1.H1.R1.H4.R1.lean) and [the original contest witnesses formalized by @Abomination81](https://github.com/lefttosolve2/open-math-agents/blob/5f73127882de7fa99ba0ef8b43f070bfea2f1195/reductions/oeis-a261177.R1.lean). We make no claim about the best bound in unrelated searches.
 
