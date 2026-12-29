@@ -1913,3 +1913,23 @@ V13.Gram.manyCertificates {n : ℕ} {I J : Type} [Fintype I] [Fintype J] (r : Fi
 'V13.Gram.Extra.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Gram.manyCertificates' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed After5 ManyCertified
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+5407ce1fb0e508ef596d8276dde33f0d414ca36740ddd8aee54cb0d8a96bc059  Single142.lean
+'V13.BranchTen.T142.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+4be83f48c95aaa63aa7e062853e874eb7590de561648345157687457d1582c31  Single177.lean
+'V13.BranchTen.T177.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+b914d8856186b50a4e606609c450c11b64aef534ec89e753a9b6322b8cbeb912  Single197.lean
+'V13.BranchTen.T197.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+802222d9b1f71f01fcd97448b877f004972b2eee3f4f11a9a167eca812de4bd6  Single205.lean
+'V13.BranchTen.T205.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+bf85dbd04691a55a60b86481a0d0308d1d1d9fc96ed55add52b8dfd5ff20c404  Single215.lean
+'V13.BranchTen.T215.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Single142 Single177 Single197 Single205 Single215
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+fdc0edc15c85d2033a3cb8ba67c8434b589d759de7532d32a114aefc44853270  After10.lean
+V13.BranchTen.lower10 : 11 ≤ V13.minimum ↔ ∀ (i : Fin 114), ¬V13.BranchTen.realizations (V13.BranchTen.after10 i)
+'V13.BranchTen.reduce10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.BranchTen.lower10' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed After10
