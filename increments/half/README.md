@@ -122,6 +122,10 @@ Since v is odd, v + p d = U w for an integer w, forcing d odd. Substitute once m
 
 [general-structure.md](general-structure.md) establishes universal structural constraints satisfied by every half-connected graph in [GeneralStructure](GeneralStructure.lean): 2-connectivity (`half_no_cut_vertex`), bridgelessness (`half_no_bridge`), minimum degree `≥ 2` (`half_min_deg_ge_two`) for `n ≥ 3`; nontrivial 2-edge-cut reliability `> 1/2` and side size `≥ 4` (`half_two_edge_cut_bounds`), no adjacent degree-2 vertices (`half_no_adj_deg2`), sharp low-degree independent-set caps (`half_indep_deg2_card_le` `≤ 2`, `half_indep_deg3_card_le` `≤ 5`, `half_indep_deg4_card_le` `≤ 10`), at most two degree-2 vertices (`half_at_most_two_deg2`), and strict reliability increase upon deleting a degree-2 vertex (`half_deg2_del_gt_half`) for `n ≥ 4`. Author clean-replay checks are recorded in [general-structure-verification.txt](general-structure-verification.txt).
 
+## Universal minimum-degree upper bound
+
+[min-degree-bound.md](min-degree-bound.md) proves in [MinDegreeBound](MinDegreeBound.lean) that every graph `G : SimpleGraph (Fin n)` (`n ≥ 1`) with `∀ v, n + 4 ≤ 2 * G.degree v` has reliability `≥ 5/8` (`min_deg_rel_ge_five_eighths`) and is never half-connected (`min_deg_gt_half`); equivalently, every half-connected graph satisfies `∃ v, 2 * G.degree v < n + 4` (`half_min_deg_lt`). Author clean-replay checks are recorded in [min-degree-verification.txt](min-degree-verification.txt).
+
 ## Reproduction
 
 Use Lean 4.33.1 and a built [Mathlib checkout](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies. From that checkout run the following command with this directory's absolute path.
