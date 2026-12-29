@@ -7,7 +7,7 @@ The verification file records source SHA-256, target confirmation from the offic
 ## Proofs
 - [Side nine, two forced corners and twelve candidate seats for 80](oeis-a261177.R1.H1.R1.H4.R2.H1.R1.H1.lean). The hypothesis applies at equality and above.
 - [Side eight, six-seat restriction for 42 in the 24-at-57 branch](oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H1.lean). The proof handles both permitted locations of 12.
-- [Side eight, close the three outer positions of 42](oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H2.lean). Under the 24-at-57 frame, seats 1, 6 and 55 cannot yield a strict improvement. This leaves only 8, 48 and 62. The local single-file build used about 20 GB of resident memory including mapped dependencies. Remote resource requirements remain to be tested.
+- [Side eight, close the three outer positions of 42](oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H2.lean). Under the 24-at-57 frame, seats 1, 6 and 55 cannot yield a strict improvement. This leaves only 8, 48 and 62. The original build used about 20 GB of resident memory including mappings. The updated direct proof used about 1.22 GiB peak anonymous memory in local sampling, with additional file mappings.
 - [Side nine, rule out eight landmark placements in a single file](oeis-a261177.R1.H1.R1.H4.R2.H1.R1.H2.lean). One conditional price table simultaneously controls the four diagonal exclusions, and four individual tables handle the others. The local check used about 14 GiB peak resident memory including mapped dependencies.
 
 ## Left-edge single-file checks
@@ -21,3 +21,5 @@ The following are the separate hypotheses of [LeftStep](../axis/LeftStep.lean). 
 - [Side eight, the whole left edge of 42 in one checked file](oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3.lean)
 
 The [aggregate proof](oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3.lean) uses [Reduction8](../axis/Reduction8.lean) as its sole import, with no intermediate LeftStep assumption. It checks all 58 leaf certificates in one file against H3. The local one-thread run took about 650 seconds, with about 4.61 GiB sampled peak anonymous memory. Resident file mappings are additional. Upstream validation remains separate.
+- [Compact recertification of the six possible seats for 42](oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H1.lean)
+- [Compact recertification of the three outer seats](oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H2.lean)
