@@ -1,3 +1,4 @@
+Full build through Arc, Angle and Weights including BaseZ2, RankTwo, PairExclusion.
 Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Building Qutrit
 'Qutrit.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -632,4 +633,37 @@ Replaying RankTwo
 replaying RankTwo
 Replaying PairExclusion
 replaying PairExclusion
+clean replay passed
+
+Clean rebuild and replay of the U117 angle and cross-term dependency closure.
+Building Angle
+'Qutrit.U117.angle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Weights
+'Qutrit.U117.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.weighted_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building MixedAngle
+'Qutrit.U117.mixed_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.scalar_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Cross
+'Qutrit.U117.weighted_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.weighted_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Payment
+'Qutrit.U117.frobenius_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.cross_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.array_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.common_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Geometry
+'Qutrit.U117.complex_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Angle
+replaying Angle
+Replaying Weights
+replaying Weights
+Replaying MixedAngle
+replaying MixedAngle
+Replaying Cross
+replaying Cross
+Replaying Payment
+replaying Payment
+Replaying Geometry
+replaying Geometry
 clean replay passed
