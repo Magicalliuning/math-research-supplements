@@ -12,3 +12,7 @@ OK bounds/Pair11
 DelacorteRadialBound.Joint9.cap : OMA.S_oeis_a261177.a 9 ≤ 299214
 'DelacorteRadialBound.Joint9.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK bounds/Joint9
+f26d4c699cfd5ea234275c3eab353dfaefe6e9fa2f6ef1215a1d338b63ebaaae  Joint10.lean
+DelacorteRadialBound.Joint10.cap : OMA.S_oeis_a261177.a 10 ≤ 593760
+'DelacorteRadialBound.Joint10.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK bounds/Joint10
