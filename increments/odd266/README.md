@@ -2,6 +2,17 @@
 
 Liuning Peng (@Magicalliuning) · 29 December 2026 · OpenAI Codex (GPT-6) contributed to the mathematics, Lean proofs and exposition.
 
+**Status.** The permutation question remains open in this work. The [R3 reduction](https://github.com/lefttosolve2/open-math-agents/pull/400585) would force every positive integer from two estimates on a sparse family of odd parts. We prove the fixed-width comparison for the full arithmetic pool of candidate products. Proving that the actual greedy trajectory supplies and samples that pool adequately is the unresolved step.
+
+| Question | Lean entry point |
+| --- | --- |
+| Which test suffices at the least missing value? | [minimal_iff](Minimal.lean) |
+| Why must we keep track of unused numbers? | [collision](PrefixCheck.lean) and [zero_charge](Information.lean) |
+| Why are matches at each finite depth insufficient on their own? | [separation](NoFull.lean) |
+| How does an overlapping shifted copy force earlier terms? | [window_prefix](TestWindow.lean) |
+| Which two estimates would settle the conjecture? | [Sparse.lean](Sparse.lean) |
+| How much of the comparison holds before sampling the greedy orbit? | [arithmetic_comparison](ProductSpace.lean) and [avoids_passed](ProductSpace.lean) |
+
 ## A conditional midpoint criterion
 
 [OEIS A266191](https://oeis.org/A266191) asks for a permutation of the positive integers. Both estimates below remain open. The Lean theorem proves their implication for [R2.H3](https://github.com/lefttosolve2/open-math-agents/pull/344571). Its single-multiplier version needs no previous visit.
@@ -116,7 +127,7 @@ The obstruction works at both ends of a pair. If some $2^j u$ is missing, then f
 
 $$F(z)\quad\Longleftrightarrow\quad F\left(\left\lfloor z/2^n\right\rfloor\bmod 2^{r+4}\right).$$
 
-Only bits $n$ through $n+r+3$ are tested, counting from zero. At fixed $r$ their number is independent of the shift $n$. [TestWindow.lean](TestWindow.lean) applies this to the preceding pair of a shifted winner, with $z=uP$. Passing the test again forces all $2^j u$ through the indicated exponent.
+Only bits $n$ through $n+r+3$ are tested, counting from zero. At fixed $r$ their number is independent of the shift $n$. [lean](TestWindow.lean) applies this to the preceding pair of a shifted winner, with $z=uP$. Passing the test again forces all $2^j u$ through the indicated exponent.
 
 Write $z=b+Bs$ with $0\le b<B$. The product certifies the bottom block $b$ and also $s+c$, where $c=\lfloor(b+s)/B\rfloor\le T$. Adding $c$ to $s$ changes the quotient on division by $T$ by at most one. If $q+1$ is fibbinary, the only way for $q$ to fail is to end in 11. This is detected by the first two bits of the quotient. Hence it suffices to check $s$ modulo $4T$ and its boundary with the top bit of $b$. This is exactly the window displayed above.
 
@@ -172,15 +183,15 @@ This is an arithmetic estimate for the entire set of eligible arguments. Frequen
 
 [State.lean](State.lean) defines the first unused exponent $h_m(u)$ on an odd ray as the least $j$ with $2^ju$ absent from the current prefix. The level function recovers membership of **every** positive integer. The next term is the minimum of $2^{h_m(u)}u$ over odd $u$ compatible with the last pair. This encodes the entire used set. The ordered last two cores suffice to update the pair after each choice.
 
-[PrefixCheck.lean](PrefixCheck.lean) proves the first thirteen terms directly by a finite checker and a proof relating it to the defining infimum. At stages 6 and 9, the previous pairs are $(8,11)$ and $(16,22)$. They have the same ordered odd parts, phase and compatibility predicate on every positive candidate. The target ray 3 has used exactly $3,6,12$ on both occasions. Yet the next terms are 15 and 24. In particular the phase, the target's level and even the entire admissibility predicate cannot determine the next term.
+[lean](PrefixCheck.lean) proves the first thirteen terms directly by a finite checker and a proof relating it to the defining infimum. At stages 6 and 9, the previous pairs are $(8,11)$ and $(16,22)$. They have the same ordered odd parts, phase and compatibility predicate on every positive candidate. The target ray 3 has used exactly $3,6,12$ on both occasions. Yet the next terms are 15 and 24. In particular the phase, the target's level and even the entire admissibility predicate cannot determine the next term.
 
-[Information.lean](Information.lean) tests this difference using OpenAI's [Protocol.charge definition](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Protocol.lean) from the Synthetic Arithmetic Cohomology project. For any distribution on the two histories, the common summary has zero charge. The single bit indicating whether 15 has been used has the same charge as the full next value and distinguishes these two histories. No claim about one bit sufficing in general, and no entropy inequality, cohomology theorem or ABC assumption enters the greedy proof.
+[lean](Information.lean) tests this difference using OpenAI's [Protocol.charge definition](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Protocol.lean) from the Synthetic Arithmetic Cohomology project. For any distribution on the two histories, the common summary has zero charge. The single bit indicating whether 15 has been used has the same charge as the full next value and distinguishes these two histories. No claim about one bit sufficing in general, and no entropy inequality, cohomology theorem or ABC assumption enters the greedy proof.
 
 The reproduction script obtains the hash-pinned [OpenAI source under Apache 2.0](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/LICENSE) and uses its definitions from the noncomputable section onward. It adapts the imports and closes the section for Lean 4.33.1. The upstream file is not redistributed here.
 
 ## One opportunity for the current minimum
 
-[Minimal.lean](Minimal.lean) proves an exact formulation of the original permutation conjecture. At every prefix let $x$ be the least unused positive integer. It suffices, and is necessary, that at some stage at or after this prefix **the odd part of $x$ is compatible with the actual last pair**. The condition makes no assertion about the identity of that stage's winner. Since no smaller number remains unused, a single such opportunity suffices. Inductively this covers each finite initial segment.
+[lean](Minimal.lean) proves an exact formulation of the original permutation conjecture. At every prefix let $x$ be the least unused positive integer. It suffices, and is necessary, that at some stage at or after this prefix **the odd part of $x$ is compatible with the actual last pair**. The condition makes no assertion about the identity of that stage's winner. Since no smaller number remains unused, a single such opportunity suffices. Inductively this covers each finite initial segment.
 
 For a general target $x$, let $R_m(x)$ be the number of smaller unused positive integers $y$ such that some positive integer $p$ makes both $xp$ and $yp$ fibbinary. The incidence condition uses no future sequence terms. [Rank.lean](Rank.lean) excludes all the forbidden common-multiplier families above, including independently scaled powers of two. If $x$ is absent at the end of stage $n$, then for any set $A$ of compatible stages $i$ with $m\le i<n$ one has
 $$|A|+R_n(x)\le R_m(x).$$
@@ -188,13 +199,25 @@ Each unsuccessful opportunity spends a distinct member of the initial competitor
 
 ## A legal continuation that passes every fixed depth and misses 5
 
-[Continued.lean](Continued.lean) and [NoFull.lean](NoFull.lean) give a counterexample to an inference about weakened rules. **This is not a counterexample to A266191.** Start with the verified first 13 terms of A266191. For $n=0,1,\ldots$, append three terms
+[Continued.lean](Continued.lean) and [lean](NoFull.lean) give a counterexample to an inference about weakened rules. **This is not a counterexample to A266191.** Start with the verified first 13 terms of A266191. For $n=0,1,\ldots$, append three terms
 $$x_n=32\cdot 2^n,\qquad y_n=\begin{cases}44\cdot2^n&n<5,\\11+3\cdot2^{n+3}&n\ge5,\end{cases}\qquad z_n=48\cdot2^n.$$
 
 Every new term is positive, unused and makes a fibbinary triple. Every new even term has its half already present. Across successive blocks each coordinate grows by at most a factor of two. The first departure from the greedy rule is explicit. The true next term is 5 but this extension chooses 32 and never uses 5.
 
 For $n\ge5$ the odd part of $y_nz_n$ times the missing target 5 is $165+45\cdot2^{n+3}$. For any fixed bit depth its truncations eventually pass because 165 is fibbinary. The full product always fails because the high block 45 has adjacent ones. The other two pair phases also fail. Thus arbitrarily late matches at each fixed depth, even in a single phase with genuine compatible triples and a consistent inventory, cannot justify exchanging the depth and time quantifiers. A proof in the original problem must use more of the greedy dynamics.
 
+## Arithmetic comparison for the full size range in R3
+
+[lean](ProductSpace.lean) extends the arithmetic comparison beyond the square. Fix an odd $u>0$ and $r\ge0$. Write $J=2^{r+1}$, $B=2^{n+1}$. For all sufficiently large $n$, form the finite pool
+$$P=\{p>0 : p\text{ odd},\ up\le JB^2,\ F((B+1)up)\}.$$
+Let $G$ be the members passing the $r+4$ bit window starting at position $n$ in $up$. Then
+$$|P|\le C(u,r) |G|.$$
+The constant and cutoff are explicit and independent of the shift. In the file they are called `lossFactor` and `cutoff`. The comparison still holds if the left side is enlarged to all integers $z\in[0,JB^2]$ with $F((B+1)z)$, and the right side counts only odd passing words in any one prescribed residue class modulo $u$ in the smaller square. This stronger form is [wide_count](Compress.lean).
+
+**Recovering the input.** Write $z=Bs+b$ and $c=\lfloor(s+b)/B\rfloor\le J$. The product certifies $b$, $s+c$ and $(s+b)\bmod B$. Divide by $J$. The sum of the first two quotients and the quotient of $s+b$ differ by at most one. [Wide.lean](Wide.lean) proves the carry restrictions. After retention of a common low block, [Repair.lean](Repair.lean) handles the three possibilities. In the plus-one case the two retained numbers are even, so doubling each and adding one works. In the minus-one case at least one of them can be decreased by one while retaining the bit condition. A two-bit tag reverses the change. The preceding residue construction now gives a passing representative. Saving the low remainders and discarded upper parts takes a bounded number of choices depending only on $u,r$. Finally $s$ is determined by $b$ and $s+c$ by strict monotonicity.
+
+**Remaining distinction.** For an actual shifted winner satisfying the size bound, the preceding odd product belongs to $P$. If $2^j u$ were absent then at every scale $n+1\ge j$ all these actual samples would lie outside $G$. The comparison concerns the full arithmetic pool. R3.H2 counts distinct shifts observed on the greedy sequence, so an argument excluding this systematic avoidance is still needed.
+
 ## Verification
 
-Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches four hash-pinned Open Math Agents sources and the OpenAI protocol definitions, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1, R2 and a local copy of Sparse.lean called SparseLiteral.lean. It builds in a fresh temporary directory. [Audit.lean](Audit.lean), [CheckComparison.lean](CheckComparison.lean), [CheckSwitch.lean](CheckSwitch.lean), [CheckRatio.lean](CheckRatio.lean), [CheckCount.lean](CheckCount.lean), [CheckTails.lean](CheckTails.lean), [CheckTrace.lean](CheckTrace.lean), [CheckReflect.lean](CheckReflect.lean), [CheckJoin.lean](CheckJoin.lean) and [CheckSparse.lean](CheckSparse.lean) print the axiom dependencies. The expected set is propext, Classical.choice and Quot.sound.
+Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches four hash-pinned Open Math Agents sources and the OpenAI protocol definitions, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1, R2 and a local copy of Sparse.lean called SparseLiteral.lean. It builds in a fresh temporary directory. The audit modules include [Audit.lean](Audit.lean) and every file named `Check*.lean`. Each prints axiom dependencies, all of which should lie in the set consisting of propext, Classical.choice and Quot.sound. [CheckWide.lean](CheckWide.lean) covers the arithmetic comparison and recovery map. [CheckState.lean](CheckState.lean) covers the inventory rule and protocol experiment. These are author-side checks. External validation of a submitted reduction does not certify its unproved hypotheses.
