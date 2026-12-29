@@ -4,6 +4,14 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization 
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## A small vertex cover of the overlap graph
+
+[**VCShadow.overlap_cover_shadow**](OverlapCover.lean) proves the inequality and equality equivalence if removing at most $d$ members leaves pairwise intersections of size at most $d$. Equivalently, draw an edge for each pair sharing a $(d+1)$-face. This graph has a vertex cover of size at most $d$ in the case proved here. The conclusion counts the entire original family. The number of edges and the number of larger members are unrestricted.
+
+Pass to a minimal tight family and write $G$ for the retained members. If $G$ has only $(d+1)$-members, the few-larger-members result applies. Otherwise choose a larger $B$ in $G$. Pick a point in $B$ outside each discarded member and extend to a $(d+2)$-face $U$ inside $B$. Only $B$ contains $U$.
+
+Give the points of $B$ highest priority and truncate the other retained members to size $d+1$ as below. These rows are distinct and their traces on $U$ are unchanged. By tightness each $d$-face in $U$ still has a witness after removing $B$. The [facet lemma](PrivateFace.lean) adjoins all $d+2$ facets of $U$, disjoint from the chosen rows. This gives $|G|+d+1$ independent rows on the actual shadow, contradicting tightness. In particular any counterexample requires vertex cover number at least $d+1$.
+
 ## No bound on the number of larger members
 
 [**VCShadow.disjoint_m_faces_shadow**](DistinctFaces.lean) proves both parts for any $m>d$ with all member sizes at least $m$, provided any two distinct members **larger than** $m$ intersect in fewer than $m$ points. There is no bound on the number or sizes of these members. In particular $m$ can be the minimum member size. Incomparability gives the same intersection condition for pairs involving an $m$-member. This case and the result with few larger members are complementary.
