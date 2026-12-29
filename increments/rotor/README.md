@@ -453,3 +453,36 @@ Separate C++ simulations on the true south-first walk suggest (without proving):
 * Across checkpoints $N=2.5\times 10^5,\dots,4\times 10^6$, $E_N-N^2 q(0)-(1-1/\sqrt 2)N$ oscillates within $[-96.52,+160.58]$ (value $-5.57$ at $N=4\times 10^6$, corresponding to $D(N)/N\approx 1/\sqrt 2$ and Cesàro mean of $c(n,0)-nq(0)$ near $(2-\sqrt 2)/4\approx 0.146447$; observed $+0.146490$ on $[3.75\times 10^6,4\times 10^6]$).
 * At $N=4\times 10^6$ ($L=1287,R=3105,H=1820$), all $1{,}651{,}653$ sites with $x>L,x+y\le R$ have $U_N(x,y)=2$ exactly, and all $1{,}818$ sites with $x>L,x+y=R+1$ have $U_N(x,y)=1$ exactly (zero exceptions), matching the barrier shape of `wing_barrier`.
 * The bulk-to-outer transition in arrow alignment (`same_x`: $0.264$ on $[32,64)$, $0.695$ on $[64,128)$, $0.957$ on $[128,256)$, $0.990$ on $[256,512)$ at $N=2\times 10^5$) occurs at the curvature scale $r\sim N^{1/3}$ where $|\nabla^2 U_N|\sim 1$.
+
+## Uniform-in-target $O(\log n)$ discrepancy, exact linear energy deficit $\Theta(n)$, $O(1)$ Cesàro discrepancy, and discrete-convex integer capacity
+
+Liuning Peng (@Magicalliuning), 29 December 2026, with Antigravity (Gemini). Building on the exact integer Dirichlet principle (`WorkCheck.lean`, `Matching.lean`, `Primitive.lean`, `Scalar.lean`, `Optimal.lean`) and the discrete half-plane Green's function (`GreenBase.lean`, `GreenBounds.lean`, `GreenGrad.lean`, `GreenInf.lean`), the five new modules `LogBound.lean`, `LogBoundAll.lean`, `Capacity.lean`, `CapacityCurvature.lean`, and `DeficitLower.lean` establish the following unconditional theorems on the actual all-south A402155 rotor walk (all nine new modules verified from a clean cold start in Lean 4.33.1 with `-DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false`, zero `sorry`, zero warnings, and only `[propext, Classical.choice, Quot.sound]`; see `LogBoundCapacity.txt`). **H4 (`O(1)` discrepancy) itself remains open.**
+
+1. **Discrete half-plane Green's function & Caccioppoli gradient estimate (`GreenBase.lean`, `GreenBounds.lean`, `GreenGrad.lean`, `GreenInf.lean`).** Using the exact discrete sine spectral expansion of the finite-rectangle Dirichlet Green's function $G_R$ on $[-R,R]\times[1,R]$ and the infinite half-plane Green's function $G_\infty(x,y) = \frac{1}{\pi}\int_0^\pi \lambda(t)^y \cos(xt)\,dt$ ($\lambda(t) = 2-\cos t-\sqrt{(2-\cos t)^2-1}$), we prove Poisson-kernel boundary bounds (`pR_le`), dyadic Caccioppoli gradient estimates $\sum_{e\in\mathrm{edges}(R+1)}|\nabla G_R(e)|\le 25000\log(R+2)$ (`GR_l1_grad`), and Green comparison $|G_\infty(0,1)-G_R(0,1)|\le 20480/(R+1)^2$ (`Ginf_sub_GR`, and shifted $|q(m)-G_R(m,1)|\le 40960/(R+1)^2$ for $2|m|\le R$ in `Ginf_sub_GR_at`).
+2. **Unconditional uniform-in-target $O(\log n)$ discrepancy (`LogBound.lean`, `LogBoundAll.lean`).** Combining the binary calibration $J_n - \nabla u_n \in \{0,1\}$ with $L^1$ Green gradient bounds and dyadic shell averaging via a discrete 2D half-plane Hardy inequality (`hardy_2d`, `hardy_2d_shift`) yields a **single universal constant $C>0$ simultaneously for all $n\in\mathbb N$ and all $m\in\mathbb Z$** (without invoking dipole transfer):
+   $$\exists C>0,\ \forall n\in\mathbb N,\ \forall m\in\mathbb Z,\quad |c(n,m)-nq(m)|\le C\log(n+2)$$
+   (`RotorLog.log_bound_zero`, `RotorLog.log_bound_uniform`), together with the uniform doubling bound $|c(2n,m)-2c(n,m)|\le C\log(n+2)$ (`RotorLog.doubling_log_uniform`).
+3. **Exact two-sided linear order $D(n)=\Theta(n)$ for Ho2ru's energy deficit (`LogBound.lean`, `LogBoundAll.lean`, `DeficitLower.lean`).** Testing the floored Green competitor $\lfloor n G_{R_0}\rfloor$ at $R_0=\lfloor\sqrt n\rfloor+1$ gives the upper bound $D(n) = n^2 q(0)-(E_n-n)\le 20608 n$ (`RotorLog.deficit_linear`), while finite Parseval (`sine_orth`) on rows $y\in[R,2R]$ ($R\approx 32\sqrt n$) where $|n\nabla_y G_M|\le 1/2$ gives the matching linear lower bound $D(n)\ge n/10^{11}$ (`RotorLog.energyDeficit_lower`, combined in `RotorLog.energyDeficit_theta`).
+4. **Unconditional $O(1)$ Cesàro discrepancy (`Capacity.lean`).** Combining $0\le D(n)\le 20608 n$ (`RotorLog.energyDeficit_two_sided`) with `RotorDual.integral` proves
+   $$\exists B>0,\ \forall N\ge 1,\quad \left|\frac{1}{N}\sum_{j=0}^{N-1}\bigl(c(j,0)-jq(0)\bigr)\right|\le B$$
+   (`RotorLog.cesaro_discrepancy_bounded`), showing that the discrepancy at the origin can never drift monotonically to $\pm\infty$.
+5. **Pure discrete-geometry integer capacity $\Phi(k)$, exact parity & curvature, Legendre duality, and binary-layer steps (`Capacity.lean`, `CapacityCurvature.lean`, `DeficitLower.lean`).** Define the walker-free discrete integer Dirichlet capacity of $(0,1)$ in the upper half-plane:
+   $$\Phi(k) = \min\Bigl\{\sum_e (\nabla u(e))^2 : u:\mathbb Z^2\to\mathbb Z \text{ compact in } y\ge 1,\ u(0,1)=k\Bigr\}.$$
+   We prove unconditionally for every $k\in\mathbb Z$:
+   * **Attainment & exact parity:** $\Phi(k)$ is attained and always even, $2\mid\Phi(k)$ (`RotorLog.capacity_attained`, `RotorLog.dirichlet_even`, `RotorLog.Phi_even`).
+   * **Exact discrete curvature bounds:** $2\le \Phi(k+1)-2\Phi(k)+\Phi(k-1)\le 8$ (`RotorLog.capacity_strict_convex`, `RotorLog.capacity_curvature_le_eight`). Consequently the exact integer jump times $n_k = (\Phi(k+1)-\Phi(k))/2$ satisfy $\Phi(k+1)-\Phi(k)=2n_k$ and $n_k-n_{k-1}\in\{1,2,3,4\}$ for every $k\in\mathbb Z$ (`RotorLog.jumpTime_step_bounds`).
+   * **Submodularity & binary-layer steps:** discrete Dirichlet energy is submodular (`RotorLog.dirichlet_submodular`), and for every $k\in\mathbb Z$ there exist compact minimizers $u'$ of $\Phi(k)$ and $v'$ of $\Phi(k+1)$ with $v'-u'\in\{0,1\}$ everywhere (`RotorLog.capacity_binary_step`).
+   * **Exact Legendre duality & 1D geometry equivalence:** $E_n-n=\max_{k\in\mathbb Z}(2nk-\Phi(k))$ (`RotorLog.legendre_le`, `RotorLog.legendre_attained`); bounded discrepancy at zero is equivalent to $|\Phi(k+1)-\Phi(k)-(2k+1)/q(0)|=O(1)$ (`RotorLog.capacity_slope_iff`) and to $|n_k-(k+1/2)/q(0)|=O(1)$ (`RotorLog.capacity_jumpTime_iff`), with the unconditional bound $|\Phi(k+1)-\Phi(k)-(2k+1)/q(0)|\le C\log(k+2)$ (`RotorLog.capacity_slope_log`).
+
+To reproduce from a clean directory inside a Lean 4.33.1 Mathlib project:
+
+```sh
+python3 build_work.py
+lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"
+for m in WorkCheck Matching Primitive Scalar Optimal; do lean -j1 -o "$m.olean" "$m.lean"; done
+for m in GreenBase GreenBounds GreenGrad GreenInf LogBound LogBoundAll Capacity CapacityCurvature DeficitLower; do
+  lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o "$m.olean" "$m.lean"
+done'
+```
+
+The clean cold-start replay transcript, SHA256 hashes, and `#print axioms` audit for all 22 theorems are recorded in `LogBoundCapacity.txt`.
