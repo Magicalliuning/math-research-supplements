@@ -88,3 +88,17 @@ This extension by Liuning Peng with OpenAI Codex (GPT-6) imports `Residue.lean`.
 lake env lean -j1 -o Residue.olean Residue.lean
 lake env bash -c 'LEAN_PATH="$PWD:$LEAN_PATH" lean -j1 Witness.lean'
 ```
+
+## The full equivalence
+
+The combined check uses [the four-conjunct statement](https://github.com/lefttosolve2/open-math-agents/blob/2297210169477f398f5c13ab96d9801c164cf052/statements/oeis-a402155.lean) verbatim as a proposition called `Four`. The statement theorem itself is excluded. The proof combines these ingredients.
+
+1. @kamn's [PR 188176](https://github.com/lefttosolve2/open-math-agents/pull/188176) proves the first three conjuncts and the uniform comparison of each fixed error with the error at zero. Its old H1 has a different meaning from the H1 on the current main branch. The assembly uses the mathematical lemmas directly and omits the old submission endpoint.
+2. [@Zihanbubu's amplification](https://github.com/lefttosolve2/open-math-agents/blob/2297210169477f398f5c13ab96d9801c164cf052/reductions/oeis-a402155.R1.H4.R1.H1.R1.H1.R1.lean) and the envelope above turn the origin doubling bound into bounded error at zero. Conversely, bounded error at zero immediately bounds the doubling defect by three times the error bound.
+3. `RotorBridge.all_static` and `RotorBridge.all_residues` identify the four-conjunct problem with the static integer bound and the two four-phase tests respectively.
+
+The equivalences leave one open estimate. They neither prove nor disprove the bounded discrepancy conjecture. No growth conjecture is included.
+
+To reproduce, copy this directory to an empty work directory inside a Lean 4.33.1 Lake project with Mathlib. Run `python3 build_equivalence.py` and then `lake env lean -j1 Full.lean`. The script checks SHA-256 for the public external sources. Its optional first argument supplies a local source directory for an offline replay. The proof code in `Equivalence.lean.in` is the last section of this assembly. The transcript includes the assembled source hash. Original proofs are credited in the corresponding sections. The new assembly and equivalences are by Liuning Peng with OpenAI Codex (GPT-6).
+
+The combined build emitted linter suggestions inside the imported PR 188176 material. The log preserves them. All seven audited endpoints have only the three standard axioms. A separate [formalization by Yuvan](https://github.com/kahlio76/a402155-lean) addresses the first three conjectures using the finite simulation convention and is independent of this assembly.
