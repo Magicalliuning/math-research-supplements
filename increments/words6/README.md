@@ -9,6 +9,28 @@ balanced bound. Their Lemma 6.1 also gives the four-copy upper bound.
 See also [Mozhui and Krishna](https://arxiv.org/abs/2506.01057).
 The fixed-side minimum is a separate question.
 
+## Result
+
+[Witness.lean](Witness.lean) proves `Words6.eight : Number edge 4`.
+This gives **at most eight** right vertices for the fixed-side minimum.
+The remaining direction is to cover every graph with at most seven right
+vertices, including twins, leaves and isolated vertices.
+
+[Finite.lean](Finite.lean) stores a k-uniform word by k increasing natural
+positions for each letter, all positions distinct. Reading them in order
+gives an ordinary word, and recording the positions in any ordinary word
+gives such columns. Gaps have no effect. `Starts` tests the two-letter
+order x₀ < y₀ < x₁ < y₁ < … in one orientation. `Alternates` permits
+either orientation. `Word` checks both independent sides as well as every
+cross pair. `Rep.more` prepends the order of first occurrences and
+`Rep.three` lifts the two smaller positive uniformities.
+
+[Four.lean](Four.lean) supplies positions in a concrete 56-letter word
+checked in the kernel. [Bridge.lean](Bridge.lean) extends the three-copy
+positions periodically. `roll_alt` proves equivalence of finite alternation
+and interlacing integer-indexed tracks, including the wrap between periods.
+`no_three` then applies the obstruction below.
+
 ## Common-neighbour alignment
 
 [Alignment.lean](Alignment.lean) proves a necessary condition independent of
@@ -31,7 +53,7 @@ occurrence of the other lies strictly between consecutive occurrences.
 * `Layers.strictConflict` forces two right tracks with a common neighbour
   to alternate if their order is strict and constant at every boundary.
 
-For the proposed eight right vertices the missing sets are two singletons
+For these eight right vertices the missing sets are two singletons
 and all six pairs on the other four letters. A triple avoiding a singleton
 has the corresponding neighbour. A triple meeting both singletons avoids
 a pair among the four remaining letters.
@@ -78,8 +100,7 @@ constant order at every boundary. They share a neighbour, so this
 forces alternation, contrary to right independence.
 
 The finite cases are checked by kernel reduction. No table of
-permutations or search log enters the proof. The finite-word bridge
-and the coverage of smaller graphs remain separate steps.
+permutations or search log enters the proof.
 
 ## Replay
 
@@ -87,7 +108,7 @@ Use Lean 4.33.1 with Mathlib for that toolchain. From a Mathlib project with
 the files in its root, run
 
 ```sh
-for module in Alignment Ends Eight Conflict Period; do
+for module in Alignment Ends Eight Conflict Period Finite Four Bridge Witness; do
   LEAN_PATH=. lake env lean -o "$module.olean" "$module.lean" || exit 1
 done
 ```
