@@ -296,3 +296,16 @@ In particular both blocks are now full returns on $F$, with the **same** initial
 The score changes by one in absolute value at each step. For its drift condition, compare a window of length $L$ with the initial block of length $L$. At each fixed landing site the difference of score increments is within a fixed additive error of four times the difference of the two site counts by the dipole estimate. Sum over a finite test set $D$. The difference of counts on $D$ is at most $L$ in absolute value. This gives a bound $4L/|D|+C_D$ for the difference of score increments. Taking $|D|=16h+1$ and then $L=kh$ with $k$ large enough, the previously proved square-root envelope controls the initial block. Thus the four-equal-colors lemma applies. The matched-profile identity transfers this test to the specified net current.
 
 `MonoDrift.lean` and `MonoRotor.lean` by Liuning Peng with OpenAI Codex (GPT-6) build on the preceding pinned inputs. After the first six assembly scripts run `python3 build_mono.py` and `lake env lean -j1 MonoCheck.lean`. The combined axiom reports and earlier linter suggestions are in `mono-check.txt`.
+
+## A spatial characterization of failure
+
+If two matched blocks overlap, interchange the two side lengths of their four endpoint times. This preserves the count difference up to sign and makes the blocks disjoint. The Lean theorem `RotorBlock.disjoint_test` consequently permits the additional order $a+h\le b$.
+
+By `RotorBlock.exact_failure` the negation of the complete four-clause statement is equivalent to the following assertion. **For every** finite monitor $F$, height parameter $R$ and threshold $B$, there exist disjoint actual equal-length blocks $(a,a+h]$, $(b,b+h]$ with $a+h\le b$ and an integer $k$ of absolute value greater than $B$ such that
+
+* all four endpoint patterns coincide on $F$ and on the box $[-R,R]\times[0,R+1]$,
+* at every site $(x,y)$ with $1\le y$ and $|x|+y\le R+1$, the difference in departures in **each** of the four directions is exactly $ky$, hence the difference in total departures is $4ky$.
+
+For a sufficiently enlarged finite monitor, agreement makes all four differences at a vertex equal. The bottom values are the same integer $k$ across the chosen interval by the dipole argument. Equal-length source injections cancel. The resulting homogeneous discrete harmonic equation determines each successive row in the shrinking triangle. The reverse implication already sees the unbounded discrepancy of block counts at the source. These statements require genuine intervals of the original orbit. Constructing a harmonic function $ky$ in a box alone cannot refute the conjecture.
+
+`Column.lean` and `TiltTest.lean` by Liuning Peng with OpenAI Codex (GPT-6). After the preceding seven assembly scripts, run `python3 build_tilt.py` and `lake env lean -j1 TiltCheck.lean`. The log `tilt-check.txt` includes the inherited linter messages and the axiom audit.
