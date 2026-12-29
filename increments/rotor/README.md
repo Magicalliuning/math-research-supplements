@@ -184,3 +184,24 @@ Write $S(n)=2(c(n,0)+c(n,1))-n$. The following two statements are equivalent by 
 The second condition gives $|S|\le4|F|$. For necessity use the integrality of the score to choose times of its global maximum and minimum. Take the union of the supports of those two balance solutions and apply the superposition bound at each extreme. In particular **an exact reset on this finite set forces score zero**.
 
 To refute the conjecture it would therefore suffice to find, for every finite set, one balance solution that has no incomplete turns there and has nonzero score. The weaker condition $2\sum_F d(z_v)<|S(n)|$ for a suitable input and table for every $F$ is necessary and sufficient for a refutation. These are tests, not a construction of the required family. The equivalence of the bounded-score statement with the original four assertions follows from the combined proof above.
+
+## Odd inputs cannot reset arbitrarily large neighborhoods
+
+There is a finite set $F$ such that every compact signed balance solution $z$ for $n$ with $z_v\equiv0\pmod 4$ throughout $F$ satisfies
+
+$$n=2c(n,0)+6c(n,1)-10c(n,2)+2c(n,3).$$
+
+In particular $n$ is even. This result is independent of the conjectured boundedness of $S(n)$. It rules out the odd-input version of the preceding reset obstruction. It gives no explicit radius and leaves open the even-input case.
+
+The probability identity $2q(0)+6q(1)-10q(2)+2q(3)=1$ also follows from [Ferudun's exact values](https://oeis.org/A402155/a402155.txt). Here `Moment.lean` derives it directly by differentiating $\sin t\,((2-\cos t)^2-1)^{3/2}$ inside $(0,\pi)$ and accounting for both endpoints by continuity. The coefficients sum to zero. The uniform bounds for fixed differences of errors proved in [@kamn's PR](https://github.com/lefttosolve2/open-math-agents/pull/188176) therefore bound the corresponding integer discrepancy. Any bounded integer-valued observable additive on disjoint phases vanishes on sufficiently large local resets. Indeed take a finite set containing the supports of tables attaining its two extrema and apply additivity at both. This proves the displayed identity.
+
+New proofs by Liuning Peng with OpenAI Codex (GPT-6). The theorem `RotorCycles.parity_reset` in `Parity.lean` takes the dipole estimate explicitly. The full assembly supplies that estimate and checks `RotorBridge.even_restarts` unconditionally, together with the previous localization and refutation statements for the full four-clause target. Starting from a fresh copy in the same Mathlib environment, run
+
+```sh
+python3 build_equivalence.py
+python3 build_digits.py
+python3 build_reset.py
+lake env lean -j1 Resets.lean
+```
+
+The replay uses the hash-pinned public dependencies listed above. Linter suggestions from the earlier PR are retained in the combined log.

@@ -1,0 +1,30 @@
+namespace RotorBridge
+open RotorCycles OMA.S_oeis_a402155
+
+theorem fixed_dipoles : Dipoles := RotorScoreReduction.fixed_target_difference
+
+theorem even_restarts :
+    ∃ F : Finset (ℤ × ℤ), ∀ (n : ℕ) (z : ZTable), Balanced n z → quiet F z →
+      parityScore n = 0 ∧ 2 ∣ n :=
+  parity_reset fixed_dipoles
+
+theorem all_local : Four ↔ localControl :=
+  RotorScoreReduction.exact_score_iff.trans localization
+
+theorem all_test :
+    ¬ Four ↔ ∀ F : Finset (ℤ × ℤ), ∃ (n : ℕ) (z : ZTable),
+      Balanced n z ∧ 2 * mass F z < |score n| :=
+  not_congr RotorScoreReduction.exact_score_iff |>.trans refutation_test
+
+theorem disproof_by_restarts
+    (h : ∀ F : Finset (ℤ × ℤ), ∃ (n : ℕ) (z : ZTable), Balanced n z ∧ quiet F z ∧ score n ≠ 0) :
+    ¬ Four :=
+  fun t => reset_obstruction h (RotorScoreReduction.exact_score_iff.mp t)
+end RotorBridge
+
+#check RotorBridge.even_restarts
+#check RotorBridge.all_local
+#print axioms RotorBridge.even_restarts
+#print axioms RotorBridge.all_local
+#print axioms RotorBridge.all_test
+#print axioms RotorBridge.disproof_by_restarts
