@@ -4,6 +4,17 @@ Liuning Peng (@Magicalliuning), with OpenAI Codex (GPT-6) for mathematical devel
 
 [OEIS A286297](https://oeis.org/A286297) asks whether every column and both diagonal families are permutations of the nonnegative integers. The full conjecture remains open in this work.
 
+## Relaxing the two rank bounds
+
+[MeanCover.lean](MeanCover.lean) gives a second sufficient condition for the whole problem. For each positive v, list the marks of v in increasing x = row + column. Count earlier marks separately on the two sides, with the center included on the nonpositive side. Use zero-based ranks. The two conditions may have constants depending on v.
+
+* On the positive side, sum (p−j−1)₊ over marks with x < N, where p is the column and j its rank. A bound O(N) suffices for every N.
+* On the nonpositive side, if the mark is in column −d and has rank i, require 256(d−i)² ≤ i+B for a constant B.
+
+Both estimates remain open. [The implication from uniform bounds](MeanCover.lean) is proved in Lean. The present criterion allows unbounded errors on each side. The numerical constant is a sufficient choice, with no claim of sharpness.
+
+[MeanInput.lean](MeanInput.lean) converts the weighted estimate below to a lower bound on prefix sums after shifting to the least missing column. [SquareCost.lean](SquareCost.lean) controls both overtaken and advanced marks at a cut. It charges a small linear term per prefix in the sparse split, still leaving a strict linear loss. Iterating gives the contradiction. Compare [root notes 2809114 and 2809278](https://lefttosolve.com/api/desk/board?problem=oeis-a286297&since=2809113), which give related criteria with different asymptotic assumptions.
+
 ## A uniform rank criterion for every value
 
 Fix a positive value v. Read its unique marks on successive rays x = row + column. Maintain separate counts of **earlier** marks on the nonpositive and strictly positive sides. If the absolute column number of each mark differs from the count on its own side by at most K(v), the value v occurs in every column. This does not assume any coverage for smaller values. The rank bound is open.

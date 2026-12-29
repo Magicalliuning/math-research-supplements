@@ -19,6 +19,9 @@ import Gate
 import Delay
 import Prefix
 import Recovery
+import MeanInput
+import SquareCost
+import MeanCover
 
 #print axioms OMA.solution
 #print axioms Tri286.term
@@ -224,3 +227,15 @@ import Recovery
 #print axioms Tri286.Gate.at_sample
 #print axioms Tri286.Gate.two_histories
 #print axioms Tri286.Gate.no_prediction
+#print axioms Tri286.SortCost.shifted_weight
+#print axioms Tri286.SortCost.input_lower
+#print axioms Tri286.SortCost.gap
+#print axioms Tri286.SortCost.SquareLeft
+#print axioms Tri286.SortCost.move_square
+#print axioms Tri286.SortCost.prefix_radius
+#print axioms Tri286.SortCost.prefix_small
+#print axioms Tri286.SortCost.variable_sparse
+#print axioms Tri286.SortCost.shift_square
+#print axioms Tri286.SortCost.mean_cover
+#print axioms Tri286.SortCost.permutation_of_mean
+#print axioms Tri286.SortCost.rank_implies_mean

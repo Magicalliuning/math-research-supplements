@@ -37,7 +37,7 @@ import Mathlib.Tactic.IntervalCases'''
     P('OMAReductions/R_oeis_a286297_R1_H2_R1_H1_R1.lean').write_text(parent.replace(
         'import OMAReductions.R_oeis_a286297_R1_H2_R1\n',
         'import OMAReductions.R_oeis_a286297_R1_H2_R1\nimport Mathlib.Algebra.BigOperators.Field\n'))
-mods = 'OMAStatements/S_oeis_a286297 OMAReductions/R_oeis_a286297_R1 OMAReductions/R_oeis_a286297_R1_H2_R1 Flux Cut Bridge LocalInjection Assembly Bootstrap Tangent Single Search Trace Window Two Rigidity Limits One OMAReductions/R_oeis_a286297_R1_H2_R1_H1_R1 RankWindows Tail Order LateOnes Harmonic Wide Parity LeftCounts ShiftRank Drift RankAll SortCost Price Short FinitePrice Frontier Average Gate Delay Prefix Recovery Audit'.split()
+mods = 'OMAStatements/S_oeis_a286297 OMAReductions/R_oeis_a286297_R1 OMAReductions/R_oeis_a286297_R1_H2_R1 Flux Cut Bridge LocalInjection Assembly Bootstrap Tangent Single Search Trace Window Two Rigidity Limits One OMAReductions/R_oeis_a286297_R1_H2_R1_H1_R1 RankWindows Tail Order LateOnes Harmonic Wide Parity LeftCounts ShiftRank Drift RankAll SortCost Price Short FinitePrice Frontier Average Gate Delay Prefix Recovery MeanInput SquareCost MeanCover Audit'.split()
 with tempfile.TemporaryDirectory() as tmp:
     os.chdir(tmp)
     os.environ['LEAN_PATH']=tmp+os.pathsep+os.environ.get('LEAN_PATH','')
