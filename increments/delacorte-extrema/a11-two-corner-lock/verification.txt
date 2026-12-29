@@ -1,0 +1,22 @@
+Verification Receipt — a11-two-corner-lock (Increment #9)
+Date: 2026-12-30
+Toolchain: Lean 4.33.1 + Mathlib (oma-math), flags: -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true
+Host: VM-203 (Linux x86_64, single-thread LEAN_NUM_THREADS=1)
+
+Build timings & peak RSS:
+- DelacorteS2Core.lean:         2.02s  (572,588 KB RSS, pure Init)
+- DelacorteS2Check.lean:        3.27s  (623,984 KB RSS, pure Init)
+- Cert_n11_L60_corners_S2.lean: 213.17s (4,243,580 KB RSS, pure Init, chunked checkS2)
+- Cert_n11_L60_adj_S1.lean:     52.20s (4,088,880 KB RSS, pure Init)
+- DelacorteS2Bridge.lean:       6.23s  (6,678,876 KB RSS, Mathlib + OMAStatements)
+- A11TwoCornerLock.lean:        16.96s (7,104,804 KB RSS, Mathlib + CornerLocks_10_13)
+
+Axiom audit (#print axioms):
+'A11TwoCornerLock.a11_kill_L60_noncorner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A11TwoCornerLock.a11_kill_L60_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A11TwoCornerLock.a11_le_of_unique_diagonal_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Independent kernel replay:
+replaying A11TwoCornerLock
+LC_A11S2_ELAPSED=10.17s LC_A11S2_MAXRSS=6488124KB
+Status: PASS (zero sorry, zero native_decide, zero custom axioms, zero warnings)
