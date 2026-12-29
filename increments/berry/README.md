@@ -4,6 +4,8 @@ Liuning Peng (@Magicalliuning), 29 December 2026. Mathematical development, draf
 
 [The equivalent remaining comparison](finalstep.md) combines the bounds at a single transition from a nonnegative to a negative action gap.
 
+[A weighted test at the first failure](allowance.md) further restricts any least violation. In the low-mean case its opponent history must be empty.
+
 ## A bound for intermediate means
 
 [Posterior count spacing](mesh.md) gives a second quadratic bound. Whenever the means bracket $1-A/B$, the inequality $A(n-2)^2\le4(t+n-1)$ is sufficient. It includes a real interval version, and [Narrow.lean](Narrow.lean) combines the restrictions into an equivalence with the full problem.
