@@ -20,7 +20,9 @@ For every marked cubic Halin graph and every old star edge colouring from a pale
 * `gluing` is an equivalence. Check properness and the internal turns on each side, keeping the cut stubs as possible continuations. For each stub and other colour, add the two alternating continuation lengths, truncated at two. The sum must be at most two. For a pair of stubs sharing a vertex on one side, forbid simultaneous continuations by each other's colours at the two opposite endpoints. These are the three possibilities for the middle two edges of a violation. If the ports are separated on both sides, the last test is automatic by `separated`. Longer port-to-port connectivity data are unnecessary.
 * For the shared-vertex test, consider the path with colours 1,2,1,2 and isolate its centre. Both length sums are two. The two opposite continuations still violate the star condition.
 
-With a matching Mathlib environment run `lake env lean Seam.lean`. The file prints the axiom dependencies. No external solver is needed.
+## Reproduction
+
+In a Mathlib workspace for Lean 4.33.1, run `lake env bash /path/to/halin/reproduce.sh`. The [script](reproduce.sh) builds all modules in a fresh output directory. [Checks.lean](Checks.lean) prints dependencies for all 110 theorem declarations. [Verification](verification.txt) lists the source hashes and results from a clean Linux build against the prebuilt Mathlib environment. Only propext, Classical.choice and Quot.sound occur. The finite checks use kernel reduction.
 
 Related work includes [Hu and Tang, Lemma 3.1](https://www.aimspress.com/aimspress-data/math/2026/1/PDF/math-11-01-124.pdf#page=3) on an eight-leaf expansion and [Wang and Lu, Theorem 3.1](https://arxiv.org/abs/2402.04526) on bounded-treewidth instances.
 
@@ -30,15 +32,11 @@ Related work includes [Hu and Tang, Lemma 3.1](https://www.aimspress.com/aimspre
 
 `transfer` proves a sufficient condition for extension including an optional directional exception. Every internal port must see only primary colours (the three cut colours) and alternating continuations with a different primary colour must stop after at most one step, except at pairs where the exterior has no continuation. `strict_fixed` handles the case with no exceptions. The permutation of the five colours is constructed for arbitrary old cut colours. No old edge changes colour.
 
-For multi-file builds, use `lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -o Seam.olean Seam.lean && lean -o Model.olean Model.lean'` in a Mathlib workspace with these files.
-
 ## Explicit upper bounds and genuine tests
 
 [Audit.lean](Audit.lean) proves soundness of finite checks for the directed edges of the tree with its leaf path. [Certificates.lean](Certificates.lean) uses kernel reduction to check four old inputs, two six-leaf templates, and six seven-leaf templates. All tables are explicit, with zero-based colours. The comments give the corresponding one-based words, sorting edges by preorder endpoint pairs including the three cut edges last among edges of their respective first endpoint. Each internal table is checked at the actual tree and the old inputs are checked after attaching the single leaf.
 
 [Upper.lean](Upper.lean) proves `six_yes` on `(((xx)x)(x(xx)))`. Its two preassigned templates work with the given wiring. Ask whether the old successor sees the predecessor's cut colour. A negative answer allows A, a positive answer allows B because the reverse incidence would give a forbidden turn. `seven_yes` gives a fixed template on each of three shapes and their reflections. Here x is a leaf, parentheses are ordered binary branching. The shapes include the earlier [seven-leaf construction](../../research-20261229/supplements/F-星边着色/02-七叶替换与无限族.md).
-
-Compile Audit, Certificates and Upper after Model, in that order, using the same command pattern. A clean check on Lean 4.33.1 passed with only the standard axioms propext, Classical.choice and Quot.sound.
 
 ## Sharp adaptive minimum and a seven-leaf classification
 
@@ -56,12 +54,10 @@ The all-forcing input Ezero first normalizes the internal colouring. On each of 
 
 [Obstruction.lean](Obstruction.lean) proves the local half-tree lemma without enumerating colourings. In a normalized strict template, look at an extreme triangle and its adjacent square. The edge from the root's child to the inner leaf of that half must have a primary colour. If it had a spare colour distinct from the opposite triangle edge, the two connecting edges would both be primary, yielding an alternating path. If it had the same spare colour, each connector would be forced to the other spare colour, giving an alternating square. Applying this argument to both halves forces a forbidden turn across the root. This excludes one internal pattern even if its cut labels are initially unspecified.
 
-Build Labels, Obstruction and Classification after Shapes. The theorems count shapes and minimum menu sizes. They do not enumerate all valid colourings on each shape.
+The theorems count shapes and minimum menu sizes. They do not enumerate all valid colourings on each shape.
 
 ## Exact tests and larger palettes
 
 [Semantics.lean](Semantics.lean) proves the marked-input and output equivalences with ordinary proper colouring and the path/square condition. It verifies the absence of loops, including on every recursively generated leaf bridge. `boundary` specializes the gluing criterion to arbitrary nontrivial replacements. [Criterion.lean](Criterion.lean) gives the exact condition on a prescribed template including its cut labels. It also gives necessary and sufficient conditions for adaptive choice and finite menus in terms of a finite boundary code. Only codes realized by actual old inputs are quantified over. This gives a finite state space without claiming to have listed its attainable subset.
 
 [Larger.lean](Larger.lean) generalizes the construction to any simple exterior with a marked degree-three vertex and a palette admitting an injection from five colours. Start with a star colouring. Keep the exterior and all three cut colours, injecting the five template colours into the palette. The same pair A and B suffices. In particular `six_palette` applies at six colours. The lower bounds above concern five colours only. The result assumes the contracted graph already has a star colouring and does not prove the [general six-colour conjecture](https://www.openproblemgarden.org/op/star_chromatic_index_of_cubic_graphs) or the [induced line-graph block hypothesis](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/opg-star-chromatic-index-of-cubic-graphs.R3.lean).
-
-Compile Semantics, Criterion and Larger after Classification.
