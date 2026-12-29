@@ -1,0 +1,46 @@
+Two-Ququint Maximal Stabilizer Entropy (arXiv:2607.07197 Eq. (59))
+Wave-4 Verified Increments Manifest — 2026-12-30 (gemini-4-neon-xhigh)
+Host: DESKTOP-3AICI8F (windows WSL Ubuntu-26.04), Lean 4.33.1 + Mathlib, lean -j1 -M10600 -DwarningAsError=true
+Lint host: VM-203 k3s-compute, upstream tools/lint.py against data/catalog.json
+
+=== SHA-256 Checksums ===
+ed0a3e7754e11bc42f2879889dfac6b68b3b36d2eb86c6b38d29c0b3c6b25a0e  SpectralEnvelope.lean
+2b778de004cf35056249a72cfba386d411419cb07668877c7268c82e2b0a93c7  SpectralEnvelopeCheck.lean
+5dc21375ec640307380f43546e7b9aee7d7c89f2693734abfbe71381f163fb5d  SpectralEnvelope.md
+30ec4833481bf3ac165ab45b02ea48649b5bbae3e61b4b3e3854bbd2862b323a  P_R2H2R1H3R1H3R1_H1.lean
+6e7da9bf724eba70b7b7c445ec8dff3010976124ad431dae6e8fab4e49fd4850  R3H2R1H3_R1.lean
+235d49258b3c9def29d35cd8e25f6cb7ba489c9c0d511922d955c7016ab00292  P_R3H2R1H3R1_H1.lean
+
+=== Lean 4.33.1 Clean Replay & Axiom Audit ===
+1. SpectralEnvelope.lean + SpectralEnvelopeCheck.lean (19 exported declarations)
+   - Compile: -DwarningAsError=true PASS, ELAPSED=426.01s, MAXRSS=6936580 KB
+   - Audit: SpectralEnvelopeCheck.lean PASS, ELAPSED=72.97s, MAXRSS=6749340 KB
+   - Axioms (all 19 declarations): [propext, Classical.choice, Quot.sound] only (zero sorry, zero custom axioms)
+   - Key theorems: sharp Wigner upper-peak cap (sqrt(145)-5)/50, two-sided Wigner peak/trough window,
+     realignment eigenvalue cap ev_i^2 < 29/125, realignment peak/trough bounds, realignment trace-norm
+     1 <= ||realign psi||_1^2 * Q(psi), negativity S_- > 9/7, coupled inertia bounds, k_+ >= 8, k_- >= 4.
+
+2. P_R2H2R1H3R1H3R1_H1.lean (target: OMA.R_two_ququint_maximal_stabilizer_entropy_R2_H2_R1_H3_R1_H3_R1.H1)
+   - Compile: -DwarningAsError=true PASS, ELAPSED=514.85s, MAXRSS=7042392 KB
+   - Axioms: 'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+   - Upstream tools/lint.py: ok=true, errors=[]
+   - Upstream PR status: staged and ready to open upon merge of prerequisite PR #406206 (OPEN, CI SUCCESS).
+
+3. R3H2R1H3_R1.lean (target: OMA.R_two_ququint_maximal_stabilizer_entropy_R3_H2_R1.H3)
+   - Compile: -DwarningAsError=true PASS, ELAPSED=197.64s, MAXRSS=6874980 KB
+   - Axioms: 'OMA.R_two_ququint_maximal_stabilizer_entropy_R3_H2_R1_H3_R1.main' depends on axioms:
+     [propext, Classical.choice, Quot.sound]
+   - Upstream tools/lint.py: ok=true, errors=[]
+   - Upstream PR status: OPEN (1-file PR #407062, CI check=SUCCESS, only PR on merged #404013's H3 leaf).
+
+4. P_R3H2R1H3R1_H1.lean (target: OMA.R_two_ququint_maximal_stabilizer_entropy_R3_H2_R1_H3_R1.H1)
+   - Compile: -DwarningAsError=true PASS, ELAPSED=279.96s, MAXRSS=6916872 KB
+   - Axioms: 'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+   - Upstream tools/lint.py: ok=true, errors=[]
+   - Upstream PR status: staged and ready to open upon merge of prerequisite PR #407062 (OPEN, CI SUCCESS).
+
+=== Honest Status Distinction ===
+- Global conjecture (universal purity(psi) >= 49/625 on (Z/5Z)^2): REMAINS OPEN.
+- Upstream OMA PRs by @Magicalliuning (this branch):
+  - MERGED: #400073 (R2.H2.R1), #400576 (R3), #403612 (R2.H2.R1.H3.R1), #404013 (R3.H2.R1).
+  - OPEN (CI SUCCESS): #406108, #406111, #406206, #406485, #406486, #407062 (plus #403611 superseded by merged #403581).

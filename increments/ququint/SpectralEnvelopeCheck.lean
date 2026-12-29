@@ -1,0 +1,21 @@
+import SpectralEnvelope
+
+#print axioms QuquintSpectralEnvelope.realignEv_sum
+#print axioms QuquintSpectralEnvelope.realignEv_sum_sq
+#print axioms QuquintSpectralEnvelope.realignEv_sum_cube
+#print axioms QuquintSpectralEnvelope.realignEv_sum_pow4
+#print axioms QuquintSpectralEnvelope.wignerM3_of_cap
+#print axioms QuquintSpectralEnvelope.wigner_cap_lower_sharp
+#print axioms QuquintSpectralEnvelope.wigner_peak_and_trough_of_lt_49_625
+#print axioms QuquintSpectralEnvelope.realignEv_quartic_lower
+#print axioms QuquintSpectralEnvelope.realignEv_sq_lt_of_lt_49_625
+#print axioms QuquintSpectralEnvelope.realignEv_cap_lower_sharp
+#print axioms QuquintSpectralEnvelope.realignEv_floor_lower_sharp
+#print axioms QuquintSpectralEnvelope.realign_spectrum_envelope_of_lt_49_625
+#print axioms QuquintSpectralEnvelope.realignL1_sq_mul_Q_ge_one
+#print axioms QuquintSpectralEnvelope.realignPosSum_sub_realignNegSum
+#print axioms QuquintSpectralEnvelope.realignPosSum_add_realignNegSum
+#print axioms QuquintSpectralEnvelope.realign_negativity_gt_of_lt_49_625
+#print axioms QuquintSpectralEnvelope.realign_inertia_bounds_of_lt_49_625
+#print axioms QuquintSpectralEnvelope.realign_pos_card_ge_8
+#print axioms QuquintSpectralEnvelope.realign_neg_card_ge_4
