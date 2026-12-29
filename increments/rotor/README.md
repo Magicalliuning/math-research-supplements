@@ -225,3 +225,13 @@ $$r(W_r D-2W_r q)=2^r(-1)^k(3-2(q(0)-q(1))).$$
 The corresponding expression with $D$ multiplied by $n$, $q$ replaced by the landing counts, and the scalar 3 replaced by $3n$ is an integer error. Odd modes kill constants, so bounded dipole differences give a bound for each fixed mode. The extremum argument in `Parity.lean` forces this error to vanish on a sufficiently large local reset. Removing the power of two gives the claimed divisibility.
 
 Liuning Peng with OpenAI Codex (GPT-6). The probability kernel and first substitution are from [Alper Ferudun §3](https://oeis.org/A402155/a402155.txt). The proof also draws on @kamn's trigonometric calculation and fixed-target comparison as credited above. `RotorBridge.reset_constraints` is checked with the comparison theorem instantiated. Run the previous three assembly scripts, then `python3 build_odd.py` and `lake env lean -j1 OddChecks.lean`. See `odd-check.txt` for the local checks including the linter suggestions inherited from PR 188176.
+
+## When two phase patterns agree
+
+The reset restriction extends to **any two times**. Let $T(n)=3n-2(c(n,0)-c(n,1))$. For any odd positive integer $r$ and $\varepsilon>0$, there exists one finite set $F$ with the following property. For any $n<m$ and any two compact signed balance solutions at those inputs, agreement modulo four on $F$ forces
+$$2\mid(m-n),\quad 2r\le5(m-n),\quad T(m)-T(n)=2rj,\quad |m-n-(\pi/4)rj|<\varepsilon$$
+for some positive integer $j$. This concerns exact equality of the directions at the two endpoints. It does not require the chosen phase pattern to be south. It places no a priori bound on the size of the monitor $F$.
+
+The proof extends the absolutely summable dipole identity to signed balance tables by reindexing finite currents. The dipole discrepancy at any fixed site is uniformly approximable from finitely many residues, since the tail of the absolute majorant tends to zero. An integer-valued combination of these discrepancies is exactly determined once the uncertainty is less than one. Apply this to the parity and odd Chebyshev stencils above. Finally $T$ has increments in $\{1,3,5\}$ and $T(n)-8n/\pi$ equals twice the difference of the errors at 1 and 0. Neither H4 nor a bound on the two-site score is assumed.
+
+`Trace.lean`, `Locality.lean` and `ReturnLaw.lean` are by Liuning Peng with OpenAI Codex (GPT-6). The previously credited dipole calculation is used as an input and checked in the full build. After the previous four assembly scripts, run `python3 build_returns.py` and `lake env lean -j1 Returns.lean`. See `returns-check.txt` for the signature, axiom reports and inherited linter messages.
