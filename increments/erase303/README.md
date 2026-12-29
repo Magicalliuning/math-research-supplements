@@ -338,3 +338,15 @@ Compile `ProjectionCuts` after `Growth`, then `Peaks`. For each fixed J there is
 Precisely, let L(k) count the digits through k terms. At depth j the interval runs from ceil(L(k)/2^j) inclusive to ceil(L(k+1)/2^j) exclusive. Write N(s) for the largest k with L(k) ≤ 2^s. Each crossing at depth j costs a distinct old internal boundary, so there are at most N(s−j) such crossings among the first N(s) terms. The term-length estimate proved from the binary free fillings gives 2^s < (N(s)+1)(2s+7).
 
 Choose r slightly above 1/2 with r+…+r^J < 1. Along record highs of N(s)r^s the total crossing count is at most N(s)(r+…+r^J). Such highs occur arbitrarily late by the preceding length bound. The remaining terms give the theorem `projection_density`. No normality, independence or full-image hypothesis is used. This theorem alone says nothing about which digit words occur at the projected starts.
+
+## Recoverability counting and multiscale free-digit windows
+
+Compile `Repaint` after `Peaks` and `Rows`, then `WindowCounts`. For any term `p` having room `o + 2*v + 2 ≤ (W p).length` and any replacement `f : Fin (v - 1) → Fin 10` for the `v - 1` mutable free digits inside `[o, o + 2*v)` (leaving the first pair intact to preserve the leading digit, and leaving the last one or two digits outside the window), truncating to `keepLen p` yields a strictly earlier term `i < p` (`Painted.crop`). Conversely, `i`, the offset `o`, the parity `(cut p + o) % 2`, the truncation length `cutBack p ∈ {1, 2}`, and at most two spared suffix digits recover `p` uniquely once the original window of length `2*v` is specified (`Painted.recover`).
+
+This yields the general recoverability counting bound `free_fiber_bound`: any predicate `Bad (forcedWindow p o v) (freeDigits p o v)` whose `freeDigits` fiber over every fixed half-scale forced window has cardinality at most `M` holds for at most `220 * N * M / 10^(v - 1)` terms `p < N` with room at offset `o`. Derived consequences include:
+
+* `window_repetition_bound` and `window_anywhere_bound`: repetition upper bounds for any fixed length-`2*v` digit window, either at a fixed offset `o` or summed over all legal offsets below `atScale s`.
+* `free_avoid_digit_bound`: avoiding any single digit in the `v - 1` free slots decays as `(9/10)^(v - 1)`.
+* `multiscale_bad_bound` and `multiscale_dense_good`: combining `projection_density` with `free_fiber_bound` over all depths `j < J` shows that for any family `Bad v` with exponentially small free fibers (`M v ≤ 2 * 10^(v - 1) * ρ^(v - 1)` for some `ρ < 1`), arbitrarily late dyadic scales `s` have at least `atScale s / (2*C)` terms in `inside J (atScale s)` whose projections at every depth `j < J` avoid `Bad (Nat.sqrt s + 2)`.
+
+Lean 4.33.1 author builds (clean, zero `sorry`, zero warnings, axioms `[propext, Classical.choice, Quot.sound]`; `Repaint.lean` SHA-256 `7abfce76b028dd95916cc0c8a5a672f475c7c2f389b73ce905c69f61458f50de`, `WindowCounts.lean` SHA-256 `624c291dd8887cf2f4fe59b8a01af6515ddc8181400ae89d7f31571dcb2a4c9c`). These results alone do not resolve `H2`.
