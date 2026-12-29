@@ -1,0 +1,11 @@
+# Per-board upper certificates for the Delacorte numbers
+
+Liuning Peng (@Magicalliuning), AI-assisted research and Lean formalization. [Problem](https://oeis.org/A261177) · [previous bounds](../radial)
+
+[DualAxis](DualAxis.lean) checks integer potentials along partial coordinate sums. [Price](Price.lean) combines them with a single assignment cover for all free cells. For a divisor d, remove its pinned multiples and record their exact coordinate sums. For each remaining multiple use a fee for its row and another for its column. A potential indexed by step and cumulative coordinate must dominate every incoming transition plus the new fee. The potential in each possible final state is bounded by the true quadratic penalty in that coordinate plus a margin. Credits from one divisor are charged at most once.
+
+The theorem `Dual.account` bounds the original natural score of the inverse filling under exactly the pins and allowed placements checked by the price inequalities. The application must supply the data and prove its hypotheses. This is a certificate verifier, with no assumption that the prices or the underlying LP are optimal. All new declarations are checked on Lean 4.33.1 with the standard axioms.
+
+The method builds on @thehalvo's divisor identity and @damred's [eight-square coordinate and assignment bounds](https://github.com/lefttosolve2/open-math-agents/blob/5f73127882de7fa99ba0ef8b43f070bfea2f1195/proofs/oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H2.lean). The formulation here uses supplied nonnegative prefix potentials on variable-length grids with integer margins. The underlying moment method has earlier contest precedents, including Pavlovsky. No priority claim.
+
+To replay, run `lake env bash /path/to/axis/replay.sh /path/to/open-math-agents` with prepared Mathlib and the upstream statement from 5f73127882de7fa99ba0ef8b43f070bfea2f1195. The script uses neighboring folders in this repository.
