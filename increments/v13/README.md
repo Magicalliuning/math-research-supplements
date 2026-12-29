@@ -24,6 +24,28 @@ There are 17 tetrahedra with a common vertex at the translated origin. For each 
 
 See also [Robert Flassig, v1.3.0](https://doi.org/10.5281/zenodo.25696061) and [the version history](https://github.com/batmanvane/mono-unstable-lower-bounds/releases) for rational certificates and Lean formalization of algebraic steps at eight vertices. The v1.2 correction handles non-strict ascent. The v1.3 release withdraws the best-bound claim. [Kim Mulji's revised paper](https://doi.org/10.5281/zenodo.25693289) treats an eleven-facet mono-unstable solid and an eleven-vertex monostable solid. Neither count is an upper bound of eleven on the number of vertices in this problem.
 
+## Sharp thresholds for the two- and three-level relaxations
+
+[ModelNine.lean](ModelNine.lean) proves that the minimum vertex count is **exactly nine** in each of two relaxations of the centroid condition. Keep the real solid, all its extreme points, an interior reference point $o$ and a unique strict local maximum on the frontier relative to $o$. In a direction $u$, let $a\le b\le c$ be the three lowest projections of distinct vertices, $M$ the highest and $g=u\cdot o$. Impose the selected test in every direction.
+
+| Test | Sharp minimum | Lean theorem in V13.NineModel |
+| --- | --- | --- |
+| $a+2b+M\le4g$ | 9 | pairSharp |
+| $a+b+c+M\le4g$ | 9 | triSharp |
+
+[ModelLower](ModelLower.lean) proves the implications from uniform volume to the three-level test, then to the two-level test. The Lean definitions use existence of sorted levels for each tested vertex. Choosing the smallest distinct levels and testing the highest vertex is equivalent by monotonicity. [RelaxPositions](RelaxPositions.lean) reruns the classification based only on the two-level test. The same 624 integer identities then give a lower bound of nine even with this relaxation.
+
+Both upper bounds are witnessed by the following points with $o=0$.
+
+~~~text
+(87,0,0)     (38,43,0)    (11,49,0)    (-11,43,0)    (-26,29,0)
+(-32,11,0)   (-28,-6,1)   (-28,-6,-1)  (26,-39,0)
+~~~
+
+For every label $r$, the negative of its vector is a convex combination of at most four triple sums of distinct other labels. [The integer data](ModelNine.lean) certify these vector identities, which suffice in all directions at once. The root has index zero. Vertices 6 and 7 share parent 5, and vertex 8 has parent 0. [ModelData](ModelData.lean) translates by $(28,6,-1)$ for integration. In those coordinates the volume centroid is $(3777232,1016016,-101792)/101792$.
+
+**All nine vertices are strict boundary maxima at the actual volume centroid** (V13.NineModel.allActual). The example therefore separates both relaxations from the original problem. It also explains why ruling out nine vertices needs information beyond these one-dimensional inequalities. [PR 271385](https://github.com/lefttosolve2/open-math-agents/pull/271385) and [Peng's ten-vertex calculation](https://gist.github.com/Magicalliuning/6d54f71fb8e9b816896f052b8c7ccf47) use additional relations among volume partitions. No claim of priority is made.
+
 ## The exact limit of the one-point support inequality
 
 [Counter.lean](Counter.lean) proves a **sharp minimum of eight for a relaxation**. Use the same full-dimensional hull, all of its actual vertices, and the same strict boundary maximum criterion. Allow a reference point $g$ in the interior if every vertex $x$ and every vector $u$ admit a vertex $y$ satisfying
@@ -209,6 +231,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 117 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 122 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.

@@ -399,3 +399,32 @@ V13.nineDepth {ι : Type} [Fintype ι] {v : ι → V13.E} {r : ι} (h : V13.Shap
 'V13.threeTips' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.nineDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed Fibre Coefficient Triple ThreeLowest Height HeightAudit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+7821b1434394ceaa994141b6a33c933d49946ccff39509c166c795018762b02f  RelaxPositions.lean
+75d44b4472734c662c9fb4b4538548150a06a2a47b4e49532efcc05db7564a19  ModelLower.lean
+a7d7d0c515ae06398b4e954e12bbe9196f721b087309d9b0a52f8e615820b3c3  ModelData.lean
+8d335c1dc9cc5f932dbd46e50b92165d374ff26d1d6b47124535158558aaeef0  ModelNine.lean
+fbaa6c70f1e306ad543340be2d25781d71cd6fea05dcd8813dd997069553d886  ModelAudit.lean
+def V13.Relax.pairModel : ℕ → Prop :=
+fun n => ∃ v g, Shape v ∧ g ∈ interior (hull v) ∧ Cut.pairLimits v g ∧ ∃! x, unstable (hull v) g x
+def V13.Relax.triModel : ℕ → Prop :=
+fun n => ∃ v g, Shape v ∧ g ∈ interior (hull v) ∧ Weight.triLimits v g ∧ ∃! x, unstable (hull v) g x
+V13.NineModel.triSharp : IsLeast {n | Relax.triModel n} 9
+V13.NineModel.pairSharp : IsLeast {n | Relax.pairModel n} 9
+V13.NineModel.gap :
+  ∃ v o,
+    Shape v ∧
+      o ∈ interior (hull v) ∧
+        Weight.triLimits v o ∧
+          (∃! x, unstable (hull v) o x) ∧ ∀ (i : Fin 9), unstable (hull v) (centroid (hull v)) (v i)
+'V13.Relax.trueToTri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Relax.triToPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Relax.pairLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.NineModel.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.NineModel.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.NineModel.allActual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.NineModel.pairSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.NineModel.triSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.NineModel.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed RelaxPositions ModelLower ModelData ModelNine ModelAudit
