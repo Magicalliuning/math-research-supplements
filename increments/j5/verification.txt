@@ -2114,3 +2114,40 @@ CHECKED ThreeLargest (4s)
 CHECKED AuditThree (2s)
 
 ALL_77_PLUS_AUDIT_CLEAN_REPLAY_PASSED
+
+=== Milestone 1 Clean Independent Replay (bash replay.sh --m1, 2026-12-29 UTC) ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Modules built & replayed via leanchecker --verbose: 167/167 (including FirstSixChecker, FirstSixCert, CasesCoverage, SixForms, Variance, SixKernel, SixSpikes, FirstSix, RowBounds)
+REPLAY_ELAPSED=1917.21s MAXRSS=4299804KB
+
+=== Milestone 1 Axiom Audit (AuditM1.lean + leanchecker --verbose AuditM1) ===
+'Qutrit.FirstSix.Cert.six_check_of_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CasesCoverage.foundLabels_perm_neededLabels' depends on axioms: [propext, Quot.sound]
+'Qutrit.CasesCoverage.firstSix_all72_partition' depends on axioms: [propext, Quot.sound]
+'Qutrit.CasesCoverage.singleProfiles_full_partition' depends on axioms: [propext, Quot.sound]
+'Qutrit.CasesCoverage.doubleProfiles_partition' depends on axioms: [propext, Quot.sound]
+'Qutrit.CasesCoverage.lem_coverage_feasible_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Six.forms69_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Six.lem_forms_cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Six.lem_forms_H_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Six.fixedSix_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Six.lem_admissible_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Variance.fixed_vertices_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Variance.relaxed_vertices_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Variance.lem_variance_contactPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Six.lem_six_kernel_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Six.lem_six_kernel_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Six.lem_six_kernel_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Six.lem_six_target_from_eig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Six.six_common_to_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Six.lem_spikes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Six.lem_five_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.FirstSixAssembly.thm_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowBounds.rank_two_top_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowBounds.contact_gapSet_ne_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowBounds.contact_gapSet_ne_78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowBounds.decomposable_two_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowBounds.lem_row_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowBounds.lem_row_product_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying AuditM1
+AUDIT_M1_OK
