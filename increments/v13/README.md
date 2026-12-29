@@ -455,6 +455,18 @@ For thirteen labels and a unit vector this forces at least one violation of size
 
 [PositiveRise](PositiveRise.lean) orients $u$ so the root projection is nonpositive. If all products are at most $\epsilon\ge0$, the squared positive part of the projection can grow by at most $2\epsilon$ along a step. A decreasing integer rank bounded by $n-1$ gives a maximum positive part $M$ with $M^2\le2(n-1)\epsilon$. The true centroid bound puts all projections in $[-3M,M]$. The four fixed vertices therefore give $|u_k|\le4M$ for each coordinate. This leaves rank two and genuine full-rank metrics to consider.
 
+## A quantitative restriction on nearly rank-one factors
+
+[Remainder.lean](Remainder.lean) applies to every rooted map on a normalized list. Let $u$ be any one row of a factor of a feasible metric, and $a_j$ its other rows. Then
+
+$$
+\|u\|^2\le162(n-1)\sum_j\|a_j\|^2.
+$$
+
+The proof allows any finite number of other rows and does not assume the factor is invertible. The diameter squared of the cube is 12. By the one-point centroid inequality every centered vertex has squared norm at most $27/4$. Completing a square gives $(a\cdot x_i)(a\cdot d_i)\ge-27\|a\|^2/16$. Combine this with the preceding rank-one gap.
+
+For 13 labels the constant is 1944. In particular, on normalizing the sum of all squared row norms to one, at least $1/1945$ remains outside any single row. This controls approach to a line, without ruling out collapse to a plane.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -465,6 +477,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 526 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 528 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.

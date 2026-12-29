@@ -1466,3 +1466,18 @@ fun {ι} v p u i => inner ℝ u (V13.Orbit.spoke v i) * inner ℝ u (v i - v (p 
 'V13.Orbit.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.margin13' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed PositiveRise RankGap GapAudit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+a7d738a85acfb632ef06d1f23cde462e4b59b8b5497e074c580226885e4549f1  Remainder.lean
+6038287890cdb95dd2aa9d4e7b16f9dab3cdd643c5098b4653ff30a85f52dc4a  RowAudit.lean
+V13.Orbit.nearLine13 {v : Fin 13 → E} {p : Fin 13 → Fin 13} {r : Fin 13} (b : box v r) (tree : rooted r p) (u w z : E)
+  (ok : ∀ (i : Fin 13), i ≠ r → loss v p u i + loss v p w i + loss v p z i ≤ 0) : ‖u‖ ^ 2 ≤ 1944 * (‖w‖ ^ 2 + ‖z‖ ^ 2)
+V13.Orbit.remainder {ι : Type} [Fintype ι] {v : ι → E} {p : ι → ι} {r : ι} (b : box v r) (tree : rooted r p) (u : E)
+  {J : Type} [Fintype J] (a : J → E) (ok : ∀ (i : ι), i ≠ r → loss v p u i + ∑ j, loss v p (a j) i ≤ 0) :
+  ‖u‖ ^ 2 ≤ 162 * ↑(Fintype.card ι - 1) * ∑ j, ‖a j‖ ^ 2
+'V13.Orbit.radiusSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.lossLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.nearLine13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.normalized13' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Remainder RowAudit
