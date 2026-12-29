@@ -4,6 +4,18 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization 
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Two sizes with points outside the upper support
+
+[**VCShadow.two_rank_cut_injective**](TwoRankBound.lean) proves full row rank on the actual $d$-shadow for sizes $d+1$ and $b>d+1$ when every smaller member uses a point outside the union of the larger members. The outside point can depend on the member. This gives the inequality. This result alone does not classify equality. In the reverse direction, any dependence in a two-size family has a nonzero support in which **some smaller member is covered by the union of the larger ones**.
+
+Here is the proof. Write $Q$ for the upper support. Split a rational relation into bottom and upper weights $u,v$. For $|S|\le d$, sum the equations over $d$-sets containing $S$. This gives
+
+$$\binom{d+1-|S|}{d-|S|} M_u(S)+\binom{b-|S|}{d-|S|} M_v(S)=0.$$
+
+The two moments therefore vanish simultaneously. If $S$ uses any outside point both vanish. Choose an active bottom member $A$ minimizing $|U|$ for $U=A\cap Q$. Every proper subset $S$ of $U$ has zero bottom moment. Indeed its mass after excluding all outside points is zero. In inclusion-exclusion all terms involving outside points vanish through order $d$, and higher terms cannot have a contributing bottom member by minimality of $|U|$.
+
+If $M_u(U)=0$, all proper moments inside $A$ vanish and the nonzero weight at $A$ shatters it. Otherwise $U$ is minimal with nonzero upper moment inside $U$. All traces on $U$ occur in upper members, supplying the traces on $A$ avoiding the outside points. Every trace using an outside point has nonzero bottom mass by inclusion-exclusion, again shattering $A$. Both cases contradict the VC bound. Thus only the upper uniform relation remains, and it too vanishes. See [SplitMoments](SplitMoments.lean) and [ExteriorSplit](ExteriorSplit.lean).
+
 ## A necessary size restriction for every candidate counterexample
 
 Write $k$ for the number of members larger than $d+1$. If $|H_d(F)|\le |F|$, **every** larger member $B$ satisfies
