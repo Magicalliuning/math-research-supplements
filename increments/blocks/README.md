@@ -1,5 +1,7 @@
 # Repairing a two-column pairing by one unit
 
+**Update.** [Complete Lean proof for c ≤ n](long-rows.md), including the single-set prescribed-sums theorem. This discharges the premise used by the earlier layer scan below. The full Denewade conjecture remains open.
+
 Liuning Peng (@Magicalliuning), 2026-12-29. Developed and formalized with OpenAI Codex.
 
 This is a sufficient reduction of [the two-column step](https://lefttosolve.com/p/finance-monotone-count-vector-blocks.R3.H2.R1.H1) in [Denewade's integer problem](https://zenodo.org/records/24852671), Conjecture 2.27. It leaves two local assertions open. The [short-support case](https://lefttosolve.com/p/finance-monotone-count-vector-blocks.R3.H1) of the original problem also remains outside its scope.
