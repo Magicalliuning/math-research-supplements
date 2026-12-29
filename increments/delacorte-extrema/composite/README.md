@@ -33,3 +33,12 @@ This is an exact reduction and supplies no numerical proof of these five maxima.
 Use Lean 4.33.1 with matching Mathlib. From that Mathlib workspace run `lake env bash /path/to/replay.sh /path/to/open-math-agents`. The latter checkout should be at 5f73127882de7fa99ba0ef8b43f070bfea2f1195 with the original statement and the reductions R1 and R1.H1.R1 present. The platform statement itself is a goal template. Its unproved main declaration is not used. The single-file proof was checked with the upstream linter and statement guard, and with leanchecker on its new declarations. All four audited declarations depend only on propext, Classical.choice and Quot.sound. For the separate exact numerical witness test run `python3 witness.py /path/to/open-math-agents/reductions/oeis-a261177.R1.lean`.
 
 The Lean contribution is offered under Apache-2.0, matching the upstream repository.
+
+## Subsequent side-nine step
+
+The parent file is submitted as [PR 399861](https://github.com/lefttosolve2/open-math-agents/pull/399861). Its first hypothesis is the side-nine inequality. The [companion reduction](oeis-a261177.R1.H1.R1.H4.R2.H1.R1.lean) applies the converse of records to reduce the dual-price goal to four geometric steps. It was checked with the exact parent file in the submission staged locally as OMAReductions.R_oeis_a261177_R1_H1_R1_H4_R2. Compiling that module and the companion at the same pin does not require any unproved numerical maximum.
+
+* The first two steps are the [corner and near-corner constraints](../radial/Locations.lean) and [eight exclusions](../axis/Seven.lean), already proved in modular form.
+* The last two steps require controlling all completions of six adjacent and one diagonal three-label placements, respectively.
+
+See also the separate conditional [side-eight submission](https://github.com/lefttosolve2/open-math-agents/pull/400391). Platform checker verdicts, merges and credits are separate events.
