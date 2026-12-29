@@ -322,6 +322,13 @@ boundary 1. This breaks alternation between all distinct right letters,
 even those with identical neighbourhoods. The formal proof gives
 numerical positions and checks all three kinds of letter pairs.
 
+## Standalone use
+
+[Two standalone lemmas](standalone/README.md) give the list-based lower
+bound and the list-to-position equivalence without any local imports.
+Both were deposited as unverified lemmas in LTS Wiki. Their Lean
+checks were performed separately by the author.
+
 ## Replay
 
 Use Lean 4.33.1, Mathlib for that toolchain, Bash and Python 3. With
