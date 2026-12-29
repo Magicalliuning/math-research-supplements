@@ -19,6 +19,16 @@ For the converse, [SwapSections](SwapSections.lean) uses the antichain identity 
 
 For a co-occurring pair the latter family is nonempty. Thus $D$ is a complete layer and its shadow is the entire exchange family on the shadow side. [SwapClosure](SwapClosure.lean) shows that the union of all members containing the pair is exactly the support of this complete layer together with the two endpoints. Replacing one endpoint by any third point of that union leaves the union unchanged. [SwapRigidity](SwapRigidity.lean) then fills a complete layer on this union. Saturation and passage to minimal tight subfamilies finish the reverse implication. This generalizes the two-point method in [Zhao and Ge, Appendix A](https://arxiv.org/pdf/2611.24505#page=10).
 
+### A missing face is necessary for a bad projection
+
+[**Sections.unpaid_witness**](ProjectionWitness.lean) proves the following at any $d\ge3$ for an admissible minimal tight family. Suppose $x,y$ occur together and $p_{xy}(F)>p_{xy}(H_d(F))$. The projected family must shatter some nonempty set $S$ of size strictly less than $d$ that is absent from the projected shadow.
+
+To see where the extra unit goes, suppose all nonempty shattered sets are present in the projected shadow. Pajor's bound leaves room for an excess of at most one, accounting for the empty set. Tightness ensures at least two exchanges on the shadow side, since removing a member preserves each $d$-face containing the chosen pair. Thus an excess requires a nonempty double section. Equality in Pajor's bound and coverage of every projected $d$-face by the shatterer then force each projected member of size at least $d$ to lie in a full $d$-cube.
+
+For a double-section member $R$, any strict subset present in the projection must lift with *both* endpoints, and any strict superset must lift with *neither*. Each of these two classes is therefore an antichain. Every vertex of a cube of dimension at least three has a two-step inclusion chain above or below it, a contradiction.
+
+[StrongCubes](StrongCubes.lean) includes proofs of the classical strong-shattering bound and extremality criterion. See the [shattering-extremal families literature](https://arxiv.org/abs/1710.03165). [CubeThrough](CubeThrough.lean) and [TripleProjection](TripleProjection.lean) formalize the cube and double-section argument.
+
 ### Why the stronger pointwise test fails without tightness
 
 [**Sections.Control.control**](ControlProof.lean) gives an admissible family in every $d\ge3$ with $|F|<|H_d(F)|$ yet $p_{xy}(F)>p_{xy}(H_d(F))$ for a particular co-occurring pair. This refutes the **unrestricted pointwise** version. The summed test on minimal tight families remains open.
