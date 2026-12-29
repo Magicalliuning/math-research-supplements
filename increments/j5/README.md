@@ -1,8 +1,18 @@
 # Eight spectral tests for absolute separability of two qutrits
 
-Liuning Peng (Magicalliuning), 28–29 December 2026 UTC. AI disclosure: OpenAI Codex developed the Lean proofs, checked the builds and prepared this exposition. This is a partial formalization of the full problem. The complete unequal positive two-column branch U117 and its witness disk bound are proved here. The eight tests on general spectra have not all been discharged.
+Liuning Peng (Magicalliuning), 28–29 December 2026 UTC. AI disclosure: OpenAI Codex developed the Lean proofs, checked the builds and prepared this exposition. This is a partial formalization of the full problem. The complete unequal positive two-column branch U117, the U126 all-effect bound and their spectral consequences are proved here. The eight tests on general spectra have not all been discharged.
 
-## Main branch result
+## New branch result on three specified spectral entries
+
+[EffectSpectra.lean](EffectSpectra.lean), theorem **Qutrit.U126.three_values**, gives absolute separability for every feasible spectrum with
+
+    λ₉ > 0,  λ₂ ≤ 2λ₉,  λ₁λ₉ + (λ₂−λ₉)² ≤ 3λ₉².
+
+All intervening entries are allowed subject to the feasibility and ordering assumptions. In particular **curve126** applies whenever λ₂ = λ₃ and λ₄ = λ₉, with no rank assumption. The two inequalities are sufficient for this larger family. No necessity claim for an individual arbitrary spectrum is made.
+
+This formalizes the result of Pei Li and Bang-Hai Wang in [their 21 December 2026 analytic archive](https://zenodo.org/records/25471971), U126-all-effect, entry 37, notes 10839d90, d8246cec and 29b5fea3. For the earlier extreme-point classification see [Nalan Wang, Lin Chen and Zhiwei Song, Table I](https://arxiv.org/pdf/2603.20717#page=10), [Physica Scripta 101 (2026), 315210](https://doi.org/10.1088/1402-4896/ae9148). The classification, the mathematical separability claim and the Lean reconstruction have distinct scopes.
+
+## Unequal positive two-column branch
 
 [FullArc.lean](FullArc.lean) proves **Qutrit.U117.last_seven**. Every feasible spectrum satisfying λ₃ = λ₉ is absolutely separable. In particular the two elevated eigenvalues may be unequal. With bottom value one and increments a ≥ b ≥ 0, [arc_feasible](Arc.lean) gives precisely a² + b² ≤ 4. The theorem **two_column_sep** proves directly for arbitrary complex x,y that I + xx† + yy† is separable if ‖xx† + yy†‖²_F ≤ 4. No normalization or orthogonality is imposed on the columns.
 
@@ -194,6 +204,17 @@ This is a simultaneous feasibility result for the residual two rows. The final s
 
 [Assemble.lean](Assemble.lean) uses the previously formalized two-by-three PPT theorem on each edge and verifies all nine block entries of their sum. [Prepare.lean](Prepare.lean) selects the local rotation, proves the two-column Gram identity and transports the decomposition back. [FullArc.lean](FullArc.lean) uses a complex matrix-pencil root to obtain the vanishing row. The column change preserves the sum of outer products even for dependent or nonorthogonal inputs. It then transfers the result to the original ordered-spectrum and finite pure-product definitions.
 
+## All-effect proof and additional comparisons
+
+[AllEffects.lean](AllEffects.lean) proves **all_effects**. For every complex unit vector v, any Hermitian effect 0 ≤ Q ≤ I−vv† and any β ∈ [0,1], the operator I+(2−β²)vv†+βQ belongs to the finite product cone. This includes nonprojectors and zero Schmidt coordinates. A single local basis change makes the rows of v orthogonal. The proof never applies PPT sufficiency to a 3×3 bipartite system.
+
+* [EffectBudget.lean](EffectBudget.lean) proves the six directed budgets. The weights are max(1, 2c/Mᵢ). A tangent bound for the rational function in Mᵢ handles every pair and includes β = 1.
+* [EffectCore.lean](EffectCore.lean) and [EffectEdge.lean](EffectEdge.lean) control the centered contraction and use the same diagonal blocks for each edge and its partial transpose.
+* [RowDirections.lean](RowDirections.lean) uses the zero operator for the direction of a zero row. [EffectBlocks.lean](EffectBlocks.lean) sums the three PPT edges and the three nonnegative remaining product rows.
+* [EffectSpectra.lean](EffectSpectra.lean) selects the negative spectral flag off the least eigenline. For a trace-one block-positive witness with increasing roots w this yields (2−β²)(−w₁) + β Σᵢ₌₂⁹ max(0,−wᵢ) ≤ 1. The full orbit criterion follows by the spectral reduction.
+
+Another [computer-assisted full-spectrum claim from 22 December](https://github.com/a22886/low-dim-ASEP-APPT/tree/8bce4aa18923421a66d54f15960fe44b25f22a13) uses different contact conditions and fourth moments. Its verification log is an author record. Its numerical proof has not been reconstructed here. The two subfamilies above do not settle the full question.
+
 ## Reproduction
 
-Use Lean 4.33.1 and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies on LEAN_PATH. Run `bash replay.sh` in this directory in the full repository. The script checks the SHA-256 digest of BaseZ2.lean. Run `bash replay.sh --core` to build the 56 standalone modules through ThreeEdges using only Mathlib and this directory. For just the 25 modules through the prepared-basis decomposition use `bash replay.sh --angles`. The script builds each selected module in a fresh output tree and runs leanchecker on each one. [Verification output](verification.txt) records the type and axiom reports from the successful author runs. This is neither an upstream verdict nor an external review.
+Use Lean 4.33.1 and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies on LEAN_PATH. Run `bash replay.sh` in this directory in the full repository. The script checks the SHA-256 digest of BaseZ2.lean. Run `bash replay.sh --core` to build the 60 standalone modules through RowDirections using only Mathlib and this directory. For just the 25 modules through the prepared-basis decomposition use `bash replay.sh --angles`. The script builds each selected module in a fresh output tree and runs leanchecker on each one. [Verification output](verification.txt) records the type and axiom reports from the successful author runs. This is neither an upstream verdict nor an external review.

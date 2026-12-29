@@ -188,6 +188,18 @@ Building StrongPair
 'Qutrit.U117.simple_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
 Building ThreeEdges
 'Qutrit.U117.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EffectBudget
+'Qutrit.U126.Range.pay_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U126.Range.B_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U126.Range.F_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EffectCore
+'Qutrit.U126.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U126.edge_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U126.two_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EffectEdge
+'Qutrit.U126.effect_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RowDirections
+'Qutrit.U126.unspent' depends on axioms: [propext, Classical.choice, Quot.sound]
 Building BaseZ2
 'Zeta2.radical_range' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Zeta2.knot_order' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -637,6 +649,18 @@ Qutrit.U117.two_column_sep (x y : Ket) (hm : ‖outer x + outer y‖ ^ 2 ≤ 4) 
 Qutrit.U117.last_seven {x : Spec} (hx : Feasible x) (he : x 2 = x 8) : ASep x
 'Qutrit.U117.last_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.U117.outside_after_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EffectBlocks
+'Qutrit.U126.edges_ppt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U126.diagonal_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U126.effect_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building AllEffects
+Qutrit.U126.all_effects {v : Ket} {Q : Op} {b : ℝ} (hb : 0 ≤ b) (hb' : b ≤ 1) (hv : star v ⬝ᵥ v = 1) (hp : PosSemidef Q)
+  (hc : PosSemidef (1 - outer v - Q)) : Sep (1 + (2 - b ^ 2) • outer v + b • Q)
+'Qutrit.U126.all_effects' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EffectSpectra
+'Qutrit.U126.all_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U126.three_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U126.curve126' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Qutrit
 replaying Qutrit
 Replaying Faces
@@ -749,6 +773,14 @@ Replaying StrongPair
 replaying StrongPair
 Replaying ThreeEdges
 replaying ThreeEdges
+Replaying EffectBudget
+replaying EffectBudget
+Replaying EffectCore
+replaying EffectCore
+Replaying EffectEdge
+replaying EffectEdge
+Replaying RowDirections
+replaying RowDirections
 Replaying BaseZ2
 replaying BaseZ2
 Replaying RankTwo
@@ -761,4 +793,10 @@ Replaying Prepare
 replaying Prepare
 Replaying FullArc
 replaying FullArc
+Replaying EffectBlocks
+replaying EffectBlocks
+Replaying AllEffects
+replaying AllEffects
+Replaying EffectSpectra
+replaying EffectSpectra
 clean replay passed
