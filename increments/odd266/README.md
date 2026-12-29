@@ -10,6 +10,7 @@ Liuning Peng (@Magicalliuning) · 29 December 2026 · OpenAI Codex (GPT-6) contr
 | What remains after allowing one alternative choice? | [door_iff](Door.lean), [seen_criterion and seed_criterion](Propagation.lean) |
 | Which static conditions are equivalent to odd coverage? | [main and necessary](OddSet.lean) |
 | Can ordinary density one replace either condition? | [Dense.lean](Dense.lean) and [a relative count](Relative.lean) |
+| How many legal options can lose on price? | [finite_bound](Underbid.lean) |
 | Which test suffices at the least missing value? | [minimal_iff](Minimal.lean) |
 | Why must we keep track of unused numbers? | [collision](PrefixCheck.lean) and [zero_charge](Information.lean) |
 | Why are matches at each finite depth insufficient on their own? | [separation](NoFull.lean) |
@@ -274,6 +275,21 @@ These sets test the logic of the criteria. They are not claimed to be greedy tra
 [SparseCounts.lean](SparseCounts.lean) and [Relative.lean](Relative.lean) give a positive alternative. Write $F(N)$ for the number of fibbinary integers in $[0,N)$, including 0, and $E(N)$ for the number of positive odd integers there missing from the **entire** sequence. For each fixed $t>0$, there is $H>0$ such that the compatible odd values below $HN$ number at least $F(N)$. Append a short odd residue correction to each fibbinary word so the result is divisible by the odd part of $t$. The quotient determines the starting word.
 
 If saturation holds, a single missing odd integer forces $F(N)\le C+E(HN)$ for some positive $H$ and constant $C$ and every $N$. Indeed, except for finitely many values, an entire fixed multiplier neighborhood would have to be missing. Consequently, R1.H2 is equivalent to saturation together with the condition that for every positive $H$ and every $C$, some $N$ has $C+E(HN)<F(N)$. Neither condition has been established on the greedy orbit.
+
+## A finite test on the actual trajectory
+
+[Underbid.lean](Underbid.lean) combines the one-step option, the inventory and the competitor count. Fix odd $u$, $t>0$ with $ut$ fibbinary and target $x=2^ju$. Let $V$ be the set of positive odd $v<L$ with $vt$ fibbinary.
+
+* $A$ counts the members of $V$ absent among the first $m+3$ terms.
+* $D$ counts the indices $0\le i<m+2$ with $a(i+2)\in V$ at which **every** legal intermediate choice opening $u$ for the next test is strictly more expensive than $a(i+4)$. At least one such choice exists by the common-multiplier theorem.
+* $R_q(x)$ counts remaining competitors in the prefix of length $q+3$, as above.
+
+If $x$ is missing among the first $m+6$ terms then
+$$|V|+R_{m+3}(x)\le 1 + A + D + R_0(x).$$
+
+The extra 1 accounts for the initial term. For every other observed $v$, the occurrence identifies a unique stage. If a cheaper winner does not prevent the intermediate choice, the greedy winner itself opens $u$ and therefore $x$. Each such stage must consume a different smaller competitor until $x$ is taken. In the last possible case $i=m+1$, the observed value is $a(m+3)$, the intermediate choice is $a(m+5)$ and the target is tested at $a(m+6)$.
+
+With $L=HN$ the same inequality holds with the number of fibbinary words below $N$ on the left, for a constant $H$ depending only on $t$. Thus a permanent omission requires a quantitative supply of absences or strictly cheaper winners. The existence of legal intermediate choices alone gives no control on $D$.
 
 ## Verification
 

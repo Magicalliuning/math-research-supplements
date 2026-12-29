@@ -82,7 +82,7 @@ theorem repeat_for_odd (t a b : ℕ) (ht : t%2=1)
 end FibbinaryScale
 '''
     for mod in ['PairGraph', 'PairLift', 'CheckGraph', 'Door', 'Propagation', 'CheckDoor', 'OddSet', 'CheckOddSet',
-                'SparseCounts', 'Dense', 'Relative', 'CheckDense']:
+                'SparseCounts', 'Dense', 'Relative', 'CheckDense', 'Underbid', 'CheckUnderbid']:
         yield mod, (root / (mod + '.lean')).read_text(encoding='utf-8')
 
 
