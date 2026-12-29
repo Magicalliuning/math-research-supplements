@@ -11,10 +11,32 @@ The fixed-side minimum is a separate question.
 
 ## Result
 
-[Witness.lean](Witness.lean) proves `Words6.eight : Number edge 4`.
-This gives **at most eight** right vertices for the fixed-side minimum.
-The coverage certificate below handles seven distinct right masks.
-Transferring it to repeated neighbourhoods is a separate step.
+**The minimum is eight.** [Main.lean](Main.lean) proves
+`Words6.main` for Mathlib simple graphs on the disjoint union of a
+six-element left part and an n-element right part. Both parts are
+independent. The number is the least positive uniformity for which
+two distinct letters alternate exactly when they are adjacent.
+
+* `all_small` gives a three-uniform word for every graph with six
+  left vertices and fewer than eight right vertices.
+* `witness` gives a graph of representation number exactly four.
+  On left labels 0 through 5, take one right vertex for each of the
+  following **missing** sets and join it to every other left vertex.
+  The sets are {0}, {1}, {2,3}, {2,4}, {2,5}, {3,4}, {3,5}, {4,5}.
+* [Extra.lean](Extra.lean) gives a stronger sufficient condition.
+  Arbitrarily many right vertices are allowed if at most seven different
+  neighbourhoods have size between two and five. Multiplicities, leaves,
+  isolated vertices and full neighbourhoods are unrestricted.
+
+[Packed.lean](Packed.lean) gives a gap-free definition. A word is a
+bijection from letters paired with copy indices to the consecutive
+positions 0 through k|V|−1, increasing within each letter. The inverse
+bijection reads off the letter at each position. `Before` interlaces
+two letters in a specified orientation. `gap_free` proves equivalence
+with the sparse position formulation used by [Minimum.lean](Minimum.lean)
+and [Witness.lean](Witness.lean).
+
+## Finite words and periodic extension
 
 [Finite.lean](Finite.lean) stores a k-uniform word by k increasing natural
 positions for each letter, all positions distinct. Reading them in order
@@ -153,16 +175,27 @@ rules. The root proves the entire test. The result `cover7` gives a
 three-copy word for every family of at most seven distinct masks. Neither
 the correctness of the proof generator nor an external solver is assumed.
 
+[Blowup.lean](Blowup.lean) proves that for every uniformity k ≥ 2
+one can pull the right side back along any map from a finite index set.
+For repeated letters it replaces each old position by a short interval,
+reversing the order of the copies in the first interval. This prevents
+twins from alternating while preserving every cross pair.
+[Transfer.lean](Transfer.lean) applies the result to the set of distinct
+neighbourhoods and reindexes both vertex types. The stronger statement
+in [Extra.lean](Extra.lean) uses the same root certificate and restores
+all eight universally available masks before taking copies.
+
 ## Replay
 
-Use Lean 4.33.1 with Mathlib for that toolchain. From a Mathlib project with
-the files in its root, run
+Use Lean 4.33.1, Mathlib for that toolchain, Bash and Python 3. With
+Mathlib built, run the following from the Mathlib project root, replacing
+the path by the location of this directory.
 
 ```sh
-for module in Alignment Ends Eight Conflict Period Finite Four Bridge Witness Bank Templates Masks Columns Pack Tables Canon Walk Pool Split Cases{0..13} Coverage; do
-  LEAN_PATH=. lake env lean -o "$module.olean" "$module.lean" || exit 1
-done
+bash /path/to/increments/words6/verify.sh
 ```
 
-The clean build printed only subsets of `propext`, `Classical.choice`,
-`Quot.sound` for the listed results.
+[verify.sh](verify.sh) compiles all 40 modules in dependency order into
+a fresh directory. All case data are included in the Lean sources.
+The reported axiom sets are subsets of `propext`, `Classical.choice`
+and `Quot.sound`. These are author-side checks.
