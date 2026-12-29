@@ -213,3 +213,24 @@ The argument has three steps.
 3. A failed deletion of one leading digit maps to the least attained value with that suffix. This value is stuck, and the original leading digit suffices to recover the source. Consequently there are at most ten failed deletions per stuck value. Now the [general leading-block lemma for A301743](https://github.com/Magicalliuning/math-research-supplements/blob/6b10770793119f82409b88dcd109af561cb66c5a/increments/sum301/Window.lean) applies with the growth premise proved here. It gives an attained value starting with any prescribed m followed by 1. Guarded truncation then gives m.
 
 For a fresh replay, compile `Size` after `Powers`, then `High`. Run `python3 prepare_window.py` once and compile the generated `WindowHelper`, then `Average`. The script checks the pinned source hash and extracts only the three generic counting lemmas by Liuning Peng with OpenAI Codex, changing the import and namespace. No conjecture or sequence-specific implication about A301743 is assumed.
+
+## A logarithmic exceptional set in a counterexample
+
+Compile `PrefixCounts` after `Average`, then `LogWindows`. Theorem `log_limit` strengthens the preceding result from infinitely many large failure proportions to a bound on the number of exceptions.
+
+Suppose m is missing and write k for the number of digits of 10m+1. Let F(n) count the stuck values in A(n). Define
+
+    C(k) = 10 · (2·10^k + 1) · k · 10^k
+    Q(k,N) = #{0 ≤ n < N : C(k) · F(n) ≤ |A(n)|}.
+
+Then for every N,
+
+    Q(k,N) < (k+1) · 10^(k+1) · (1 + floor(log₂(300 · (2N+3)²))).
+
+Thus at all but O_m(log N) widths below N, the fraction of stuck values exceeds 1/C(k). The width parameter k depends on the missing integer, and the constants are large. Conversely, for each k ≥ 2 it suffices to cross the displayed bound at **one** N, which may depend on k. Such a crossing would cover all positive m having that k. This test concerns the full image at a numerical cutoff, not an estimate from observed initial terms.
+
+For the proof, let P(n) count ordinary decimal prefixes of size below 10^n, including zero. Then P(n+1) ≤ P(n) + 9|A(n)|. Each zero extension costs at most a prefix, and every nonzero extension requires an actual parent by guarded truncation. If m is omitted and n+k is counted by Q, the missing-block inequality bounds |A(n+k)| by (10^k−1/2)|A(n)|. These estimates give
+
+    P(n+k+1) + P(n) ≤ 10^(k+1) · P(n).
+
+Overlapping intervals cost a factor k+1. Each 10^(k+1) disjoint losses forces a factor of two decrease in the normalized prefix count. This is incompatible with more than logarithmically many such losses because of the unconditional polynomial lower bound on |A(2q)| for odd q.
