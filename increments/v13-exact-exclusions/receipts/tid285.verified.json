@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "zero_float": true,
+  "tid": 285,
+  "word": "0123456784234",
+  "h": 8,
+  "shifted": 1,
+  "al": 7,
+  "ash": 3,
+  "total_leaves": 1211,
+  "total_tau_leaves": 4739,
+  "stages": [
+    {
+      "n_pos": 2,
+      "thr": "12/100",
+      "t_req": "3332/10000",
+      "bands": 5,
+      "leaves": 92
+    },
+    {
+      "n_pos": 3,
+      "thr": "24/100",
+      "t_req": "3332/10000",
+      "bands": 5,
+      "leaves": 430
+    },
+    {
+      "n_pos": 4,
+      "thr": "38/100",
+      "t_req": "3332/10000",
+      "bands": 9,
+      "leaves": 616
+    },
+    {
+      "n_pos": 5,
+      "thr": "101/100",
+      "t_req": "3332/10000",
+      "bands": 9,
+      "leaves": 73
+    }
+  ],
+  "elapsed_s": 109.745,
+  "file": "tid285.json",
+  "sha256": "1934ab40384746d4ad82db4bbb5e64e696538af8595bd00b6c0d1f2d76657cfc",
+  "tamper_rejected": [
+    "tamper_word",
+    "tamper_drop_band",
+    "tamper_treq",
+    "tamper_final_thr",
+    "tamper_midpoint",
+    "tamper_om_hi"
+  ]
+}
