@@ -1632,3 +1632,19 @@ fun P X i x => ‖x - V13.Gram.lin X (P i)‖ ≤ 3 * V13.Tube.size X
 'V13.Tube.coverRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Tube.many' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed Clusters OrbitConfirm ManyPoints
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+c9d098543492e9ec08ab0f519caab0516d1fb27adac052caf9ef64cbdfad3957  Unlabelled.lean
+f3d96b9d2a801fe69872ba75c208d9c807ded7c34745c858368c9b8e0bbf2438  Unmatched.lean
+V13.Tube.unlabelled {ι : Type} [Fintype ι] {v : ι → V13.E} {X : Fin 3 → V13.E} (h : V13.Shape v) (nz : ∃ i, X i ≠ 0)
+  (c : V13.Tube.covered v X) : ¬∃! x, V13.unstable (V13.hull v) (V13.centroid (V13.hull v)) x
+def V13.Tube.covered : {ι : Type} → (ι → V13.E) → (Fin 3 → V13.E) → Prop :=
+fun {ι} v X =>
+  (∀ (k : ι), ∃ i, V13.Tube.nearPoint V13.Tube.sample X i (spoke v k)) ∧
+    ∀ (i : V13.Tube.Labels), ∃ x ∈ V13.hull v, V13.Tube.nearPoint V13.Tube.sample X i (x - V13.centroid (V13.hull v))
+def V13.Tube.nearPoint : V13.Tube.Data → (Fin 3 → V13.E) → V13.Tube.Labels → V13.E → Prop :=
+fun P X i x => ‖x - V13.Gram.lin X (P i)‖ ≤ 3 * V13.Tube.size X
+'V13.Tube.blocker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.originTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.unlabelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Unlabelled Unmatched
