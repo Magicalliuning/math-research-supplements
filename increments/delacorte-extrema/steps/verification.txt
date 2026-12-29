@@ -13,3 +13,8 @@ f3889955da52520a692179b57e27ab562abb800ae0b7b6df727e1c82e3f5a65c
 OMA guard: ok
 OMA.solution : OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H4_R1.H2
 'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+oeis-a261177.R1.H1.R1.H4.R2.H1.R1.H2
+f5d8e772ee6b4df4efa96a806cbfc0a59c68bc680f97294cc821493e00821dde
+OMA guard: ok
+OMA.solution : OMA.R_oeis_a261177_R1_H1_R1_H4_R2_H1_R1.H2
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
