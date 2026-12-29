@@ -4,6 +4,16 @@ Liuning Peng (@Magicalliuning), with OpenAI Codex (GPT-6) for mathematical devel
 
 [OEIS A286297](https://oeis.org/A286297) asks whether every column and both diagonal families are permutations of the nonnegative integers. The full conjecture remains open in this work.
 
+## Decoupled window-and-hole reduction for the zero-label step (`R1.H2.R1.H1.R1.H1.R4`)
+
+[WindowGap.lean](WindowGap.lean) (checked with [WindowGapGuard.lean](WindowGapGuard.lean), CI-faithful standalone Lean 4.33.1 check against full `Mathlib` and the merged upstream parent `OMAReductions.R_oeis_a286297_R1_H2_R1_H1_R1`) decouples the zero-label step `oeis-a286297.R1.H2.R1.H1.R1.H1` into two pure-`ℕ` open hypotheses that mention neither `L`, `R`, `L_Y`, `√2`, record columns, nor blocker types:
+
+* Let `m` be the smallest unused right ray `2r(i) - i` among `i < n`, `p ≥ 1` the smallest unused positive column `i - r(i)` among `i < n`, `w = n - m - 2p` the right-side window, `Bc = #{i < n : r(i) < i ∧ p ≤ i - r(i)}`, and `By = #{i < n : r(i) < i ∧ m ≤ 2r(i) - i}`.
+* **`H1` (nonpositive inputs `n ≤ r(n)` only)**: `2n ≤ 2m + 4p + 2C + ⌊log₄ n⌋` (i.e., `w ≤ C + (1/2)⌊log₄ n⌋`).
+* **`H2` (positive inputs `r(n) < n` only)**: `4 Bc + 3 By ≤ 4C + ⌊log₄ n⌋`.
+
+Two exact counting identities (`R(n) + 1 = p + Bc` and `m + By = L_Y(m) + R(n)`) eliminate `R(n)` and `m` to yield a strong-induction contraction with factor `3 - 2√2 = (√2 - 1)² ≈ 0.1716` (`count_two_sided`), from which LRC07's `H1` follows directly (`main`). Both `count_two_sided` and `main` compile in 13.3s with zero warnings under full `Mathlib` + default 200k heartbeats and depend only on `propext`, `Classical.choice`, and `Quot.sound`. Both `H1` and `H2` remain open.
+
 ## Residue-class balance for two omitted columns and positive-slope test for one (`R1.H2.R1.H2.R4`)
 
 [TwoOmissions.lean](TwoOmissions.lean) (checked with [TwoOmissionsGuard.lean](TwoOmissionsGuard.lean), standalone Lean 4.33.1 check against the merged upstream parent `OMAReductions.R_oeis_a286297_R1_H2_R1`) reduces the higher-value step `oeis-a286297.R1.H2.R1.H2` (`v ≥ 2`) to two open hypotheses (`H1`, `H2`), with no monotonicity assumption on `r(i) - i`:
