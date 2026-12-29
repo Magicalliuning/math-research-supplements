@@ -15,6 +15,7 @@ Liuning Peng (@Magicalliuning), 29 December 2026. Developed and formalized with 
 | No permanent Fibonacci continuation | [actual_no_tail](ResultTail.lean) | Actual sequence and queue law |
 | Equal six-digit heads, parities and least unused value can give different choices | [no_summary](Collision.lean) | Kernel-checked real cuts after 548 and 606 terms |
 | Guarded-window inventory across A301743 and A303462 | [coincide](comparison/CommonWindow.lean) | Exact intersection and finite bounds |
+| Complete families of failed descents in each arithmetic progression | [progression_trees](ArithmeticTrees.lean) | Under full growth and one permanent omission |
 | Single-width finite certificates characterize the conjecture | [permutation_iff](Finite.lean) | Equivalence |
 | Ordinary prefixes and attained values have equivalent power-scale growth | [queue_growth_iff](Actual.lean) | Equivalence |
 | Raw disjunctivity is equivalent to arbitrarily late terms in every terminal residue class | [words_iff_endings](WordsResidues.lean) | Exact equivalence |
@@ -306,3 +307,17 @@ The proof uses the local version of the unique-cut argument. Write T(n) for the 
     2 n ≤ m + 2 R + 6 + 7 b,
 
 where R is the fixed starting index for the cut argument. This is [congestion](Frequency.lean) together with [enough_starts](SparseCost.lean). For large n ≤ M ≤ 3n and b ≤ M/128, this forces T(floor(9n/5)) ≤ 2 T(n). If the claimed percentage failed eventually, applying that bound twice when T(3n) > 8 T(n) would give a contradiction. Hence T(3n) ≤ 8 T(n) eventually. But nearly all zero counts being unique gives T(3n) ≥ n², incompatible with this threefold growth rate. See [Quadratic.lean](Quadratic.lean) and [AuditFrequency.lean](AuditFrequency.lean).
+
+## Complete families of failures, in every arithmetic progression
+
+Suppose the term set has full power-scale growth and a positive value is omitted. [ArithmeticTrees.lean](ArithmeticTrees.lean) shows that for **each fixed depth k and each residue r modulo any positive q**, the following roots p themselves have full power-scale growth.
+
+* p is positive and congruent to r modulo q.
+* Every decimal extension 10ᵗ p + z with 0 ≤ t ≤ k and 0 ≤ z < 10ᵗ is attained.
+* Every one of those values is stuck simultaneously in **every** family between the term set plus zero and the full prefix dictionary.
+
+In particular each such root gives 10ᵏ consecutive attained values that admit no smaller representative even among all ordinary term prefixes. Appended strings may begin with zero. No ordering by time is claimed. The proof does not assume the full-growth hypothesis has been established for A301743.
+
+The mechanism is related to the [A303462 propagation and interval argument](https://github.com/Magicalliuning/math-research-supplements/blob/ba4ae7867d26322d83a58e10821c0294d857f403/increments/erase303/Thick.lean). Here the proof first works among ordinary prefixes. [ThickFlow.lean](ThickFlow.lean) counts an absent descendant against every incomplete stuck root. Combining this estimate with the missing leading block inequality forces full growth of the complete stuck roots. [RichFailure.lean](RichFailure.lean) uses extra digits to clear the seed and to guard the last cut. A smaller suffix representative in any intermediate family could be truncated to a smaller prefix representative of the root. Appending a bounded number of digits then places the root in the desired arithmetic progression while retaining the required depth.
+
+The resulting `ordinary_progression_test` asks, under full growth, for just one ordinary arithmetic progression where stuck values lack full growth. No particular progression is proved to work. [AuditThick.lean](AuditThick.lean) checks the thirteen results.
