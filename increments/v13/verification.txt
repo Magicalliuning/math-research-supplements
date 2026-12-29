@@ -2165,3 +2165,47 @@ V13.BranchTen.pairsLower60 :
 'V13.BranchTen.pairsReduce60' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.BranchTen.pairsLower60' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed Double703 Double704 Double705 Double707 Double708 Double709 Double710 Double711 Double712 Double714 PairAfter60
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+b3b6e9fe5c48a084ca533001b241730bd14818b87e99046b9fc23e0fca8b8f42  RadialSplit.lean
+1135d7d48b8eb04aff3318401878eee9a0f1d3057a5d3a43da63d2d1f242e52a  SplitProof.lean
+'V13.Gram.splitForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Gram.sliceTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Gram.twoBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+205834227305bfac82b576bd2a8a2f818f4de11b4063e188d63bd27bdfda968c  SplitMean.lean
+V13.Gram.splitReject {n : ℕ} {J : Type} [Fintype J] [Nonempty J] (ts : List (V13.Gram.Term (n + 1)))
+  (b : List (V13.Gram.Slice n)) (r : J → Fin (n + 1)) (u v : J → V13.Gram.BlockData (n + 1)) (zu : ∑ j, (u j).z = 0)
+  (zv : ∑ j, (v j).z = 0) (hu : ∀ (X : Fin (n + 1) → V13.E), ∑ j, V13.Gram.form X (u j).H = 0)
+  (hv : ∀ (X : Fin (n + 1) → V13.E), ∑ j, V13.Gram.form X (v j).H = 0)
+  (tests :
+    ∀ (j : J) (s : Finset (Fin (n + 1))),
+      s.card = 4 → r j ∈ s → V13.Gram.pairPositive ts b ((u j).localForm s) ((v j).localForm s)) :
+  V13.Gram.splitRejected ts b
+'V13.Gram.splitReject' depends on axioms: [propext, Classical.choice, Quot.sound]
+953eec750fb690578c601fa763d4fa4e3a36f45137748952865423d0796bfa61  CheckSeries.lean
+def V13.Gram.pairPositive : {n : ℕ} →
+  List (V13.Gram.Term (n + 1)) → List (V13.Gram.Slice n) → V13.Gram.Mat (n + 1) → V13.Gram.Mat (n + 1) → Prop :=
+fun {n} ts b M N =>
+  ∀ (X : Fin (n + 1) → V13.E),
+    X 0 ≠ 0 →
+      (∀ t ∈ ts, V13.Gram.signed X t) →
+        V13.Gram.inBox X b →
+          0 < V13.Gram.form (⇑(V13.Gram.axial (X 0)) ∘ X) M + V13.Gram.form (⇑(V13.Gram.transverse (X 0)) ∘ X) N
+def V13.Gram.axialTest : {n : ℕ} →
+  V13.Gram.Mat (n + 1) →
+    List (V13.Gram.Term (n + 1)) → List (V13.Gram.Slice n) → List ℕ → List ℕ → V13.Gram.Mat (n + 1) :=
+fun {n} M ts b qs z =>
+  V13.Gram.plus (V13.Gram.scale 10000 (V13.Gram.plus M (V13.Gram.combine ts qs)))
+    (V13.Gram.combine (List.map V13.Gram.Slice.test b) z)
+def V13.Gram.BlockData.localForm : {n : ℕ} → V13.Gram.BlockData n → Finset (Fin n) → V13.Gram.Mat n :=
+fun {n} b s => V13.Gram.plus (V13.Gram.scale 2 b.H) (V13.Gram.cone (2 • b.d) b.z s)
+def V13.Gram.splitRejected : {n : ℕ} → List (V13.Gram.Term (n + 1)) → List (V13.Gram.Slice n) → Prop :=
+fun {n} ts b =>
+  ∀ (v : Fin (n + 1) → V13.E),
+    V13.Body (V13.hull v) →
+      V13.Partition.centerLabel v 0 ≠ 0 →
+        (∀ t ∈ ts, V13.Gram.signed (V13.Partition.centerLabel v) t) →
+          V13.Gram.inBox (V13.Partition.centerLabel v) b → False
+'V13.Gram.blockForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Gram.splitReject' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed RadialSplit SplitProof SplitMean CheckSeries
