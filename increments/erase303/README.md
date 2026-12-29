@@ -370,7 +370,7 @@ Honest status: these are unconditional author-verified Lean 4.33.1 theorems (not
 
 ## Wave-4 extensions: effective TV/KL normality, sharp `(3/2) log₁₀` length/cut bounds, dense image, parity obstructions, and unconditional explicit families
 
-Sixteen additional Lean 4.33.1 modules extend the chain above (all independently compiled on two Linux/WSL2 hosts with `-DwarningAsError=true`, zero `sorry`, zero custom axioms, every exported theorem depending only on `[propext, Classical.choice, Quot.sound]`).
+Eighteen additional Lean 4.33.1 modules extend the chain above (all independently compiled on two Linux/WSL2 hosts with `-DwarningAsError=true`, zero `sorry`, zero custom axioms, every exported theorem depending only on `[propext, Classical.choice, Quot.sound]`).
 
 ### Compile order and module summary
 
@@ -406,6 +406,10 @@ Sixteen additional Lean 4.33.1 modules extend the chain above (all independently
     * `term_len_lt_cut` (`p ≥ 10 → (W p).length < cut p`, eliminating self-reference), `free_digit_decrement_descent`, `rich_u_affine_descent`, `non_pow_ten_parity_locked`, `repunit_or_expandZero_b_affine_descent`: proves descent on `R1.H2.R3.H2` whenever `b` is a repunit or in `expandZero`, or `u` has any non-minimal free digit at either parity, locking every remaining non-power-of-10 prefix `u` to a single constant start parity for all `n ≥ 20`.
 16. **`AperiodicRays.lean`** (after `Growth`, SHA-256 `82e3fd896db5eede7efc3e16a33c444776d2034fda98e01fbb6f008deb37ae4d`):
     * `toeplitz_rays`, `toeplitz_no_run_four`, `toeplitz_factor_card_le` (linear factor complexity `≤ 8 h`), `toeplitz_projected_occurs`, `toeplitz_aperiodic_attained`: proves closure of the 2-automatic Toeplitz (`v₂(n+1) mod 2`) ray family under `Growth.Rays` and unconditional appearance, for every pair of distinct nonzero digits `a, b ∈ {1..9}` and every length `d ≥ 1`, of an explicit aperiodic doubled-Toeplitz `d`-digit integer using only `{a, b}` with no run of `8` equal digits (disjoint from all repunits and zero-interleaved integers for `d ≥ 8`).
+17. **`RayFamilies.lean`** (after `AperiodicRays` and `Repunits`, SHA-256 `09a7c0f5b0126670f66f347f852f47256d4209af30fbf1e732c2bd51f1540b23`):
+    * `rays_half_free_attained`, `rays_half_free_card`, `val2_surjective_window`, `modToeplitz_rays`, `modToeplitz_no_run_four`, `modToeplitz_factor_card_le`, `all_ten_digits_exp_aperiodic_attained`, `alternating_pair_attained`, `five_digits_same_parity_attained`: proves half-free-slot exponential families (`10^⌊(d-1)/2⌋` attained `d`-digit integers per closed `Growth.Rays` family), generalized `mod m` 2-adic valuation Toeplitz rays (`v₂(n+1) mod m`) with linear factor complexity `≤ 4 * 2^m * h`, unconditional exponential aperiodic families using all ten decimal digits, alternating digit-pair rays, and 5-digit same-parity ray families.
+18. **`ArrivalParity.lean`** (after `AffineParity`, SHA-256 `33b6a427cb0136758e1de4da448572fefdf01c6edf78d25b3a4b2c3b4930813c`):
+    * `arrivalRecord_iff_scaleRecord`, `scale_record_free_digit_min`, `odd_cut_arrival_record_lead_one`, `lead_ge_two_arrival_record_even_cut`, `rich_prefix_never_scale_record`, `stuck_lead_ge_two_even_cut`, `stuck_extension_tree_even_cut`: proves that for every `k ≥ 10`, every scale-`s` residue record has all free digits strictly before the last `s` digits minimal (`1` at index `0`, `0` elsewhere), every arrival record at odd start parity `cut k % 2 = 1` must have leading digit `1`, every arrival record or permanently stuck integer (and its entire decimal extension tree `10^t * x + w`) with leading digit `≥ 2` is parity-locked to even start parity `cut k % 2 = 0` with `D (headAt k) = lead x`.
 
 ### Upstream Open Math Agents PR status (honest accounting as of 2026-12-29)
 
