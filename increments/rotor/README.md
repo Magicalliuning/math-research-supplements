@@ -267,3 +267,20 @@ In particular equal net currents are necessary and sufficient for equality of th
 **Equivalence for the original question.** For every such $A$, the four-clause problem is equivalent to the existence of a finite $F$ and a uniform bound on $|J_A(b,h)-J_A(a,h)|$ for the matched blocks. To see why the finite monitor condition suffices, enlarge it to include a monitor for the preceding identity. At fixed length, color each starting index by the two endpoint patterns. The zero count in the moving block changes by at most one per shift. Its diameter within each color class is bounded by a common $B$. With $p$ colors the unrestricted diameter is at most $p(B+1)$, by splitting at the last occurrence of the initial color. This includes the first two adjacent length-$h$ blocks and therefore bounds the integer doubling defect. The number of colors does not depend on $h$. The matched-current bound itself remains open.
 
 `Block.lean` and `Color.lean` by Liuning Peng with OpenAI Codex (GPT-6) build on the return law, explicitly using @kamn's stack and dipole formulas as credited above. After the previous five assembly scripts run `python3 build_blocks.py` and `lake env lean -j1 BlocksCheck.lean`. See `blocks-check.txt` for the combined source hash, inherited linter messages and verification.
+
+## A four-equal-colors lemma
+
+`Mono.lean` and `MonoMain.lean` form an independent Mathlib argument by Liuning Peng with OpenAI Codex (GPT-6). For background, the [literature on additive complexity](https://cs.uwaterloo.ca/journals/JIS/VOL16/Banero/banero3.html) relates discrepancies of arbitrary equal-length factors to bounded prefix errors. Here we restrict the tested pairs using an arbitrary finite coloring.
+
+Let $f:\mathbb N\to\mathbb Z$ have steps of absolute value at most one. Assume that, for every $h$, there exists $k>0$ such that $|f(a+kh)-f(a)|\le k$ for every $a$. Uniformly sublinear increments suffice. Give each index one of finitely many colors in any way. Then $f$ is bounded if and only if the differences
+$$f(j)-f(i)-f(l)+f(k),\qquad i+l=j+k,$$
+are uniformly bounded in absolute value when **all four indices have the same color**.
+
+Suppose $f$ is unbounded. Long intervals on which $|f|$ is uniformly large exist by the step bound. By minimizing the set of colors needed for such intervals, obtain one color with bounded gaps $K$ there. On a dense stretch, record for each length-$h$ window how far to shift each endpoint to reach that color. Equal shift pairs give equal new lengths and introduce at most $4K$ extra error in comparison. The window increment changes by at most two per step. Splitting after the last occurrence of a color bounds its diameter using the number of offset pairs. Averaging along $k$ consecutive windows now bounds each window increment on sufficiently long dense stretches.
+
+Finally choose $K+2$ locations of that color with widely separated absolute values of $f$. Translate their positions into a sufficiently long dense stretch and shift each by at most $K$ to the same color. Two shifts coincide, preserving one distance. Comparison contradicts the separation. Neither recurrence of the full coloring nor any prescribed set of return times is required.
+
+```sh
+lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"
+for m in Mono MonoMain; do lean -j1 -o "$m.olean" "$m.lean"; done'
+```
