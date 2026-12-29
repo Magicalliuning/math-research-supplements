@@ -357,3 +357,30 @@ For any guarded sequence `a` with `FullGrowth (Set.range a)`, omitting or skewin
 * `full_growth_to_all_endings`, `greedy_full_growth_to_disjunctive`, and `greedy_full_growth_failure_everywhere`: for the actual greedy A301743 stream, `FullGrowth (Set.range a)` implies `AllEndings a` and hence `Disjunctive a` (bridging the growth route of [PR 385781](https://github.com/lefttosolve2/open-math-agents/pull/385781) to the disjunctivity input in [PR 400589](https://github.com/lefttosolve2/open-math-agents/pull/400589)). Under a permanent omission it also forces `Loss` to occur in every terminal residue class arbitrarily high up.
 
 [AuditSlow.lean](AuditSlow.lean) checks 10 theorems and [AuditZeroSparse.lean](AuditZeroSparse.lean) checks 27 theorems. All depend only on `propext`, `Classical.choice`, and `Quot.sound` under Lean 4.33.1 with `-DautoImplicit=false -DrelaxedAutoImplicit=false` (verified in a clean 38-module replay on 29 December 2026).
+
+## General-modulus full growth, unconditional queue telescoping, and weak reverse-shift reduction
+
+None of the results below prove or refute the permutation conjecture. They strengthen both the unconditional queue/carry theory and the conditional reduction frontier.
+
+### 1. General-modulus full growth and `Window.H1` bridge ([ModDensity.lean](ModDensity.lean))
+
+Strengthens [MissingEnding.lean](MissingEnding.lean) from power-of-ten moduli `10ᵏ` to every positive modulus `q ≥ 1` and upgrades infinitude to `FullGrowth`:
+
+* **Inhomogeneous recurrence machinery (conditional on `FullGrowth`).** `full_growth_sdiff_of_not`, `margin_of_gap_slack`, `weighted_exp_bound_inhom`, `not_full_growth_exp_bound`, `mod_fiber_card_bounds`, `mod_residue_multiple_bound`, and `mod_single_class_bound`.
+* **Every residue class, subword, and exact trailing-zero count has `FullGrowth`.** `full_growth_mod_class` (`∀ q c, 0 < q → c < q → FullGrowth {x ∈ range a | x % q = c}`), `full_growth_word_class` (every finite decimal subword `w` occurs in a full-growth subset of `range a`), and `full_growth_exact_trailing_zeros` (`10ᵗ ∣ x ∧ ¬ 10ᵗ⁺¹ ∣ x` for every `t`).
+* **Rational `1/q` density oscillations.** `full_growth_limsup_mod` / `rare_mod_not_full_growth` and `full_growth_liminf_mod` / `dense_mod_not_full_growth` extend the decimal-cutoff density bounds to every `q ≥ 1`.
+* **Bridge to [Window.lean](Window.lean) (PR 400065).** `full_growth_to_window_h1` derives `Window.H1` directly from `FullGrowth (Set.range a)`, and `greedy_full_growth_sparse_hits` concludes full surjectivity under `FullGrowth` together with vanishing one-digit-shift failure density (`Window.H2`).
+
+### 2. Unconditional queue telescoping, carries, and `0`-inclusive rules ([QueueCarry.lean](QueueCarry.lean))
+
+* **Exact length identity and logarithmic carry lower bound (unconditional).** For every `n ≥ 11` and `Lag a (n + 1) r`, `queue_length_telescoping` proves `(D r).length + 1 = ∑ i < n, ((D (a i + a (i + 1))).length - (D (a (i + 1))).length)`, and `queue_carry_log_lower` deduces `Nat.log 10 n + 2 ≤ ∑ ...`.
+* **Infinitely many overflows and proper cuts (unconditional).** `infinitely_many_overflows` removes the surjectivity assumption of `Inventory.late_carry`; `infinitely_many_descents_or_carries` yields infinitely many descents or length-increasing carries; `infinitely_many_proper_cuts` yields `a (n + 1) < r` infinitely often (via `NoTail.no_fibonacci`).
+* **Eventual `0`-inclusive terminal constraints (unconditional).** `sum_suffix_in_alphabet_or_seed` and `zero_d_adjacent_hits_seed` constrain late pairs ending in `d` when `a i % 10 ∈ {0, d}` eventually; `div5_pair_constraint` shows that if `5 ∣ a i` eventually then late terms ending in `5` satisfy `5 ∣ (a i / 10)` and late `{0, 5}` adjacent pairs satisfy `5 ∣ (a i / 10 + a (i + 1) / 10)` or hit finitely many early `5`-ending suffixes.
+* **Vanishing-tail queue laws (conditional on `Vanishes`).** `pending_length_unbounded_of_vanishes` (under `Valid ∧ Vanishes`) shows the unmatched pending suffix length is unbounded, and `queue_vanishes_of_vanishes` (under `IsLexEarliest ∧ Vanishes`) shows every sufficiently late queue remainder `r` is divisible by `10ᵏ` with `(D r).length > k`.
+
+### 3. Strict weakening of `Shift.lean` and coupled-window reduction ([ReverseShift.lean](ReverseShift.lean))
+
+* **`WeakReverseShift` replaces `(Shift.H1, Shift.H2)` (PR 400172).** Drops both the right deficit `R` and the uniform constant `c` to the single `liminf = 0` condition `∀ L K, ∃ n ≥ K, ∃ M, L * (B n M).card < (A n M).card`. `weak_of_shift` and `shift_of_weak` relate it to `Shift` and `R1.H2.R2.H2`, and `perm_of_growth_and_weak_shift` derives the exact `OMA.S_oeis_a301743` permutation statement under `R1.H2.R2.H1` and `WeakReverseShift`.
+* **Density and coupled-window corollaries.** `reverse_deficit_le_ten_missing` proves `(B n M).card ≤ 10 * (10ⁿ - (A n M).card)` for any `S ⊆ range (10ⁿ)`; `perm_of_limsup_density_one` derives surjectivity if `Prefixes a 12` has upper decimal density `1`; `leading_block_coupled` weakens `Window.lean` so `H1` and `H2` only need to hold simultaneously at arbitrarily large windows `(n, n + k)`.
+
+[AuditModDensity.lean](AuditModDensity.lean) checks 16 theorems, [AuditQueueCarry.lean](AuditQueueCarry.lean) checks 10 theorems, and [AuditReverseShift.lean](AuditReverseShift.lean) checks 6 theorems (32 total). All depend only on `propext`, `Classical.choice`, and `Quot.sound` under Lean 4.33.1 with `-DautoImplicit=false -DrelaxedAutoImplicit=false` (verified in a clean 45-module replay on 29 December 2026).
