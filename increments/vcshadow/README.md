@@ -4,6 +4,16 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization 
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## No bound on the number of larger members
+
+[**VCShadow.disjoint_m_faces_shadow**](DistinctFaces.lean) proves both parts for any $m>d$ with all member sizes at least $m$, provided any two distinct members **larger than** $m$ intersect in fewer than $m$ points. There is no bound on the number or sizes of these members. In particular $m$ can be the minimum member size. Incomparability gives the same intersection condition for pairs involving an $m$-member. This case and the result with few larger members are complementary.
+
+The main ingredient [top_independent](TopRows.lean) works without the intersection assumption. Order the ground set and keep the highest $m$ points of each member. The **distinct** resulting rows on $d$-faces are independent. In the support of a dependence, take an output $X$ maximizing its smallest point. Every other output in that support has lost only points below the minimum of $X$. Thus all traces on $X$ already occur in the original family. On a uniform layer all moments through order $d$ vanish. A minimal nonzero moment inside $X$ would force a shattered set larger than $d$ in the original family. But the moment on $X$ is exactly its own nonzero coefficient. See [UniformPivot](UniformPivot.lean).
+
+For strictness pick a member $B$ larger than $m$, assuming at least two members. Give its points highest priority and truncate all the other members. The intersection bound prevents collisions and ensures all these outputs retain their whole intersection with $B$. Choose another member $A$ maximizing $|B\cap A|$ and $z\in B\setminus A$. Put $T=(B\cap A)\cup\{z\}$. Only $B$ contains $T$. Take an $m$-subset $Y$ of $B$ containing $B\cap A$ but omitting $z$, and another $m$-subset $X$ of $B$ containing $T$.
+
+First adjoin $Y$. All old rows have realized traces on $Y$, so the same moment argument preserves independence. Next adjoin $X$. All old rows have realized traces on $T$, including the row $Y$ whose trace is witnessed by $A$. Only $X$ contains $T$, so again independence persists. These are $|F|+1$ rows whose columns lie in the actual shadow. The formalized uniform result handles the remaining case. This does not require the original mixed-size incidence matrix to have full row rank.
+
 ## Bound and equality when at most $d+2$ members are larger than $d+1$
 
 [**VCShadow.few_large_two_shadow**](FewLarge.lean) proves both parts of the conjecture in this range on arbitrary support. The number of $(d+1)$-members is unrestricted. The new proof finishes the boundary case left by the clique reduction below.
@@ -61,6 +71,8 @@ Take $G$ to be the support of a nonzero relation. The previous criterion gives t
 Consequently full row rank, hence $|F|\le |H_d|$, holds if the $r$-shadow fails to shatter the smaller member of each opposite pair. For example two disjoint complementary members of sizes $r,r+1$ with $r\ge2$ satisfy this test. The criterion also permits peeling members using conditions 2 and 3 before checking condition 1. Existence of such a subfamily by itself would establish neither dependence nor a counterexample.
 
 See [TraceCore](TraceCore.lean) and [ActiveRanks](ActiveRanks.lean), especially `VCShadow.dependence_collision`, `traceSafe_injective` and `short_traceSafe_bound`. The distinction between the rank strengthening and the cardinality problem is discussed in [Bai, §19](https://zenodo.org/records/25558364). The previously published formalization [here](../../partial-results-20261228/shadows) supplies the definitions and the disjointness argument.
+
+The results on this page are distinct from the small-shadow, asymptotic and weighted-uniform bounds discussed by [555tery](https://github.com/lefttosolve2/open-math-agents/pull/163449#issuecomment-7323737392) and the [ambient-size theorem of Ge, Wang, Xu and Zhang](https://arxiv.org/abs/2611.06860). We make no priority claim.
 
 ## Checks
 
