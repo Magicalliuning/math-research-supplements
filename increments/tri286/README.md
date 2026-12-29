@@ -56,6 +56,18 @@ At each prefix n < N, rank the unfilled distances. For a hole of rank j with m o
 
 The rank argument adapts the setup and final assembly of the earlier reduction, with source credit in the Lean files. This is separate from the two first-moment tests on strictly negative columns in One.lean.
 
+## Allowing a larger error in the positions of zeros
+
+[Wide.lean](Wide.lean) gives a family of sufficient conditions. Choose any fixed integer M ≥ 2. Let zⱼ be the first-diagonal label of the zero in column −j, and retain eᵢ and k from the preceding section. The following three estimates together suffice to put 1 in every positive column.
+
+* √2·j − zⱼ ≤ C + (1−1/M)⌊log₄ j⌋ for all j, with the natural-number logarithm zero at j=0.
+* Σ_{i<N} |eᵢ| = o(Nk).
+* Σ_{i<N} (eᵢ − ⌊2k/M⌋/8)₊ = o(N√k).
+
+At M = 2 the threshold on ones is unchanged and the coefficient allowed for zeros rises from 1/4 to 1/2. As M grows it approaches 1, with a correspondingly lower threshold in the third condition. The two original hypotheses of LRC07 imply each fixed pair of replacement tests in Lean. The estimates for the actual sequences are still open here.
+
+[Harmonic.lean](Harmonic.lean) sums the constant part of the rank costs using a harmonic bound. With p = 2k − ⌊k/M⌋ iterations the constant D·2ᵖ is larger, but (k+1)²·2ᵖ ≤ 4M²N. This pays for the harmonic factor and keeps the total distance excess subquadratic.
+
 ## Proof and dependencies
 
 [Flux.lean](Flux.lean) uses the exact tail identity and weighted inequalities of [LRC07](https://github.com/lefttosolve2/open-math-agents/blob/8801a801e62d83169d87051b9b64e03da7dc8434/reductions/oeis-a286297.R1.H2.R1.lean). At a missing cut c, sum over marks to its left, replacing r and y in F by r+c and y+2c. The second difference vanishes on a tail. The resulting affine function has integer slope, which the moment obstruction forces to be positive.

@@ -3,6 +3,7 @@ import Two
 import Limits
 import One
 import LateOnes
+import Wide
 
 #print axioms OMA.solution
 #print axioms Tri286.term
@@ -105,5 +106,26 @@ import LateOnes
 #print axioms Tri286.Ranks.late_square
 #print axioms Tri286.Ranks.late_algebra
 #print axioms Tri286.Ranks.from_parent
+#print axioms Tri286.Ranks.via_order
 #print axioms Tri286.Ranks.via_windows
 #print axioms Tri286.Ranks.positive_ones
+#print axioms Tri286.Ranks.harmonic
+#print axioms Tri286.Ranks.harmonic_cut
+#print axioms Tri286.Ranks.harmonic_ranks
+#print axioms Tri286.Ranks.quadratic_pow
+#print axioms Tri286.Ranks.iter_bound
+#print axioms Tri286.Ranks.ZeroFloor
+#print axioms Tri286.Ranks.scale
+#print axioms Tri286.Ranks.scale_log
+#print axioms Tri286.Ranks.WideBudget
+#print axioms Tri286.Ranks.transfer_log
+#print axioms Tri286.Ranks.wide_local
+#print axioms Tri286.Ranks.scale_factor
+#print axioms Tri286.Ranks.aggregate
+#print axioms Tri286.Ranks.wide_total
+#print axioms Tri286.Ranks.WideTest
+#print axioms Tri286.Ranks.wide_ones
+#print axioms Tri286.Ranks.twice_zero
+#print axioms Tri286.Ranks.scale_ratio
+#print axioms Tri286.Ranks.wide_from_parent
+#print axioms Tri286.Ranks.zero_relaxation

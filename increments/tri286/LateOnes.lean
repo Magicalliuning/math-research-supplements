@@ -56,7 +56,19 @@ theorem from_parent (h : OMA.R_oeis_a286297_R1_H2_R1_H1_R1.H2) : MomentTest := b
   exact late_algebra _ _ _ (E n) _ _ (Nat.cast_nonneg _) ((tail_mono x n).2 n) hK he hs (h n)
 
 set_option maxHeartbeats 800000 in
-lemma via_windows (h₀ : OMA.R_oeis_a286297_R1_H2_R1_H1_R1.H1) (h₁ : MomentTest) (r : ℕ → ℕ)
+lemma via_order (X : (ℕ → ℕ) → Prop)
+    (h₁ : ∃ x : ℕ → ℕ, StrictMono x ∧
+      (∀ s, (∃ i, x i=s) ↔ ∃ j : ℕ, V (s+j) (-(j:ℤ)) = 1) ∧ Variation x ∧ X x)
+    (prices : ∀ (r : ℕ → ℕ)
+    (_hr : ∀ s, s ≤ 2*r s ∧ a (r s*r s+s)=1)
+    (x d : ℕ → ℕ) (_hx : StrictMono x) (_di : Function.Injective d)
+    (_hd : ∀ i, r (x i)=x i+d i)
+    (_listed : ∀ t, t ≤ r t → ∃ i, x i=t)
+    (Q : ℕ → ℝ) (_hQ : ∀ n, Q n=2*(∑ i ∈ range n, (d i:ℝ))+n-(n:ℝ)^2)
+    (_budget : X x),
+    (∀ n, 0 ≤ Q n) ∧ ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 ≤ C ∧
+      ∀ n : ℕ, (∑ i ∈ range n, Q i) ≤ ε*n^2+C)
+    (r : ℕ → ℕ)
     (hr : ∀ s, s ≤ 2*r s ∧ a (r s*r s+s)=1)
     (C : ℕ) (miss : ∀ t, r t+(C+1) ≠ t) : False := by
   obtain ⟨x,hx,hlist,variation,tailBudget⟩ := h₁
@@ -115,10 +127,16 @@ lemma via_windows (h₀ : OMA.R_oeis_a286297_R1_H2_R1_H1_R1.H1) (h₁ : MomentTe
     exact hx.injective (fi (ux i) (ux j) (congrArg (fun t => t+(C+1)) he))
   have hd (i : ℕ) : r (x i)=x i+d i := (Nat.add_sub_of_le (ux i)).symm
   let Q (n : ℕ) := 2*(∑ i ∈ range n, (d i:ℝ))+n-(n:ℝ)^2
-  obtain ⟨hq,order⟩ := total_order h₀ r hr x d hx di hd
+  obtain ⟨hq,order⟩ := prices r hr x d hx di hd
     (fun i => (hu i).mp) Q (fun _ => rfl) tailBudget
   exact sparse_case C B x d f F Q (fun _ => rfl) (fun _ => rfl) hv
     (fun _ => rfl) hq order (sparse_prefix U f x hx hu C B h)
+
+set_option maxHeartbeats 800000 in
+lemma via_windows (h₀ : OMA.R_oeis_a286297_R1_H2_R1_H1_R1.H1) (h₁ : MomentTest) (r : ℕ → ℕ)
+    (hr : ∀ s, s ≤ 2*r s ∧ a (r s*r s+s)=1)
+    (C : ℕ) (miss : ∀ t, r t+(C+1) ≠ t) : False := by
+  exact via_order TailBudget h₁ (total_order h₀) r hr C miss
 
 theorem positive_ones : OMA.R_oeis_a286297_R1_H2_R1_H1_R1.H1 → MomentTest → OMA.R_oeis_a286297_R1_H2_R1.H1 := by
   intro h₀ h₁ c hc
