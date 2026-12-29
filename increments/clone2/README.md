@@ -4,6 +4,8 @@ Liuning Peng · [ORCID](https://orcid.org/0009-0004-2819-1782) · 29 December 20
 
 **[The improved strict upper bound is 0.57488965756](gram)** for arbitrary finite strategies and the commuting relaxation. The additional Gram squares and 3,641 identities are checked by exact arithmetic. Lean verifies the comparison under the stated inputs.
 
+[The optimized sixth-degree test](sextic) has an exact three-point remainder and two polynomial comparisons through moment seven. It is exact on all spectral lists with at most two active points besides the contacts.
+
 [The earlier upper bound of 0.574889663993](sharpen) follows from joint estimates on thirteen signed moments in Abdul-Hadi's certificate. This is a written result with exact coefficient checks and Lean proofs of the new estimates. The unrestricted exact value remains open.
 
 [An all-degree polynomial comparison](ladder.md) pairs upper tests with feasible lower trials. Degree six suffices for an interval of initial parameters on the cycle, the singlet partial-swap moment curve, the rational gate direction and their finite mixtures.
