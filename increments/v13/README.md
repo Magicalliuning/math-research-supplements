@@ -41,6 +41,24 @@ The actual volume centroid of the same hull is $(-4543463000,1138762984,-4976593
 
 Consequently the single-point inequalities and weak blocking alone cannot prove a lower bound above eight, even with every direction and full dimension imposed. They leave room for a false positive at precisely the first size beyond the seven-vertex obstruction. The finite packing test below retains the additional volume information.
 
+## A second projection level detects this false positive
+
+Order the projections of the actual vertices as $a\le b\le\cdots\le M$, counting distinct vertices even at a tie. Write $g$ for the projection of the **volume centroid**. [V13.Cut.twoLowest](Second.lean) proves
+
+$$
+a+2b+M\le4g.
+$$
+
+This is a consequence of the usual cone partition from a vertex. Here the proof uses homothetic copies and a rank-one linear map. It requires no face lattice, no generic position and no premise about a triangulation. The earlier [tree filter](../../thirteen-vertices) and [PR 351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) use related volume-moment bounds.
+
+Subtract $b$ from the linear coordinate, obtaining an affine function $f$. Suppose first that the lowest point $X$ has $f(X)=l<0$ and the highest point $R$ has $f(R)=h>0$. Cut the hull into $L$ and $H$ by the zero plane. Denote their volumes by $p,q$ and their integrals of $f$ by $I_L,I_H$.
+
+* [CutGeometry](CutGeometry.lean) and [CutMoment](CutMoment.lean) give $4I_L\ge pl$. Outside the copy of $L$ shrunk toward $X$ by ratio $t$, one has $f\ge (1-t)l$. This follows by writing a point as a convex combination of $X$ and a point of the hull of the remaining vertices. Integrating on the difference gives $(1-t^4)I_L\ge(1-t)pl$. Let $t$ increase to one. The single-point bound on $H$ gives $4I_H\ge qh$.
+* [Shear](Shear.lean) maps $z$ to $z+f(z)(R-X)/l$, fixing the cutting plane and taking $X$ to $R$. Its image of $L$ lies in $H$ and its determinant is $h/l$. Consequently $ph+ql\le0$.
+* Adding gives $4(I_L+I_H)\ge(p+q)(h+l)$. [Second](Second.lean) includes the equality cases at the cutting level.
+
+In direction $(-1,8,-8)$ the eight-point integer example has $a=-294$, $b=0$, $M=2410$ and reference projection $400$. The excess of the left side over four times the reference projection is 516. V13.Cut.cutsOffExample checks exclusion even without specifying the two minimizing labels. This excludes this particular reference point. It does not exclude all eight-vertex solids.
+
 ## Test
 
 Let the vertices be distinct and exhaust the extreme points of their convex hull $K$. Use any finite collection $s$ of pairs $(a,t)$ with $a\in K$ and $0<t\le 1/2$ such that the closed sets $(1-t)a+tK$ are pairwise disjoint.
@@ -145,6 +163,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 34 local modules in order into an empty output directory. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 38 local modules in order into an empty output directory. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.

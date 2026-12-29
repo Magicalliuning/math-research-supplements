@@ -1,3 +1,4 @@
+import Second
 import Counter
 import Eight
 import Minimum
@@ -121,3 +122,13 @@ example (n : ℕ) (v : Fin n → EuclideanSpace ℝ (Fin 3)) (hv : Shape v)
 #print axioms V13.Relax.Counter.centroidEq
 #print axioms V13.Relax.Counter.sharp
 #print axioms V13.Relax.Counter.gap
+#print V13.Cut.pairLimits
+#check V13.Cut.cutBound
+#check V13.Cut.twoLowest
+#check V13.Cut.pairNecessary
+#check V13.Cut.cutsOffExample
+#print axioms V13.Cut.shellIntegral
+#print axioms V13.Cut.compareMass
+#print axioms V13.Cut.twoLowest
+#print axioms V13.Cut.pairNecessary
+#print axioms V13.Cut.cutsOffExample

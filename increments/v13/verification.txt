@@ -34,7 +34,11 @@ a67b65600981a5607140eda2bf5ebb407691f0d32974368181b9b61942724ee6  RelaxCore.lean
 635eccd1fd2c693c97e806949c431369dfbe4e7b2d8bce95b354246a65879041  ProjectionOnly.lean
 04d463ea1249eb36ccaa06ae98573f21266efa5bddb3cf2879496ea24ccff634  Mirrors.lean
 0766d5a77fc45c03f8af8ce7a06371099e6bb828c811a6e7595b189f1f37960f  Counter.lean
-0fa45cf09f5d1ff6e33afb6aebeda59ae64d17d9de0739186552252d4c46d636  Audit.lean
+8313ddab45d4f0619dcf867107462b68b3b4cc6ce7689c6cf2d4c9c0c94b4e8b  CutGeometry.lean
+7e84b35319dbd106fab048ed258d3b41519e9fdaaa8ef6765e462a5d04d732cf  CutMoment.lean
+398a5d1a1edfabcd5987c8eaada38aa06ac6e9f46863589428f85f30177d7b15  Shear.lean
+6e426d613bb5cc20628e9a3be0284ba5715b5f60fe6cf73d8c2a2bb9926abf5e  Second.lean
+476c5cc504d5bb0f830707dee05adf260b209348a9d3fc62363d07dedd147f66  Audit.lean
 structure V13.Shape {ι : Type} (v : ι → E) : Prop
 number of parameters: 2
 fields:
@@ -196,4 +200,26 @@ V13.Relax.Counter.gap :
 'V13.Relax.Counter.centroidEq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Relax.Counter.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Relax.Counter.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed Boundary Tiles Cover Moment Blocking Simultaneous Main Cuts Support Chain Reach Coefficients Section Short Six Reference Fan Facet FanCheck Exact Mattioni Minimum Escape Deep Fork Long Gram GramSeven Eight RelaxCore ProjectionOnly Mirrors Counter Audit
+def V13.Cut.pairLimits : {ι : Type} → (ι → E) → E → Prop :=
+fun {ι} v g =>
+  ∀ (u : E) (r : ι),
+    ∃ j k,
+      j ≠ k ∧
+        inner ℝ u (v j - g) ≤ inner ℝ u (v k - g) ∧
+          inner ℝ u (v r - g) + inner ℝ u (v j - g) + 2 * inner ℝ u (v k - g) ≤ 0
+V13.Cut.cutBound {S : Set E} {X R u : E} {b : ℝ} (h : Body ((convexHull ℝ) S)) (hx : X ∈ S) (hr : R ∈ S)
+  (ok : ∀ x ∈ S, x ≠ X → 0 ≤ aff b u x) (neg : aff b u X < 0) (pos : 0 < aff b u R) :
+  aff b u X + aff b u R ≤ 4 * aff b u (centroid ((convexHull ℝ) S))
+V13.Cut.twoLowest {ι : Type} [Fintype ι] {v : ι → E} (h : Body (hull v)) {j k : ι} (diff : j ≠ k)
+  (inj : Function.Injective v) (u : E) (lowest : ∀ (i : ι), inner ℝ u (v j) ≤ inner ℝ u (v i))
+  (second : ∀ (i : ι), i ≠ j → inner ℝ u (v k) ≤ inner ℝ u (v i)) (r : ι) :
+  inner ℝ u (v r) + inner ℝ u (v j) + 2 * inner ℝ u (v k) ≤ 4 * inner ℝ u (centroid (hull v))
+V13.Cut.pairNecessary {ι : Type} [Fintype ι] {v : ι → E} [Nontrivial ι] (h : Shape v) :
+  Cut.pairLimits v (centroid (hull v))
+V13.Cut.cutsOffExample : ¬Cut.pairLimits Relax.Counter.pts Relax.Counter.refPoint.vec
+'V13.Cut.shellIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Cut.compareMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Cut.twoLowest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Cut.pairNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Cut.cutsOffExample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Boundary Tiles Cover Moment Blocking Simultaneous Main Cuts Support Chain Reach Coefficients Section Short Six Reference Fan Facet FanCheck Exact Mattioni Minimum Escape Deep Fork Long Gram GramSeven Eight RelaxCore ProjectionOnly Mirrors Counter CutGeometry CutMoment Shear Second Audit
