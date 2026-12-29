@@ -30,7 +30,7 @@ theorem four_supported (hac : IsAC F) (hr : R ∈ fourRows F x y z w) :
 
 variable [Fintype α]
 
-theorem four_barriers (h : ResidualFamily 3 F) (ht : HoleCap F t)
+theorem direct_four_barriers (h : Failure3 F) (ht : HoleCap F t)
     (hx : x ∈ usedPoints F) (y z w : α) :
     Barriers (fourRows F x y z w) (usedPoints F)
       (fun j => if j = x then ∅ else missingLink F x j) t := by
@@ -43,8 +43,8 @@ theorem four_barriers (h : ResidualFamily 3 F) (ht : HoleCap F t)
   intro A ha i hi
   have hiq := four_supported h.ac ha hi
   have hix : x ≠ i := fun he => (four_lifts h.ac ha).1 (he.symm ▸ hi)
-  obtain ⟨j,hj,hjx,hji,hmiss⟩ := all_pairs_miss h.tight.nonempty h.ac h.vc h.large
-    h.tight.equal.ge h.not_layer _ hx i hiq hix
+  obtain ⟨j,hj,hjx,hji,hmiss⟩ := all_pairs_miss h.nonempty h.ac h.vc h.large
+    h.bad h.not_layer _ hx i hiq hix
   refine ⟨j,hj,?_,?_⟩
   · rw [if_neg hjx]
     exact in_missing.mpr ⟨hiq,hix.symm,hji.symm,hmiss.end_swap⟩
@@ -52,7 +52,7 @@ theorem four_barriers (h : ResidualFamily 3 F) (ht : HoleCap F t)
     exact hmiss ⟨_,(four_lifts h.ac hb).2.2.2.2.1,mem_insert_self _ _,
       mem_insert_of_mem (mem_insert_of_mem hib),mem_insert_of_mem (mem_insert_of_mem hjb)⟩
 
-theorem four_petals (h : ResidualFamily 3 F) (ht : HoleCap F t)
+theorem direct_four_petals (h : Failure3 F) (ht : HoleCap F t)
     (hx : x ∈ usedPoints F) (hy : y ∈ usedPoints F) (hxy : x ≠ y)
     (hz : z ∈ rest x y F) (hw : w ∈ nbr z (twins x y F))
     (hr : 2 ≤ r) (hsize : (r-1)*(2*(7*t+4)+3) + (t+1)*(7*t+5) + 1 + (7*t+4) <
@@ -62,7 +62,7 @@ theorem four_petals (h : ResidualFamily 3 F) (ht : HoleCap F t)
         insert x (insert w A) ∈ F ∧ insert y (insert w A) ∈ F := by
   have hq : 3*t+5 ≤ (usedPoints F).card := by omega
   have hslack : (usedPoints F).card ≤ (fourRows F x y z w).card + (7*t+4) :=
-    second_depth h ht hx hy hxy hq hz hw
+    direct_second_depth h ht hx hy hxy hq hz hw
   have hac := twins_ac h.ac x y
   have hvc : (twins x y F).vcDim ≤ 2 := double_vc (project_vc h.vc x) y
   have hv : (fourRows F x y z w).vcDim ≤ 1 := double_vc (project_vc hvc z) w
@@ -71,7 +71,7 @@ theorem four_petals (h : ResidualFamily 3 F) (ht : HoleCap F t)
     rw [show 7*t+4+1 = 7*t+5 by omega]
     omega
   obtain ⟨G,hg,hc,S,hS⟩ := positive_petals (twins_ac hac z w) hv
-    (fun _ ha => four_supported h.ac ha) hslack hr (four_barriers h ht hx y z w) hbound
+    (fun _ ha => four_supported h.ac ha) hslack hr (direct_four_barriers h ht hx y z w) hbound
   have hs : S.Nonempty := by
     obtain ⟨A,ha⟩ := card_pos.mp (show 0 < G.card by omega)
     obtain ⟨hsa,hac'⟩ := hS _ ha
@@ -80,7 +80,7 @@ theorem four_petals (h : ResidualFamily 3 F) (ht : HoleCap F t)
     exact card_pos.mp (by omega)
   exact ⟨G,hg,hc,S,hs,hS,fun _ ha => (four_lifts h.ac (hg ha)).2.2.2.2⟩
 
-theorem forced_grid (h : ResidualFamily 3 F) (ht : HoleCap F t)
+theorem direct_forced_grid (h : Failure3 F) (ht : HoleCap F t)
     (hx : x ∈ usedPoints F) (hy : y ∈ usedPoints F) (hxy : x ≠ y)
     (hz : z ∈ rest x y F) (hr : 2 ≤ r)
     (hsize : (r-1)*(2*(7*t+4)+3) + (t+1)*(7*t+5) + 1 + (7*t+4) <
@@ -90,13 +90,40 @@ theorem forced_grid (h : ResidualFamily 3 F) (ht : HoleCap F t)
         insert x (insert z A) ∈ F ∧ insert y (insert z A) ∈ F ∧
         insert x (insert w A) ∈ F ∧ insert y (insert w A) ∈ F := by
   have hq : 3*t+5 ≤ (usedPoints F).card := by omega
-  have hm := (first_depth h ht hx hy hxy hq).2 z hz
+  have hm := (direct_first_depth h ht hx hy hxy hq).2 z hz
   have hd := misses_degree hm
   have hc := rest_count hx hy hxy
   obtain ⟨w,hw⟩ := card_pos.mp (show 0 < (nbr z (twins x y F)).card by omega)
-  exact ⟨w,hw,four_petals h ht hx hy hxy hz hw hr hsize⟩
+  exact ⟨w,hw,direct_four_petals h ht hx hy hxy hz hw hr hsize⟩
+
+theorem four_barriers (h : ResidualFamily 3 F) (ht : HoleCap F t)
+    (hx : x ∈ usedPoints F) (y z w : α) :
+    Barriers (fourRows F x y z w) (usedPoints F)
+      (fun j => if j = x then ∅ else missingLink F x j) t :=
+  direct_four_barriers (ofResidual h) ht hx y z w
+
+theorem four_petals (h : ResidualFamily 3 F) (ht : HoleCap F t)
+    (hx : x ∈ usedPoints F) (hy : y ∈ usedPoints F) (hxy : x ≠ y)
+    (hz : z ∈ rest x y F) (hw : w ∈ nbr z (twins x y F))
+    (hr : 2 ≤ r) (hsize : (r-1)*(2*(7*t+4)+3) + (t+1)*(7*t+5) + 1 + (7*t+4) <
+      (usedPoints F).card) :
+    ∃ G ⊆ fourRows F x y z w, G.card = r ∧ ∃ S, S.Nonempty ∧ IsStar G S ∧
+      ∀ A ∈ G, insert x (insert z A) ∈ F ∧ insert y (insert z A) ∈ F ∧
+        insert x (insert w A) ∈ F ∧ insert y (insert w A) ∈ F :=
+  direct_four_petals (ofResidual h) ht hx hy hxy hz hw hr hsize
+
+theorem forced_grid (h : ResidualFamily 3 F) (ht : HoleCap F t)
+    (hx : x ∈ usedPoints F) (hy : y ∈ usedPoints F) (hxy : x ≠ y)
+    (hz : z ∈ rest x y F) (hr : 2 ≤ r)
+    (hsize : (r-1)*(2*(7*t+4)+3) + (t+1)*(7*t+5) + 1 + (7*t+4) <
+      (usedPoints F).card) :
+    ∃ w ∈ nbr z (twins x y F), ∃ G ⊆ fourRows F x y z w, G.card = r ∧
+      ∃ S, S.Nonempty ∧ IsStar G S ∧ ∀ A ∈ G,
+        insert x (insert z A) ∈ F ∧ insert y (insert z A) ∈ F ∧
+        insert x (insert w A) ∈ F ∧ insert y (insert w A) ∈ F :=
+  direct_forced_grid (ofResidual h) ht hx hy hxy hz hr hsize
 
 end VCShadow.Sections
-#print axioms VCShadow.Sections.four_barriers
-#print axioms VCShadow.Sections.four_petals
-#print axioms VCShadow.Sections.forced_grid
+#print axioms VCShadow.Sections.direct_four_barriers
+#print axioms VCShadow.Sections.direct_four_petals
+#print axioms VCShadow.Sections.direct_forced_grid

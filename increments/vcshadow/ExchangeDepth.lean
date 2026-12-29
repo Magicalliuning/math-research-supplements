@@ -13,6 +13,19 @@ open Finset
 variable {α : Type*} [DecidableEq α] {F G : Finset (Finset α)}
     {U : Finset α} {t : ℕ} {x y z w : α}
 
+/-- A potential violation before taking any subfamily. This keeps
+the bound on missing triples on the original support. -/
+structure Failure3 (F : Finset (Finset α)) : Prop where
+  nonempty : F.Nonempty
+  ac : IsAC F
+  vc : F.vcDim ≤ 3
+  large : Large 3 F
+  bad : (shadow 3 F).card ≤ F.card
+  not_layer : ¬ Layer 3 F
+
+theorem ofResidual (h : ResidualFamily 3 F) : Failure3 F :=
+  ⟨h.tight.nonempty,h.ac,h.vc,h.large,h.tight.equal.ge,h.not_layer⟩
+
 def HoleCap (F : Finset (Finset α)) (t : ℕ) : Prop :=
   ∀ x ∈ usedPoints F, ∀ y ∈ usedPoints F, x ≠ y → (missingLink F x y).card ≤ t
 
@@ -107,7 +120,7 @@ theorem common_count (hz : z ∈ U) (hw : w ∈ U)
 
 variable [Fintype α]
 
-theorem first_depth (h : ResidualFamily 3 F) (ht : HoleCap F t)
+theorem direct_first_depth (h : Failure3 F) (ht : HoleCap F t)
     (hx : x ∈ usedPoints F) (hy : y ∈ usedPoints F) (hxy : x ≠ y)
     (hq : 3*t+5 ≤ (usedPoints F).card) :
     (shadow 2 (twins x y F)).card ≤ (twins x y F).card+t ∧
@@ -116,7 +129,7 @@ theorem first_depth (h : ResidualFamily 3 F) (ht : HoleCap F t)
   let D := twins x y F
   have h1 := cut_identity h.ac x y
   have h2 := cut_identity (shadow_ac 3 F) x y
-  have h3 := h.tight.equal
+  have h3 := h.bad
   have h4 := (allowance_three (F := F) hxy).trans (Nat.add_le_add_right (ht x hx y hy hxy) 1)
   have hc := rest_count hx hy hxy
   have hsub : shadow 2 D ⊆ K := shadow_twins h.ac x y
@@ -134,12 +147,12 @@ theorem first_depth (h : ResidualFamily 3 F) (ht : HoleCap F t)
   exact ⟨(card_le_card hsub).trans hk,fun a ha =>
     small_transfer hsub hk hge (ht.exchange hx hy hxy a ha)⟩
 
-theorem second_depth (h : ResidualFamily 3 F) (ht : HoleCap F t)
+theorem direct_second_depth (h : Failure3 F) (ht : HoleCap F t)
     (hx : x ∈ usedPoints F) (hy : y ∈ usedPoints F) (hxy : x ≠ y)
     (hq : 3*t+5 ≤ (usedPoints F).card)
     (hz : z ∈ rest x y F) (hw : w ∈ nbr z (twins x y F)) :
     (usedPoints F).card ≤ (twins z w (twins x y F)).card + (7*t+4) := by
-  obtain ⟨h1,h2⟩ := first_depth h ht hx hy hxy hq
+  obtain ⟨h1,h2⟩ := direct_first_depth h ht hx hy hxy hq
   have hwr : w ∈ rest x y F := by
     obtain ⟨_,A,ha,_,hwa⟩ := mem_nbr.mp hw
     obtain ⟨hxa,hya,hm,_⟩ := twins_lift h.ac ha
@@ -151,6 +164,20 @@ theorem second_depth (h : ResidualFamily 3 F) (ht : HoleCap F t)
     (twins_rank h.ac h.large x y) hw
   omega
 
+theorem first_depth (h : ResidualFamily 3 F) (ht : HoleCap F t)
+    (hx : x ∈ usedPoints F) (hy : y ∈ usedPoints F) (hxy : x ≠ y)
+    (hq : 3*t+5 ≤ (usedPoints F).card) :
+    (shadow 2 (twins x y F)).card ≤ (twins x y F).card+t ∧
+    ∀ a ∈ rest x y F, (misses (twins x y F) (rest x y F) a).card ≤ 3*t :=
+  direct_first_depth (ofResidual h) ht hx hy hxy hq
+
+theorem second_depth (h : ResidualFamily 3 F) (ht : HoleCap F t)
+    (hx : x ∈ usedPoints F) (hy : y ∈ usedPoints F) (hxy : x ≠ y)
+    (hq : 3*t+5 ≤ (usedPoints F).card)
+    (hz : z ∈ rest x y F) (hw : w ∈ nbr z (twins x y F)) :
+    (usedPoints F).card ≤ (twins z w (twins x y F)).card + (7*t+4) :=
+  direct_second_depth (ofResidual h) ht hx hy hxy hq hz hw
+
 end VCShadow.Sections
-#print axioms VCShadow.Sections.first_depth
-#print axioms VCShadow.Sections.second_depth
+#print axioms VCShadow.Sections.direct_first_depth
+#print axioms VCShadow.Sections.direct_second_depth

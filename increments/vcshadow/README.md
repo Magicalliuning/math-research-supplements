@@ -4,6 +4,22 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization 
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Dimension three at bounded missing pair degree
+
+[**Sections.bounded_missing_shadow**](QuadraticSupport.lean) proves both parts in dimension three for any antichain in the question whose support size $n$ satisfies
+
+$$n>203t^2+327t+131,$$
+
+where **each pair** of distinct support points has at most $t$ third support points absent from its triple link. There is no assumption that some pair has degree zero or one in this missing-triple system. Equivalently, for each fixed $t$ any counterexample has bounded support. The cap is measured on the original family throughout, since passing to a smaller subfamily could destroy it.
+
+Here is the argument. Suppose a failure exists. Set $s=7t+4$ and $r=2s+4$. For distinct $x,y$ let $D$ be their double section. The exchange estimates below give complement degree at most $3t$ in the pair shadow of $D$. For any third point $z$, select a neighbor $w$ in that graph for which no point is a missing third point of both $xy$ and $zw$. At most $t^2$ choices are forbidden, by summing over the missing third points of $xy$.
+
+The unit-petal theorem applied to the double section at $z,w$ inside $D$ yields $r$ rows with a common point $c$. Their four lifts to the original family are genuine members. [CorePair](CorePair.lean) shows that $xyc$ must be missing. Otherwise a missing triple through $x,c$ provides a point $v$ outside $x,y$ that cannot occur with $c$ in $D$. In the $r$ rows at least $r-1$ coordinates vary, by VC dimension one. At most $s+1$ coordinates fail to vary in each of two auxiliary double sections, at $c,z$ and at $v,u$, where $u=z$ if $v,z$ are neighbors and otherwise $u$ is any neighbor of $v$. Hence one point $i$ varies in all three families.
+
+The four lifts and these two auxiliary sections now realize all traces on $c,z,i$ inside $D$, contradicting its VC dimension of at most two. See [Variation](Variation.lean). Interchanging the two pairs forces $zwc$ missing as well, contradicting the choice of $w$. See [CrossedHoles](CrossedHoles.lean).
+
+This is a quantitative necessary condition for a failure. The argument leaves open the range below the displayed bound and the case of unrestricted missing pair degrees.
+
 ## A necessary grid after two exchanges, for arbitrary missing degrees
 
 Let $F$ be a residual family at $d=3$ on $n$ used points. Write $t$ for an upper bound on all missing pair degrees and $s=7t+4$. If $r\ge2$ and
@@ -18,7 +34,7 @@ then [**Sections.forced_grid**](ExchangePetals.lean) gives the following. For an
 
 For distinct support points $x,y$ let $c(x,y)$ be the number of third support points not forming a shadow triple with them. Suppose $c(x,y)\le1$ and $c(x,a)+c(y,a)\le m$ for each other support point $a$.
 
-[**Sections.one_hole_shadow**](HoleSize.lean) proves both parts of Zhao–Ge 4.1 at $d=3$ if the support size exceeds $2m^2+5$. Consequently, if $c$ is globally bounded by $t$ and some pair misses at most one third point, any counterexample has at most $8t^2+5$ support points. There is no bound here for families where every pair misses at least two third points.
+[**Sections.one_hole_shadow**](HoleSize.lean) proves both parts of Zhao–Ge 4.1 at $d=3$ if the support size exceeds $2m^2+5$. Consequently, if $c$ is globally bounded by $t$ and some pair misses at most one third point, any counterexample has at most $8t^2+5$ support points. For families where every pair misses at least two third points, the quadratic estimate at the start of this note applies.
 
 The stronger [one_hole_size](HoleSize.lean) uses only the maximum missing degree in the exchange graph of the shadow on the other points. The union of the two missing links bounds that degree, without needing to count overlaps twice. In a counterexample every pair has at least one missing third point, so the selected pair has exactly one, say $z$. Each other vertex has a nonneighbor in the exchange graph, except possibly $z$. The double section has deficit at most one if nonempty, by the strict projection allowance. Applying [near_container](ContainerSize.lean) on the remaining points proves the support estimate. The empty double section is handled directly. [SingleHole](SingleHole.lean) gives the link and projection bounds.
 
