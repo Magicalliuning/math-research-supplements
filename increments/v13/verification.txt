@@ -1866,3 +1866,20 @@ V13.BranchTen.compact124 :
 'V13.BranchTen.tenLists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.BranchTen.compact124' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed Attach6At0 Attach5At0 Attach4At0 Attach3At0 Attach2At0 Attach1At0 TenReduction CompactTen
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+4f1069cbf253b6f588cef1154540463709354509e0b29139c9c7721e7ca3c87b  TenTable.lean
+d3cee8199112f1c03a6f1fe5dada455a4e6e69c525199f55e9f39412f5c09ca0  TriplesTen.lean
+'V13.TenTable.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+35686b8ae362aaa829b13d2716cd0713c8101e76dad06512d7a42f1c5ecfc2dc  Triangle.lean
+edf0ff5ace26a0571cb4a8003477c48a8714cd653bd000ad9aca4ae4fb839e3a  BatchGlue.lean
+0996595dbcc8f38c77e5fa8fdbc19e61d144e27bc42bc69e874195d208b68823  Single47.lean
+'V13.BranchTen.T47.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed TenTable TriplesTen Triangle BatchGlue Single47
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+251f8b3aa7f6b95db15d78e7ce9ad79860306f504ee3135ee583139ac25df361  After1.lean
+V13.BranchTen.lower1 : 11 ≤ V13.minimum ↔ ∀ (i : Fin 123), ¬V13.BranchTen.realizations (V13.BranchTen.after1 i)
+'V13.BranchTen.reduce1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.BranchTen.lower1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed After1

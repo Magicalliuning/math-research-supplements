@@ -605,6 +605,14 @@ for every such endpoint $y$. No common numerical value of $d$ is asserted.
 
 See [Peng's calculation for the lower bound eleven](https://hexagonmath.org/2612.01593v1) for earlier arithmetic certificates. This reduction requires no earlier ten-label arithmetic data. It leaves the 124 actual tests to be discharged.
 
+## The first of the ten-label matrix tests
+
+[Single47](Single47.lean) excludes terminal entry 47. The first-moment direction has coefficients $(69,1,1,1,25,23,16,5,4,4)$. On each of 84 possible four-sets through the root, adding the indicated nonnegative combination of the nine step inequalities gives a positive definite form. Positive weighted projections on all cells contradict the zero mean from the root decomposition.
+
+[TenTable](TenTable.lean) and [TriplesTen](TriplesTen.lean) verify the lists of possible triples. [Triangle](Triangle.lean) proves symmetry structurally and uses only the successive integer pivot tests for each local form. The checks are divided into smaller pieces to fit the kernel memory budget. The data come from [Peng's earlier ten-label verification](https://gist.github.com/Magicalliuning/5319290ca5ab2d2de2b30580a2b203d3/f2432797b02e1d0e3fb1e07553dc95bbf14e9e68), trees.b85 SHA-256 d0c7b4cfe48a76574d4e011db1b78c33a587ff530de082f5c49694f7d7fa96bd. The author's numerical margin claim is not needed. Here all step inequalities are used at zero tolerance.
+
+[After1](After1.lean) removes this test from the equivalence. Exactly 123 tests are listed on the right at this stage. The first attempts at checking a whole batch and simplifying the combined Boolean failed on memory and elaboration limits. [BatchGlue](BatchGlue.lean) joins the small checks explicitly.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -615,6 +623,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 615 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 621 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.
