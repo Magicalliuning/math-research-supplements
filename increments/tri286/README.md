@@ -4,6 +4,19 @@ Liuning Peng (@Magicalliuning), with OpenAI Codex (GPT-6) for mathematical devel
 
 [OEIS A286297](https://oeis.org/A286297) asks whether every column and both diagonal families are permutations of the nonnegative integers. The full conjecture remains open in this work.
 
+## Complementary-count reduction for the zero-label step
+
+For value zero, list the unique mark on each ray i = row + column at row r(i). At each cutoff t define L(t) = #{i < t : i ≤ r(i)}, R(t) = #{i < t : r(i) < i}, and L_Y(t) = #{i < t : i ≤ r(i) ∧ 2r(i) − i < t}. Since L(t) + R(t) = t and every opposite label occurs uniquely, L_Y(t) − R(t) also equals L(t) + L_Y(t) − t and L(t) − R_Y(t), where R_Y(t) counts positive-column zeros with y < t (`left_minus_rightY`).
+
+[LeftBalance.lean](LeftBalance.lean) (checked with [LeftBalanceGuard.lean](LeftBalanceGuard.lean), standalone Lean 4.33.1 check against the upstream parent at `OMAReductions.R_oeis_a286297_R1_H2_R1_H1_R1`) reduces the zero-label goal H1 of LRC07's reduction to two one-sided open inequalities with slope 1/10 in base-4 log:
+
+* 10 L_Y(t) ≤ 10 R(t) + 10 C + ⌊log₄ t⌋,
+* 10 R(t) ≤ 10 L_Y(t) + 10 C + ⌊log₄ t⌋.
+
+They mention neither positive column numbers, nor record columns, nor blocker counts, nor √2. A direct strong induction on t using the contraction factor √2 − 1 < 1 (no cutoff threshold T₀ needed) proves the two-sided bound |L(t) − t/√2| ≤ (C + 1 + ⌊log₄ t⌋/10)/(2 − √2) (`count_two_sided`). Since √2/(10(2 − √2)) = (√2 + 1)/10 < 1/4, the target H1 follows directly (`main`). All three declarations depend only on `propext`, `Classical.choice`, and `Quot.sound`.
+
+In exploratory C++ runs through 150,000,000 rays, L_Y(t) − R(t) stayed in [−1, 3] (counts: −1: 131,819; 0: 30,125,973; 1: 89,405,439; 2: 30,283,851; 3: 52,918), positive rank deviation p − R(x) stayed in [−6, 8] (−6: 96; 8: 209; −7 and 9: 0), and record blocker counts stayed at H1 ≤ 4, H2 ≤ 5, union ≤ 7 (disjoint in all 209 union-7 cases: (2,5): 22, (3,4): 27, (4,3): 160). These finite experiments do not prove any infinite bound.
+
 ## One side of the positive rank bound suffices for the zeros
 
 Write R(x) for the number of strictly positive-column marks of a fixed value on rays i < x. Suppose each such mark on ray i has column p ≤ R(i)+K, for K ≥ 1. There is no lower bound assumed for p relative to its rank.
