@@ -1,0 +1,28 @@
+# A301743 · A quantitative obstruction to an omitted integer
+
+Liuning Peng (@Magicalliuning), 29 December 2026. Developed and formalized with OpenAI Codex (GPT-6). Apache-2.0.
+
+**Conditional reduction.** For the [Angelini–Falcoz conjecture](https://oeis.org/A301743), [Window.lean](Window.lean) proves the [remaining insertion step](https://lefttosolve.com/p/oeis-a301743.R1.H2.R1.H2) from two growth and recurrence conditions. Both conditions remain open. The argument allows infinitely many failed shifts.
+
+Let P contain the distinct decimal prefixes of terms with zero-based index at least 12. Include the empty prefix as 0. Write A(n) for the number of members below 10ⁿ and B(n) for the number among them that leave P when their leading digit and any subsequent leading zeroes are removed. The use of the entire sequence matters. A finite prefix cannot certify a permanent failure.
+
+* H1 asks that for every positive width k, arbitrarily late n satisfy 2 A(n+k) > (2·10ᵏ − 1) A(n).
+* H2 asks that B(n)/A(n) tend to zero.
+
+## What the proof counts
+
+Suppose the leading block p below 10ᵏ is absent at a cut of width n, meaning that no x in P has floor(x/10ⁿ) = p. The general lemma `missing_block` gives
+
+    A(n+k) ≤ (10ᵏ − 1) A(n) + k·10ᵏ B(n+k).
+
+If the remainder belongs to P, store the quotient and the remainder. Otherwise pad x to n+k digits and remove digits from the left until membership first fails. Store the preceding member, the position and the removed digits. This encodes x even when a cut passes through zeroes. On every H1 window with the block absent, the ratio B(n+k)/A(n+k) exceeds 1/((2·10ᵏ+1)k·10ᵏ). Thus H2 forces each positive block to appear at arbitrarily large cuts.
+
+For a missing m, apply this to p = 10m+1. A real term then begins with m followed immediately by 1. The greedy cut lemma forces m to have occurred earlier. Taking the actual sequence itself supplies the infinite witness. The extra digit is essential because a cut before zero can be inadmissible.
+
+## Sources and verification
+
+The guarded cut proof is adapted from [@bjquinn, PR 385781](https://github.com/lefttosolve2/open-math-agents/pull/385781), crediting @brennanmceachran and @qxy2003. The counting lemmas and the application to sparse failed shifts are the contribution here. The earlier reduction requires the full suffix at every second nonzero digit to reappear as a prefix. Here only the asymptotic proportion of failures among distinct prefixes enters the argument.
+
+The supplied dependencies are extracts of [Left to Solve at 8801a801](https://github.com/lefttosolve2/open-math-agents/tree/8801a801e62d83169d87051b9b64e03da7dc8434). The statement by Sudharsan Rajendiran is retained through the definitions. The first reduction by @qxy2003 is retained through its hypotheses, and the step by @Viking78Bot is included. This omits the open parent declaration and all uses of it. See LICENSE and NOTICE.
+
+From a Mathlib project with Lean 4.33.1, run `lake env bash /path/to/sum301/replay.sh`. The clean build prints the axioms for the five results. The local check used only propext, Classical.choice and Quot.sound.
