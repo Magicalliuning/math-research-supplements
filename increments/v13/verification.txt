@@ -1680,3 +1680,50 @@ fun {ι} v r p a b c =>
 'V13.Orbit.planeLP' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.fromHeightLP' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed PlanarLift
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+3fe3737829ddcbebd0d65f4aab2a30452b41c74971b576b5c354f04afc7011be  GridSix.lean
+54e4838e998e63268f630b86d2771219a76acdce95e0b54f44e4330dfd74dbd0  ShellData.lean
+04f1f192cffeb682b37ddb90029b64821f3ddc995a6e42c53db809faefe519de  ShellIntegral.lean
+cbab37de217b33b31ceeaadd70571a8964ff3df82d74abbe822c25ca4cd3dff0  ShellAudit.lean
+V13.Shell.Witness.reject {K : Set V13.E} (w : V13.Shell.Witness) (h : V13.Body K) {F : V13.Shell.Chart K}
+  {L : List V13.Shell.Plane} (ok : F.supports L) (root : F.atPoint 1000 0) (mark : F.atPoint w.a w.b)
+  (pass : w.check L = true) : False
+def V13.Shell.Witness.check : V13.Shell.Witness → List V13.Shell.Plane → Bool :=
+fun w L =>
+  w.root.all (V13.Shell.permitted L) && w.point.all (V13.Shell.permitted L) &&
+      decide (w.k + V13.Shell.maximum w.rem < 0) &&
+    (w.left.sub w.right).grid
+structure V13.Shell.Chart (K : Set V13.E) : Type
+number of parameters: 1
+fields:
+  V13.Shell.Chart.x : V13.E → ℝ
+  V13.Shell.Chart.y : V13.E → ℝ
+  V13.Shell.Chart.cx : Continuous self.x
+  V13.Shell.Chart.cy : Continuous self.y
+  V13.Shell.Chart.affineX : ∀ (p z : V13.E) (t : ℝ), self.x (V13.H (p, t) z) = (1 - t) * self.x p + t * self.x z
+  V13.Shell.Chart.affineY : ∀ (p z : V13.E) (t : ℝ), self.y (V13.H (p, t) z) = (1 - t) * self.y p + t * self.y z
+  V13.Shell.Chart.meanX : ∫ (z : V13.E) in K, self.x z = 0
+  V13.Shell.Chart.meanY : ∫ (z : V13.E) in K, self.y z = 0
+  V13.Shell.Chart.boundX : ∀ z ∈ K, |self.x z| ≤ 1
+  V13.Shell.Chart.boundY : ∀ z ∈ K, |self.y z| ≤ 1
+constructor:
+  V13.Shell.Chart.mk {K : Set V13.E} (x y : V13.E → ℝ) (cx : Continuous x) (cy : Continuous y)
+    (affineX : ∀ (p z : V13.E) (t : ℝ), x (V13.H (p, t) z) = (1 - t) * x p + t * x z)
+    (affineY : ∀ (p z : V13.E) (t : ℝ), y (V13.H (p, t) z) = (1 - t) * y p + t * y z)
+    (meanX : ∫ (z : V13.E) in K, x z = 0) (meanY : ∫ (z : V13.E) in K, y z = 0) (boundX : ∀ z ∈ K, |x z| ≤ 1)
+    (boundY : ∀ z ∈ K, |y z| ≤ 1) : V13.Shell.Chart K
+'V13.Shell.Formula.exactGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Shell.shellPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Shell.Witness.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed GridSix ShellData ShellIntegral ShellAudit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+4cc90efe39feaae110b064427764add028c1b27da7411cd101f3365be845658f  Planes.lean
+8580820c825e8957fb4faeaf705df623b0d29fb746997dfa7fb4696abcd898fa  ShellC0.lean
+'V13.Shell.checked0' depends on axioms: [propext, Quot.sound]
+'V13.Shell.forbidden0' depends on axioms: [propext, Classical.choice, Quot.sound]
+8e4142b7e86cc15c12484d99798fb2d120b66c93444f6ae32b9eef9a26ec3b81  ShellC1.lean
+'V13.Shell.checked1' depends on axioms: [propext, Quot.sound]
+'V13.Shell.forbidden1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Planes ShellC0 ShellC1

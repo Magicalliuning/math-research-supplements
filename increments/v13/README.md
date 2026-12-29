@@ -543,6 +543,31 @@ for every off-root index with $L_i(a)+L_i(b)=0$. There are no inequalities from 
 
 For necessity and sufficiency, use the projected five-term alternative. A nonnegative quadratic obstruction vanishing on the planar metric vanishes at both $a$ and $b$. Polarization forces both to be null directions. In the given basis the only possible remaining term is a strictly positive multiple of the square of the third coordinate. Thus the obstruction is equivalent to nonnegative weights on at most five tight steps annihilating the four variable columns and giving a positive sum on the constant column. This is precisely infeasibility by homogeneous real duality after including a scale coordinate. V13.Orbit.fromHeightLP also works on the normalized cube allowing redundant labels.
 
+## A two-center integral test for continuous support regions
+
+[ShellIntegral](ShellIntegral.lean) checks polynomial certificates on an arbitrary compact convex body with nonempty interior in three dimensions. Use two continuous affine coordinates $x,y$ whose volume means vanish and whose absolute values on the body are bounded by one. The data specify halfplanes containing all coordinate values, and two points of the solid with given coordinate pairs. No condition on the third coordinate of either point is used.
+
+For either marked point $P$, $t=9999/10000$, and any nonnegative continuous function $f$ on the body, the integral of
+
+$$
+f(Z)-t^3 f((1-t)P+tZ)
+$$
+
+is nonnegative. Indeed the second integral is that of $f$ over a homothetic subset of the body. Sum two such expressions. The functions in [ShellData](ShellData.lean) are squares or squares times two nonnegative affine factors. If the constant coefficient of the sum plus the absolute sum of coefficients of degree at least two is strictly negative, integration gives a contradiction because the two linear terms have zero mean.
+
+[GridSix](GridSix.lean) verifies bivariate polynomial identities by exact integer evaluations on a seven-by-seven grid **and a degree proof**. Polynomial uniqueness is applied twice to extend the identity to every real pair. The grid is only for identity verification. The bounds apply everywhere, including the edges of the support region. These tests use the actual three-dimensional volume law.
+
+### Two explicit forbidden points
+
+Suppose the same centered coordinates take the pair $(1,0)$ somewhere on the body and satisfy the fourteen integer halfplanes in [Planes](Planes.lean), interpreted as $l_0+l_1 x+l_2 y\ge0$. Under the preceding hypotheses neither of the following pairs occurs.
+
+| Pair | Certificate | Number of nonnegative summands |
+| --- | --- | --- |
+| $(0.520,0.440)$ | [ShellC0](ShellC0.lean) | 16 |
+| $(0.712,0.309)$ | [ShellC1](ShellC1.lean) | 20 |
+
+The two integer certificates were proposed using degree-six moment relaxations, Clarabel and rounding. The proof depends only on the checked integers. The application to a putative four-step cover still requires a proof of the outer halfplanes and the presence of at least one of the forbidden pairs.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -553,6 +578,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 560 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 567 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.
