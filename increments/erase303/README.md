@@ -94,3 +94,15 @@ Compile `BothEnds` after `Rows`. If the permutation conjecture fails, every pres
 For a missing m, copy a desired block just before a nonzero guard in a long term, leaving more than the length of m on the left. Assign the free leading positions using m and its guard as in `locked`. The truncated number must have appeared at the same parity, preserving the parity of the new endpoint. Use `every_suffix` to put two guarded copies at odd separation in a long suffix, then choose the appropriate one. To obtain the backward projected statement, duplicate each target digit before applying the suffix result and use D(2i) = D(i).
 
 The conditional statements `both_ends` and `backward` do not give a forward window starting at a cut. The compiler reported only the same three axioms.
+
+## Least representatives with long zero tails
+
+Compile `Least` after `Trim`. In a counterexample, for every sufficiently large c and **every** z ≥ 0, the sequence must contain a term with the following properties. Here s counts the digits strictly before a suffix of length c+z.
+
+* The suffix consists of a c-digit block starting with a nonzero digit and ending in 1, followed by z zeros.
+* The prefix has length 1 ≤ s ≤ 20⌈(c+z)/2⌉² + 1. At each free position in this prefix the digit is 0, except that a free leading digit is 1. Free means odd absolute position at this occurrence.
+* No smaller term has the same suffix. Both earlier and later terms count.
+
+For the proof, extend a missing word to c digits with ones, then append the zeros. This number is still missing since the digit after the original word is a nonzero guard. Take the least value among the terms with this suffix. The quadratic length bound follows from `short_suffix`. Changing any of the free digits in the preceding context to its smallest legal value preserves feasibility. A strict decrease would have to occur earlier and contradict minimality. The proof of `strict_cap` justifies keeping the end guard fixed.
+
+In particular, `sparse_descent_iff` is the following equivalent test for surjectivity. For arbitrarily large c, choose **one** z ≥ 10^c. For those c,z, every term of the first two forms above (zero-based index at least 3) must have a smaller term retaining the last c+z digits. The replacement may change the entire preceding context. This test is unproved. Although the specified shapes give finitely many candidate values for each fixed pair, there is no index bound here for deciding their appearance.
