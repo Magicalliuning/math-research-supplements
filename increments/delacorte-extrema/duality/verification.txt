@@ -20,3 +20,12 @@ Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c
 OK duality/OrbitCertificate
 Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 replaying OrbitCertificate
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+3d777431d87da8e1929d40fc10c6b36e68c8eec24965f457b4df6bed20cd7ec3  TestRadii.lean
+'DelacorteSparse.Test.examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSparse.Test.all_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSparse.Test.all_changed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSparse.Test.frozen_radii' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK duality/TestRadii
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+replaying TestRadii

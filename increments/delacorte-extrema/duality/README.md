@@ -27,3 +27,9 @@ Here k counts the primes through n² and the label 1. For sides 8, 9, 10, 11, 12
 [The side-nine specialization](../axis/Five.lean) uses the earlier score symmetry theorem and all price exclusions for label 48. The theorem `five_sparse` is the following exact statement. The maximum is at most 298,864 if and only if no placement of the 58 composites satisfying one of the five surviving frames admits a rational certificate with exactly 24 nonzero entries. There are no hidden constraints on the other labels. Ruling out the certificates across all such injections is still required.
 
 The full replay now includes the neighboring qa, radial and axis dependencies. Append `--assignment-only` to check just the general LP and grid equivalence.
+
+## Why the locations and all completion edges are needed
+
+[TestRadii.lean](TestRadii.lean) uses the [3 by 3 OEIS example](https://oeis.org/A261177). The initial board has score 180. Exchange printed labels 4 and 6. Each label keeps its radius but the score is 164. The best completion of this new composite placement has score **172** (exchange 3 and 7). Exact integral price inequalities prove the two different optimum values 180 and 172. Even the best completion value cannot in general be inferred from just the composite radii.
+
+In a separate test, swap 1 and 2 in the original grid and keep the composites in place. This produces score 170. All completions with those same per-label radii score at most 170. Free reassignment attains 180. This rules out freezing the radii of the remaining labels as a general normalization. It does not concern the optimality of a particular competition record at a larger size.
