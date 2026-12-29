@@ -22,7 +22,21 @@ done
 mod=OMAReductions/R_oeis_a261177_R1_H1_R1_H4_R2
 cp "$src/../composite/oeis-a261177.R1.H1.R1.H4.R2.lean" "$work/$mod.lean"
 lean -j1 -R "$work" -o "$work/$mod.olean" "$work/$mod.lean"
-read -r -a modules < "$src/modules.txt"
+if [[ "${2:-}" != --assignment-only ]]; then
+  read -r -a submods < "$src/../axis/modules.txt"
+  deps=(DelacorteDivisorVariance DelacorteRadialBound DelacorteRadialGroupSize DelacorteRadialPairs Orbit Triples Ledger PerBoard Off60 Off72 Inner80 Locations Swap Split Outer Score Anchors Counting GcdCore Threshold Public Rank Grid Frame9 "${submods[@]}")
+  for m in "${deps[@]}"; do
+    folder="$src/../axis"
+    if [[ ! -f "$folder/$m.lean" ]]; then folder="$src/../radial"; fi
+    if [[ ! -f "$folder/$m.lean" ]]; then folder="$src/../../qa"; fi
+    folder="$(cd "$folder" && pwd)"
+    echo "Checking $m"
+    lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -R "$folder" -o "$work/$m.olean" "$folder/$m.lean"
+  done
+  read -r -a modules < "$src/modules.txt"
+else
+  modules=(Sparse Original)
+fi
 for f in "${modules[@]}"; do
   lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -R "$src" -o "$work/$f.olean" "$src/$f.lean"
   leanchecker --verbose "$f"

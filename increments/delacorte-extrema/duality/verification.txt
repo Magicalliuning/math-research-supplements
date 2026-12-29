@@ -13,3 +13,10 @@ d0cad1375c91f4d2bcb0cb66819c6223a2f8265681cef6adf4ad23a7566c5376  Original.lean
 OK duality/Original
 Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 replaying Original
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+84ca10695ff59e7ae05d177b10f09dea2e9d847d69659d2d3df5999b51a0a9d5  OrbitCertificate.lean
+'DelacorteSparse.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSparse.five_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK duality/OrbitCertificate
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+replaying OrbitCertificate

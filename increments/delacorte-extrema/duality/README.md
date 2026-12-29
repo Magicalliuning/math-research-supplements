@@ -19,3 +19,11 @@ Use a prepared Mathlib environment with Lean 4.33.1. Run `lake env bash /path/to
 [Original.lean](Original.lean) proves `sparse_grid` for every side n and natural cutoff T. A board exceeds T exactly when some canonical placement of all composite labels has a certificate of infeasible prices with k+1 nonzero entries. For such an injection x, the unoccupied cells are the columns of the assignment table. A placement attaining the counterexample is recovered by `recover`, and the converse takes the unit weights of its matching together with the budget row.
 
 Here k counts the primes through n² and the label 1. For sides 8, 9, 10, 11, 12, 13 the minimum support sizes are 20, 24, 27, 32, 36, 41 respectively, whenever a certificate exists. The proof retains all composite positions. The omitted labels may move between different radii. This is a support statement for each fixed composite placement. It does not bound the number of such placements or decide if any passing certificate exists.
+
+## A single test for covered families of placements
+
+[OrbitCertificate.lean](OrbitCertificate.lean) proves that for **any** predicate on composite injections the conditional score bound is equivalent to absence of these sparse obstructions. The lemma `extend` reconstructs an actual complete board from the matching. For the unrestricted problem it suffices that each strict improver has a representative in the family with equal or greater score (`uniform`).
+
+[The side-nine specialization](../axis/Five.lean) uses the earlier score symmetry theorem and all price exclusions for label 48. The theorem `five_sparse` is the following exact statement. The maximum is at most 298,864 if and only if no placement of the 58 composites satisfying one of the five surviving frames admits a rational certificate with exactly 24 nonzero entries. There are no hidden constraints on the other labels. Ruling out the certificates across all such injections is still required.
+
+The full replay now includes the neighboring qa, radial and axis dependencies. Append `--assignment-only` to check just the general LP and grid equivalence.
