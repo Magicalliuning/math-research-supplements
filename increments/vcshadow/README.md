@@ -4,6 +4,14 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization 
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## A finite bound from one pair in dimension three
+
+For distinct support points $x,y$ let $c(x,y)$ be the number of third support points not forming a shadow triple with them. Suppose $c(x,y)\le1$ and $c(x,a)+c(y,a)\le m$ for each other support point $a$.
+
+[**Sections.one_hole_shadow**](HoleSize.lean) proves both parts of Zhao–Ge 4.1 at $d=3$ if the support size exceeds $2m^2+5$. Consequently, if $c$ is globally bounded by $t$ and some pair misses at most one third point, any counterexample has at most $8t^2+5$ support points. There is no bound here for families where every pair misses at least two third points.
+
+The stronger [one_hole_size](HoleSize.lean) uses only the maximum missing degree in the exchange graph of the shadow on the other points. The union of the two missing links bounds that degree, without needing to count overlaps twice. In a counterexample every pair has at least one missing third point, so the selected pair has exactly one, say $z$. Each other vertex has a nonneighbor in the exchange graph, except possibly $z$. The double section has deficit at most one if nonempty, by the strict projection allowance. Applying [near_container](ContainerSize.lean) on the remaining points proves the support estimate. The empty double section is handled directly. [SingleHole](SingleHole.lean) gives the link and projection bounds.
+
 ## Dimension three with at most one missing third point per pair
 
 [**Sections.linear_missing_shadow**](LinearTripleShadow.lean) gives both conclusions in dimension three when the triples missing from the actual shadow on the support form a partial Steiner triple system. Equivalently, no two missing triples share a pair. Together with the full-codegree pair result, any residual family at $d=3$ must have at least one missing triple through **each** pair and at least two through **some** pair.
