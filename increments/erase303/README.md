@@ -134,3 +134,13 @@ The unresolved part is obtaining the smaller starter on such orbits. The two new
 3. Removing an appended positive numeral from a term leaves an earlier term if the remaining prefix is nonempty. This is `trim_step`.
 
 The split uses no minimum in step 1. Its proof of sufficiency minimizes the starter supporting all positive depths. For each smaller starter, some depth fails and then all greater depths fail by step 3. Choose a common cutoff beyond these finitely many failures and group at least that many copies of the block together. If the minimum starter were positive, step 2 on this grouped orbit would contradict the cutoff. Step 3 then produces m. The checked equivalence `remaining` uses the two proved steps. No platform acceptance of a step is implied.
+
+## Arbitrary strings of ten consecutive blocks
+
+Compile `Ten` after `Powers`. For b a positive multiple of ten, take the ten ordinary decimal blocks b, b+1, …, b+9. They have the same length. Write node(b,u,D) for the number obtained by starting with u and appending the blocks chosen by a finite list D of digits. When u is zero the initial string is empty.
+
+The following test is equivalent to surjectivity (`ten_iff`). For any 0 < u < b as above, suppose **every nonempty finite list** D gives a term node(b,u,D). Then for some nonempty list D and some 0 ≤ y < u, node(b,y,D) is a term. Only one list has to work. The conclusion is still open.
+
+More precisely, if m is missing and has d digits, `ten_obstruction` gives a fixed u with 0 < u < 10^(20(d+1)²+1). For arbitrarily large block widths there would be a b > u divisible by ten for which this u is the least possible starter for every nonempty list simultaneously, including arbitrary mixtures of different blocks. No reversal of the list is intended. For example, b = 230, u = 5 and D = [2,8] give 5232238.
+
+To allow consecutive units, shift the lifted word by one place into its left context. The repeated prescription is now on the **even** relative offsets. A whole number of periods ends just before a nonzero guard, so the unit digit is free. Minimize the number of bounded contexts over the admissible extensions as in the preceding stabilization argument. Choose a sufficiently long whole-period extension, sharing the seed, and vary its last digit. Any concatenation still agrees with the prescribed even positions since each block length is a multiple of twice the period. It has exactly the same bounded contexts. No assumption is made on the actual start parity of the earlier copies.
