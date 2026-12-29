@@ -127,8 +127,8 @@ theorem noStrictSix (f : Paint) : ¬Strict (Six.inside f) := by
   obtain ⟨_,a13_5⟩ := arc 13 5 (by unfold Tree.Linked; decide)
   obtain ⟨_,a2_5⟩ := arc 2 5 (by unfold Tree.Linked; decide)
   apply blocked r a0_1 a0_2 a1_4 a2_5 (by decide) (by change 4 ≠ 0; decide) (by change 5 ≠ 0; decide)
-  · apply half r 1 a7_3 a7_8 a3_8 a3_1 a8_4 a1_4 <;> simp [Tree.inside,Tree.side,Tree.ports,Six,Tree.first,Tree.last]
-  · apply half r 2 a14_6 a14_13 a6_13 a6_2 a13_5 a2_5 <;> simp [Tree.inside,Tree.side,Tree.ports,Six,Tree.first,Tree.last]
+  · apply half r 1 a7_3 a7_8 a3_8 a3_1 a8_4 a1_4 <;> simp [Tree.inside,Tree.side,Tree.ports,Six,Tree.first]
+  · apply half r 2 a14_6 a14_13 a6_13 a6_2 a13_5 a2_5 <;> simp [Tree.inside,Tree.side,Tree.ports,Six,Tree.last]
 
 theorem noInnerSix : ¬ Inner Six := by
   rintro ⟨f,h⟩
