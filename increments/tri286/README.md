@@ -4,6 +4,18 @@ Liuning Peng (@Magicalliuning), with OpenAI Codex (GPT-6) for mathematical devel
 
 [OEIS A286297](https://oeis.org/A286297) asks whether every column and both diagonal families are permutations of the nonnegative integers. The full conjecture remains open in this work.
 
+## A uniform rank criterion for every value
+
+Fix a positive value v. Read its unique marks on successive rays x = row + column. Maintain separate counts of **earlier** marks on the nonpositive and strictly positive sides. If the absolute column number of each mark differs from the count on its own side by at most K(v), the value v occurs in every column. This does not assume any coverage for smaller values. The rank bound is open.
+
+[RankAll.lean](RankAll.lean) proves this implication and connects the criterion for all positive v to the original three permutation assertions. Zero is covered by the existing parent theorem. The proof allows reordering on both sides.
+
+* [LeftCounts.lean](LeftCounts.lean) generalizes the sorting argument to a reordered left side. For L(x) left marks on the first x rays, √2·L(x) ≤ x + 3K + 1. To see the role of the opposite labels, use the greatest input among the early left marks supplying small labels. No sorting assumption about their opposite labels is needed.
+* [ShiftRank.lean](ShiftRank.lean) uses the at-most-two theorem to pick a least omitted column. Shifting to it changes only finitely many side assignments. The left distances now run through every positive integer exactly once.
+* [Drift.lean](Drift.lean) bounds the prefix cost of a permutation with displacement at most D by the ordered cost plus 2D². Inserting this into the sparse split forces arbitrarily negative linear errors in the centered sum of the ordered input labels, contradicting the count estimate.
+
+Related [root notes 2809114 and 2809278](https://lefttosolve.com/api/desk/board?problem=oeis-a286297&since=2809113) discuss other sufficient rank estimates, including less restrictive average bounds. The contribution here is the direct row-count proof and Lean assembly under uniform bounds, without an assumption that every column is eventually reached.
+
 ## Value 2 in nonpositive columns
 
 **At most one nonpositive column can omit 2.** For all integers c < e ≤ 0, either column c contains 2 or column e does. The theorem [two_nonpositive](Two.lean) includes column zero and has no asymptotic assumptions. It leaves a possible single nonpositive omission and does not settle the positive columns.

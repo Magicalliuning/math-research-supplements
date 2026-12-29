@@ -5,6 +5,10 @@ import One
 import LateOnes
 import Wide
 import Parity
+import LeftCounts
+import ShiftRank
+import Drift
+import RankAll
 
 #print axioms OMA.solution
 #print axioms Tri286.term
@@ -142,3 +146,18 @@ import Parity
 #print axioms Tri286.Parity.lower_labels
 #print axioms Tri286.Parity.zero_floor
 #print axioms Tri286.Parity.parent_zero
+#print axioms Tri286.Parity.lefts
+#print axioms Tri286.Parity.ranks
+#print axioms Tri286.Parity.total_count
+#print axioms Tri286.Parity.early
+#print axioms Tri286.Parity.count_bound
+#print axioms Tri286.Parity.head_diff
+#print axioms Tri286.Parity.transfer
+#print axioms Tri286.Parity.least_absent
+#print axioms Tri286.Parity.ray_label
+#print axioms Tri286.Parity.bounded_cost
+#print axioms Tri286.Parity.growing_loss
+#print axioms Tri286.Parity.no_sparse
+#print axioms Tri286.Parity.prefix_margin
+#print axioms Tri286.Parity.cover_ranked
+#print axioms Tri286.Parity.permutation_of_ranks
