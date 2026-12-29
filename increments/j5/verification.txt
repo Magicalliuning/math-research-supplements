@@ -1453,3 +1453,109 @@ replaying Arc711
 Replaying TopTwo
 replaying TopTwo
 clean replay passed
+
+Standalone --left clean run
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Building Angle
+'Qutrit.U117.angle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BudgetBoxes
+'Qutrit.U711.box1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box14' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BudgetDomains
+'Qutrit.U711.P_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.D_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BudgetSplit
+'Qutrit.U711.easy_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.middle_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BudgetParameters
+'Qutrit.U711.top_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.middle_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BudgetInterior
+Qutrit.U711.costs_all {t h g : ℝ} (H : Domain t h g) :
+  Costs (limitC t h) (limitM t h) (firstFee h) (secondFee h g) (crossFee t h g)
+'Qutrit.U711.cap_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.det_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.costs_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BudgetPhysical
+Qutrit.U711.physical {a b g r₀ r₁ : ℝ} (h : Input a b g) (hr0 : 0 ≤ r₀) (hr1 : 0 ≤ r₁) (hu : r₀ ≤ (1 - b ^ 2) ^ 2)
+  (ht : r₀ + r₁ ≤ (1 - b ^ 2) ^ 2 + (2 * b) ^ 2 * g) : Allocation a b g r₀ r₁
+'Qutrit.U711.Input.units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building LeftBoxes
+'Qutrit.U171.box1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.box2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.box3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.box4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.box5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.box6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.box7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.box8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.box9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.box10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.box11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.box12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.box13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.box14' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building LeftDomains
+'Qutrit.U171.P_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.D_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building LeftBudget
+'Qutrit.U171.top_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.middle_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qutrit.U171.costs_all {t h g : ℝ} (H : Domain t h g) :
+  Costs (limitC t h) (limitM t h) (firstFee h) (secondFee h g) (crossFee t h g)
+'Qutrit.U171.cap_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.det_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.costs_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building LeftTransfer
+'Qutrit.U171.interpolate_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.harmonic_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.endpoint_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.transfer_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building LeftPhysical
+'Qutrit.U171.base_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.mixed_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SignedPlan
+Qutrit.U171.plan_all {a b u v : ℝ} (h : Left a b) (hu : 0 ≤ u) (hu1 : u ≤ 1) (hv : 0 ≤ v) (hv1 : v ≤ 1) :
+  HasPlan a b u v
+'Qutrit.U171.plan_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Angle
+replaying Angle
+Replaying BudgetBoxes
+replaying BudgetBoxes
+Replaying BudgetDomains
+replaying BudgetDomains
+Replaying BudgetSplit
+replaying BudgetSplit
+Replaying BudgetParameters
+replaying BudgetParameters
+Replaying BudgetInterior
+replaying BudgetInterior
+Replaying BudgetPhysical
+replaying BudgetPhysical
+Replaying LeftBoxes
+replaying LeftBoxes
+Replaying LeftDomains
+replaying LeftDomains
+Replaying LeftBudget
+replaying LeftBudget
+Replaying LeftTransfer
+replaying LeftTransfer
+Replaying LeftPhysical
+replaying LeftPhysical
+Replaying SignedPlan
+replaying SignedPlan
+clean replay passed

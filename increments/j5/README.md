@@ -13,6 +13,21 @@ Liuning Peng (Magicalliuning), 28–29 December 2026 UTC. AI disclosure: OpenAI 
 
 For comparison, [Open Quantum Problem 15 in formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/41f94edbb756c2e95d2d0f6dd96ad4288c98ea31/FormalConjectures/OpenQuantumProblems/15.lean) uses products of local density matrices and partial transposition on the second factor. It includes a general proof of absolute separability implying absolute PPT. Our code uses pure local factors and first partial transposition throughout. It does not import that file.
 
+## Scalar allocation for the left half of the signed arc
+
+[SignedPlan.lean](SignedPlan.lean), theorem **Qutrit.U171.plan_all**, proves a simultaneous allocation for 0 ≤ a,u,v ≤ 1 and 0 < b ≤ 1/2. Here a is the weak-row mass, u and v are the two first-row masses after normalization, A = 1−b² and B = 2b. Define
+
+    r₀ = max(A²u,B²v),  r₁ = max(A²(1−u),B²(1−v)).
+
+There exist nonnegative k,l,d,e with k,l ≤ 1−(1−a)A, d+e = 1−aA, kd ≥ a(1−a)r₀ and le ≥ a(1−a)r₁. Either k = l = a or
+
+    (1−k−(1−a)Au)(1−l−(1−a)A(1−u))
+      ≥ (1−a)² max(A²u(1−u),B²v(1−v)).
+
+This is a scalar input to the signed perturbation I−Axx†+Byy†. The matrix steps and the right half of the signed arc are separate. Credit to [Pei Li and Bang-Hai Wang, A171](https://zenodo.org/records/25471971), notes 06ae063e and 8f023a48. The wider parameter range requires a new polynomial check. [LeftBoxes.lean](LeftBoxes.lean), [LeftDomains.lean](LeftDomains.lean) and [LeftBudget.lean](LeftBudget.lean) use 14 groups with b² ≤ 1/4. The final change of subinterval is at 2/3. [LeftTransfer.lean](LeftTransfer.lean) and [LeftPhysical.lean](LeftPhysical.lean) use an affine cost between endpoints and convexity of the reciprocal. No external evaluation is part of the proof.
+
+For this dependency closure use `bash replay.sh --left` (13 Mathlib-based modules). Its clean build and replay follow the earlier complete run in verification.txt.
+
 ## Complete unequal two-deficit branch U711
 
 [Arc711.lean](Arc711.lean) proves **Qutrit.U711.deficit_iff**, **appt_iff** and **first_seven**. For A ≥ B ≥ 0, the spectrum with seven ones followed by 1−B and 1−A is absolutely PPT if and only if it is absolutely separable, and either holds exactly when
