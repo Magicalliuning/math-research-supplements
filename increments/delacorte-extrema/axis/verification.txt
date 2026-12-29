@@ -48,3 +48,30 @@ OK tariff/Frame9_8_73
 'DelacorteRadialBound.Nine.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DelacorteRadialBound.Nine.filter_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK tariff/Seven
+c03d13cc744abf53eaa0a5239d6efddd64a2f7cfa5e60cbeff7a74484e70de9b  Eight.lean
+'DelacorteRadialBound.Eight.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK tariff/Eight
+f9a5090be4579b75a368aac04a76d0b20c0b06b38920362f0ce2b858e7da2631  Limit23.lean
+'DelacorteRadialBound.Dual.Limit23.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK tariff/Limit23
+77f651b56b5ce5ea919fab2b43f0a3ea9894a7254340df39bd934f35120bc576  Limit47.lean
+'DelacorteRadialBound.Dual.Limit47.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK tariff/Limit47
+b03b9a34148b65172fff7db4c76946016a43533d0e78784525ab49cb3e2639e4  SixSeats.lean
+'DelacorteRadialBound.Eight.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK tariff/SixSeats
+3cc14ee109f00d89fd4226dbb1bbf49709b13540982d115d71715048e718a320  Reduce.lean
+Elapsed=0:04.67 RSS_KiB=6563596
+OK eight/Reduce
+e19ea3b58aa8a8948f5ca163816f4a768fb97c68057311a03601078ccce5879a  Checked.lean
+OMA guard: ok
+OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H4_R1.main : OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H4_R1.H1 →
+  OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H4_R1.H2 →
+    OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H4_R1.H3 →
+      OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H4_R1.H4 →
+        OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1.H4
+'OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H4_R1.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Elapsed=0:04.56 RSS_KiB=6618332
+OK eight/Checked

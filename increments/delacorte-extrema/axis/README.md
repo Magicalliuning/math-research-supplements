@@ -35,3 +35,10 @@ With 60 at (0,0), the remaining possibilities for (72,80) are as follows.
 * 72 at (8,8), with 80 at (0,8).
 
 Each frame still requires an upper bound over all placements of the other 78 labels. The statement covers every possible counterexample, without requiring a priori membership in the symmetry orbit of a contest layout. A separate theorem `filter_frame` applies at equality too.
+
+## Side eight, the remaining 24-at-57 step
+
+[SixSeats.lean](SixSeats.lean) treats the [H4 branch of the eight-square packing problem](https://github.com/lefttosolve2/open-math-agents/blob/5f73127882de7fa99ba0ef8b43f070bfea2f1195/reductions/oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.lean). Print labels 1 to 64. Number seats 0 to 63 by rows. The step fixes 60 at 0, 30 at 63, 48 at 7, 36 at 56, 24 at 57 and 12 at 23 or 47.
+
+To exceed 137,617, label 42 must occupy **one of 1, 6, 8, 48, 55, 62**. Outside these six seats, the upper bound is [137,611 when 12 is at 23](Limit23.lean) and [137,614 when 12 is at 47](Limit47.lean). The proof checks the actual fourfold centered score of the parent step. [Pavlovsky](https://dxdy.ru/post1052195.html#p1052195) reported the full numerical answer in 2015. This result verifies only a conditional part of the upper bound in Lean.
+The companion [four-step reduction](Reduction8.lean) uses the exact upstream import above. Compile it separately with the corresponding OMAReductions module available. The main certificate replay does not import it. The first step is the six-seat confinement. Subsequent steps ask for upper bounds at the remaining seats.
