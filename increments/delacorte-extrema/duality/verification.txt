@@ -53,3 +53,24 @@ Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c
 OK duality/CertifiedGrid
 Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 replaying CertifiedGrid
+f44074d648fc85b90563b6f45955235f359fc9979b9fb9bb4c76390c814515ec  Top.lean
+'DelacorteSparse.exists_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSparse.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSparse.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSparse.trimmed' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK duality/Top
+replaying Top
+b201eb95ae08787a993556e2a47fdb1d7c279395b9bf1b68f1cbbbc7b9037ab1  ShortPrice.lean
+'DelacorteSparse.active_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSparse.short_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSparse.shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK duality/ShortPrice
+replaying ShortPrice
+7f42697d7dfe137f189f008b7e734e69f3c5f25f5bcda665a81df5904e795397  PrimeLists.lean
+'DelacorteSparse.harmless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSparse.shortlist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSparse.short_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSparse.short_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSparse.live_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK duality/PrimeLists
+replaying PrimeLists

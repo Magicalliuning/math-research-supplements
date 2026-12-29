@@ -43,3 +43,24 @@ In a separate test, swap 1 and 2 in the original grid and keep the composites in
 [Interface380.lean](Interface380.lean) numbers both finite index sets, preserving feasibility, transpose annihilation, the dot product, support and rank. Its theorem `original_format` uses the two exact declarations from [OpenAI's specification](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/Optimization/LinearProgramming/Specification.lean) as described in [NOTICE.md](NOTICE.md). The rest of the proof runs locally on the rational assignment system. It does not invoke a general LP solver.
 
 [CertifiedGrid.lean](CertifiedGrid.lean) proves the direct equivalence for any fixed injection of composites and any natural threshold. At side nine, each of the five frame families leaves a choice of placements of 58 composite labels, three of them fixed. For **each** such placement there are exactly 530 rows and 46 columns. An improvement is equivalent to a certificate with exactly 24 nonzero entries for at least one of these matrices. The support of such a certificate identifies the 23 matching edges. The theorem `numbered_nine` is an equivalence with the original upper bound, which remains open.
+
+## Only the best m holes per active prime are needed
+
+[Top.lean](Top.lean) treats any rectangular assignment with m rows. Keep m distinct columns with the largest profits in each row, breaking ties arbitrarily. Every injection can be replaced by an injection using only these lists, preserving every original choice already on its list and weakly increasing every row's profit. For Hall's condition, freeze the retained choices to singletons. A set of rows containing a changed row has at least m neighbors. All other sets already have a matching.
+
+This is an elementary use of Hall's theorem. For a related heavy-edge exchange in general weighted graph matching see [ISAAC 2021, paper 48](https://doi.org/10.4230/LIPIcs.ISAAC.2021.48). The settings and the list sizes differ. No priority claim is made for the matching technique.
+
+[ShortPrice.lean](ShortPrice.lean) starts with a square integer problem containing zero rows. If m rows remain after discarding zero rows, the exact upper-bound test is a signed price for every remaining row and a nonnegative price for every column. Enforce the sum-of-prices inequality only on the m² retained edges. The converse uses a constant shift of optimal integral prices so that the minimum column price is zero. The discarded rows then have nonnegative prices. Empty types are allowed.
+
+[PrimeLists.lean](PrimeLists.lean) applies this equivalence to the original extremum for every n and T, and to all five remaining frames for order nine. Fix all composites. The label 1 and primes greater than n²/2 have zero profit after removing the gcd-one baseline. For each remaining prime take **its own list** of the best m holes, ranked by the full integer profit for this composite placement. The original unrestricted maximum is bounded exactly when all the indicated placements admit these reduced price covers. This still requires controlling the composite placements. In particular, a shortlist cannot be reused for an unrelated placement.
+
+| Side | Holes | Active primes | Full edge inequalities | Retained edge inequalities |
+|---:|---:|---:|---:|---:|
+| 8 | 19 | 11 | 361 | 121 |
+| 9 | 23 | 12 | 529 | 144 |
+| 10 | 26 | 15 | 676 | 225 |
+| 11 | 31 | 17 | 961 | 289 |
+| 12 | 35 | 20 | 1,225 | 400 |
+| 13 | 40 | 23 | 1,600 | 529 |
+
+The counts refer to matching edges only. The shortened price system also has one nonnegativity constraint per hole and one total budget constraint. Checking that the lists are valid uses comparisons with omitted profits. The gcd bound uses [Counting.lean](../../qa/Counting.lean). Earlier coprime-label assignment searches are credited in the [composite reduction](../composite). The neutral-label geometry in [the separate upstream R1](https://github.com/lefttosolve2/open-math-agents/blob/5f73127882de7fa99ba0ef8b43f070bfea2f1195/reductions/oeis-a261177.R1.H1.R1.H4.R1.lean) is complementary.
