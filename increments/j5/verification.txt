@@ -803,6 +803,86 @@ Qutrit.TailSix.density_split : ¬DensityQuestion ↔ (∃ V w, TailFailure V w) 
 'Qutrit.TailSix.TailFailure.density' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.TailSix.tail_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.TailSix.density_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SignProbe
+Qutrit.SignProbe.statistics_fail {s r : ℝ} (hs : 0 ≤ s) (hr : 0 ≤ r) (ht : 9 * s + 4 * r = 1) (h : s < 2 * r) :
+  ∃ A B U,
+    Density A ∧
+      Density B ∧
+        Uᴴ * U = 1 ∧
+          U * Uᴴ = 1 ∧
+            U * A * Uᴴ = B ∧
+              (∀ (i : Ix), A i i = B i i) ∧
+                (∀ (i j : Ix), ‖A i j‖ = ‖B i j‖) ∧ Mixture A ∧ ¬PosSemidef (revA B) ∧ ¬Mixture B ∧ ¬AbsolutePPT A
+'Qutrit.SignProbe.statistics_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.SignProbe.same_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.SignProbe.statistics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.SignProbe.both_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.SignProbe.loses_ppt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building PolynomialFrame
+'Qutrit.Exact.projected_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.continuous_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.unit_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.norm_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OpenPencil
+'Qutrit.Exact.strict_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.strict_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.open_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OpenFailure
+'Qutrit.Exact.base_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.margin_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.strict_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RationalTrial
+'Qutrit.Exact.dense_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.rational_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.PassAt.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.rational_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building GaussFrame
+'Qutrit.Exact.embed_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.cast_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.cast_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RationalTests
+'Qutrit.Exact.base_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RationalMesh
+'Qutrit.Exact.valid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.near_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.mesh_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RationalCross
+'Qutrit.Exact.cross_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.mesh_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RationalChecker
+Qutrit.Exact.counterexample {q : Data} {n : ℕ} (h : check q n = true) :
+  have t := lift q;
+  have U := normalize (project t.1);
+  have A := orbit U ((total (values t))⁻¹ • values t);
+  Density A ∧ AbsolutePPT A ∧ ¬Mixture A
+Qutrit.Exact.universal_iff : DensityQuestion ↔ ∀ (q : Data) (n : ℕ), check q n = false
+'Qutrit.Exact.check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.check_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.failure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.universal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ReadyFrame
+'Qutrit.Exact.aligned_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.ready_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.ready_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RationalFilter
+Qutrit.Exact.verified_density {q : Data} {n : ℕ} (h : verify q n = true) :
+  have V := normalize (columns q.1);
+  have x := cast (stateQ q);
+  have A := orbit V ((total x)⁻¹ • x);
+  Density A ∧ AbsolutePPT A ∧ ¬Mixture A
+Qutrit.Exact.verified_all : DensityQuestion ↔ ∀ (q : Data) (n : ℕ), verify q n = false
+'Qutrit.Exact.verify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.verify_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.verified_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.verified_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.verified_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RationalState
+Qutrit.Exact.rational_matrix_iff :
+  ¬DensityQuestion ↔ ∃ A, Density (realize A) ∧ AbsolutePPT (realize A) ∧ ¬Mixture (realize A)
+'Qutrit.Exact.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.output_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.rational_matrix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Qutrit
 replaying Qutrit
 Replaying Faces
@@ -1013,4 +1093,30 @@ Replaying UniformEffects
 replaying UniformEffects
 Replaying TailSplit
 replaying TailSplit
+Replaying SignProbe
+replaying SignProbe
+Replaying PolynomialFrame
+replaying PolynomialFrame
+Replaying OpenPencil
+replaying OpenPencil
+Replaying OpenFailure
+replaying OpenFailure
+Replaying RationalTrial
+replaying RationalTrial
+Replaying GaussFrame
+replaying GaussFrame
+Replaying RationalTests
+replaying RationalTests
+Replaying RationalMesh
+replaying RationalMesh
+Replaying RationalCross
+replaying RationalCross
+Replaying RationalChecker
+replaying RationalChecker
+Replaying ReadyFrame
+replaying ReadyFrame
+Replaying RationalFilter
+replaying RationalFilter
+Replaying RationalState
+replaying RationalState
 clean replay passed

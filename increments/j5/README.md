@@ -13,6 +13,26 @@ Liuning Peng (Magicalliuning), 28–29 December 2026 UTC. AI disclosure: OpenAI 
 
 For comparison, [Open Quantum Problem 15 in formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/41f94edbb756c2e95d2d0f6dd96ad4288c98ea31/FormalConjectures/OpenQuantumProblems/15.lean) uses products of local density matrices and partial transposition on the second factor. It includes a general proof of absolute separability implying absolute PPT. Our code uses pure local factors and first partial transposition throughout. It does not import that file.
 
+## Exact rational certificates
+
+The full density-matrix question is equivalent to a universal Boolean test. [RationalFilter.lean](RationalFilter.lean) proves **Qutrit.Exact.verified_all**, **verified_failure** and **verified_density**. A failure exists if and only if some finite rational input q and natural number n make verify q n return true. Every accepted input produces a trace-one APPT state without a product decomposition. Neither the sizes of the rational entries nor the mesh scale have a uniform bound here. This does not decide the universal assertion.
+
+The data comprise nine complex columns with rational real and imaginary parts, and two rational lists of length nine. For nonzero pairwise orthogonal columns vᵢ put hᵢ = vᵢ†vᵢ. The state and witness use **the same columns**, with weights αᵢ and βᵢ respectively. The two spectra in that frame are xᵢ = hᵢαᵢ and wᵢ = hᵢβᵢ. The test includes
+
+* positive squared lengths, orthogonality, a strictly decreasing positive state spectrum and three positive leading minors of each Hildebrand matrix,
+* a negative sum Σ xᵢwᵢ and necessary trace, purity and largest-entry bounds,
+* nonnegative mixed evaluations of the witness on nearby pairs of mesh product vectors. [RationalMesh.lean](RationalMesh.lean) and [RationalCross.lean](RationalCross.lean) implement these tests exactly, including the boundary of the real sup-norm annulus. Each node is six integers from 0 through 2n. The simple enumeration has up to (2n+1)²⁴ ordered quadruples before filtering, so an exhaustive evaluation can be prohibitive.
+
+**Soundness.** The positive scalar tests imply feasibility by [OpenPencil.lean](OpenPencil.lean). Multilinear interpolation gives nonnegativity on every product. After normalizing each column, the negative pairing persists. The returned state is Σ αᵢvᵢvᵢ† divided by Σ xᵢ, which has rational real and imaginary entries. [RationalState.lean](RationalState.lean) proves this entrywise identity by **output_eq**. **rational_matrix_iff** reduces failure to the existence of an actual two-qutrit density matrix with rational real and imaginary parts, APPT and nonseparable in its given orientation. The unitary frame used in the proof may involve square roots.
+
+**Completeness.** From a strict supporting contact subtract half of the product margin from every witness eigenvalue. This preserves a positive margin and makes the pairing strictly negative. Perturb the state spectrum by a small positive multiple of (20,19,…,12) to open all ordering and pencil constraints. [PolynomialFrame.lean](PolynomialFrame.lean) orthogonalizes the columns without division, fixing every unitary frame. [OpenFailure.lean](OpenFailure.lean) uses compactness on the product annulus to prove that the strict conditions remain true in an open neighbourhood of these parameters. [RationalTrial.lean](RationalTrial.lean) then chooses rational inputs by density. The mixed mesh exists at some finite scale by continuity.
+
+[GaussFrame.lean](GaussFrame.lean), [RationalTests.lean](RationalTests.lean) and [RationalChecker.lean](RationalChecker.lean) transfer the construction to arithmetic on pairs of rationals. The alternative check function starts with arbitrary columns and computes their orthogonalization. [ReadyFrame.lean](ReadyFrame.lean) permits supplying the resulting orthogonal columns directly. Use verify for that representation. No search or external solver is used as a proof. For earlier work on general entanglement-witness search see [Ioannou and Travaglione](https://arxiv.org/abs/quant-ph/0602223). The present statement concerns the entire APPT implication, with no promise gap or fixed grid scale. No priority claim is made.
+
+## A fixed-orientation sign test
+
+[SignProbe.lean](SignProbe.lean) proves **statistics_fail** for 9s+4r = 1 with 0 ≤ s < 2r. On the first two coordinates of each factor take the four-amplitude vectors (1,1,1,1) and (1,1,1,−1), extended by zero. For the states sI + rvv† a diagonal unitary relates the two, preserving the global spectrum, the diagonal and all entry magnitudes. The first state is separable. The second has a negative partial transpose direction of energy 4(s−2r). The first therefore fails absolute PPT as well. The example distinguishes fixed orientations and supplies no counterexample to the main question. It was motivated by testing what a proposed summary of the data preserves. No arithmetic-cohomology or PPT-channel theorem is imported.
+
 ## Uniform completion and the two remaining types of failure
 
 [TailSplit.lean](TailSplit.lean) proves **Qutrit.TailSix.density_split** for the full density-matrix question. A failure exists if and only if at least one of these two kinds of certificates exists.
