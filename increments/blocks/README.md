@@ -86,3 +86,7 @@ This standalone edition includes the statement definitions and the exact R3.H1 t
 For a hypothetical gap between sums ≤l and ≥l+2, a smaller label on the low side and a larger label on the high side must straddle the missing label r. Otherwise some consecutive pair could be exchanged. A zero here means no item, so a high row cannot contain any value ≤r. Swapping r−1 with r+1 preserves energy and reverses the sides of the two rows. Their remaining entries have the same total. If both remainders are nonempty, choose one entry from each. They are distinct, and both must exceed r since each is on the high side in one optimum. In one of the two optima the smaller is low and the larger high, a contradiction. Thus l=r−1. Every high row must now be a singleton by the single-item transfer bound. This contradicts the mean condition. The two-optimum argument is in [GapCross.lean](GapCross.lean).
 
 This proves existence of gapless sums, without asserting that all sums are equal. For [replay](gap-verification.txt) use the same environment as above with modules Positive, GapEnergy, GapCross, Gap and GapCheck in that order.
+
+## One exceptional sum in a layer
+
+[Lean proof for q equal demands and one arbitrary residual](one.md), using the one-hole lemma and @dataventurex's two-permutation theorem.
