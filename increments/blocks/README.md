@@ -90,3 +90,7 @@ This proves existence of gapless sums, without asserting that all sums are equal
 ## One exceptional sum in a layer
 
 [Lean proof for q equal demands and one arbitrary residual](one.md), using the one-hole lemma and @dataventurex's two-permutation theorem.
+
+## Two missing labels and the limit at three
+
+[The two-hole theorem](two.md) extends gapless balancing to two nonadjacent missing integers. An eight-label example rules out the corresponding assertion for three nonadjacent omissions.
