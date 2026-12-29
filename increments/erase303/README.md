@@ -66,3 +66,17 @@ If a positive d-digit m is missing, then for **every** such truncation with r �
 Indeed prescribe the missing word on all free offsets up to d−1 and a nonzero guard at offset d if it is free. Every completion is smaller than the current term and had to occur earlier. An occurrence with the opposite parity would make m itself fit at that earlier cut, contradicting greed. The remaining free digits give the lower bound. The proof includes the guard case where the tested length equals the length of the preceding tape.
 
 Consequently `sparse_suffices` proves the original bijection if for every b there exists just one legal truncation with r ≥ 2b and |R|·10^b < 10^floor(r/2). This is a sufficient condition. Its validity for all b is unknown here.
+
+## An equivalent local transfer property
+
+Compile `Trim` after `Near` and `Rows`. Fix any one nonzero digit c. For c = 1 consider these three operations at the beginning of a term, retaining the rest of the word.
+
+| Start | New start | Condition |
+|---|---|---|
+| 1d | d | d is nonzero |
+| d1 | 1 | d is nonzero |
+| 101 | 1 | remove the first two digits |
+
+For any fixed width t and lower index bound B, there should be a K such that for every term with zero-based index at least K, any applicable operation leaving at least t digits gives an initial t-digit block that also begins some term of index at least B. The copying term need not be later than the source. `transfer_iff` proves that this property is equivalent to the permutation statement. The transfer property itself is open here.
+
+To see why only these operations are needed, mark an arbitrary pattern with a leading 1. The quadratic bound puts it at bounded offset in arbitrarily late terms. At positive offset, rewrite the free digits strictly before the mark to 1. This is justified by truncating a suitably long term and invoking greed. If the second digit is nonzero, the first two digits contain a 1 and a one-step deletion works. If the second digit is zero, it was forced. The first and third digits are then both 1, using the mark itself if necessary. The two-step deletion works. Each transfer reduces the offset, preserving the entire marked pattern. Finally remove its initial 1 and use a nonzero guard after the target. For the converse, extend any requested nonzero-leading block to a number longer than the entire tape through B.
