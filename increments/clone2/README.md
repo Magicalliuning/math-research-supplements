@@ -4,6 +4,8 @@ Liuning Peng · [ORCID](https://orcid.org/0009-0004-2819-1782) · 29 December 20
 
 **[The improved strict upper bound is 0.57488965756](gram)** for arbitrary finite strategies and the commuting relaxation. The additional Gram squares and 3,641 identities are checked by exact arithmetic. Lean verifies the comparison under the stated inputs.
 
+[End-to-end physical formalization of the unrestricted two-copy cloning game](physical) defines the literal finite-dimensional unitary game `omega2` over arbitrary local private dimensions $d_A, d_B > 0$, proves the pure-state reduction, Schur-complement equivalence to `PhysPairs s`, direct-sum convexity, phase-flag realizability, the unconditional three-cycle lower bound $(4+s)/16 \le \omega_2$, and instantiates the all-degree unification and $\lfloor n/2\rfloor+1$ Helly-Sion reduction directly on `omega2` (24 audited Lean 4.33.1 theorems, zero `sorry`, standard axioms only).
+
 [All-degree normal forms, Vieta-Helly-Sion minimax, and finite-mixture obstructions](normal) characterize every cycle-tight polynomial majorant of degree $k=n+2$, prove that a single common majorant exists exactly when every $\lfloor n/2\rfloor+1$ instances admit one (with an explicit mixture of at most $\lfloor n/2\rfloor+2$ instances otherwise), and unify this with occupied-point duality and matching quadrature.
 
 [A common polynomial in every fixed degree](duality) exists exactly when adaptive majorants on occupied spectral points suffice. Matching quadrature gives an equivalent test.
