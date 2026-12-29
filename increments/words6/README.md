@@ -131,13 +131,32 @@ having bit j set form a simultaneously three-representable family. Thus
 a nonzero bitwise intersection suffices to certify a family. The remaining
 question is whether all required intersections are nonzero.
 
+## Symmetry and the coverage test
+
+[Canon.lean](Canon.lean) proves it suffices to consider a family with
+lexicographically maximal membership vector under all left permutations.
+[Walk.lean](Walk.lean) reads masks in order, branching on absence and
+presence. It tracks the unused cardinality allowance, the swaps fixing
+the masks already selected, and the intersection of compatible columns.
+A branch selecting m may be dropped if a retained swap moves m earlier.
+Such a swap preserves each earlier selected mask. Its image of m must be
+new by injectivity, strictly increasing the membership vector. This
+contradicts maximality, without any assumption on later choices.
+
+[Pool.lean](Pool.lean) verifies the 56 distinct masks, their pruning
+flags for all 15 transpositions and the universal membership of the
+other eight masks. The theorem `sufficient` reduces coverage of **all**
+families of at most seven masks to one explicit Boolean equality.
+[Split.lean](Split.lean) provides the two rules for assembling subtrees.
+This reduction still requires evaluating the equality.
+
 ## Replay
 
 Use Lean 4.33.1 with Mathlib for that toolchain. From a Mathlib project with
 the files in its root, run
 
 ```sh
-for module in Alignment Ends Eight Conflict Period Finite Four Bridge Witness Bank Templates Masks Columns Pack Tables; do
+for module in Alignment Ends Eight Conflict Period Finite Four Bridge Witness Bank Templates Masks Columns Pack Tables Canon Walk Pool Split; do
   LEAN_PATH=. lake env lean -o "$module.olean" "$module.lean" || exit 1
 done
 ```
