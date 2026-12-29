@@ -24,9 +24,14 @@ theorem payoff_eq {R : Cell → Op H} {Z : Hubs H} (e : Equations R Z) :
     balanced_value _ _ e.whole, fun i => balanced_value _ _ (e.row i),
     fun j => balanced_value _ _ (e.col j)]
 
-theorem critical_witness (T : Tests H) (ht : T.valid)
+structure Fits (T : Tests H) (Z : Hubs H) : Prop where
+  single : ∀ x, T.joint x * Z.single x = Z.single x
+  row : ∀ i, T.row i * Z.sums.row i = Z.sums.row i
+  col : ∀ j, T.col j * Z.sums.col j = Z.sums.col j
+
+theorem critical_supported (T : Tests H) (ht : T.valid)
     (X : Cell → Op H) (U : Rotations H) :
-    ∃ Z : Hubs H, Z.valid ∧ Equations (marg X) Z ∧ score T X U ≤ quadratic Z := by
+    ∃ Z : Hubs H, Z.valid ∧ Fits T Z ∧ Equations (marg X) Z ∧ score T X U ≤ quadratic Z := by
   obtain ⟨hj, hr, hc⟩ := ht
   choose a ha fa ea ma using fun x => projected_equilibrium (T.joint x)
     (hj.herm x) (hj.idem x) (fun _ : Unit => X x)
@@ -36,7 +41,7 @@ theorem critical_witness (T : Tests H) (ht : T.valid)
   choose d hdp fd ed md using fun j => projected_equilibrium (T.col j)
     (hc.herm j) (hc.idem j) (fun i => X (i,j) * U.colU (i,j))
   refine ⟨⟨a, ⟨b,c,d⟩⟩, ⟨ha, ⟨hb,hcp,hdp⟩, supported_sep hj fa,
-    supported_sep hr fc, supported_sep hc fd⟩, ⟨ea, ?_, ?_, ?_⟩, ?_⟩
+    supported_sep hr fc, supported_sep hc fd⟩, ⟨fa,fc,fd⟩, ⟨ea, ?_, ?_, ?_⟩, ?_⟩
   · simp only [fun x => marg_right (X x) (U.globalU x) (U.gUnit x)] at eb
     exact eb
   · intro i
@@ -49,6 +54,12 @@ theorem critical_witness (T : Tests H) (ht : T.valid)
     · exact div_le_div_of_nonneg_right mb (by norm_num)
     · exact div_le_div_of_nonneg_right (Finset.sum_le_sum fun i _ => mc i) (by norm_num)
     · exact div_le_div_of_nonneg_right (Finset.sum_le_sum fun j _ => md j) (by norm_num)
+
+theorem critical_witness (T : Tests H) (ht : T.valid)
+    (X : Cell → Op H) (U : Rotations H) :
+    ∃ Z : Hubs H, Z.valid ∧ Equations (marg X) Z ∧ score T X U ≤ quadratic Z := by
+  obtain ⟨Z,hz,_,he,hu⟩ := critical_supported T ht X U
+  exact ⟨Z,hz,he,hu⟩
 
 def criticalTest (H : Type) [Fintype H] [DecidableEq H] (t : ℝ) : Prop :=
   ∀ (R : Cell → Op H) (Z : Hubs H), (∀ x, (R x).PosSemidef) → weight R = 1 →

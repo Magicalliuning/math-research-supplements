@@ -1,4 +1,4 @@
-import Critical
+import Coupled
 #print axioms Clone2.right_unitary
 #print axioms Clone2.overlap_bound
 #print axioms Clone2.upper_list
@@ -18,3 +18,9 @@ import Critical
 #print axioms Clone2.payoff_eq
 #print axioms Clone2.critical_witness
 #print axioms Clone2.critical_criterion
+#print axioms Clone2.max_square
+#print axioms Clone2.homogeneous
+#print axioms Clone2.realize_flux
+#print axioms Clone2.simultaneous_cells
+#print axioms Clone2.improve_to_coupled
+#print axioms Clone2.coupled_criterion

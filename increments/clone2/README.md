@@ -57,6 +57,18 @@ In particular an improvement exists if and only if the equations, the original n
 
 The equations are the familiar fixed point form of the Bures–Wasserstein barycenter equation with a rescaling. The implication needed here includes singular matrices. [Balance.lean](Balance.lean) proves it directly. For one projected list $X_i$, maximize the squared norm of $S=\sum_i X_i U_i$ over independent right unitaries. This compact optimization takes place at fixed dimension. Take $A=\sqrt{SS^*}$ and realign each $X_i$ by a unitary $V_i$ so $A^*X_iV_i$ is positive. For $Y=\sum_i X_iV_i$, the overlap estimate gives $\operatorname{Re}\operatorname{Tr}(A^*Y)\ge\|A\|_F^2$ while maximality gives $\|Y\|_F\le\|A\|_F$. Hence $Y=A$, giving the matrix equation after multiplication by $A^*$. The support stays in the prescribed range, so the 25 choices respect all three orthogonality constraints. Taking traces gives the reverse comparison through the previous criterion. No attainment across dimensions is assumed.
 
+## The coupled criterion
+
+[Coupled.lean](Coupled.lean) proves `Clone2.coupled_criterion`. **The same witness may be required to satisfy sixteen further equations.** Write $D_x^{\rm in}=\sqrt{R_x}$, and for this paragraph write $F_x(A)=\sqrt{D_x^{\rm in} A^2 D_x^{\rm in}}$. For $x=(i,j)$ impose
+$$
+Q R_x= F_x(E_x)+\tfrac1{16}F_x(B)+\tfrac14 F_x(C_i)+\tfrac14 F_x(D_j).
+$$
+Here $Q$ is the quadratic score above, with no averaging over the four questions. For every nonnegative $t$ and each fixed $H$, an array with score greater than $t$ exists exactly when all 41 equations allow $Q>t$ with the stated positivity, normalization and orthogonality constraints. In particular, to establish the conjecture it would suffice to exclude such solutions at $t=\tau/4$ uniformly in $H$.
+
+**Proof of the extra conditions.** Fix the three left measurements from a violating array. [Attain.lean](Attain.lean) gives a maximizing square array for those measurements using compactness at fixed dimension. Let its value be $q$. The 25 balanced factors can be chosen inside the original measurement ranges. Consequently, for these fixed factors, every positive list $S$ has payoff at most $q\sum_x\operatorname{Tr} S_x$ by homogeneity and simultaneous realization. At the original list $R$ there is equality, and $q=Q$.
+
+Now change a single marginal to $WW^*$. Use the four polar rotations in [Algebra.lean](Algebra.lean) at $D=D_x^{\rm in}$ to form a weighted sum $Y$ of the four adjacent factors times their right rotations. The real trace pairing with $W$ bounds the weighted sum of root fidelities from below, with equality at $W=D$. Therefore $D$ maximizes $2\operatorname{Re}\operatorname{Tr}(W^*Y)-q\|W\|_F^2$. Since $q>0$, [CellLaw.lean](CellLaw.lean) gives $Y=qD$. Multiplication by $D$ yields the displayed equation. The argument applies also at a zero cell and uses no matrix inverse.
+
 ## Verification
 
 Use Lean 4.33.1 and Mathlib [v4.33.1](https://github.com/leanprover-community/mathlib4/tree/v4.33.1). From a built Mathlib workspace run `lake env bash /absolute/path/to/reproduce.sh`. The script builds the modules in order with fresh output and prints the axiom dependencies. The checked results use only `propext`, `Classical.choice`, and `Quot.sound`.
