@@ -4,7 +4,7 @@ Liuning Peng · [ORCID](https://orcid.org/0009-0004-2819-1782) · 29 December 20
 
 Fix the left space $H$ and all three measurements in Section 6 of Nazeeh Abdul-Hadi's [Fixing one player in the two-copy quantum cloning game](https://github.com/nazeeh111/open-physics/blob/600eae0d05c7b6140492302c97634614fe476847/problems/two-copy-cloning/paper/fixed.tex#L490-L634). In that array, **the auxiliary space can be taken to be $H$**. The bound there was $16\dim H$. Each cell can be replaced by its canonical positive square factor while preserving its left marginal and weakly increasing the score after changing the right rotations. This holds even for singular marginals and zero cells.
 
-The Lean proof starts at the array formula. The equivalence of that formula with the [unrestricted finite game](https://arxiv.org/abs/2608.00930) in both directions is used from the cited paper. No restriction is put on either player's dependence on the full question. The dimension of $H$ remains unbounded. This result gives no new numerical endpoint.
+The array results start at the array formula. A [separate theorem](#a-separate-rank-theorem-at-the-physical-endpoints) below starts from the physical Bell contraction. The equivalence of that formula with the [unrestricted finite game](https://arxiv.org/abs/2608.00930) in both directions is used from the cited paper. No restriction is put on either player's dependence on the full question. The dimension of $H$ remains unbounded. This result gives no new numerical endpoint.
 
 ## A test without right unitaries
 
@@ -86,6 +86,33 @@ In particular $\|X_xP\|_F\le\|BP\|_F\le 16Q\|X_xP\|_F$. Thus the right kernels c
 [Derivation](Rigid.lean). At a fixed-measurement optimum the global factor maximizes the full-list squared norm. Align the cells with it by a polar rotation. The sum equals $B$ by equality of the trace pairing and maximality. The [first reflection](Reflect.lean) replaces $X_x$ by $X_x(I-2P)$ in the full sum. Its squared norm cannot increase. For the second reflection, in the local argument at cell $x$ retain the other three polar choices and change $B$ to $B(I-2P)$. The resulting linear coefficient $QX_x-BP/8$ cannot have greater Frobenius norm than $QX_x$, by testing the changed coefficient divided by $Q$ in the local variational inequality. Expansion proves the two estimates. Summing the first with $P=I$ gives $\|B\|_F^2\ge1$, hence the cell mass bound.
 
 The comparison is formalized in `Clone2.comparable`. The necessary restrictions are included in the exact equivalence `Clone2.rank_criterion`. The right kernel assertion is `Clone2.same_kernel`.
+
+## A separate rank theorem at the physical endpoints
+
+[PhysicalRank.lean](PhysicalRank.lean) works directly with the Bell contraction. It does not use the array equivalence. For **any pure strategy maximizing the score at fixed local dimensions**, each player's Schmidt rank across that player versus the remaining systems is divisible by four. More precisely, in that player's endpoint output coordinates the right kernel of the input amplitude matrix equals that of the accepted component. The kernel is a tensor product of the full two-qubit output space with a private subspace.
+
+### Hypotheses and application
+
+At question 11 absorb Bob's endpoint unitary into the state. Write $X$ for its coefficients as a matrix with row $(i,a)$ and column $(j,b)$. Here $i$ is the referee's two-bit word, $a$ indexes all of Alice, $j$ is Bob's two-qubit word and $b$ his private index. Define
+$$
+Z_{ab}=\sum_{i=0}^3 X_{ia,ib},\qquad Y=I_4\otimes Z.
+$$
+The normalized Bell vector on the two words is $\sum_i |ii\rangle/2$. Projection gives the matrix $Y/4$ and squared norm $\|Z\|_F^2/4$. The endpoint response on the untested player does not affect this norm. The other three accepted outputs, with all their gates fixed in these coordinates, are three linear functions $L_k$ of the input.
+
+[Endpoint.lean](Endpoint.lean) assumes $q>0$ and
+$$
+\frac{\|\operatorname{read}(WU)\|_F^2}{4}+\sum_k\|L_k W\|_F^2
+\le q\|W\|_F^2
+$$
+for all $W$ and all right unitaries $U$, with equality at $X,I$. Here $\operatorname{read}$ is the unnormalized contraction defining $Z$. These conditions follow at a fixed-dimension optimum with $q$ the sum of the four conditional success probabilities. A change of Bob's endpoint unitary gives the transpose on the right of $W$, again ranging over all unitaries. Normalizing any nonzero $W$ proves the homogeneous inequality. The same argument at 00 exchanges the players. Finite-dimensional compactness and linearity in the state permit a pure maximizer at fixed dimensions. Lean starts with the stated homogeneous optimization condition. The identification of the registers, compactness argument for the physical game and passage from the original density-matrix score to this hypothesis are written arguments.
+
+### Proof
+
+If $XP=0$ for a right orthogonal projection $P$, compare $X+D$ with unchanged response and $X-D$ with reflection $I-2P$, where $D=YP/(4q)$. Both endpoint inputs become $X+D$. The other three terms satisfy the midpoint convexity inequality. Expanding gives $YP=0$.
+
+Conversely, $YP=0$ makes the linear term of the endpoint reflection vanish. Optimality forces $\operatorname{read}(XP)=0$. Apply this to the line through every nonzero vector in $\ker Y$. [Complex polarization](Polarize.lean) gives $\operatorname{read}(Xvw^*)=0$ for $v,w\in\ker Y$. For nonzero $v$ choose a nonzero private slice $v_k$, and place it in any one output slot $i$ of $w$. Such $w$ belongs to $\ker Y$. The resulting matrix is the outer product of slice $i$ of $Xv$ with $v_k$. Therefore every slice of $Xv$ vanishes.
+
+The Lean theorems `Clone2.Bell.same_ker` and `Clone2.Bell.rank_multiple` give $\ker X=\ker Y$ and $\operatorname{rank} X=4\operatorname{rank} Z$. This permits an unbounded private rank and does not assert attainment of the unrestricted supremum.
 
 ## Verification
 

@@ -1,4 +1,4 @@
-import Rank
+import PhysicalRank
 #print axioms Clone2.right_unitary
 #print axioms Clone2.overlap_bound
 #print axioms Clone2.upper_list
@@ -33,3 +33,9 @@ import Rank
 #print axioms Clone2.same_rank
 #print axioms Clone2.cell_floor
 #print axioms Clone2.rank_criterion
+#print axioms Clone2.Bell.adjoint
+#print axioms Clone2.Bell.null_input
+#print axioms Clone2.Bell.null_output
+#print axioms Clone2.Bell.cross_vanish
+#print axioms Clone2.Bell.same_ker
+#print axioms Clone2.Bell.rank_multiple
