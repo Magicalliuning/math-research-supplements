@@ -1,3 +1,4 @@
+import Counter
 import Eight
 import Minimum
 import Long
@@ -110,3 +111,13 @@ example : ∃ v : Fin 14 → EuclideanSpace ℝ (Fin 3), Function.Injective v �
 example (n : ℕ) (v : Fin n → EuclideanSpace ℝ (Fin 3)) (hv : Shape v)
     (hm : ∃! x, unstable (hull v) (centroid (hull v)) x) : 8 ≤ n :=
   V13.intervalEight.1.trans (V13.least.2 (show attainable n from ⟨v,hv,hv.body.inside,hm⟩))
+#print V13.Relax.limits
+#print V13.Relax.relaxed
+#check V13.Relax.Counter.sharp
+#check V13.Relax.Counter.gap
+#print axioms V13.Relax.weaken
+#print axioms V13.Relax.necessary
+#print axioms V13.Relax.lowerRelaxed
+#print axioms V13.Relax.Counter.centroidEq
+#print axioms V13.Relax.Counter.sharp
+#print axioms V13.Relax.Counter.gap

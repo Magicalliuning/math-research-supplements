@@ -30,7 +30,11 @@ d469fe5aadc857a264ef5fde6de3df214ed1a157fcf6efece984a2956a087b69  Fork.lean
 3d8d892bd5abcad66e2c143737e8a04bb801c916b45197c7c1ef676b60689d25  Gram.lean
 d0809c29ba2a0ac62709fefe09d832e35b3c2dd65e3f152b7c3945d70e38eb3e  GramSeven.lean
 385551d94f4d72baa8066c6b7e21a059ed83191d971e20a6c6cf5254c840aa0d  Eight.lean
-590000287106329169cb118dcd067c2bb16f710cdcbf6fb257422c37c9064436  Audit.lean
+a67b65600981a5607140eda2bf5ebb407691f0d32974368181b9b61942724ee6  RelaxCore.lean
+635eccd1fd2c693c97e806949c431369dfbe4e7b2d8bce95b354246a65879041  ProjectionOnly.lean
+04d463ea1249eb36ccaa06ae98573f21266efa5bddb3cf2879496ea24ccff634  Mirrors.lean
+0766d5a77fc45c03f8af8ce7a06371099e6bb828c811a6e7595b189f1f37960f  Counter.lean
+0fa45cf09f5d1ff6e33afb6aebeda59ae64d17d9de0739186552252d4c46d636  Audit.lean
 structure V13.Shape {ι : Type} (v : ι → E) : Prop
 number of parameters: 2
 fields:
@@ -176,4 +180,20 @@ V13.intervalEight : 8 ≤ minimum ∧ minimum ≤ 14
 'V13.fullPathSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.noSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.intervalEight' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed Boundary Tiles Cover Moment Blocking Simultaneous Main Cuts Support Chain Reach Coefficients Section Short Six Reference Fan Facet FanCheck Exact Mattioni Minimum Escape Deep Fork Long Gram GramSeven Eight Audit
+def V13.Relax.limits : {ι : Type} → (ι → E) → E → Prop :=
+fun {ι} v g => ∀ (u : E) (i : ι), ∃ j, inner ℝ u (v i - g) ≤ -3 * inner ℝ u (v j - g)
+def V13.Relax.relaxed : ℕ → Prop :=
+fun n => ∃ v g, Shape v ∧ g ∈ interior (hull v) ∧ Relax.limits v g ∧ ∃! x, unstable (hull v) g x
+V13.Relax.Counter.sharp : IsLeast {n | Relax.relaxed n} 8
+V13.Relax.Counter.gap :
+  ∃ v g,
+    Shape v ∧
+      g ∈ interior (hull v) ∧
+        Relax.limits v g ∧ (∃! x, unstable (hull v) g x) ∧ ¬∃! x, unstable (hull v) (centroid (hull v)) x
+'V13.Relax.weaken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Relax.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Relax.lowerRelaxed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Relax.Counter.centroidEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Relax.Counter.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Relax.Counter.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Boundary Tiles Cover Moment Blocking Simultaneous Main Cuts Support Chain Reach Coefficients Section Short Six Reference Fan Facet FanCheck Exact Mattioni Minimum Escape Deep Fork Long Gram GramSeven Eight RelaxCore ProjectionOnly Mirrors Counter Audit

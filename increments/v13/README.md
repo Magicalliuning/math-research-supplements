@@ -18,6 +18,29 @@ There are 17 tetrahedra with a common vertex at the translated origin. For each 
 
 [Reference.lean](Reference.lean) computes the reference tetrahedron moment by cyclically permuting its four corners and applying change of variables. The same formula transfers by a linear map with determinant weight. [Fan.lean](Fan.lean) adds the resulting integrals. [Facet](Facet.lean), [FanCheck](FanCheck.lean) and [Exact](Exact.lean) justify the integer tests, including exposure of each input vertex and the parent directions. The translated centroid has numerator $(86596222643,164588266532,-4678775626)$ and common denominator $361755324$. The root has index 0. The finite arithmetic in the witness is checked by Lean's kernel.
 
+## The exact limit of the one-point support inequality
+
+[Counter.lean](Counter.lean) proves a **sharp minimum of eight for a relaxation**. Use the same full-dimensional hull, all of its actual vertices, and the same strict boundary maximum criterion. Allow a reference point $g$ in the interior if every vertex $x$ and every vector $u$ admit a vertex $y$ satisfying
+
+$$
+u\cdot(x-g) \le -3u\cdot(y-g).
+$$
+
+The true volume centroid qualifies by [V13.Relax.weaken](ProjectionOnly.lean). [RelaxCore](RelaxCore.lean) repeats the two-mark and three-mark arguments on vectors based at an arbitrary qualifying point. Together with the 19 matrix certificates this rules out every count through seven in the relaxed problem. It needs no volume formula for that direction.
+
+The example has reference point $g=(-400,0,0)$ and vertices in path order
+
+~~~text
+(0,0,0)       (-136,188,0)    (-314,248,-14)   (-460,204,-12)
+(-536,106,-11) (-540,6,0)     (-496,-62,-1)    (-434,-86,5)
+~~~
+
+For each $x$, [Mirrors](Mirrors.lean) and Counter check a convex combination of four vertices representing $(4g-x)/3$. This implies every required directional inequality. It also gives interiority by reflecting any interior point and taking a convex combination with it. Only vertex 0 is a strict maximum relative to $g$.
+
+The actual volume centroid of the same hull is $(-4543463000,1138762984,-49765936)/14611248$. Vertices 0 and 2 both give strict local maxima relative to that centroid. V13.Relax.Counter.sharp proves the relaxed optimum. V13.Relax.Counter.gap verifies the difference on the *same* hull. The example arose from a planar shrinking chain and a search for lifting heights. The Lean proof uses only integer input, the tetrahedron checks and the stated inequalities.
+
+Consequently the single-point inequalities and weak blocking alone cannot prove a lower bound above eight, even with every direction and full dimension imposed. They leave room for a false positive at precisely the first size beyond the seven-vertex obstruction. The finite packing test below retains the additional volume information.
+
 ## Test
 
 Let the vertices be distinct and exhaust the extreme points of their convex hull $K$. Use any finite collection $s$ of pairs $(a,t)$ with $a\in K$ and $0<t\le 1/2$ such that the closed sets $(1-t)a+tK$ are pairwise disjoint.
@@ -122,6 +145,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all thirty local modules in order into an empty output directory. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 34 local modules in order into an empty output directory. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.
