@@ -144,3 +144,12 @@ The following test is equivalent to surjectivity (`ten_iff`). For any 0 < u < b 
 More precisely, if m is missing and has d digits, `ten_obstruction` gives a fixed u with 0 < u < 10^(20(d+1)²+1). For arbitrarily large block widths there would be a b > u divisible by ten for which this u is the least possible starter for every nonempty list simultaneously, including arbitrary mixtures of different blocks. No reversal of the list is intended. For example, b = 230, u = 5 and D = [2,8] give 5232238.
 
 To allow consecutive units, shift the lifted word by one place into its left context. The repeated prescription is now on the **even** relative offsets. A whole number of periods ends just before a nonzero guard, so the unit digit is free. Minimize the number of bounded contexts over the admissible extensions as in the preceding stabilization argument. Choose a sufficiently long whole-period extension, sharing the seed, and vary its last digit. Any concatenation still agrees with the prescribed even positions since each block length is a multiple of twice the period. It has exactly the same bounded contexts. No assumption is made on the actual start parity of the earlier copies.
+
+## Which parity owns the ten blocks?
+
+Compile `Siblings` after `Ten`. Theorem `timing_obstruction` separates two possibilities for a counterexample. A fixed positive starter u, with the same bound as in `ten_obstruction`, would have one of the following properties.
+
+* There is a fixed seed beginning with the omitted word and a digit 1. For **every** nonempty continuation beginning with a nonzero digit, u is the least starter for the seed followed by that continuation.
+* There are arbitrarily wide decades of blocks as in `ten_obstruction` whose nonempty nodes are all aligned. The digit just after u is at an even absolute position and the cut at the end is even. After any string of parent blocks the ten children occur in increasing order of their units, possibly with intervening terms.
+
+Indeed, if some guarded extension is absent after u, keep its odd relative digits and put a nonzero guard after it. Any longer occurrence with the wrong alignment would force those digits. Truncating and completing its free positions would recover the absent extension, contradicting greed. These constraints can be imposed on the free part of the stable seed construction. At an even endpoint the final digit is free and decreasing it preserves the guard. This proves the order assertion for actual indices. Neither alternative has been excluded.
