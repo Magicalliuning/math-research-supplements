@@ -4,6 +4,20 @@ Liuning Peng (@Magicalliuning), with OpenAI Codex (GPT-6) for mathematical devel
 
 [OEIS A286297](https://oeis.org/A286297) asks whether every column and both diagonal families are permutations of the nonnegative integers. The full conjecture remains open in this work.
 
+## Unified entropy-optimal logarithmic `Φ`-cost reduction for all values `v ≥ 1` (`R1.H2.R3`)
+
+[UnifiedLogCost.lean](UnifiedLogCost.lean) (modular source: [LogCost.lean](LogCost.lean); guard: [UnifiedLogCostGuard.lean](UnifiedLogCostGuard.lean); standalone Lean 4.33.1 check against full `Mathlib` and the merged upstream parent `OMAReductions.R_oeis_a286297_R1`, zero `set_option`, default 200,000 heartbeats) unifies **all** values `v ≥ 1` (both `v = 1` and `v ≥ 2`, and both single-omission and two-omission cases simultaneously — completely eliminating the two-omission vs. single-omission case split) for `OMA.R_oeis_a286297_R1.H2`:
+
+* **Automatic least omitted column (`all_but_two_Y`, `three_columns_Y`, `nonpositive_one_Y`)**: for every `v ≥ 1`, at most two columns can omit `v`, so any omission automatically yields a least omitted column `c : ℤ` (`∀ t < c, ∃ n, |t| ≤ n ∧ V n t = v`), with `1 ≤ c` when `v = 1`.
+* **Exact real-line hinge identity & FTC logarithmic `Φ`-cost master bound (`unified_least_omission_log_cost`, `least_omission_log_cost`)**: at any least omitted column `c`, writing `U(i) ↔ i + J < r i + C`, `h(i) = r i + C - (i + J)`, `u₀ = √2 - 1`, `v₀ = 2 - √2`, `μ = -u₀ log u₀ - v₀ log v₀` (`μ / √2 < 49 / 100`), and `Φ(z) = log(1 + u₀ v₀ (z - 1)² / z) ≥ 0` (vanishing quadratically at `i = √2 h(i)`), integrating the pointwise triangle-slack identity against `dt / t²` over `[H₀, N]` proves unconditionally:
+  `(1 / 2) log N ≤ (μ / √2) A + ∑_{i ∈ Active(N), 1 ≤ i} Φ(min(i, max(N, √2 h(i))) / (√2 h(i))) + K`,
+  whenever `#(U ∩ [0, ⌊s⌋]) ≤ s / √2 + A / √2 + 1` on `[0, N]`.
+* **Two completely unified open hypotheses (`H1`, `H2`)**:
+  * **`H1`**: uniform logarithmic early-count bound `A ≤ (1 / 2) log N` (over 4× weaker than linear-deviation `1 / 4` bounds, over 2× weaker than `WideOnes`, with zero assumptions on `v = 0`).
+  * **`H2`**: truncated logarithmic `Φ`-cost bound `∑ Φ(z_cut) ≤ (1 / 4) log N` along arbitrarily large scales `N`.
+
+Both exported declarations (`unified_least_omission_log_cost`, `main`) pass live upstream `tools/lint.py` (`ok: true`), compile cleanly in `98.74s` (`7.29 GiB` peak RSS) under `-DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true` with default heartbeats, and depend only on `[propext, Classical.choice, Quot.sound]`. Both `H1` and `H2` remain open.
+
 ## Unconditional triangle-slack bootstrap and `L¹ √(log₂ T)` secant lower bound (`R1.H2.R1.H2.R5`)
 
 [TwoOmissionsTriangle.lean](TwoOmissionsTriangle.lean) (modular sources: [TriangleSlack.lean](TriangleSlack.lean), [TriangleSlackL1.lean](TriangleSlackL1.lean); guard: [TwoOmissionsTriangleGuard.lean](TwoOmissionsTriangleGuard.lean); standalone Lean 4.33.1 check against full `Mathlib` and the merged upstream parent `OMAReductions.R_oeis_a286297_R1_H2_R1`, zero `set_option`, default 200,000 heartbeats) strengthens `oeis-a286297.R1.H2.R1.H2.R4` for the higher-value step `v ≥ 2` by proving the entire triangle-slack bootstrap and quantitative macroscopic `L²` and `L¹ √(log₂ T)` lower bounds unconditionally (with zero finite search and zero measure theory):
