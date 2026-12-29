@@ -4,6 +4,21 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization 
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Two equivalent counting problems
+
+[**conjecture_iff_projections** and **conjecture_iff_swaps**](ProjectionReduction.lean) each reduce **both** parts of Zhao–Ge 4.1 to a single counting inequality. These are equivalences, with the new inequalities still open here.
+
+Keep the hypotheses of Conjecture 4.1. It suffices to consider $d\ge3$ and minimal tight families $F$, meaning $|F|=|H_d(F)|$ and $|G|<|H_d(G)|$ for each nonempty proper subfamily $G$. Put $H=H_d(F)$. Write $p_{xy}(F)$ for the number of distinct sets left after deleting $x,y$ from every member. Write $e_{xy}(F)$ for the number of sets $S$ avoiding $x,y$ with both $S+x,S+y$ in $F$, setting it to zero for $x=y$. The two equivalent targets separately read
+
+$$\sum_{x,y}p_{xy}(F)\le\sum_{x,y}p_{xy}(H), \qquad
+\sum_{x,y}e_{xy}(F)\ge\sum_{x,y}e_{xy}(H).$$
+
+Both sums range over ordered pairs in the ambient set. The second target compares twice the number of edges obtained by exchanging one point within the same rank. The first follows from the full conjecture by complementation on the support of a complete layer, which induces a bijection after projection.
+
+For the converse, [SwapSections](SwapSections.lean) uses the antichain identity $p_{xy}+e_{xy}=|F|$. The family $D$ counted by $e_{xy}(F)$ is an antichain of VC dimension at most $d-1$ with sizes at least $d$. Its actual $(d-1)$-shadow lies in the family counted by $e_{xy}(H)$. Induction gives the **reverse** exchange inequality separately at every pair. Therefore the desired sum bound forces equality at every pair.
+
+For a co-occurring pair the latter family is nonempty. Thus $D$ is a complete layer and its shadow is the entire exchange family on the shadow side. [SwapClosure](SwapClosure.lean) shows that the union of all members containing the pair is exactly the support of this complete layer together with the two endpoints. Replacing one endpoint by any third point of that union leaves the union unchanged. [SwapRigidity](SwapRigidity.lean) then fills a complete layer on this union. Saturation and passage to minimal tight subfamilies finish the reverse implication. This generalizes the two-point method in [Zhao and Ge, Appendix A](https://arxiv.org/pdf/2611.24505#page=10).
+
 ## Equivalent remaining problem
 
 [**VCShadow.conjecture_iff_no_residual**](Residual.lean) reduces the full conjecture to the nonexistence of the single family described by `ResidualFamily`. This reduction retains both directions of equality. It uses the earlier [minimal tight family](../../partial-results-20261228/shadows/ShadowTight.lean) and [one-interior-rank theorem](../../partial-results-20261228/shadows/ShadowOneMiddle.lean). A failure of the inequality itself also yields such a family. No proof of nonexistence is asserted.
