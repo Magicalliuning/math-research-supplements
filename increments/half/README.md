@@ -1,6 +1,6 @@
 # Half-connected graphs via terminal assignments and double copies
 
-Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical development, Lean code and checking. Research increment 13, 29 December 2026 (UTC+8).
+Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical development, Lean code and checking. Research increment 14, 29 December 2026 (UTC+8).
 
 [Philip Weiss, MathOverflow 516850](https://mathoverflow.net/questions/516850) asks for infinitely many distinct orders of finite simple graphs with exactly half their spanning subgraphs connected. **The unbounded-order question remains open here.** The fixed graph and the idea of using two copies are due to [yuka30240, Left to Solve note 3296440](https://lefttosolve.com/api/desk/board?problem=half-connected-spanning-subgraphs&since=3296439). That note supplies the conic and discusses approximation. This increment gives a checked construction, an obstruction in the interior of the graph, and a spacing theorem for the arithmetic candidates.
 
@@ -19,6 +19,8 @@ The [terminal assignment proof](assignments.md) reduces the original question in
 [Permuted matching](matching.md) treats two terminal rows of sizes k+1 and k with no bound on k. It gives the signed sum of the connected counts from component pairings before the matching is added.
 
 [Three rows](rows.md) gives a determinant for that signed sum and an explicit family on 3k+1 vertices with minimum degree at least k−1 and signed sum (−1)^k k!.
+
+[Simultaneous one-edge bracket](brackets.md) keeps this signed identity while moving every matching from strictly below half to strictly above it. On 24m+1 vertices the error is less than 2^(−m) for m ≥ 16. Neither side attains half.
 
 ## Exact reduction in a subclass
 
@@ -77,4 +79,4 @@ Use Lean 4.33.1 and a built [Mathlib checkout](https://github.com/leanprover-com
 
     lake env bash /path/to/increments/half/replay.sh
 
-The script uses an empty output directory and the inherited Mathlib path. The author checks rebuild each group of proofs from source in an empty directory with Lean 4.33.1. The matching calculation uses nine modules, and its three-row extension uses thirteen modules, including the shared counting lemmas. [Verify](Verify.lean) checks the original definitions and conclusion and prints theorem types and axiom dependencies. [Verification output](verification.txt) comes from the author build. No independent review or platform approval is claimed. [SHA256SUMS](SHA256SUMS) records the Lean files. Core and Root adapt earlier [graph-counting work](../../half-connected/lean) and the split-count product proof. The graph definitions match OMA blob 3c982dedacf0ffc86fb17e18a5a062cddb4b3b30. No OMA conjecture theorem is imported.
+The script uses an empty output directory and the inherited Mathlib path. The author checks rebuild each group of proofs from source in an empty directory with Lean 4.33.1. The largest of these groups, the simultaneous bracket proof, uses 23 modules including the shared counting lemmas. [Verify](Verify.lean) checks the original definitions and conclusion and prints theorem types and axiom dependencies. [Verification output](verification.txt) comes from the author build. No independent review or platform approval is claimed. [SHA256SUMS](SHA256SUMS) records the Lean files. Core and Root adapt earlier [graph-counting work](../../half-connected/lean) and the split-count product proof. The graph definitions match OMA blob 3c982dedacf0ffc86fb17e18a5a062cddb4b3b30. No OMA conjecture theorem is imported.
