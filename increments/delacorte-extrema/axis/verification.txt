@@ -317,3 +317,13 @@ OK split/Root61x8n
 'DelacorteRadialBound.Eight.chain61' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DelacorteRadialBound.Eight.included61' depends on axioms: [propext, Quot.sound]
 OK split/Chain61
+d2a06ae60fec3c8cfc659a1278e122f0359fb460e4710cc70b9590d7f373b035  Frame61UpperCert0.lean
+OK split/Frame61UpperCert0
+c03b79e5d247dc845fe292c61d281f5fe36ff603d1dbbd532c81408e3091aaa2  Frame61UpperCert1.lean
+OK split/Frame61UpperCert1
+cda48ed22a3a9accde6261886818fd60af7dc34e28988257cb9a99a5c7bfe3aa  Frame61Upper.lean
+'DelacorteRadialBound.Eight.Frame61Upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Frame61Upper
+6e714153077c208b3cb9389f71f52a62df13403894c63e3574fe13f5243f5979  Finish61.lean
+'DelacorteRadialBound.Eight.finish61' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Finish61
