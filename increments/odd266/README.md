@@ -342,6 +342,17 @@ Compared with [Lengths.lean](Lengths.lean), this tightens the per-bit weight con
 
 Author verification on VM-203 (Lean 4.33.1, `-DwarningAsError=true`) compiled `ClassRecurrence` and `CheckClass` cleanly; all 12 audited theorems depend only on `[propext, Classical.choice, Quot.sound]`.
 
+## One-sided 1-bit zero-bias reduction for R1.H1.R1.H2
+
+[OneBit.lean](OneBit.lean) is a standalone reduction of [R1.H1.R1.H2](https://lefttosolve.com/p/oeis-a266191.R1.H1.R1.H2) (the 256-way byte-extension equidistribution hypothesis in [#392646](https://github.com/lefttosolve2/open-math-agents/pull/392646)). It imports only `OMAReductions.R_oeis_a266191_R1_H1_R1` and proves the 256-term byte-sum inequality from two one-sided 1-bit zero-bias estimates (`49/100` zero frequency, up to `C * 8^(d - (k-2)/8)`):
+
+- **H1** (after a `0` bit): for each odd `u`, some `C` makes `49 * T.card ≤ 100 * Z.card + C * 8^(d - (k-2)/8)` for all `d` and `2 ≤ k` with `2^k < 128 * u * 256^d`, where `T` keeps indices in `S` whose `u * P i mod 2^k` is fibbinary with bit `k - 1` equal to `0`, and `Z` keeps those with bit `k` equal to `0`.
+- **H2** (after a `1` bit): the same inequality when bit `k - 1` equals `1`.
+
+By double counting and the fact that odd `P i` permutes `Z/256Z`, the 256-way sum equals `55 * f0 k0 + 34 * f1 k0` (`k0 = 8 * j + 2`). The exact integer Fibonacci Perron-Frobenius potential `w r = 100 * f0 r + 61 * f1 r` satisfies `4 * w r ≤ 5 * w (r + 1) + 7 * E` at every bit step; iterating 8 times gives `61 * 4^8 * (55 f0 + 34 f1) ≤ 34 * 5^8 * 100 * f u + 34 * 7 * (5^8 - 4^8) * E ≤ 61 * 4^8 * (340 * f u + 20 * E)`, establishing `R1.H1.R1.H2` with `C_out = 20 * max C1 C2` in pure `ℕ` arithmetic.
+
+Both hypotheses remain open (checked empirically on `d = 1..5`, up to `N = 1,048,576`, with `C1 = 0` for `u ∈ {1,3,7,9,11,15}` and `C2 ≤ 40.53` at `d = 5`). Independent cold replay on `windows` (Lean 4.33.1, `-DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true`, hash-pinned upstream commit `8801a801e62d83169d87051b9b64e03da7dc8434`) passed `OMA guard: ok`, `lts/tools/lint.py` (`ok: true`), and `#print axioms` (`[propext, Classical.choice, Quot.sound]`).
+
 ## Verification
 
 Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches seven hash-pinned Open Math Agents sources and the OpenAI protocol definitions, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1, R2 and a local copy of Sparse.lean called SparseLiteral.lean. It builds in a fresh temporary directory. The audit modules include [Audit.lean](Audit.lean) and every file named `Check*.lean`. Each prints axiom dependencies. The script checks that every requested report is present and that the dependencies are contained in the set consisting of propext, Classical.choice and Quot.sound. [CheckWide.lean](CheckWide.lean) covers the arithmetic comparison and recovery map. [CheckState.lean](CheckState.lean) covers the inventory rule and protocol experiment. These are author-side checks. External validation of a submitted reduction does not certify its unproved hypotheses.

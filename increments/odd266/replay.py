@@ -86,6 +86,8 @@ end FibbinaryScale
                 'Four', 'FourApps', 'CheckFour', 'Radius', 'CheckRadius',
                 'OddBits', 'CheckOddBits', 'ClassRecurrence', 'CheckClass']:
         yield mod, (root / (mod + '.lean')).read_text(encoding='utf-8')
+    yield 'OMAReductions/R_oeis_a266191_R1_H1_R1_H2_R1', (root / 'OneBit.lean').read_text(encoding='utf-8')
+    yield 'CheckOneBit', (root / 'CheckOneBit.lean').read_text(encoding='utf-8')
 
 
 def audit(body, log):
