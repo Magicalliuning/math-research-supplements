@@ -2,6 +2,8 @@
 
 Liuning Peng (@Magicalliuning), 29 December 2026. Mathematical development, drafting and Lean proofs with OpenAI Codex. Partial result. The full conjecture remains open in this work.
 
+[Two exact ties on a rational ray](ray/README.md) give a midpoint test equivalent to the whole conjecture. Its two end regions are proved. The midpoint test is open.
+
 [A uniform small-concentration theorem](mass/README.md) proves optimality at every mean if $2n(a+b)\le1$, without any upper bound on $c+d$. The horizon is $n+1$.
 
 [A recursion that preserves all first-action decisions](runs.md) reduces the search for a proof to one weighted inequality after a single run of successes and a failure, with an untouched opponent. This applies at every prior mean.
