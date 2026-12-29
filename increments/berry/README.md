@@ -1,0 +1,37 @@
+# A finite-horizon bound for Berry's Bernoulli bandit
+
+Liuning Peng (@Magicalliuning), 29 December 2026. Mathematical development, drafting and Lean proofs with OpenAI Codex. Partial result. The full conjecture remains open in this work.
+
+## The bound
+
+Use the [Weber formulation](https://www.dpmms.cam.ac.uk/~rrw1/research/unsolved.html) of [Berry's conjecture B](https://doi.org/10.1214/aoms/1177692553). The two independent beta priors have equal mean $p$ and arbitrary positive real concentrations $s,t$. Put $S=s/(s+1)$ and $T=t/(t+1)$. With $n+1$ total pulls, $n\ge1$, define
+
+$$
+r_* = \min\left(1,\frac{(1-p)(t+n)}{t(1-p)+n-1}\right).
+$$
+
+[Reduction.lean](Reduction.lean) proves that the first arm is optimal whenever
+
+$$
+(1+(n-1)p)S\le r_*T.
+$$
+
+In particular $r_*=1$ for $np\le1$. Both the inequality and the horizon are non-asymptotic. [Guard.lean](Guard.lean) checks two instances in the strictly open region of R3.H2, at $n=100$. Their $(p,s,t)$ are $(1/100,1/2,3)$ and $(1/5,1/50,3)$.
+
+## Proof
+
+Write $G_k$ for the advantage of starting on the first arm with $k+1$ pulls, and $x,y$ for the current means. The exchange recursion from [R3](https://github.com/lefttosolve2/open-math-agents/pull/386835) subtracts two expected positive parts. Dropping the subtracted term gives an affine upper bound. For $0\le r\le1$ satisfying $r(b+k)\le(1-y)(a+b+k)$, the bound is $G_k\le (1-y)-r(1-x)$. It is nonnegative at all descendants reached by sampling the first arm alone. The martingale identity preserves it under averaging. This is the lemma `chord`.
+
+Taking $r=1-y$ gives $G_k^+\le x(1-y)$. Retaining the whole signed first term in the exchange recursion and applying this cap to the second term gives `lower`, namely $G_k\ge x-y-ky(1-x)$. If the shorter equal-mean gap is nonnegative, monotonicity kills the gain from a second-arm failure. Apply the lower bound after a first-arm success and the affine upper bound after a second-arm success. The result proved in `margin` is
+
+$$
+G_n\ge p(1-p)\left[rT-(1+(n-1)p)S\right].
+$$
+
+The same $r\le r_*$ stays admissible at every shorter positive index. The threshold on $S$ only weakens. Starting at $G_0=0$ discharges the shorter-horizon premise by induction in `region`. The reduction's `main` now restricts [R3.H2](https://lefttosolve.com/p/finance-berry-two-armed-bandit.R3.H2) to two residual cases, $np\le1$ and $np>1$, each with the strict reverse of this new inequality. Neither residual case is proved. A negative bound gives no counterexample.
+
+## Reproduction and credits
+
+Use Lean 4.33.1 with the matching Mathlib on the search path. Run `python3 prepare.py new-dir`, then `lean -j1 new-dir/Slim.lean`. The script downloads two public inputs by commit and digest, removes the challenge placeholder, substitutes its literal type in R3, and reconstructs the tested single file with explicit Mathlib imports. The author replay exited successfully. The five declarations and two examples audited in Guard use only propext, Classical.choice and Quot.sound. There was an unused hypothesis warning in extend_back. Platform checking is separate.
+
+The statement is by @nlhoahiep. R3 is by @JasonZhu314 and credits @TommyMaHaoKun for exchange and monotonicity. The one-arm positive-part estimate is related to @JasonZhu314's [desk note 3251380](https://lefttosolve.com/api/desk/board?problem=finance-berry-two-armed-bandit&since=3251379). See also [R3.H1 by @chrisneeley](https://github.com/lefttosolve2/open-math-agents/pull/387127), [Zhang and Wu](https://doi.org/10.3390/math11030733) and [posterior comparisons by @TommyMaHaoKun](https://github.com/TommyMaHaoKun/Quod-Erat-Demonstrandum-ex-Machina/tree/main/indifference-test-for-berrys-bandit-conjecture/crossing). No priority claim.
