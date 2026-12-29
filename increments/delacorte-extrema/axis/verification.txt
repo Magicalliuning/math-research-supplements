@@ -280,3 +280,9 @@ b9de20ae474e871af964d8a1edb82bf38aa8fdecf9a2af431e6cea2948d70d03  TwoPairs.lean
 'DelacorteRadialBound.Eight.from_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DelacorteRadialBound.Eight.aligned_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK split/TwoPairs
+f921f4a12d718405383755f3b6393564ea291594d1183f82f809b8e218d112a8  LeftStep.lean
+OMA guard: ok
+OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H4_R1_H3_R1.main : OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H4_R1_H3_R1.H1 →
+'OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H4_R1_H3_R1.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
