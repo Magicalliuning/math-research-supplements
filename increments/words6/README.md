@@ -13,8 +13,8 @@ The fixed-side minimum is a separate question.
 
 [Witness.lean](Witness.lean) proves `Words6.eight : Number edge 4`.
 This gives **at most eight** right vertices for the fixed-side minimum.
-The remaining direction is to cover every graph with at most seven right
-vertices, including twins, leaves and isolated vertices.
+The coverage certificate below handles seven distinct right masks.
+Transferring it to repeated neighbourhoods is a separate step.
 
 [Finite.lean](Finite.lean) stores a k-uniform word by k increasing natural
 positions for each letter, all positions distinct. Reading them in order
@@ -116,7 +116,7 @@ just after its second copy. All pairs are rechecked.
 [Masks.lean](Masks.lean) proves that every subfamily after any permutation
 of the six labels also has a three-copy word. The proof allows a different
 permutation for each family. This step certifies the templates themselves.
-A separate coverage argument is required to settle the minimum.
+Coverage is proved below.
 
 ## Certified incidence table
 
@@ -128,8 +128,7 @@ six intermediate tables as numerals and proves each equality to its
 defining recursion by kernel reduction. This gives 18,720 columns with
 repetitions allowed. By `table_sound`, for each bit position j the masks
 having bit j set form a simultaneously three-representable family. Thus
-a nonzero bitwise intersection suffices to certify a family. The remaining
-question is whether all required intersections are nonzero.
+a nonzero bitwise intersection suffices to certify a family. The test below certifies the required intersections.
 
 ## Symmetry and the coverage test
 
@@ -148,7 +147,11 @@ flags for all 15 transpositions and the universal membership of the
 other eight masks. The theorem `sufficient` reduces coverage of **all**
 families of at most seven masks to one explicit Boolean equality.
 [Split.lean](Split.lean) provides the two rules for assembling subtrees.
-This reduction still requires evaluating the equality.
+[Coverage.lean](Coverage.lean) assembles 245 kernel-reduced subtrees
+from Cases0 through Cases13 by 462 applications of the two splitting
+rules. The root proves the entire test. The result `cover7` gives a
+three-copy word for every family of at most seven distinct masks. Neither
+the correctness of the proof generator nor an external solver is assumed.
 
 ## Replay
 
@@ -156,7 +159,7 @@ Use Lean 4.33.1 with Mathlib for that toolchain. From a Mathlib project with
 the files in its root, run
 
 ```sh
-for module in Alignment Ends Eight Conflict Period Finite Four Bridge Witness Bank Templates Masks Columns Pack Tables Canon Walk Pool Split; do
+for module in Alignment Ends Eight Conflict Period Finite Four Bridge Witness Bank Templates Masks Columns Pack Tables Canon Walk Pool Split Cases{0..13} Coverage; do
   LEAN_PATH=. lake env lean -o "$module.olean" "$module.lean" || exit 1
 done
 ```
