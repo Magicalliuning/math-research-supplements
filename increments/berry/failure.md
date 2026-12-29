@@ -31,6 +31,24 @@ $$
 
 For the base case, a pull of the second arm raises the expected positive part of its advantage over $x$ by at most $x(1-x)/(t+1)$. This follows by splitting according to the locations of the posterior means relative to $x$. A pull of the first arm cannot reduce its expected positive part. Under $b\le t$ the loss $x/(a+b+1)$ from a failure is at least that second-arm information bound. For the induction, a success leaves $b$ unchanged, a failure increases it by one, and a pull of the other arm increases $t$ by one. The exchange identity preserves all four comparisons because success has the larger positive part and its probability is smaller after a failure. When $x\le y$, an initial string of first-arm failures cannot increase the first mean. At the terminal comparison the left positive part vanishes along this string. Every other path has at least one unit of extra slack. This proves the additional unit for positive parts.
 
+## A stronger restriction using both parameters
+
+Write $e=\min(c,\max(d-c,0))$. [Offset.lean](Offset.lean) and [Wide.lean](Wide.lean) prove the following sharpenings. Each line is sufficient for the indicated inequality. The index $m$ counts subsequent pulls.
+
+| Hypotheses | Conclusion |
+| --- | --- |
+| $b+m\le t+e$ | $G_m(X^-,Y)\le G_{m+1}(X,Y)$ |
+| $b+m\le t+1+e$ | The positive parts obey the same ordering. For $m\ge1$ the signed inequality also holds. |
+| $b+m\le t+2+e$ and $x\le y$ | The positive parts obey the same ordering. |
+
+Consequently the same necessary witness must satisfy
+
+$$
+j\ge4,\qquad r+1<c+d<(1-p)r+j-2-e.
+$$
+
+For the signed bound at index zero, the only new case has $b>t$ and therefore $c<d$. Split the second mean $y$ at the first failure mean and at $x$. Below the first cut one compares the gain after a second-arm success directly. Between the cuts the two distances from $y$ to the endpoints weight the two available estimates. Above $x$ the quadratic term $(y-x)(1-x-y)$ is nonnegative because $y\le1/2$. For the positive part at index zero, only the case below the first cut can contribute, giving one extra unit. After a success of the second arm, $e$ can drop by at most one. A failure of that arm cannot decrease it. These inequalities and the increase in $t$ close the induction. For the final line the first two indices follow separately from ordering and R3's lost_one. At higher indices apply the signed comparison to the second-arm children and the positive comparison to the first-arm success. Only another first-arm failure needs the induction hypothesis.
+
 ## Why the test works
 
 1. [Shift.lean](Shift.lean) proves a comparison after success by matching future observations. When $(k+1)p\le1$, one initial success keeps the empirical success count at least as large as the original mean times the number of observations for all the next $k$ observations. Consequently the success child of $X_s$ has at least the action gap of the success child of $X_t$ for $s\le t$, against the same opponent.

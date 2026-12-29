@@ -5,6 +5,6 @@ export LEAN_PATH="$PWD${LEAN_PATH:+:$LEAN_PATH}"
 lean --version
 for mod in OMAStatements/S_finance_berry_two_armed_bandit \
            OMAReductions/R_finance_berry_two_armed_bandit_R3 \
-           Reduction Guard Established Bridge Shift Reversal Transfer FailureTest Bound Barrier; do
+           Reduction Guard Established Bridge Shift Reversal Transfer FailureTest Bound Barrier Offset Wide; do
   lean -j1 -R "$PWD" -o "$mod.olean" "$mod.lean"
 done
