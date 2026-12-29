@@ -114,6 +114,16 @@ Building Relaxed
 Building Examples
 'Qutrit.four_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.two_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Arc
+'Qutrit.arc_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.arc_iff_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.corner_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.corner_all_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Angle
+'Qutrit.U117.angle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Weights
+'Qutrit.U117.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.weighted_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 Building BaseZ2
 'Zeta2.radical_range' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Zeta2.knot_order' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -610,6 +620,12 @@ Replaying Relaxed
 replaying Relaxed
 Replaying Examples
 replaying Examples
+Replaying Arc
+replaying Arc
+Replaying Angle
+replaying Angle
+Replaying Weights
+replaying Weights
 Replaying BaseZ2
 replaying BaseZ2
 Replaying RankTwo

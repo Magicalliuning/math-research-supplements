@@ -116,6 +116,14 @@ The relaxed vectors need not be spectra of block-positive witnesses. This distin
 
 Theorem three_gain gives an exact comparison for (25,20,10,10,10,10,10,10,10). At s = 2 and t = 7 the conditions hold. This spectrum fails the single-ray relaxation. Its purity excess stays positive after rank-two subtraction alone for every real t. The comparison concerns these methods only.
 
+## The unequal two-column arc
+
+[Arc.lean](Arc.lean) formalizes the equivalence behind U117 in [Li–Wang, Supplement §S22 and the associated proof register](https://zenodo.org/records/25471971). The ordered spectrum (1+a,1+b,1,…,1) with a ≥ b ≥ 0 is feasible precisely for a²+b² ≤ 4. Absolute separability on this whole disk is equivalent to 4(m²+n²) ≤ 1 for every normalized block-positive witness, where m and n are the negative parts of the smallest two eigenvalues. The reduction proves both implications. The disk inequality for all such witnesses remains open in this formalization.
+
+The sorted nine-vector with entries −9/20, −1/4 and seven copies of 17/70 passes the scalar relaxation and every rank-two linear test. Its pairing with the arc at a = 8/5, b = 6/5 equals −1/50. This is a limitation of scalar constraints. No eigenbasis realizing this vector as a block-positive witness is supplied.
+
+[Angle.lean](Angle.lean) proves the scalar determinant identity and angle bound of the supporting U117 note 858786cc, equation (11), including its zero-pivot case. The input is the scalar geometric inequality in angle_bound. [Weights.lean](Weights.lean) checks the row budget and the final scalar weighted lower bound from ce9c7402, equations (20)–(21). These lemmas alone do not derive their matrix hypotheses or the joint feasibility of the two-row costs.
+
 ## Reproduction
 
-Use Lean 4.33.1 and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies on LEAN_PATH. Run `bash replay.sh` in this directory in the full repository. The script checks the SHA-256 digest of BaseZ2.lean. Run `bash replay.sh --core` to build the thirty standalone modules through Examples using only Mathlib and this directory. The script builds each module in a fresh output tree and runs leanchecker on each one. [Verification output](verification.txt) records the type and axiom reports from the successful author run. This is neither an upstream verdict nor an external review.
+Use Lean 4.33.1 and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies on LEAN_PATH. Run `bash replay.sh` in this directory in the full repository. The script checks the SHA-256 digest of BaseZ2.lean. Run `bash replay.sh --core` to build the 33 standalone modules through Weights using only Mathlib and this directory. The script builds each module in a fresh output tree and runs leanchecker on each one. [Verification output](verification.txt) records the type and axiom reports from the successful author run. This is neither an upstream verdict nor an external review.
