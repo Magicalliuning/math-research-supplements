@@ -23,3 +23,15 @@ Coordinates start at zero. Printed label 60 is fixed at (0,0). All remaining lab
 |(8,8)|(7,8)|[298,768](Frame9_80_71.lean)|
 |(0,8)|(7,0)|[298,856](Frame9_8_63.lean)|
 |(0,8)|(7,8)|[298,847](Frame9_8_71.lean)|
+|(0,8)|(8,1)|[298,849](Frame9_8_73.lean)|
+
+## Exact seven-frame reduction
+
+[DelacorteRadialBound.Nine.seven](Seven.lean) is an equivalence for the actual upper bound a(9) ≤ 298,864. It applies the [previous symmetry theorem](../../qa/Grid.lean) via [Frame9](../radial/Frame9.lean) and removes eight of fifteen normalized placements using the integer certificates above.
+
+With 60 at (0,0), the remaining possibilities for (72,80) are as follows.
+
+* 72 at (0,8), with 80 in {(0,1), (0,7), (1,0), (1,8), (8,0), (8,8)}.
+* 72 at (8,8), with 80 at (0,8).
+
+Each frame still requires an upper bound over all placements of the other 78 labels. The statement covers every possible counterexample, without requiring a priori membership in the symmetry orbit of a contest layout. A separate theorem `filter_frame` applies at equality too.
