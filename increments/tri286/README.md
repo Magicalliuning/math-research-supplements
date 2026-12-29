@@ -27,6 +27,14 @@ Fix a positive value v. Read its unique marks on successive rays x = row + colum
 
 Related [root notes 2809114 and 2809278](https://lefttosolve.com/api/desk/board?problem=oeis-a286297&since=2809113) discuss other sufficient rank estimates, including less restrictive average bounds. The contribution here is the direct row-count proof and Lean assembly under uniform bounds, without an assumption that every column is eventually reached.
 
+## Recurrence by parity and two short-gap omissions
+
+[Pairing.lean](Pairing.lean) proves a quantitative recurrence for every value with no displacement assumption. Choose H,C ≥ 0 and a parity. There is a mark in a column below −C with x in [2H,6H+4C+3] of this parity. There is also a mark in a column above C with y in the same interval and of this parity. Here x and y are row plus and minus column.
+
+The two diagonal labels give a parity-preserving permutation with distinct signed differences. If every image of the 2(H+C)+2 tested inputs stayed within the proposed one-sided bound, the halved images and their nonnegative deficits would each form an injective list. Adding their two minimal possible sums exceeds the available total. The inverse permutation gives the other side.
+
+[PairTail.lean](PairTail.lean) uses this fact in the pairing restriction of [vavo, root note 3141498](https://lefttosolve.com/api/desk/board?problem=oeis-a286297&since=3141497). For two omissions at c and c+d with d = 1 or 2, the sum of the shifted left indicator and the opposite output indicator is eventually one. The calculation bypasses asymptotic projection densities by testing both directions in each residue class. In particular, arbitrarily late pairs of marks to the right of c with input labels x and x+d ensure that at least one of the two columns contains the value. The recurrence for individual marks alone does not guarantee these pairs.
+
 ## Opportunities and delays on the actual trajectory
 
 [Gate.lean](Gate.lean) ignores only the column when looking for a mark of value v at a cell. A row is an opportunity if no earlier v attacks it via the row or either diagonal. Through any cutoff T, v+1 opportunities are sufficient for a hit by T. If the column stays unserved, each such opportunity spends a different smaller value. One opportunity with all the smaller values blocked by earlier cells on any of the four lines is necessary and sufficient. This is a finite criterion. Infinite recurrence of opportunities is not established.

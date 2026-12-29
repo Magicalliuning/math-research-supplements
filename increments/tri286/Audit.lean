@@ -26,6 +26,8 @@ import Packed
 import PackedSound
 import Thirty
 import OneChoice
+import Pairing
+import PairTail
 
 #print axioms OMA.solution
 #print axioms Tri286.term
@@ -281,3 +283,8 @@ import OneChoice
 #print axioms Tri286.Packed.example_checked
 #print axioms Tri286.Packed.actual_collision
 #print axioms Tri286.Gate.one_choice
+#print axioms Tri286.Pairing.excursion
+#print axioms Tri286.Pairing.both_sides
+#print axioms Tri286.Pairing.mixed_progressions
+#print axioms Tri286.Pairing.short_pair
+#print axioms Tri286.Pairing.paired_cover
