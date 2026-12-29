@@ -1,5 +1,6 @@
 import Single
 import Two
+import Limits
 
 #print axioms OMA.solution
 #print axioms Tri286.term
@@ -75,3 +76,9 @@ import Two
 #print axioms Tri286.Search.perfect_if_two
 #print axioms Tri286.Search.hit_pair
 #print axioms Tri286.Search.two_nonpositive
+#print axioms Tri286.first_defect
+#print axioms Tri286.two_flux
+#print axioms Tri286.reverse_term
+#print axioms Tri286.reverse_cut
+#print axioms Tri286.two_negative_limit
+#print axioms Tri286.two_negative

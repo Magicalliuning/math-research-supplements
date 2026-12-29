@@ -14,12 +14,16 @@ The [finite window theorem](Window.lean) rules this out. Start at the first labe
 
 [Search.lean](Search.lean) lets each of 0 and 1 either skip the suffix or take its greedy distance. Exactness then specifies whether 2 must enter. The search rejects collisions, including known future collisions of outputs. It treats an inconclusive scan of distances 0 through 23 as a surviving branch. No branch survives fourteen steps, as checked by kernel reduction with no axioms. The larger window accounts for the future tests, since 13 + 2·23 = 59. The earlier [R2.H1 note 2887554](https://lefttosolve.com/api/desk/board?problem=oeis-a286297.R2.H1&since=2887553) reports long surviving branches for a different relaxation of value 2. Here the two lower colors follow their own greedy rule on entry. The single lost output still allowed for just one missing column is outside the zero-loss argument.
 
+[Rigidity.lean](Rigidity.lean) proves that if −j omits 2 then the weighted difference computed at that cut is eventually exactly n+b, for some integer b. Indeed the finite search forces one surplus, which reduces the slope bound from two to one. Positivity gives the other inequality. Moving back to the fixed cut adds one more unit of slope for j>0 because all j−1 intermediate negative columns must be occupied. The reverse estimate uses the rate at n+2j, which includes every possible shifted boundary crossing.
+
 ## A single sum over strictly negative columns
 
 Fix a value k. Write r(i) for its unique row on the diagonal with row + column = i. In the two sums below use **only** i < n with i < r(i), i.e. strictly negative columns. Put y(i) = 2r(i) − i and write u₊ = max(u,0).
 
 * F(n) = Σ [(n−i) − (n−r(i))₊ − (n−y(i))₊].
 * T(n) = Σ [1{r(i)<n} + 2·1{y(i)<n}] − n.
+
+**Rigidity for 2.** If any strictly negative column omits 2, then F(n)/n converges to **2**. The two-sided conclusion is proved in [Limits.lean](Limits.lean). Thus arbitrarily large n with |F(n)−2n| > εn for some fixed ε > 0 suffice to cover all strictly negative columns with 2. No such infinite subsequence is proved here.
 
 **Single-sum test.** It suffices, for each positive k, that liminf F(n)/n < 1. More explicitly, for some ε > 0 depending on k and arbitrarily large n, F(n) ≤ (1−ε)n. One may assume all smaller values occur in every column. This has been proved sufficient in [Single.lean](Single.lean), including the assembly with the original permutation statement. Proving this inequality on a subsequence remains open.
 
