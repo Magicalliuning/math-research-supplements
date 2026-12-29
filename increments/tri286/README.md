@@ -1,8 +1,20 @@
-# A286297 · A single sum over strictly negative columns
+# A286297 · Column coverage in the greedy triangle
 
 Liuning Peng (@Magicalliuning), with OpenAI Codex (GPT-6) for mathematical development and Lean formalization. Apache-2.0.
 
-[OEIS A286297](https://oeis.org/A286297) asks whether every column and both diagonal families are permutations of the nonnegative integers. **This is a conditional reduction. The test below is open.**
+[OEIS A286297](https://oeis.org/A286297) asks whether every column and both diagonal families are permutations of the nonnegative integers. The full conjecture remains open in this work.
+
+## Value 2 in nonpositive columns
+
+**At most one nonpositive column can omit 2.** For all integers c < e ≤ 0, either column c contains 2 or column e does. The theorem [two_nonpositive](Two.lean) includes column zero and has no asymptotic assumptions. It leaves a possible single nonpositive omission and does not settle the positive columns.
+
+Suppose the rightmost of two missed columns is −j. The only exceptional inputs on it are the cells with values 0 and 1. One distance on its left is missing. The parent resource inequality then forces an exact cover at every input, including the two exceptional inputs. For the 2 on ray i, write d = row−i−j. A mark with d > 0 sends outputs to i+d and i+2d. At every label the indicator of d > 0 must equal the number of incoming outputs plus the indicator of a lower value in column −j.
+
+The [finite window theorem](Window.lean) rules this out. Start at the first label z with a value below 2 on −j. If no 2 occurs on the column before label z+14, exactness fails somewhere in [z,z+60). [Trace.lean](Trace.lean) proves that whenever a value enters the suffix of columns −(j+d), d ≥ 0, it has to take the first unblocked distance. A blocker in its column, row or opposite diagonal must be on an earlier ray in the suffix. Smaller values on its own ray are also excluded.
+
+[Search.lean](Search.lean) lets each of 0 and 1 either skip the suffix or take its greedy distance. Exactness then specifies whether 2 must enter. The search rejects collisions, including known future collisions of outputs. It treats an inconclusive scan of distances 0 through 23 as a surviving branch. No branch survives fourteen steps, as checked by kernel reduction with no axioms. The larger window accounts for the future tests, since 13 + 2·23 = 59. The earlier [R2.H1 note 2887554](https://lefttosolve.com/api/desk/board?problem=oeis-a286297.R2.H1&since=2887553) reports long surviving branches for a different relaxation of value 2. Here the two lower colors follow their own greedy rule on entry. The single lost output still allowed for just one missing column is outside the zero-loss argument.
+
+## A single sum over strictly negative columns
 
 Fix a value k. Write r(i) for its unique row on the diagonal with row + column = i. In the two sums below use **only** i < n with i < r(i), i.e. strictly negative columns. Put y(i) = 2r(i) − i and write u₊ = max(u,0).
 

@@ -1,4 +1,5 @@
 import Single
+import Two
 
 #print axioms OMA.solution
 #print axioms Tri286.term
@@ -39,3 +40,38 @@ import Single
 #print axioms Tri286.upgrade
 #print axioms Tri286.single_test
 #print axioms Tri286.permutation_of_single_sum
+#print axioms Tri286.Search.empty
+#print axioms Tri286.Search.put
+#print axioms Tri286.Search.free
+#print axioms Tri286.Search.scan
+#print axioms Tri286.Search.chooseAt
+#print axioms Tri286.Search.lower
+#print axioms Tri286.Search.demand
+#print axioms Tri286.Search.high
+#print axioms Tri286.Search.survives
+#print axioms Tri286.Search.no_survivor
+#print axioms Tri286.Search.rays
+#print axioms Tri286.Search.entry
+#print axioms Tri286.Search.Listed
+#print axioms Tri286.Search.initial
+#print axioms Tri286.Search.Tracks.skip
+#print axioms Tri286.Search.Tracks.add
+#print axioms Tri286.Search.at_entry
+#print axioms Tri286.Search.picked
+#print axioms Tri286.Search.scan_first
+#print axioms Tri286.Search.choose_sound
+#print axioms Tri286.Search.lower_sound
+#print axioms Tri286.Search.RowAt
+#print axioms Tri286.Search.FarAt
+#print axioms Tri286.Search.ExactAt
+#print axioms Tri286.Search.disjoint
+#print axioms Tri286.Search.exact_demand
+#print axioms Tri286.Search.scan_le
+#print axioms Tri286.Search.high_sound
+#print axioms Tri286.Search.before
+#print axioms Tri286.Search.window_loss
+#print axioms Tri286.Search.small_inputs
+#print axioms Tri286.Search.first_lower
+#print axioms Tri286.Search.perfect_if_two
+#print axioms Tri286.Search.hit_pair
+#print axioms Tri286.Search.two_nonpositive
