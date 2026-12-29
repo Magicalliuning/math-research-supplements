@@ -11,6 +11,7 @@ Liuning Peng (@Magicalliuning), 29 December 2026. Developed and formalized with 
 | No permanent Fibonacci continuation | [actual_no_tail](ResultTail.lean) | Actual sequence and queue law |
 | Single-width finite certificates characterize the conjecture | [permutation_iff](Finite.lean) | Equivalence |
 | Ordinary prefixes and attained values have equivalent power-scale growth | [queue_growth_iff](Actual.lean) | Equivalence |
+| Raw disjunctivity is equivalent to arbitrarily late terms in every terminal residue class | [words_iff_endings](WordsResidues.lean) | Exact equivalence |
 | One residue class separates a family from its failed shifts | [local_test](LocalTest.lean) | Exact equivalence, no growth assumption |
 | Failed shifts must have full growth under a permanent omission and full growth of the family | [permutation_test](Dichotomy.lean) | Exact equivalence |
 | Complete intervals retain the growth condition | [queue_complete_iff](IntervalActual.lean) | Equivalence at every fixed depth |
@@ -186,3 +187,15 @@ The conjecture is equivalent to finding **one** class in which P meets every ref
 The key observation in [ResidueClasses.lean](ResidueClasses.lean) applies in every base greater than one. If y below bⁿ is missing from P but has a representative in P modulo bⁿ, the **least** such representative must fail a leading-digit shift. Otherwise deleting its first digit would produce a smaller representative. Thus a class with all refinements occupied and no failures is an entire arithmetic progression in P. Such a progression realizes every positive leading block, contradicting the forbidden block forced by even one omitted value in A301743.
 
 The criterion works with the attained terms plus zero or with all their ordinary prefixes. No specific class has been proved to meet these conditions. See [AuditLocal.lean](AuditLocal.lean).
+
+## Raw words and exact terminal residues coincide
+
+[WordsResidues.lean](WordsResidues.lean) proves three equivalent conditions for the actual greedy sequence.
+
+* Every decimal word occurs somewhere in the digit stream, allowing boundary crossings.
+* Every residue modulo each power of ten occurs at arbitrarily late term endings.
+* In any one chosen family between terms plus zero and all ordinary prefixes, some residue class meets every finer class.
+
+For the first implication, seek a padded double occurrence of a number with the desired residue followed by 1. A whole copy lies inside a late term. The guard yields an actual earlier term with that residue, and a large leading part puts its index beyond any specified cutoff. Conversely a residue class meeting every refinement can encode any word to the left of its fixed ending.
+
+Theorem `failure_everywhere` gives the obstruction if the raw stream is disjunctive but a positive value is omitted. For *every* intermediate family, the failed shifts then include arbitrarily large values in *every* residue class modulo every power of ten. Hence `word_test` allows a finite number of failures on just one class. Neither disjunctivity nor a class with finitely many failures has been established for the actual sequence. See [AuditWords.lean](AuditWords.lean).
