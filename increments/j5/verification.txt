@@ -1694,3 +1694,295 @@ CHECKED RightArc (3s)
 CHECKED AuditU171 (2s)
 
 ALL_142_PLUS_AUDIT_CLEAN_REPLAY_PASSED
+
+=== Independent clean replay: sec:fourth zero-certificate fourth-moment theorem (2026-12-29T10:25:40Z) ===
+Host: independent Linux x86_64 verifier host (single-core pinned, LEAN_NUM_THREADS=1, nice -n 19)
+Flags: lean -j1 -M6144 -DautoImplicit=false -DrelaxedAutoImplicit=false
+Lean version: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+lean binary SHA-256: e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550
+Mathlib lake-manifest.json SHA-256: 1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03
+Scope: Fresh isolated build directory with zero prior .olean files and pure Mathlib LEAN_PATH (no staged dirs).
+Replayed ALL 109 transitive non-Mathlib modules from source (BaseZ2.lean + 105 frozen increments/j5/*.lean deps + FourthWick.lean, FourthGaussian.lean, FourthMarginals.lean) plus standalone AuditFourth.lean, followed by leanchecker --verbose on all 110 modules.
+The remaining 79 modules in default replay.sh are not imported by FourthMarginals.lean, were unchanged, and were not re-run in this pass.
+Timings: BUILD_TOTAL_SEC=385 (109 modules; AuditFourth: 2s), CHECK_TOTAL_SEC=277 (all 110 modules), GRAND_TOTAL_SEC=664.
+
+Source SHA-256 digests (BaseZ2.lean + 3 new fourth-moment modules):
+e919510a3d38978144f6b734f5501dba8d3d9ead6101bdfe1350a8cba686781d  BaseZ2.lean
+6c2997aaf1a5a8dc387caeaa290bf28328816a049ed8676a464040ea0968f389  FourthWick.lean
+37a1bda6ed61e4e005f83d57e80b9fd7b587c7eadb09b7671ca56a97528187a0  FourthGaussian.lean
+e15569d6f6d9f6737bc361388aecccba58a0652f03485dd0a9df282a2eb1d622  FourthMarginals.lean
+
+Forbidden-token scan across the 3 new .lean files:
+- sorry / admit / axiom / unsafe / implemented_by / extern / native_decide / ofReduceBool / trustCompiler / skipKernelTC / opaque / partial / macro / elab / syntax / initialize / builtin_initialize / run_cmd / run_meta / run_tac / simproc / local instance / #eval / #reduce / set_option (incl. maxHeartbeats): 0 hits.
+
+Compiler diagnostics across all 109 modules:
+- Errors: 0.
+- Non-standard axioms (across all 709 '#print axioms' lines): 0 (every line is a subset of [propext, Classical.choice, Quot.sound]).
+- Harmless linter warnings only: 25 unused simp args, 3 unused variables (ht, hu1 x2), 2 unnecessarySeqFocus, 1 unused tactic (change _ = _).
+
+Key build timings:
+BUILT FourthWick (8s)
+BUILT FourthGaussian (10s)
+BUILT BaseZ2 (48s)
+BUILT FourthMarginals (31s)
+BUILT AuditFourth (2s)
+
+Standalone AuditFourth (#check + #print axioms for 21 theorems):
+Qutrit.Fourth.wick_second : ∀ (i j : Qutrit.Fourth.Pair),
+  Qutrit.Fourth.expect2 (Qutrit.Fourth.pairMon2 i j) = ↑(Qutrit.Fourth.wickCount2 i j)
+Qutrit.Fourth.pair_eval : ∀ (A B : Qutrit.Wick.Small),
+  (Qutrit.Fourth.moment2 fun x => Qutrit.Wick.qform A x * Qutrit.Wick.qform B x) =
+    Matrix.trace A * Matrix.trace B + (A * B).trace
+Qutrit.Fourth.bi_qform_sq : ∀ (M : Qutrit.Wick.Big),
+  (Qutrit.Fourth.biMoment2 fun x y => (star (Qutrit.Wick.ket x y) ⬝ᵥ Matrix.mulVec M (Qutrit.Wick.ket x y)) ^ 2) =
+    Matrix.trace M ^ 2 + Qutrit.Wick.tr2 (Qutrit.Wick.marginalA M) + Qutrit.Wick.tr2 (Qutrit.Wick.marginalB M) +
+      Qutrit.Wick.tr2 M
+@Qutrit.Fourth.bi_comp_fourth : ∀ {W : Qutrit.Wick.Big},
+  Matrix.IsHermitian W →
+    (Qutrit.Fourth.biMoment2 fun x y =>
+        (Qutrit.Fourth.compBlock W x y * Matrix.conjTranspose (Qutrit.Fourth.compBlock W x y) *
+            (Qutrit.Fourth.compBlock W x y * Matrix.conjTranspose (Qutrit.Fourth.compBlock W x y))).trace) =
+      2 * Qutrit.Wick.tr2 (Qutrit.Wick.marginalB (W * W)) + Qutrit.Fourth.tr4 W + Qutrit.Fourth.tr4 (Qutrit.Wick.revA W)
+Qutrit.Fourth.svd_fin3 : ∀ (B : Qutrit.Wick.Small),
+  ∃ s V,
+    (∀ (i : Qutrit.Wick.T), 0 ≤ s i) ∧
+      (B * Matrix.conjTranspose B).trace.re = ∑ i, s i ^ 2 ∧
+        (B * Matrix.conjTranspose B * (B * Matrix.conjTranspose B)).trace.re = ∑ i, s i ^ 4 ∧
+          Matrix.conjTranspose V * V = 1 ∧
+            V * Matrix.conjTranspose V = 1 ∧ (Matrix.conjTranspose V * B).trace.re = ∑ i, s i
+@Qutrit.Fourth.unitary_diag_fin3 : ∀ {V : Qutrit.Wick.Small},
+  Matrix.conjTranspose V * V = 1 →
+    V * Matrix.conjTranspose V = 1 →
+      ∃ S μ,
+        Matrix.conjTranspose S * S = 1 ∧
+          S * Matrix.conjTranspose S = 1 ∧
+            (∀ (i : Qutrit.Wick.T), (starRingEnd ℂ) (μ i) * μ i = 1) ∧
+              Matrix.conjTranspose S * V * S = Matrix.diagonal μ
+@Qutrit.Fourth.defMat_blockPositive : ∀ {W : Qutrit.Wick.Big},
+  Qutrit.Wick.BlockPositive W → Qutrit.Wick.BlockPositive (Qutrit.Fourth.defMat W)
+@Qutrit.Fourth.blockPositive_purity_le : ∀ {M : Qutrit.Wick.Big},
+  Qutrit.Wick.BlockPositive M → Qutrit.Fourth.frobSq M ≤ (Matrix.trace M).re ^ 2
+@Qutrit.Fourth.lem_gaussian : ∀ {W : Qutrit.Wick.Big},
+  Qutrit.Wick.BlockPositive W →
+    Matrix.trace W = 1 →
+      have t := (Qutrit.Wick.tr2 W).re;
+      have δ := 1 - t;
+      have Q := (Qutrit.Fourth.tr4 W).re;
+      have Q' := (Qutrit.Fourth.tr4 (Qutrit.Wick.revA W)).re;
+      have EA := Qutrit.Wick.marginalA W - Qutrit.Wick.marginalA (W * W);
+      have EB := Qutrit.Wick.marginalB W - Qutrit.Wick.marginalB (W * W);
+      have DA := Qutrit.Fourth.defMat W;
+      have DB := Qutrit.Fourth.defMat (Qutrit.Wick.switch W);
+      have R := Qutrit.Fourth.frobSq (Qutrit.Fourth.gramMat W);
+      Qutrit.Wick.BlockPositive DA ∧
+        Qutrit.Wick.BlockPositive DB ∧
+          Matrix.trace DA = ↑δ ∧
+            Matrix.trace DB = ↑δ ∧
+              t ^ 2 +
+                  1 / 2 *
+                    (R - δ ^ 2 / 2 - Qutrit.Fourth.frobSq EA - Qutrit.Fourth.frobSq DA / 2 +
+                      (R - δ ^ 2 / 2 - Qutrit.Fourth.frobSq EB - Qutrit.Fourth.frobSq DB / 2)) ≤
+                Q + Q'
+@Qutrit.Fourth.traceless_quartic_eq : ∀ {X : Qutrit.Wick.Small},
+  Matrix.IsHermitian X → Matrix.trace X = 0 → (Qutrit.Fourth.tr4 X).re = 1 / 2 * Qutrit.Fourth.frobSq X ^ 2
+@Qutrit.Fourth.lem_gram : ∀ {W : Qutrit.Wick.Big},
+  Qutrit.Wick.BlockPositive W →
+    Matrix.trace W = 1 →
+      ∀ {k z : ℝ},
+        0 ≤ z →
+          (∃ a b,
+              star a ⬝ᵥ a = 1 ∧
+                star b ⬝ᵥ b = 1 ∧ z ≤ (star (Qutrit.Wick.ket a b) ⬝ᵥ Matrix.mulVec W (Qutrit.Wick.ket a b)).re) →
+            ((∃ v, star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalA (W * W)) v).re) ∨
+                ∃ v, star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalB (W * W)) v).re) →
+              (Qutrit.Wick.tr2 W).re ^ 2 / 9 + Qutrit.Fourth.G_fun k z (Qutrit.Wick.tr2 W).re ≤
+                Qutrit.Fourth.frobSq (Qutrit.Fourth.gramMat W)
+@Qutrit.Fourth.lem_local_Y_general : ∀ {W : Qutrit.Wick.Big},
+  Qutrit.Wick.BlockPositive W →
+    Matrix.trace W = 1 →
+      have δ := 1 - (Qutrit.Wick.tr2 W).re;
+      have YA := Qutrit.Wick.marginalA W - Qutrit.Wick.marginalA (W * W) - (δ / 3) • 1;
+      have YB := Qutrit.Wick.marginalB W - Qutrit.Wick.marginalB (W * W) - (δ / 3) • 1;
+      Qutrit.Fourth.frobSq YA + Qutrit.Fourth.frobSq YB ≤ 4 / 3 * δ ^ 2
+@Qutrit.Fourth.lem_local_Y_contact : ∀ {W R : Qutrit.Wick.Big},
+  Qutrit.Wick.BlockPositive W →
+    Matrix.trace W = 1 →
+      (W * R).IsHermitian →
+        Qutrit.Wick.marginalA (W * R) = 0 →
+          Qutrit.Wick.marginalB (W * R) = 0 →
+            ∀ (α : ℝ),
+              have δ := 1 - (Qutrit.Wick.tr2 W).re;
+              have YA := Qutrit.Wick.marginalA W - Qutrit.Wick.marginalA (W * W) - (δ / 3) • 1;
+              have YB := Qutrit.Wick.marginalB W - Qutrit.Wick.marginalB (W * W) - (δ / 3) • 1;
+              have Z := Qutrit.Fourth.frobSq (W - W * W - α • (W * R) - (δ / 9) • 1);
+              Qutrit.Fourth.frobSq YA + Qutrit.Fourth.frobSq YB ≤ 3 * Z
+@Qutrit.Fourth.thm_fourth_bound1 : ∀ {W : Qutrit.Wick.Big},
+  Qutrit.Wick.BlockPositive W →
+    Matrix.trace W = 1 →
+      ∀ {k z : ℝ},
+        0 ≤ z →
+          (∃ a b,
+              star a ⬝ᵥ a = 1 ∧
+                star b ⬝ᵥ b = 1 ∧ z ≤ (star (Qutrit.Wick.ket a b) ⬝ᵥ Matrix.mulVec W (Qutrit.Wick.ket a b)).re) →
+            ((∃ v, star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalA (W * W)) v).re) ∨
+                ∃ v, star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalB (W * W)) v).re) →
+              have t := (Qutrit.Wick.tr2 W).re;
+              have δ := 1 - t;
+              Qutrit.Fourth.G_fun k z t - 2 * δ ^ 2 ≤
+                (Qutrit.Fourth.tr4 W).re + (Qutrit.Fourth.tr4 (Qutrit.Wick.revA W)).re - 10 * t ^ 2 / 9
+@Qutrit.Fourth.thm_fourth_bound2 : ∀ {W R : Qutrit.Wick.Big},
+  Qutrit.Wick.BlockPositive W →
+    Matrix.trace W = 1 →
+      (W * R).IsHermitian →
+        Qutrit.Wick.marginalA (W * R) = 0 →
+          Qutrit.Wick.marginalB (W * R) = 0 →
+            ∀ (α : ℝ) {k z : ℝ},
+              0 ≤ z →
+                (∃ a b,
+                    star a ⬝ᵥ a = 1 ∧
+                      star b ⬝ᵥ b = 1 ∧ z ≤ (star (Qutrit.Wick.ket a b) ⬝ᵥ Matrix.mulVec W (Qutrit.Wick.ket a b)).re) →
+                  ((∃ v, star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalA (W * W)) v).re) ∨
+                      ∃ v, star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalB (W * W)) v).re) →
+                    have t := (Qutrit.Wick.tr2 W).re;
+                    have δ := 1 - t;
+                    have Z := Qutrit.Fourth.frobSq (W - W * W - α • (W * R) - (δ / 9) • 1);
+                    Qutrit.Fourth.G_fun k z t - 4 * δ ^ 2 / 3 - 3 * Z / 2 ≤
+                      (Qutrit.Fourth.tr4 W).re + (Qutrit.Fourth.tr4 (Qutrit.Wick.revA W)).re - 10 * t ^ 2 / 9
+@Qutrit.Fourth.thm_fourth_bound3 : ∀ {W R : Qutrit.Wick.Big},
+  Qutrit.Wick.BlockPositive W →
+    Matrix.trace W = 1 →
+      (W * R).IsHermitian →
+        Qutrit.Wick.marginalA (W * R) = 0 →
+          Qutrit.Wick.marginalB (W * R) = 0 →
+            ∀ (α : ℝ),
+              have t := (Qutrit.Wick.tr2 W).re;
+              have δ := 1 - t;
+              have Z := Qutrit.Fourth.frobSq (W - W * W - α • (W * R) - (δ / 9) • 1);
+              -8 * δ ^ 2 / 9 - (5 / 4 + 1 / t) * Z ≤
+                (Qutrit.Fourth.tr4 W).re + (Qutrit.Fourth.tr4 (Qutrit.Wick.revA W)).re - 10 * t ^ 2 / 9
+@Qutrit.Fourth.thm_fourth_bound4 : ∀ {W R : Qutrit.Wick.Big},
+  Qutrit.Wick.BlockPositive W →
+    Matrix.trace W = 1 →
+      (W * R).IsHermitian →
+        Qutrit.Wick.marginalA (W * R) = 0 →
+          Qutrit.Wick.marginalB (W * R) = 0 →
+            ∀ (α k : ℝ),
+              (∃ v, star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalA (W * W)) v).re) →
+                (∃ v, star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalB (W * W)) v).re) →
+                  have t := (Qutrit.Wick.tr2 W).re;
+                  have δ := 1 - t;
+                  have f := max (k - t / 3) 0;
+                  have Z := Qutrit.Fourth.frobSq (W - W * W - α • (W * R) - (δ / 9) • 1);
+                  -8 * δ ^ 2 / 9 - (5 / 4 + (1 + δ ^ 2) / t) * Z + t * f ^ 2 / 2 ≤
+                    (Qutrit.Fourth.tr4 W).re + (Qutrit.Fourth.tr4 (Qutrit.Wick.revA W)).re - 10 * t ^ 2 / 9
+@Qutrit.Fourth.witness_gaussian : ∀ {V : Qutrit.Frame} {w : Qutrit.Spec},
+  Qutrit.Joint.Witness V w →
+    have W := Qutrit.orbit V w;
+    have t := Qutrit.squareSum w;
+    have δ := 1 - t;
+    have Q := ∑ i, w i ^ 4;
+    have Q' := (Qutrit.Fourth.tr4 (Qutrit.Wick.revA W)).re;
+    have EA := Qutrit.Wick.marginalA W - Qutrit.Wick.marginalA (W * W);
+    have EB := Qutrit.Wick.marginalB W - Qutrit.Wick.marginalB (W * W);
+    have DA := Qutrit.Fourth.defMat W;
+    have DB := Qutrit.Fourth.defMat (Qutrit.Wick.switch W);
+    have R := Qutrit.Fourth.frobSq (Qutrit.Fourth.gramMat W);
+    Qutrit.Wick.BlockPositive DA ∧
+      Qutrit.Wick.BlockPositive DB ∧
+        Matrix.trace DA = ↑δ ∧
+          Matrix.trace DB = ↑δ ∧
+            t ^ 2 +
+                1 / 2 *
+                  (R - δ ^ 2 / 2 - Qutrit.Fourth.frobSq EA - Qutrit.Fourth.frobSq DA / 2 +
+                    (R - δ ^ 2 / 2 - Qutrit.Fourth.frobSq EB - Qutrit.Fourth.frobSq DB / 2)) ≤
+              Q + Q'
+@Qutrit.Fourth.witness_fourth_bound1 : ∀ {V : Qutrit.Frame} {w : Qutrit.Spec},
+  Qutrit.Joint.Witness V w →
+    ∀ {k z : ℝ},
+      0 ≤ z →
+        (∃ a b,
+            star a ⬝ᵥ a = 1 ∧
+              star b ⬝ᵥ b = 1 ∧
+                z ≤ (star (Qutrit.Wick.ket a b) ⬝ᵥ Matrix.mulVec (Qutrit.orbit V w) (Qutrit.Wick.ket a b)).re) →
+          ((∃ v,
+                star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalA (Qutrit.orbit V (w * w))) v).re) ∨
+              ∃ v,
+                star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalB (Qutrit.orbit V (w * w))) v).re) →
+            have t := Qutrit.squareSum w;
+            have δ := 1 - t;
+            Qutrit.Fourth.G_fun k z t - 2 * δ ^ 2 ≤
+              ∑ i, w i ^ 4 + (Qutrit.Fourth.tr4 (Qutrit.Wick.revA (Qutrit.orbit V w))).re - 10 * t ^ 2 / 9
+@Qutrit.Fourth.contactPair_fourth_one_party : ∀ {V : Qutrit.Frame} {u x : Qutrit.Spec},
+  Qutrit.Joint.ContactPair V u x →
+    ∀ (α : ℝ) {k z : ℝ},
+      0 ≤ z →
+        (∃ a b,
+            star a ⬝ᵥ a = 1 ∧
+              star b ⬝ᵥ b = 1 ∧
+                z ≤ (star (Qutrit.Wick.ket a b) ⬝ᵥ Matrix.mulVec (Qutrit.orbit V u) (Qutrit.Wick.ket a b)).re) →
+          ((∃ v,
+                star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalA (Qutrit.orbit V (u * u))) v).re) ∨
+              ∃ v,
+                star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalB (Qutrit.orbit V (u * u))) v).re) →
+            have W := Qutrit.orbit V u;
+            have t := Qutrit.squareSum u;
+            have δ := 1 - t;
+            have Q := ∑ i, u i ^ 4;
+            have Q' := (Qutrit.Fourth.tr4 (Qutrit.Wick.revA W)).re;
+            have Z := Qutrit.Fourth.frobSq (W - Qutrit.orbit V (u * u) - α • Qutrit.orbit V (x * u) - (δ / 9) • 1);
+            Qutrit.Fourth.G_fun k z t - 2 * δ ^ 2 ≤ Q + Q' - 10 * t ^ 2 / 9 ∧
+              Qutrit.Fourth.G_fun k z t - 4 * δ ^ 2 / 3 - 3 * Z / 2 ≤ Q + Q' - 10 * t ^ 2 / 9 ∧
+                -8 * δ ^ 2 / 9 - (5 / 4 + 1 / t) * Z ≤ Q + Q' - 10 * t ^ 2 / 9
+@Qutrit.Fourth.contactPair_fourth : ∀ {V : Qutrit.Frame} {u x : Qutrit.Spec},
+  Qutrit.Joint.ContactPair V u x →
+    ∀ (α : ℝ) {k z : ℝ},
+      0 ≤ z →
+        (∃ a b,
+            star a ⬝ᵥ a = 1 ∧
+              star b ⬝ᵥ b = 1 ∧
+                z ≤ (star (Qutrit.Wick.ket a b) ⬝ᵥ Matrix.mulVec (Qutrit.orbit V u) (Qutrit.Wick.ket a b)).re) →
+          (∃ v, star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalA (Qutrit.orbit V (u * u))) v).re) →
+            (∃ v,
+                star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalB (Qutrit.orbit V (u * u))) v).re) →
+              have W := Qutrit.orbit V u;
+              have t := Qutrit.squareSum u;
+              have δ := 1 - t;
+              have f := max (k - t / 3) 0;
+              have Q := ∑ i, u i ^ 4;
+              have Q' := (Qutrit.Fourth.tr4 (Qutrit.Wick.revA W)).re;
+              have Z := Qutrit.Fourth.frobSq (W - Qutrit.orbit V (u * u) - α • Qutrit.orbit V (x * u) - (δ / 9) • 1);
+              (1 / 9 ≤ t ∧ t < 1) ∧
+                Qutrit.Fourth.G_fun k z t - 2 * δ ^ 2 ≤ Q + Q' - 10 * t ^ 2 / 9 ∧
+                  Qutrit.Fourth.G_fun k z t - 4 * δ ^ 2 / 3 - 3 * Z / 2 ≤ Q + Q' - 10 * t ^ 2 / 9 ∧
+                    -8 * δ ^ 2 / 9 - (5 / 4 + 1 / t) * Z ≤ Q + Q' - 10 * t ^ 2 / 9 ∧
+                      -8 * δ ^ 2 / 9 - (5 / 4 + (1 + δ ^ 2) / t) * Z + t * f ^ 2 / 2 ≤ Q + Q' - 10 * t ^ 2 / 9
+'Qutrit.Fourth.wick_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.pair_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.bi_qform_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.bi_comp_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.svd_fin3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.unitary_diag_fin3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.defMat_blockPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.blockPositive_purity_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.lem_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.traceless_quartic_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.lem_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.lem_local_Y_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.lem_local_Y_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.thm_fourth_bound1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.thm_fourth_bound2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.thm_fourth_bound3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.thm_fourth_bound4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.witness_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.witness_fourth_bound1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.contactPair_fourth_one_party' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.contactPair_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+leanchecker --verbose timings (key modules; all 110/110 passed):
+CHECKED FourthWick (3s)
+CHECKED FourthGaussian (3s)
+CHECKED BaseZ2 (4s)
+CHECKED FourthMarginals (3s)
+CHECKED AuditFourth (3s)
+
+ALL_109_PLUS_AUDIT_CLEAN_REPLAY_PASSED

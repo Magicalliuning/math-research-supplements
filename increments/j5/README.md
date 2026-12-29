@@ -13,6 +13,16 @@ Liuning Peng (Magicalliuning), 28–29 December 2026 UTC. AI disclosure: OpenAI 
 
 For comparison, [Open Quantum Problem 15 in formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/41f94edbb756c2e95d2d0f6dd96ad4288c98ea31/FormalConjectures/OpenQuantumProblems/15.lean) uses products of local density matrices and partial transposition on the second factor. It includes a general proof of absolute separability implying absolute PPT. Our code uses pure local factors and first partial transposition throughout. It does not import that file.
 
+## Zero-certificate fourth-moment inequality (`sec:fourth`)
+
+[FourthWick.lean](FourthWick.lean), [FourthGaussian.lean](FourthGaussian.lean) and [FourthMarginals.lean](FourthMarginals.lean) formalize `sec:fourth` of `a22886/low-dim-ASEP-APPT` (commit `8bce4aa18923421a66d54f15960fe44b25f22a13`): `lem:gaussian`, `lem:gram`, `lem:local` and all four bounds of `thm:fourth`, instantiated on both `Qutrit.Joint.Witness` and `Qutrit.Joint.ContactPair`.
+
+No measure theory is used: `FourthWick.lean` replaces the Gaussian integral with an exact finite 256-point degree-(2,2) complex Wick functional (`expect2`, averaged over 4th-root coordinate phases and a 4-point radial mask) and proves **wick_second**, **pair_eval**, **bi_qform_sq** and **bi_comp_fourth**. `FourthGaussian.lean` proves **svd_fin3**, **unitary_diag_fin3**, **defMat_blockPositive**, **blockPositive_purity_le** and **lem_gaussian**. `FourthMarginals.lean` proves **traceless_quartic_eq**, **lem_gram**, **lem_local_Y_general**, **lem_local_Y_contact**, **thm_fourth_bound1..4**, **witness_gaussian**, **witness_fourth_bound1**, **contactPair_fourth_one_party** and **contactPair_fourth**.
+
+This formalizes the fourth-moment witness/contact backbone only — NOT the full two-qutrit APPT = ASEP conjecture. AI assistants (OpenAI Codex and Antigravity verifier) contributed to formalization, independent clean replay and exposition.
+
+For the exact 109-module dependency closure (including `BaseZ2.lean`, 105 earlier modules in this directory, and the 3 new modules), use `bash replay.sh --fourth`. The default `replay.sh` appends these 3 modules to the full list (188 modules total). [Verification output](verification.txt) records the independent clean replay of all 109 transitive modules plus a standalone `AuditFourth` module with `leanchecker --verbose`; the remaining 79 modules in default `replay.sh` were untouched and not re-run in this pass.
+
 ## Full signed (1,7,1) family I − A xx† + B yy†
 
 [RightArc.lean](RightArc.lean), theorems **Qutrit.U171.signed_full_iff** and **Qutrit.U171.signed_full_appt_iff**, closes the full signed (1,7,1) spectral family `(1+B, 1, 1, 1, 1, 1, 1, 1, 1−A)` for all `A ≥ 0` and `0 ≤ B ≤ 2` (equivalently `I − A xx† + B yy†` for arbitrary orthonormal complex vectors `x, y`): it is absolutely PPT if and only if it is absolutely separable, and either holds exactly when
