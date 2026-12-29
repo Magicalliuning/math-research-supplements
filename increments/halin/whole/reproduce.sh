@@ -11,7 +11,7 @@ for m in Seam Model; do
   lean -j1 -R "$PWD" -o "$out/$m.olean" "$m.lean"
 done
 cd "$dir"
-for m in Triangle Plane Prism SixVertices Index Profile Fork Turn Composition Witness Forms Row{0..10} AllTrees; do
+for m in Triangle Plane Prism SixVertices Index Profile Fork Turn Composition Witness Forms Row{0..10} AllTrees Order ClassificationByOrder; do
   echo "Checking $m"
   lean -j1 -R "$dir" -o "$out/$m.olean" "$m.lean"
 done

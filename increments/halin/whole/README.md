@@ -6,6 +6,8 @@ Liuning Peng (Magicalliuning), developed with OpenAI Codex. Lean 4.33.1 and Math
 
 This answers the classification question in [Hu and Tang, Section 5](https://www.aimspress.com/aimspress-data/math/2026/1/PDF/math-11-01-124.pdf#page=9). Their Theorems 2.1, 3.2 and 4.1 give the general lower bound and classify the complete-tree and caterpillar cases. The earlier six-colour upper bound is due independently to [Casselgren, Granholm and Raspaud](https://doi.org/10.1016/j.dam.2021.03.007) and [Hou, Li and Wang](https://arxiv.org/abs/2010.14349). [Wang and Lu](https://arxiv.org/abs/2402.04526) study efficient decision on individual graphs of bounded treewidth and degree. Here the only exceptional order is six. We make no priority claim.
 
+For a finite Mathlib `SimpleGraph`, [ClassificationByOrder.lean](ClassificationByOrder.lean) states `cubic_halin_five` and `cubic_halin_six`. Under `CubicHalin G`, the star chromatic index is five if and only if the vertex count differs from six. [Order.lean](Order.lean) defines the class by isomorphism with the plane presentations below. The condition only uses adjacency. No colouring, tree-height bound or distinguished vertex of the input graph is supplied as a hypothesis.
+
 The [main proof](AllTrees.lean) is an induction on **every** ordered full binary tree with at least two leaves. A tree with n leaves in this encoding represents a graph on 2n vertices, since we restore one marked leaf. No fixed bound on order or height is used. The [earlier replacement theorem](../README.md) concerned the stronger extension requirement of respecting a prescribed colouring on the exterior. Here both child colourings can be chosen freely.
 
 ## How the finite induction works
