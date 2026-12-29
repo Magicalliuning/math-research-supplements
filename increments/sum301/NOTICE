@@ -35,3 +35,8 @@ OpenAI, openai/math, commit 0364b3e06d1c3b91010358658966a9ae79491f15.
 Apache License 2.0. Only Protocol.event, Protocol.surprise, Protocol.charge
 and the accompanying variable declarations are reproduced. The header
 and namespace wrappers are adapted and the two-record test is new.
+
+Candidate trace in Stage120 through Stage606
+Source values from https://oeis.org/A301743/b301743.txt by Lars Blomberg,
+OEIS Foundation, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+Grouped into batches. State checkpoints and proofs are computed separately.

@@ -10,6 +10,7 @@ Liuning Peng (@Magicalliuning), 29 December 2026. Developed and formalized with 
 | Removing all trailing zeroes leaves an unbounded set of values | [unbounded_parts](Significant.lean) | Every valid stream |
 | No eventually constant nonzero residue modulo any power of ten | [greedy_residue](EndActual.lean) | Unconditional |
 | No permanent Fibonacci continuation | [actual_no_tail](ResultTail.lean) | Actual sequence and queue law |
+| Equal six-digit heads, parities and least unused value can give different choices | [no_summary](Collision.lean) | Kernel-checked real cuts after 548 and 606 terms |
 | Guarded-window inventory across A301743 and A303462 | [coincide](comparison/CommonWindow.lean) | Exact intersection and finite bounds |
 | Single-width finite certificates characterize the conjecture | [permutation_iff](Finite.lean) | Equivalence |
 | Ordinary prefixes and attained values have equivalent power-scale growth | [queue_growth_iff](Actual.lean) | Equivalence |
@@ -244,3 +245,11 @@ For A301743 the possible proper cuts within the six visible digits are 40, 407, 
 [Ordered.lean](Ordered.lean) proves that at a literal guarded opportunity an unused target is chosen exactly when its inventory of unused blockers is empty. Successive misses strictly increase along the chain of guarded proper prefixes. The [cross-sequence application](comparison) imports the two actual erasure profiles and identifies their intersection with the sum-stream blockers for every target. This gives a single bound at full windows of both sequences. A one-phase erasure slot requires its own larger set.
 
 The optional cross-sequence check is separate from the main replay. See [comparison/replay.py](comparison/replay.py) for the pinned dependency hashes and build order.
+
+## A collision proved on the greedy sequence
+
+[Collision.lean](Collision.lean) upgrades the two A301743 records to the exact `IsLexEarliest` quantifier. No function of the next six unmatched digits, parity of the term-string length, parity of the unmatched length and the least unused positive value can always determine the next choice.
+
+The proof exhibits a single target 4075 at two **pre-decision** opportunities. After 548 terms the choice is 407. After 606 terms the choice is 4075. Both cuts have head 407514, odd term-string and unmatched lengths, and least unused value 53. The numerical bit saying whether 407 is already used distinguishes the pair. There is no claim that one bit suffices for other cuts or other targets.
+
+[Seed.lean](Seed.lean) derives the twelve-term seed using the method of [PR 385781](https://github.com/lefttosolve2/open-math-agents/pull/385781). [Certify.lean](Certify.lean) proves soundness of a checker for a proposed next term. It verifies the nonzero guard, freshness, and prior use of all required shorter cuts, and updates the exact queue by appending the adjacent sum with its actual carry. The candidate trace comes from [Lars Blomberg's OEIS b-file](https://oeis.org/A301743/b301743.txt). The files Stage120 through Stage606 verify each transition and the intermediate states by Lean kernel reduction. Neither an imported table assertion nor a trusted external evaluator is used. These finite statements do not establish recurrence at arbitrary scales.
