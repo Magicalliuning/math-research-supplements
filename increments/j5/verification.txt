@@ -105,6 +105,15 @@ Building Gershgorin
 Building Clipped
 'Qutrit.clipped_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.outside_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Relaxed
+'Qutrit.radial_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.down_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.weak_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.weak_exact_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.optimized_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Examples
+'Qutrit.four_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.two_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Qutrit
 replaying Qutrit
 Replaying Faces
@@ -161,4 +170,8 @@ Replaying Gershgorin
 replaying Gershgorin
 Replaying Clipped
 replaying Clipped
+Replaying Relaxed
+replaying Relaxed
+Replaying Examples
+replaying Examples
 clean replay passed

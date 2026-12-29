@@ -1,6 +1,6 @@
 # Eight spectral tests for absolute separability of two qutrits
 
-Liuning Peng (Magicalliuning), 28 December 2026 UTC. AI disclosure: OpenAI Codex developed the Lean proofs, checked the builds and prepared this exposition. This is a partial formalization. The eight remaining families still require separability proofs.
+Liuning Peng (Magicalliuning), 28–29 December 2026 UTC. AI disclosure: OpenAI Codex developed the Lean proofs, checked the builds and prepared this exposition. This is a partial formalization. The eight remaining families still require separability proofs.
 
 ## Exact scope
 
@@ -89,6 +89,21 @@ This is an existence reduction with finite tests at fixed parameters. There is n
     c = (1/2, 954/1000, 1, 962/1000, 850/1000, 2/3, 399/1000, 0).
 
 [Clipped.lean](Clipped.lean) optimizes a single ray against the ball. Put S = Σλᵢ, E = 8Σλᵢ² − S² and L = 16λ₁ − 3S. Subtract r times (3,1,…,1). The new excess is E − 2Lr + 15r². If L ≥ 0, 11λ₁ < 3S and 15E ≤ L², the choice r = L/15 leaves positive trace and nonpositive excess. The witness argument does not require a separate ordering hypothesis on this remainder. Theorem outside_grid keeps only potential counterexamples failing these tests. The reduction still requires the grid and normal constraints, and does not rule out all contacts.
+
+## Exact boundary of the scalar relaxation
+
+[Relaxed.lean](Relaxed.lean) proves **weak_exact_feasible**. For a feasible x, the following are equivalent.
+
+1. Every increasing real vector w of sum one, squared norm at most one and first coordinate at least −1/2 has nonnegative pairing with x.
+2. 15E ≤ max(0,L)², with E and L as above.
+
+For sufficiency use the ball, the positive projector ray and the limiting spike. For necessity the proof constructs an explicit negative vector when the inequality fails. If L ≤ 0, take a radial vector in the trace hyperplane. Otherwise fix w₁ = −1/2 and choose the remaining eight coordinates along the centered tail. The latter construction uses the identity
+
+    15 [8 Σᵢ₌₂⁹ λᵢ² − (S − λ₁)²] − (3S − 11λ₁)² = 15E − L².
+
+The relaxed vectors need not be spectra of block-positive witnesses. This distinguishes the exact boundary of a method from the boundary of absolute separability. Combining a ball with positive projector rays is established prior work. See [linear-map inverse criteria](https://doi.org/10.1088/1361-6633/ae0cfa) and [the convex-hull comparison at (33)](https://arxiv.org/abs/2605.29197). No novelty claim is made for that construction.
+
+[Examples.lean](Examples.lean) checks the two Hildebrand matrices in each example by completing squares. The four-level vector (28,13,11,11,10,10,10,10,10) has S = 113, E = 791, L = 109 and a negative linear budget. It passes the optimized test since L² − 15E = 16. In contrast (7,7,3,3,3,3,3,3,3) has E = 63 and L = 7, so the relaxed test fails. The second example belongs to the known rank-two family with t = 4/3. It provides no counterexample to absolute separability.
 
 ## Reproduction
 
