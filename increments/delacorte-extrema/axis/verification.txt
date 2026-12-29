@@ -239,3 +239,28 @@ OK split/SideGroup
 'DelacorteRadialBound.Eight.force' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DelacorteRadialBound.Eight.exact_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK split/Confinement
+5be31224ee2f7a4e33f7dcce7b1bbae86022a683a83d394cddc5effef172e918  Pinned45.lean
+'DelacorteRadialBound.Pack.Pinned45.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Pinned45
+920be05d5cd3fd560210a05606d60f90581b4fa8247307d92260a78434737eda  Pinned40.lean
+'DelacorteRadialBound.Pack.Pinned40.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Pinned40
+92d969e79ae6996d0690c9b09c548994e59d3486602c7107339ea1bab946d4be  Single28.lean
+'DelacorteRadialBound.Pack.Single28.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Single28
+21caf76f86e37ba1fbe655528a1b7db66b7cca8fb36887b43cb22acb423c9faf  Single56.lean
+'DelacorteRadialBound.Pack.Single56.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Single56
+809afe3c9dec76f7d1cd4829e389b5a7747eb0631cbd4fee69c66a08a30c276b  Pinned16.lean
+'DelacorteRadialBound.Pack.Pinned16.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Pinned16
+be002b8badc18fea587223bc6a6e9cd6602026ed6a30fa681903b2f38459c4a6  Wide58.lean
+'DelacorteRadialBound.Pack.Wide58.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Wide58
+923f9e1d8a8cdda206e9ed66cee7fc09f6dd8f3bb3b8e15584d57ad9acbff4e5  Wide61.lean
+'DelacorteRadialBound.Pack.Wide61.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Wide61
+d9db07b14d5ec307aaa1919b4732738b590095e3946eb2d589a2ecd58ad109b4  Forced.lean
+'DelacorteRadialBound.Eight.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteRadialBound.Eight.exact_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Forced

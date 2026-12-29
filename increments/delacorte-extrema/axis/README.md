@@ -87,3 +87,5 @@ For every square of side at least three, [the simultaneous symmetry theorem](../
 | Seat | 0 | 63 | 7 | 56 | 57 | 62 | 23 | 1 | 47 | 6 | 58 or 61 |
 
 By `exact_residual`, the upper bound over the original branch is equivalent to the upper bound on these two frames. This leaves other branches of the order-eight problem untouched. The parameter choices and the score follow the [parent reduction](https://github.com/lefttosolve2/open-math-agents/blob/5f73127882de7fa99ba0ef8b43f070bfea2f1195/reductions/oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.lean).
+
+[Forced.lean](Forced.lean) adds five further mandatory positions for a strict improvement in either of these frames. Printed **45, 40, 28, 56, 16** must occupy **48, 15, 55, 8, 49**, respectively. The last restriction uses separate checks at 20 in 58 and 20 in 61. The theorem `exact_tight` is an equivalence of upper bounds. No restrictions are imposed on which completions are permutations beyond the inherited domain and these placements.
