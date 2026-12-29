@@ -1,0 +1,15 @@
+# Exact assignment duality and minimum support of an infeasibility certificate
+
+Liuning Peng (@Magicalliuning), with OpenAI Codex assistance. [Source and licensing](NOTICE.md) · [Lean proof](Sparse.lean) · [Earlier reduction](../composite)
+
+Let P and R be finite types in bijection, each with k elements. Given signed integer profits W, seek signed prices u and v with u(i)+v(j) ≥ W(i,j) and total at most t, where t may be rational. Set x = (−u,−v). The price inequalities have coefficient rows eᵢ + eⱼ on the two respective blocks and right-hand sides −W(i,j). One more row of all minus ones sets the budget.
+
+* **equal_value** supplies primal and dual optima for the system without the budget. The assignment multiplier is supported on the edges of one perfect matching. The dual objective, negated price sum and negated profit agree. The theorem quantifies over every rational feasible competitor.
+* **threshold_iff** proves existence of integral prices at the given budget if and only if the augmented system has no rational infeasibility certificate with exactly k+1 nonzeros. A violating matching supplies unit weights on its k edges and one on the budget row. An identity submatrix proves that this meets the rank-plus-one test.
+* **sharp** proves minimality of that support size for this formulation. Every certificate must use the budget row and at least one edge incident to every first-block index.
+
+The certificate test follows [OpenAI group 380](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/380.md). The proof here is elementary, using the optimal matching and integral cover already constructed in our Delacorte reduction from Hall's theorem. It does not assert a new LP algorithm or a complexity bound for the quadratic assignment problem. General LP certificates do not by themselves establish integrality of an arbitrary relaxation.
+
+## Replay
+
+Use a prepared Mathlib environment with Lean 4.33.1. Run `lake env bash /path/to/duality/replay.sh /path/to/open-math-agents` with the original A261177 statement, R1 and R1.H1.R1 at upstream commit 5f73127882de7fa99ba0ef8b43f070bfea2f1195. The script takes the assignment lemma from the adjacent composite folder. The verification log lists the scope of the check. The proof does not use the unproved declaration in the platform's root file.
