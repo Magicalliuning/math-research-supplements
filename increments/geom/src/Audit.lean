@@ -1,5 +1,5 @@
 import Curved
-import Cover
+import AtomLimit
 
 #print axioms Wang.fiber_lift
 #print axioms Wang.joint_fibers
@@ -86,4 +86,17 @@ import Cover
 #print axioms Wang.cover_iff
 #print axioms Wang.cover_residual_iff
 #print axioms Wang.cover_reduction
+#print axioms Wang.simplex_sum_center
+#print axioms Wang.simplex_center_coord
+#print axioms Wang.simplex_coord_total
+#print axioms Wang.core_interior
+#print axioms Wang.core_measure
+#print axioms Wang.vertex_coordinate
+#print axioms Wang.inner_vertices
+#print axioms Wang.tiny_caps
+#print axioms Wang.simplex_sparse
+#print axioms Wang.sparse_pair_free
+#print axioms Wang.domination_bound
+#print axioms Wang.atom_bound
+#print axioms Wang.simplex_atom_limit
 

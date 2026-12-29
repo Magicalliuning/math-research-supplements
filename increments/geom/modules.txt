@@ -39,4 +39,8 @@ ReflectionColor
 Threshold
 LargeSet
 Cover
+SimplexCore
+InnerVertices
+SimplexBarrier
+AtomLimit
 Audit

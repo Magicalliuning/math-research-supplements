@@ -45,13 +45,25 @@ For the proof, normalize a separating test $g\ge0$ with positive minimum tuple c
 
 Use complementary cost thresholds $t$ and $m-t$ on the two colours. The [averaging argument](src/Threshold.lean) leaves a set of mass greater than $1-1/n$ containing no eligible pair for any vertex prefix. [LargeSet](src/LargeSet.lean) retains a compact subset, adds the vertices, and checks pair avoidance. Compactness allows a uniform thickening, so all prefixes sufficiently close to the vertices work simultaneously. The complement in $K$ gives the cover.
 
+[The independent R3 submission](https://github.com/lefttosolve2/open-math-agents/pull/399384) uses the compact pair-free formulation. Its high-dimensional input is an explicit hypothesis, alongside a low-dimensional construction problem. The equivalence in this repository requires no imported high-dimensional result.
+
+## Why the permitted atoms may have to be tiny
+
+[Wang.simplex_atom_limit](src/AtomLimit.lean) tests the reduction on every $d$-simplex $K$ at the critical count $n=d+1$, $d\ge 2$. For each $\varepsilon>0$ the theorem gives an interior contact simplex with vertex set $A$ and a compact pair-free set $B$ containing $A$ with $U(K)(B)>1-\varepsilon$ and $U(K)(B)>1-1/n$. Despite the absence of an explicit cap on the atoms at $A$, **every** feasible relaxed marginal $\nu$ for those vertices satisfies
+
+$$\nu(A)<\varepsilon,\qquad |\nu(S)-U(K)(S)|<\varepsilon\quad\text{for every measurable }S.$$
+
+The theorem also produces an exact coupling on this same body. Thus the existence of a large pair-free set cannot by itself disprove the conjecture. A construction requiring a uniform positive lower bound on the atomic mass would miss these configurations.
+
+In barycentric coordinates choose a small positive vector $a$ with $a_0$ twice every other entry. Move the vertices to $a+(1-\sum a_i)e_j$. Their hull contains the centroid strictly. Use as $B$ the new vertices together with an inner core whose coordinates are all larger than $\sum a_i$. A balanced tuple in $B$ cannot use both a vertex and a core point, since one coordinate would exceed the total budget of one. A tuple entirely of new vertices is also impossible by the bias in coordinate zero. Therefore a row at a vertex forces at least one other row outside $B$. The union bound and off-vertex domination give $\nu(A)\le(n-1)(1-U(K)(B))$. See [the core calculation](src/SimplexCore.lean), [the new vertices](src/InnerVertices.lean) and [the tuple argument](src/SimplexBarrier.lean).
+
 ## Provenance and verification
 
 The project was developed with OpenAI Codex, which contributed mathematical arguments, Lean code and testing. No priority claim is made. Relevant prior work includes [Kulhia on explicit joint mixes and convex bodies](https://zenodo.org/records/25421222), [Shmalo on a linear bound](https://zenodo.org/records/25308811), [Grunspan on quadrilaterals](https://zenodo.org/records/25563853), and [Fang and Wu on high dimensions](https://zenodo.org/records/25495153). Their results are not assumed in these proofs.
 
 The first twelve modules in [build order](modules.txt) reproduce dependencies from [Peng's simplex-cone development](https://github.com/Magicalliuning/convex-body-complete-mixability-bounds/tree/c78a11b3a7e0f7b791958259a5fac28674249b93/formalization/src/simplex-cone). The [statement definitions](src/Original.lean) and [ConeBase](src/ConeBase.lean) retain the three definitions from the statement credited to @nlhoahiep, blob `fb61d0ccf836f8178ab660908eee1d3d68f49f6c`. The expectation argument is from Peng's earlier Quadrature development. No unfinished upstream theorem is imported.
 
-All 42 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 85 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
+All 46 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 98 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
 
 With that Lean version and a prepared checkout of the pinned Mathlib and its compiled dependencies, run the following from this directory. Use absolute library paths.
 
