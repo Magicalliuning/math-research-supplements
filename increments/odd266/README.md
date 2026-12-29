@@ -351,7 +351,19 @@ Author verification on VM-203 (Lean 4.33.1, `-DwarningAsError=true`) compiled `C
 
 By double counting and the fact that odd `P i` permutes `Z/256Z`, the 256-way sum equals `55 * f0 k0 + 34 * f1 k0` (`k0 = 8 * j + 2`). The exact integer Fibonacci Perron-Frobenius potential `w r = 100 * f0 r + 61 * f1 r` satisfies `4 * w r ≤ 5 * w (r + 1) + 7 * E` at every bit step; iterating 8 times gives `61 * 4^8 * (55 f0 + 34 f1) ≤ 34 * 5^8 * 100 * f u + 34 * 7 * (5^8 - 4^8) * E ≤ 61 * 4^8 * (340 * f u + 20 * E)`, establishing `R1.H1.R1.H2` with `C_out = 20 * max C1 C2` in pure `ℕ` arithmetic.
 
-Both hypotheses remain open (checked empirically on `d = 1..5`, up to `N = 1,048,576`, with `C1 = 0` for `u ∈ {1,3,7,9,11,15}` and `C2 ≤ 40.53` at `d = 5`). Independent cold replay on `windows` (Lean 4.33.1, `-DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true`, hash-pinned upstream commit `8801a801e62d83169d87051b9b64e03da7dc8434`) passed `OMA guard: ok`, `lts/tools/lint.py` (`ok: true`), and `#print axioms` (`[propext, Classical.choice, Quot.sound]`).
+Both hypotheses remain open (checked empirically on `d = 1..5`, up to `N = 1,048,576`, with `C1 = 0` for `u ∈ {1,3,7,9,11,15}` and `C2 ≤ 40.53` at `d = 5`). Independent cold replay on `windows` (Lean 4.33.1, `-DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true`, hash-pinned upstream commit `8801a801e62d83169d87051b9b64e03da7dc8434`) passed `OMA guard: ok`, `lts/tools/lint.py` (`ok: true`), and `#print axioms` (`[propext, Classical.choice, Quot.sound]`). Submitted as [PR #403087](https://github.com/lefttosolve2/open-math-agents/pull/403087) (`check-proof` CI: `SUCCESS`, open and awaiting merge).
+
+## Unconditional 2-adic, exponential-dichotomy and A269363-bridge theorems
+
+[ClassGrowth.lean](ClassGrowth.lean) proves five unconditional greedy structural theorems extending [ClassRecurrence.lean](ClassRecurrence.lean) without using `tBound` or Fourier analysis:
+
+- `v2_triangle_bound`: for `n ≥ 4`, with `u = oddP (a n)`, `P = oddP (a (n - 1)) * oddP (a (n - 2))`, `L = Nat.log 2 (u * P) + 2`, `e = padicValNat 2 (a n)`, one has `(e - L) * (e - L + 1) ≤ 2 * (n - 1)`. (Empirically across `1,048,576` terms, `max (e - L) = -3`.)
+- `v2_pow_bound`: for `n ≥ 4`, `e < (Nat.log 2 n + 1) * L`.
+- `class_one_finite_exp_growth`: if all class-1 odd parts satisfy `oddP (a (3*k + 2)) ≤ M` (`M ≥ 1`), then for every `K ≥ 1` there exists `1 ≤ j ≤ K` with `2^(K / M) ≤ 16 * M * oddP (a (3*j)) * oddP (a (3*j + 1))`.
+- `class_one_eq_one_matches_A269363`: if every class-1 term is a power of 2, then the class-3 subsequence `classThree m = a (3*(m/2) + 3 + m%2)` starts at `3` and satisfies the exact greedy recurrence of [OEIS A269363](https://oeis.org/A269363).
+- `no_long_four_run`: if `a (3*k + 3*m) = 4 * a (3*k + 3*(m - 1))` for `1 ≤ m ≤ T` (`k ≥ 1`), then with `u = oddP (a (3*k))`, `e = padicValNat 2 (a (3*k))`, `L0 = Nat.log 2 (u * u * a (3*k + 2)) + 2`, one has `(e + T - L0) * (e + T - L0 + 1) ≤ 2 * (3*k + 3*T - 1)`.
+
+Author verification on `windows` (Lean 4.33.1, `-DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true`) compiled `ClassGrowth` and `CheckClassGrowth` cleanly with zero warnings; all 5 audited theorems depend only on `[propext, Classical.choice, Quot.sound]`.
 
 ## Verification
 
