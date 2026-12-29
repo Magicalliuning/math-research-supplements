@@ -487,6 +487,16 @@ From root 0 cut the cyclic order after $k$, giving the two outward arms $1,\ldot
 
 The proof only uses five steps for each of the two unbalanced groups and six for the balanced cut. Thus it excludes other trees containing the indicated steps as well. For a tested child and parent, the reference child norm is at most 80000 and their difference has norm at most 111000. [Tube](Tube.lean) bounds the change in each product by $(111000h+2h(80000+h))\|X\|_F^2$. An integer positive-definiteness check after this deduction certifies the entire neighborhood. Data are rounded and rescaled from Peng's two-arm numerical exploration. Clarabel proposed the three sets of weights. The proofs use exact arithmetic only.
 
+## Checking the reference solid inside this family
+
+[Actual.lean](Actual.lean) verifies all thirteen extreme points and an 18-tetrahedron volume decomposition for the integer rows in Window, translated so that the root is zero. The actual centroid of the untranslated rows is
+
+$$
+\left(-\frac{343973744692078}{13053969672161688},0,0\right).
+$$
+
+[SampleFit.lean](SampleFit.lean) proves that after centering, every invertible linear image meets the preceding neighborhood condition even at $h=1$. Thus all thirteen cuts are excluded for every such image. This is a nonempty family of real full-dimensional solids. The claim concerns the specified parent maps at root 0 only. For a different ordering or root this check by itself says nothing.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -497,6 +507,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 533 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 535 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.

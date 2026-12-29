@@ -1527,3 +1527,16 @@ fun k i => if ↑i ≤ ↑k then ⟨↑i - 1, ⋯⟩ else i + 1
 'V13.Tube.allCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Tube.sevenCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed Tube Window
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+845211f33b9c4caf3f50442c96ba14a8143fcf606e19d3a96dde9325d91087e5  Actual.lean
+d89a74fed2799daffdb883f9882be7f12a2194f6c6d252d7f4db31fe4990a455  SampleFit.lean
+V13.Tube.Actual.orbit (L : V13.E ≃ₗ[ℝ] V13.E) (k : V13.Tube.Labels) :
+  ¬V13.works (⇑L ∘ V13.Tube.Actual.pts) 0 (V13.Tube.parent k)
+V13.Tube.Actual.certificates (k : V13.Tube.Labels) : V13.Orbit.excludes V13.Tube.Actual.pts 0 (V13.Tube.parent k)
+'V13.Tube.Actual.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.Actual.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.Actual.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.Actual.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.Actual.certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Actual SampleFit
