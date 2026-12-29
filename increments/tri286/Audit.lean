@@ -30,6 +30,7 @@ import Pairing
 import PairTail
 import Remaining
 import BothWays
+import FourGaps
 
 #print axioms OMA.solution
 #print axioms Tri286.term
@@ -297,3 +298,8 @@ import BothWays
 #print axioms Tri286.Gate.closed_tail
 #print axioms Tri286.Pairing.first_deadline
 #print axioms Tri286.Pairing.marks_outside
+#print axioms Tri286.Pairing.missing_set
+#print axioms Tri286.Pairing.saturated
+#print axioms Tri286.Pairing.wider_excursion
+#print axioms Tri286.Pairing.four_pair
+#print axioms Tri286.Pairing.four_cover

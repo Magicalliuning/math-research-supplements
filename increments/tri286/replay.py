@@ -37,10 +37,11 @@ import Mathlib.Tactic.IntervalCases'''
     P('OMAReductions/R_oeis_a286297_R1_H2_R1_H1_R1.lean').write_text(parent.replace(
         'import OMAReductions.R_oeis_a286297_R1_H2_R1\n',
         'import OMAReductions.R_oeis_a286297_R1_H2_R1\nimport Mathlib.Algebra.BigOperators.Field\n'))
-mods = 'OMAStatements/S_oeis_a286297 OMAReductions/R_oeis_a286297_R1 OMAReductions/R_oeis_a286297_R1_H2_R1 Flux Cut Bridge LocalInjection Assembly Bootstrap Tangent Single Search Trace Window Two Rigidity Limits One OMAReductions/R_oeis_a286297_R1_H2_R1_H1_R1 RankWindows Tail Order LateOnes Harmonic Wide Parity LeftCounts ShiftRank Drift RankAll SortCost Price Short FinitePrice Frontier Average Gate Delay Prefix Recovery MeanInput SquareCost MeanCover Packed PackedSound Thirty OneChoice Pairing PairTail Remaining BothWays Audit'.split()
+mods = 'OMAStatements/S_oeis_a286297 OMAReductions/R_oeis_a286297_R1 OMAReductions/R_oeis_a286297_R1_H2_R1 Flux Cut Bridge LocalInjection Assembly Bootstrap Tangent Single Search Trace Window Two Rigidity Limits One OMAReductions/R_oeis_a286297_R1_H2_R1_H1_R1 RankWindows Tail Order LateOnes Harmonic Wide Parity LeftCounts ShiftRank Drift RankAll SortCost Price Short FinitePrice Frontier Average Gate Delay Prefix Recovery MeanInput SquareCost MeanCover Packed PackedSound Thirty OneChoice Pairing PairTail Remaining BothWays FourGaps Audit'.split()
+lean_path = os.pathsep.join(str(Path(d).resolve()) for d in os.environ.get('LEAN_PATH','').split(os.pathsep) if d)
 with tempfile.TemporaryDirectory() as tmp:
     os.chdir(tmp)
-    os.environ['LEAN_PATH']=tmp+os.pathsep+os.environ.get('LEAN_PATH','')
+    os.environ['LEAN_PATH']=tmp+os.pathsep+lean_path
     for d in ('OMAStatements','OMAReductions'): Path(d).mkdir()
     prepare()
     for mod in mods:
@@ -48,4 +49,18 @@ with tempfile.TemporaryDirectory() as tmp:
         if '/' not in mod: shutil.copyfile(src/f,f)
         if re.search(r'\b(sorry|admit|axiom|native_decide|sorryAx)\b',Path(f).read_text()):
             raise SystemExit('Unexpected placeholder in '+f)
-        subprocess.run(['lean','-j1','-R',tmp,'-o',mod+'.olean',f],check=True)
+        print(hashlib.sha256(Path(f).read_bytes()).hexdigest()+'  '+f,flush=True)
+        command=['lean','-j1','-M6144','-R',tmp,'-o',mod+'.olean',f]
+        if mod != 'Audit':
+            subprocess.run(command,check=True)
+            continue
+        report=subprocess.run(command,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+        print(report.stdout,flush=True)
+        report.check_returncode()
+        names=[s.split()[2] for s in Path(f).read_text().splitlines() if s.startswith('#print axioms ')]
+        for name in names:
+            if f"'{name}' does not depend on any axioms" in report.stdout: continue
+            match=re.search("'"+re.escape(name)+"' depends on axioms: "+r"\[([^\]]+)\]",report.stdout)
+            if not match or not set(match.group(1).split(', ')) <= {'propext','Classical.choice','Quot.sound'}:
+                raise SystemExit('Unverified dependencies for '+name)
+        print('Axiom checks passed for',len(names),'declarations.')
