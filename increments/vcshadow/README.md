@@ -14,6 +14,14 @@ Suppose the family has at least as many members as shadow faces, and at least fi
 
 Varying $y$ fills the original layer, both for sets containing $x$ and those avoiding it. Smaller supports follow from the earlier one-interior-rank theorem. The known ambient binomial bound in dimension three goes back to [Anstee and Sali (1997)](https://doi.org/10.1016/S0012-365X%2896%2900137-9). Here the right-hand side counts only the triples actually present.
 
+### A full-codegree pair in dimension three
+
+[**Sections.through_pair_defect**](OneDefect.lean) is necessary, not sufficient, for a residual family at $d=3$. Suppose the pair $x,y$ occurs and every third point on the support occurs with the pair. Let $D$ consist of the sets avoiding $x,y$ that can be extended with either endpoint to a member. Define $K$ in the same way from $H_3(F)$.
+
+Then $D$ is a nonempty antichain of VC dimension at most two and minimum size at least three. Its actual pair shadow equals $K$ and has exactly **one more pair than there are members of $D$**. The graph $K$ on the remaining points is incomplete and has minimum degree at least two. The projection of $F$ exceeds that of $H_3(F)$ by exactly one.
+
+Indeed the marked estimate gives $|K|\le |D|+1$. If $D$ attained its own shadow bound, the dimension-two theorem would give a complete layer and $K$ could add at most one edge to the resulting complete graph. [Two distinct neighbors at every remaining point](AlmostPair.lean) follow from tightness, so no new point could occur. Completeness of $K$ would give a complete link at $x$, which the preceding result rules out. This leaves exactly the stated one-unit gap.
+
 ## Two equivalent counting problems
 
 [**conjecture_iff_projections** and **conjecture_iff_swaps**](ProjectionReduction.lean) each reduce **both** parts of Zhao–Ge 4.1 to a single counting inequality. These are equivalences, with the new inequalities still open here.
