@@ -397,6 +397,24 @@ The proof establishes the unconditional subset-sum bound `v₂(a n) < (Nat.log 2
 
 Whenever bit `k` is `0`, extending the prefix by one bit preserves `IsFibbinary` automatically, so telescoping `r + 2` single-bit steps gives `S.card ≤ C₁ * (C₂ + 2)^(r + 2) * (G.card + 1)^2`. Both hypotheses remain open. Author verification on VM-203 (Lean 4.33.1, `-DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true`) passed `tools/lint.py` (`ok: true`, `errors: []`), `OMA guard: ok`, and `#print axioms` (`[propext, Classical.choice, Quot.sound]`).
 
+## Decoupling R3.H1 into timely shifted-copy arrival and quadratic odd-product growth
+
+[R3Timely.lean](R3Timely.lean) reduces [R3.H1](https://lefttosolve.com/p/oeis-a266191.R3.H1) (from merged [#400585](https://github.com/lefttosolve2/open-math-agents/pull/400585)) to two simpler, independent hypotheses:
+
+- **H1** (timely shifted-copy ray arrival): for every odd `u`, some `C` puts a dyadic multiple `2^j * ((2^(n+1) + 1) * u)` inside `terms (C * 2^(n+1))` for arbitrarily large `n` (pure `terms` membership, with no mention of `a(m+2)`, `a(m+3)`, `divMaxPow`, `z`, or `r`).
+- **H2** (asymptotic quadratic odd-product envelope at odd winners): eventually, whenever `a (m + 4)` is odd, `(a (m + 2) * a (m + 3)).divMaxPow 2 ≤ D * (m + 2)^2` (independent of `u`, `n`, and shifted copies).
+
+By greedy downward closure (`drop_twos`), any ray hit pulls the odd core `v = (2^(n+1) + 1) * u` itself into `terms (C * 2^(n+1))`, yielding an actual odd winner `a (m + 4) = v` with `m < C * 2^(n+1)` and `M₀ ≤ m` for large `n`, whence `z u m ≤ 2^(r+1) * (2^(n+1))^2` for `r = Nat.log 2 (u * D * (C + 2)^2 + 1) + 1`. Both hypotheses remain open. Author clean verification on `DESKTOP-3AICI8F` (Lean 4.33.1, `-DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true`) passed `tools/lint.py` (`ok: true`), `OMA guard: ok`, and `#print axioms` (`[propext, Classical.choice, Quot.sound]`).
+
+## Unified root reduction R4: finite odd-part liminf and local radius-8 compatibility transfer
+
+[RootLiminf.lean](RootLiminf.lean) is a standalone root reduction of [oeis-a266191](https://lefttosolve.com/p/oeis-a266191) (`type_of% @OMA.S_oeis_a266191.main`), collapsing both even and odd surjectivity (together with unconditional injectivity) to two purely local, necessary-and-sufficient hypotheses with zero analytic growth rates and zero shifted copies:
+
+- **H1** (finite odd-part `lim inf`): in each residue class `r ∈ {1, 3} mod 4`, the odd parts `(a n).divMaxPow 2` have a finite `lim inf` (`∃ M, ∀ B, ∃ n ≥ B, oddP(a n) % 4 = r ∧ oddP(a n) ≤ M`).
+- **H2** (local radius-8 cofinal compatibility transfer): across any `x ≠ y` in the same residue class mod 4 with `|x - y| ≤ 8` sharing a positive fibbinary multiplier `t`, cofinal compatibility of `x` with consecutive pairs `a(m+2) * a(m+3)` transfers to `y`.
+
+Finite pigeonhole produces one cofinally compatible seed per residue class mod 4; the four-apart carry-redirect theorem with bypasses `5 ↔ 13` (`t = 13`) and `7 ↔ 15` (`t = 39`) propagates cofinal compatibility to all odd integers (with `sharp_radius` proving radius 8 is sharp since `(9, 13)` and `(11, 15)` have no common multiplier), and greedy pigeonhole (`force_hit`) yields every positive integer. We also prove `necessary` (`type_of% @OMA.S_oeis_a266191.main → H1 ∧ H2`). Both hypotheses remain open. Author clean verification on `DESKTOP-3AICI8F` (Lean 4.33.1, `-DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true`) passed `tools/lint.py` (`ok: true`), `OMA guard: ok`, and `#print axioms` (`[propext, Classical.choice, Quot.sound]`).
+
 ## Verification
 
 Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches nine hash-pinned Open Math Agents sources and the OpenAI protocol definitions, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1, R2, R3 and a local copy of Sparse.lean called SparseLiteral.lean. It builds in a fresh temporary directory. The audit modules include [Audit.lean](Audit.lean) and every file named `Check*.lean`. Each prints axiom dependencies. The script checks that every requested report is present and that the dependencies are contained in the set consisting of propext, Classical.choice and Quot.sound. [CheckWide.lean](CheckWide.lean) covers the arithmetic comparison and recovery map. [CheckState.lean](CheckState.lean) covers the inventory rule and protocol experiment. These are author-side checks. External validation of a submitted reduction does not certify its unproved hypotheses.
