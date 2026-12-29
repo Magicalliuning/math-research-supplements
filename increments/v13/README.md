@@ -18,6 +18,12 @@ There are 17 tetrahedra with a common vertex at the translated origin. For each 
 
 [Reference.lean](Reference.lean) computes the reference tetrahedron moment by cyclically permuting its four corners and applying change of variables. The same formula transfers by a linear map with determinant weight. [Fan.lean](Fan.lean) adds the resulting integrals. [Facet](Facet.lean), [FanCheck](FanCheck.lean) and [Exact](Exact.lean) justify the integer tests, including exposure of each input vertex and the parent directions. The translated centroid has numerator $(86596222643,164588266532,-4678775626)$ and common denominator $361755324$. The root has index 0. The finite arithmetic in the witness is checked by Lean's kernel.
 
+## Prior work and scope
+
+**Attribution update, 29 December 2026.** [Dr.Jo, Theorems 1.1 and 1.3](https://hexagonmath.org/2612.02973v1) ([Zenodo archive](https://doi.org/10.5281/zenodo.25299959), 16 December 2026) already established the sharp eight-point threshold for the closed Thales tree with the Grünbaum inclusion. That work treats the lower bound in arbitrary dimension at least two and gives planar and spatial examples. The all-direction test here is the same inclusion after centering. The contribution below is an independent Lean proof in three dimensions with different integer data and a check of the change to the actual volume centroid. No priority for the sharp threshold is claimed.
+
+See also [Robert Flassig, v1.3.0](https://doi.org/10.5281/zenodo.25696061) and [the version history](https://github.com/batmanvane/mono-unstable-lower-bounds/releases) for rational certificates and Lean formalization of algebraic steps at eight vertices. The v1.2 correction handles non-strict ascent. The v1.3 release withdraws the best-bound claim. [Kim Mulji's revised paper](https://doi.org/10.5281/zenodo.25693289) treats an eleven-facet mono-unstable solid and an eleven-vertex monostable solid. Neither count is an upper bound of eleven on the number of vertices in this problem.
+
 ## The exact limit of the one-point support inequality
 
 [Counter.lean](Counter.lean) proves a **sharp minimum of eight for a relaxation**. Use the same full-dimensional hull, all of its actual vertices, and the same strict boundary maximum criterion. Allow a reference point $g$ in the interior if every vertex $x$ and every vector $u$ admit a vertex $y$ satisfying
@@ -58,6 +64,14 @@ Subtract $b$ from the linear coordinate, obtaining an affine function $f$. Suppo
 * Adding gives $4(I_L+I_H)\ge(p+q)(h+l)$. [Second](Second.lean) includes the equality cases at the cutting level.
 
 In direction $(-1,8,-8)$ the eight-point integer example has $a=-294$, $b=0$, $M=2410$ and reference projection $400$. The excess of the left side over four times the reference projection is 516. V13.Cut.cutsOffExample checks exclusion even without specifying the two minimizing labels. This excludes this particular reference point. It does not exclude all eight-vertex solids.
+
+## Three lowest levels without a triangulation
+
+[ThreeLowest.lean](ThreeLowest.lean) proves the classical cone bound directly from uniform volume. If $a,b,c$ are the three lowest vertex projections in a given direction and $M$ the largest, the centroid projection $g$ satisfies $a+b+c+M\le4g$. It allows ties. The proof below does not need any decomposition of the hull. The inequality itself is used in earlier work including the [tree filter](../../thirteen-vertices).
+
+For $P$ in the solid $K$, let $w_P(y)$ be the largest coefficient $s$ such that $y=sP+(1-s)z$ for some $z$ in $K$, with $0\le s\le1$. [Fibre](Fibre.lean) and [Coefficient](Coefficient.lean) show that this is a nonnegative concave function with average $1/4$. Indeed the superlevel sets are contracted copies, and the average is the integral of $t^3$ from zero to one. A nonnegative integrable concave function $F$ therefore has mean at least $F(P)/4$, by evaluating concavity in the maximizing representation of each $y$.
+
+Shift the projection by $c$ and call it $f$. Let $A,B$ attain the two lowest levels. The function $F=f-f(A)w_A-f(B)w_B$ is concave and nonnegative on every generator, hence throughout the hull. Apply the previous estimate at a top vertex, using $F\ge f$, and integrate the two weights. The result is [V13.Weight.pairLoss](Triple.lean). Unlike a single projected mean test, the coefficient functions are defined on the actual solid and can be integrated against further functions.
 
 ## Test
 
@@ -191,6 +205,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 110 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 115 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.

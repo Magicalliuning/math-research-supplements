@@ -342,3 +342,44 @@ V13.nineOfSolid {n : ℕ} {v : Fin n → EuclideanSpace ℝ (Fin 3)} (h : V13.Sh
 'V13.intervalNine' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.nineOfSolid' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed OrderedPairs Sum5 Rows6 Rows6L00 Rows6L01 Rows6L02 Rows6L03 Rows6L04 Rows6L05 Rows6L06 Rows6L07 Rows6L08 Rows6L09 Sum6 Rows0 Rows0L00 Rows0L01 Rows0L02 Rows0L03 Rows0L04 Rows0L05 Rows0L06 Rows0L07 Rows0L08 Rows0L09 Rows0L10 Rows0L11 Rows0L12 Rows0L13 Rows0L14 Rows0L15 Rows0L16 Rows0L17 Rows0L18 Rows0L19 Rows0L20 Rows0L21 Rows0L22 Rows0L23 Rows0L24 Rows0L25 Rows0L26 Rows0L27 Rows0L28 Rows0L29 Rows0L30 Rows0L31 Rows0L32 Rows0L33 Rows0L34 Rows0L35 Rows0L36 Rows0L37 Rows0L38 Rows0L39 Sum0 Nine NineAudit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+1f42130cc554dd1906fd24e5c6781fa61c1158517be5d430a8650a4a8bf0c57e  Fibre.lean
+5b079c2671db2e88982b1eaca5e911e012338cf04ac5034c9d1db2ea399b051d  Coefficient.lean
+fbca6896fb6189458a066253d4257e09532492cc6d97e3e3cbec5f5bc3a2e4d3  Triple.lean
+f9210c38f022fe6bbfeb36f1d19363a5d27a01088e7e2ca9b076d13d3d13c2c8  ThreeLowest.lean
+0d7da31aeff7b2c6d31961d72eb587573cafb740b7357a7643260e3bb58d1498  TripleAudit.lean
+V13.Weight.averageSpace {K : Set V13.E} {a : V13.E} (h : V13.Body K) (ha : a ∈ K) :
+  ∫ (y : V13.E) in K, V13.Weight.space K a y = V13.mass K / 4
+V13.Weight.majorMean {K : Set V13.E} {r : V13.E} (h : V13.Body K) (hr : r ∈ K) {f : V13.E → ℝ} (cv : ConcaveOn ℝ K f)
+  (nn : ∀ x ∈ K, 0 ≤ f x) (hi : MeasureTheory.IntegrableOn f K MeasureTheory.volume) :
+  V13.mass K / 4 * f r ≤ ∫ (x : V13.E) in K, f x
+V13.Weight.pairLoss {S : Set V13.E} {a b r u : V13.E} {d : ℝ} (h : V13.Body ((convexHull ℝ) S)) (ha : a ∈ S)
+  (hb : b ∈ S) (hr : r ∈ (convexHull ℝ) S) (na : V13.aff d u a ≤ 0) (nb : V13.aff d u b ≤ 0)
+  (other : ∀ x ∈ S, x ≠ a → x ≠ b → 0 ≤ V13.aff d u x) :
+  V13.aff d u r + V13.aff d u a + V13.aff d u b ≤ 4 * V13.aff d u (V13.centroid ((convexHull ℝ) S))
+V13.Weight.threeLowest {ι : Type} {v : ι → V13.E} (h : V13.Body (V13.hull v)) (u : V13.E) (r i j k : ι)
+  (lo : inner ℝ u (v i) ≤ inner ℝ u (v k)) (sec : inner ℝ u (v j) ≤ inner ℝ u (v k))
+  (rest : ∀ (t : ι), t ≠ i → t ≠ j → inner ℝ u (v k) ≤ inner ℝ u (v t)) :
+  inner ℝ u (v r) + inner ℝ u (v i) + inner ℝ u (v j) + inner ℝ u (v k) ≤ 4 * inner ℝ u (V13.centroid (V13.hull v))
+V13.Weight.tripleNecessary {ι : Type} {v : ι → V13.E} [Fintype ι] (h : V13.Body (V13.hull v))
+  (size : 3 ≤ Fintype.card ι) : V13.Weight.triLimits v (V13.centroid (V13.hull v))
+def V13.Weight.triLimits : {ι : Type} → (ι → V13.E) → V13.E → Prop :=
+fun {ι} v g =>
+  ∀ (u : V13.E) (r : ι),
+    ∃ i j k,
+      i ≠ j ∧
+        i ≠ k ∧
+          j ≠ k ∧
+            inner ℝ u (v i - g) ≤ inner ℝ u (v j - g) ∧
+              inner ℝ u (v j - g) ≤ inner ℝ u (v k - g) ∧
+                inner ℝ u (v r - g) + inner ℝ u (v i - g) + inner ℝ u (v j - g) + inner ℝ u (v k - g) ≤ 0
+'V13.Weight.averageSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Weight.takeMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Weight.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Weight.majorMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Weight.pairLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Weight.threeLowest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Weight.tripleNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Weight.toPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Fibre Coefficient Triple ThreeLowest TripleAudit
