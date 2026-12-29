@@ -509,6 +509,14 @@ The first three checks, [root 3](Orbit3.lean), [root 2](Orbit2.lean) and [root 4
 
 [Root zero](Orbit0.lean) is now verified for every parent map using [the first six branches](Arm0Part0.lean) and [the other nontrivial branches](Arm0Part1.lean). The self-loop is checked directly. The verification excerpt stops after the completed root-zero check. A separate symmetry module was subsequently revised to remove a linter warning.
 
+## All roots and all parent maps in a continuous neighborhood
+
+[FullOrbit](FullOrbit.lean) proves that **no solid** satisfying the centered error test with $h=3$ and a nonzero $X$ can be mono-unstable, for the thirteen labels of the sample. This time the root, the tree, the blocked pairs and the combinatorial type are unrestricted. In particular the actual thirteen-vertex integer solid above fails under every invertible linear image, now without restricting the root or the cyclic order of the blocking tree.
+
+The last root representative, [root 6](Orbit6.lean), uses the five Arm6Part modules. [Symmetry](Symmetry.lean) transports the seven checked roots to all labels, reversing the order and changing the signs of the second and third columns of $X$. This works even for nonsymmetric perturbations. Across the seven explicit searches there are 535 internal nodes, 1,322 cyclic branches and 5,105 matrix checks. These counts describe the stored data. The proof checks each branch recursively and does not assume a node count. The first large root-zero run exhausted the kernel memory budget. Splitting at the first decision sufficed for that root. Larger branches for root 6 are also divided into separate proofs.
+
+[CloudBounds](CloudBounds.lean) additionally allows different choices of points within a label's error ball in separate pair tests, provided there is a rooted parent map on the labels and the radius comparisons to the root remain possible. This is preparatory for allowing several vertices in each ball. The present neighborhood covers one reference family and does not decide the minimum.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -519,6 +527,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 545 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 554 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.

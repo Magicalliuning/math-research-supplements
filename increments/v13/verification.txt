@@ -1575,3 +1575,43 @@ Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c
 'V13.Tube.check0p12' depends on axioms: [propext, Classical.choice, Quot.sound]
 db74c7dea77b32414f7558725c19cfdd25cdfa96e3d6edb9c4a7be9c8d6def9f  Orbit0.lean
 'V13.Tube.reject0' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+d392aca2664ac8002ee5ff9632484ac779ccca9bb88a1f249f538f79b81b4677  Symmetry.lean
+efd10a41569986b8222a92676b9a28e6a1dd5bc64d6c9eb5d4934faecff049c6  CloudBounds.lean
+ee3d63869779b39b500776439845e6c7981fb61521faeef07f54840bdba8dafb  Arm6Part0.lean
+'V13.Tube.check6p0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.check6p1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.check6p2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.check6p3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.check6p4' depends on axioms: [propext, Classical.choice, Quot.sound]
+56580a01e60a9f97a40868dc75274989192df9ee738e781a980e11594f3b4f30  Arm6Part1.lean
+'V13.Tube.check6p5' depends on axioms: [propext, Classical.choice, Quot.sound]
+31fa387b25196a8912ca82a9c1705c346ade1b2aaf29d404cff6dbc092f73da3  Arm6Part2.lean
+'V13.Tube.check6p8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.check6p9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.check6p10' depends on axioms: [propext, Classical.choice, Quot.sound]
+47bb1536bbcd2e2c7b1aa800512966542756cc43944d4e264bb9632f13f165b4  Arm6Part3.lean
+'V13.Tube.check6p11' depends on axioms: [propext, Classical.choice, Quot.sound]
+d099f7793a65727c73fc913dbd2d8a22b2f586d123c8023807058cdef5cd0234  Arm6Part4.lean
+'V13.Tube.check6p12' depends on axioms: [propext, Classical.choice, Quot.sound]
+5ad80286273a8dd24015331792de37684be145c7ff6e0998d71732ab9b9a3e3d  Orbit6.lean
+'V13.Tube.reject6' depends on axioms: [propext, Classical.choice, Quot.sound]
+3ad6c2cc7bca5216cddd4239854e31a7dad4ae44148e3c02af9822cdbabf96f8  FullOrbit.lean
+V13.Tube.everyRoot (r : V13.Tube.Labels) : V13.Tube.rejectedRoot V13.Tube.sample r
+V13.Tube.noSingle {v : V13.Tube.Labels → V13.E} {X : Fin 3 → V13.E} (h : V13.Shape v) (nz : ∃ j, X j ≠ 0)
+  (near : V13.Tube.fits v V13.Tube.sample X 3) : ¬∃! x, V13.unstable (V13.hull v) (V13.centroid (V13.hull v)) x
+V13.Tube.fullOrbit (L : V13.E ≃ₗ[ℝ] V13.E) :
+  ¬∃! x, V13.unstable (V13.hull (⇑L ∘ V13.Tube.Actual.pts)) (V13.centroid (V13.hull (⇑L ∘ V13.Tube.Actual.pts))) x
+def V13.Tube.fits : (V13.Tube.Labels → V13.E) → V13.Tube.Data → (Fin 3 → V13.E) → ℕ → Prop :=
+fun v P X h => ∀ (i : V13.Tube.Labels), ‖V13.Orbit.spoke v i - V13.Gram.lin X (P i)‖ ≤ ↑h * V13.Tube.size X
+def V13.unstable : Set V13.E → V13.E → V13.E → Prop :=
+fun K g x => x ∈ frontier K ∧ ∃ ε, 0 < ε ∧ ∀ y ∈ frontier K, y ≠ x → dist y x < ε → ‖y - g‖ < ‖x - g‖
+def V13.centroid : Set V13.E → V13.E :=
+fun K => (V13.mass K)⁻¹ • ∫ (x : V13.E) in K, x
+'V13.Tube.noBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.reflRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.everyRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.noSingle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.fullOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Symmetry CloudBounds Arm6Part0 Arm6Part1 Arm6Part2 Arm6Part3 Arm6Part4 Orbit6 FullOrbit
