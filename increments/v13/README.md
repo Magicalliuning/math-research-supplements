@@ -396,6 +396,18 @@ The same subset and weights work for all directions, including the zero set of t
 
 [Frame](Frame.lean) works on symmetric matrices with bottom-right entry zero. Subtracting a scalar multiple of the identity has no effect on either the trace objective or the tight step tests. Thus the problem has five variables. Apply real homogeneous duality to the perturbation inequality. [Thin](Thin.lean) removes a linearly dependent coefficient by the minimum positive-denominator ratio until the remaining forms are independent. This proves the cardinal bound without numerical rank assumptions. Substitute $uu^T-u_3^2 I$ to obtain the displayed identity. V13.Orbit.stressSigned recovers the earlier directional test. The path theorem also retains the previously proved central-section estimates. No completeness assumption on any external tree list is needed.
 
+## Converse and global optimality
+
+[Optimality.lean](Optimality.lean) proves V13.Orbit.maximal_iff. For a full-dimensional solid with all extreme points labelled and a valid rooted parent map, the five-term identity is **equivalent to global determinant maximality** at the current root radius. In particular no local optimality assumption is hidden in the converse.
+
+For any matrix $A$ preserving the weak steps, apply the identity to its three rows and sum. The step terms give
+
+$$
+\|A\|_F^2\|R\|^2\le 3\|AR\|^2 .
+$$
+
+This also applies when $A$ is singular. If $\|AR\|\le\|R\|$, then $\|A\|_F^2\le3$. [DetBound.lean](DetBound.lean) proves the row determinant inequality by the vector product identity and Cauchy–Schwarz. The arithmetic-geometric mean inequality on the three squared row norms then gives $|\det A|\le1$. The forward implication is the perturbation and sparsification result above.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -406,6 +418,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 510 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 512 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.

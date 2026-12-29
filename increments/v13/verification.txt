@@ -1348,3 +1348,17 @@ fun {ι} v r p =>
 'V13.Orbit.countFive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.pathsFive' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed Thin Frame FiveCount
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+bc5e9dd20a7a7107d30e405f0ec1f1b1b5f1275ba7c42a09b7d8e675af426e88  DetBound.lean
+84f426771e0249bb11aa577fb16a3f2e2bc507b2382117d6019ecdbf5100d086  Optimality.lean
+V13.Orbit.traceBound {ι : Type} {v : ι → V13.E} {p : ι → ι} {r : ι} (g : V13.Orbit.stress v r p) (A : V13.Orbit.Sq)
+  (ok : V13.Orbit.preserves v r p (V13.Orbit.action A)) :
+  (∑ j, ‖V13.Orbit.rowVec A j‖ ^ 2) * ‖V13.Orbit.spoke v r‖ ^ 2 ≤ 3 * ‖(V13.Orbit.action A) (V13.Orbit.spoke v r)‖ ^ 2
+V13.Orbit.maximal_iff {ι : Type} [Fintype ι] {v : ι → V13.E} {p : ι → ι} {r : ι} (h : V13.Shape v)
+  (w : V13.works v r p) : V13.Orbit.maximal v r p ↔ V13.Orbit.stress v r p
+'V13.Orbit.traceBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.determinantBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.certifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.maximal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed DetBound Optimality
