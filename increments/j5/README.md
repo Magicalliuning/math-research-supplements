@@ -13,6 +13,18 @@ Liuning Peng (Magicalliuning), 28–29 December 2026 UTC. AI disclosure: OpenAI 
 
 For comparison, [Open Quantum Problem 15 in formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/41f94edbb756c2e95d2d0f6dd96ad4288c98ea31/FormalConjectures/OpenQuantumProblems/15.lean) uses products of local density matrices and partial transposition on the second factor. It includes a general proof of absolute separability implying absolute PPT. Our code uses pure local factors and first partial transposition throughout. It does not import that file.
 
+## Full signed (1,7,1) family I − A xx† + B yy†
+
+[RightArc.lean](RightArc.lean), theorems **Qutrit.U171.signed_full_iff** and **Qutrit.U171.signed_full_appt_iff**, closes the full signed (1,7,1) spectral family `(1+B, 1, 1, 1, 1, 1, 1, 1, 1−A)` for all `A ≥ 0` and `0 ≤ B ≤ 2` (equivalently `I − A xx† + B yy†` for arbitrary orthonormal complex vectors `x, y`): it is absolutely PPT if and only if it is absolutely separable, and either holds exactly when
+
+    A + B²/4 ≤ 1.
+
+This proves the signed (1,7,1) family only — NOT the full two-qutrit APPT = ASEP conjecture. Credit to [Pei Li and Bang-Hai Wang, A171](https://zenodo.org/records/25471971), notes `06ae063e` and `8f023a48` (and `derivations-I/05-two-arcs.md`). AI assistants (OpenAI Codex and Antigravity verifier) contributed to formalization, independent clean replay and exposition.
+
+New modules in topological order after `SignedPlan.lean`: [HollowTwo.lean](HollowTwo.lean), [SignedRows.lean](SignedRows.lean), [SignedWeak.lean](SignedWeak.lean), [CompletePair.lean](CompletePair.lean), [SignedLeft.lean](SignedLeft.lean) (left half `0 ≤ B ≤ 1`, **signed_left_iff** / **signed_left_appt_iff** / **signed_left_price**), [RightBoxes.lean](RightBoxes.lean) (exact Bernstein positivity identities), [RightTakagi.lean](RightTakagi.lean) (rank-one-negative selection and 2×2 Takagi turn), [RightEdges.lean](RightEdges.lean) (right-half matrix assembly, **right_made_sep**), and [RightArc.lean](RightArc.lean) (**right_u_lt_bound**, **signed_full_price**, **signed_full_iff**, **signed_full_appt_iff**).
+
+For the exact 142-module dependency closure (including `BaseZ2.lean`, 132 earlier modules in this directory, and the 9 new modules), use `bash replay.sh --u171`. The default `replay.sh` appends these 9 modules to the full list (185 modules total). [Verification output](verification.txt) records the independent clean replay of all 142 transitive modules plus a standalone `AuditU171` module with `leanchecker --verbose`; the other 43 unrelated modules in default `replay.sh` were untouched and not re-run in this pass.
+
 ## Scalar allocation for the left half of the signed arc
 
 [SignedPlan.lean](SignedPlan.lean), theorem **Qutrit.U171.plan_all**, proves a simultaneous allocation for 0 ≤ a,u,v ≤ 1 and 0 < b ≤ 1/2. Here a is the weak-row mass, u and v are the two first-row masses after normalization, A = 1−b² and B = 2b. Define

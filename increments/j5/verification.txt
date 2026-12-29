@@ -1559,3 +1559,138 @@ replaying LeftPhysical
 Replaying SignedPlan
 replaying SignedPlan
 clean replay passed
+
+=== Independent clean replay: U171 full signed (1,7,1) family (2026-12-29T10:07:31Z) ===
+Host: independent Linux x86_64 verifier host (single-core pinned, LEAN_NUM_THREADS=1, nice -n 19)
+Flags: lean -j1 -M6144 -DautoImplicit=false -DrelaxedAutoImplicit=false
+Lean version: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+lean binary SHA-256: e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550
+Mathlib lake-manifest.json SHA-256: 1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03
+Scope: Fresh isolated build directory with zero prior .olean files and pure Mathlib LEAN_PATH (no staged dirs).
+Replayed ALL 142 transitive non-Mathlib modules from source (BaseZ2.lean + 132 frozen increments/j5/*.lean deps + 9 new U171 modules) plus standalone AuditU171.lean, followed by leanchecker --verbose on all 143 modules.
+The remaining 43 modules in default replay.sh are not imported by U171, were unchanged, and were not re-run in this pass.
+Timings: BUILD_TOTAL_SEC=626 (142 modules; AuditU171: 1s), CHECK_TOTAL_SEC=353 (all 143 modules), GRAND_TOTAL_SEC=981.
+
+Source SHA-256 digests (BaseZ2.lean + 9 new U171 modules):
+e919510a3d38978144f6b734f5501dba8d3d9ead6101bdfe1350a8cba686781d  BaseZ2.lean
+bb2055d331329ff5001c61a036a7f81d77e39a589502bac8489fb7d4a2e86973  HollowTwo.lean
+a01ca44f6494258f17f012d104445f0ecb85db2010be9a9653a4b318fe28d992  SignedRows.lean
+85d7e2ea132c9a7641fa54c4f1b2c58204bf525eb7e61bc06829c7ad0e957f7c  SignedWeak.lean
+bd0b007a77d8edede40e3a228cf0c44345231651e0eeb1279c1c21052c2f49e0  CompletePair.lean
+b4e13e811fc22ae54e72586e5c103ac65fc630f01ecb96df291b9b4bf822f173  SignedLeft.lean
+c33dca018b50c4bbb8807d79bcb689fb7f7514fb520182b836524f17505c70cb  RightBoxes.lean
+efa1ff7623bd6d417df3fb537280cb2ec7960910378d8c20e9ec52c5889e68bd  RightTakagi.lean
+0858f38427cf40eeb6e60e7f4b101a4612189dcf733158ebe2ac74f3fcb5dd0e  RightEdges.lean
+9081fdd0ed30e9d9660bb65f88afd2882f3a3d34fea23dedb205fc0e38d3b881  RightArc.lean
+
+Forbidden-token scan across the 9 new .lean files:
+- sorry / admit / axiom (excl. #print axioms) / unsafe / implemented_by / extern / native_decide / ofReduceBool / trustCompiler / skipKernelTC / opaque / partial / macro / elab / syntax / initialize / builtin_initialize / run_cmd / run_meta / run_tac / simproc / local instance / #eval / #reduce: 0 hits.
+- set_option maxHeartbeats: 11 hits total (SignedWeak.lean: 1 line, 1200000; RightBoxes.lean: 10 lines, 2000000 x6 and 8000000 x4).
+
+Compiler diagnostics across all 142 modules:
+- Errors: 0.
+- Non-standard axioms (across all 780 '#print axioms' lines): 0 (every line is a subset of [propext, Classical.choice, Quot.sound]).
+- Harmless linter warnings only: 118 unused simp args, 3 unused variables (h, ht, hx), 2 unnecessarySeqFocus, 1 unused tactic push_cast, 1 unused tactic linear_combination, 1 unexecuted tactic.
+
+Build timings and '#print axioms' for the 9 new modules:
+Building HollowTwo
+'Qutrit.U171.hollow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.same_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT HollowTwo (2s)
+Building SignedRows
+'Qutrit.U171.signed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT SignedRows (2s)
+Building SignedWeak
+'Qutrit.U171.weak_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT SignedWeak (5s)
+Building CompletePair
+'Qutrit.U171.extend_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.plane_ppt' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT CompletePair (3s)
+Building SignedLeft
+'Qutrit.U171.strong_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_made_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_made_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_left_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_left_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_left_appt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_left_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT SignedLeft (5s)
+Building RightBoxes
+'Qutrit.U171.rY_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.rZ_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.rQ1_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.rQ2_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT RightBoxes (27s)
+Building RightTakagi
+'Qutrit.U171.selection_one_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.sym2_takagi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.takagi_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT RightTakagi (8s)
+Building RightEdges
+'Qutrit.U171.RightParams.scalar_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.planeY_one_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.rev_mark_planeY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.right_made_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT RightEdges (63s)
+Building RightArc
+'Qutrit.U171.right_u_lt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_full_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_full_appt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT RightArc (53s)
+
+Standalone AuditU171 (#check + #print axioms):
+@Qutrit.U171.signed_left_iff : ∀ {A B : ℝ},
+  0 ≤ A → 0 ≤ B → B ≤ 1 → (Qutrit.ASep (Qutrit.U171.signedSpec A B) ↔ A + B ^ 2 / 4 ≤ 1)
+@Qutrit.U171.signed_left_appt_iff : ∀ {A B : ℝ},
+  0 ≤ A → 0 ≤ B → B ≤ 1 → (Qutrit.APPT (Qutrit.U171.signedSpec A B) ↔ Qutrit.ASep (Qutrit.U171.signedSpec A B))
+@Qutrit.U171.right_made_sep : ∀ {b p q t u : ℝ},
+  Qutrit.U171.RightParams b p q t u →
+    ∀ {x : Qutrit.U711.PlaneVec} {x2 : Qutrit.LocalVec},
+      Qutrit.U117.sqLen x = 1 - u → Qutrit.U117.sqLen x2 = u → Qutrit.Sep (Qutrit.U171.rightMade b p q t x x2)
+@Qutrit.U171.right_u_lt_bound : ∀ {b p q t u : ℝ},
+  1 / 2 < b →
+    b < 1 →
+      0 ≤ t →
+        t ≤ q →
+          q ≤ p →
+            p + q + t = 1 →
+              2 / 5 < √(p * q) →
+                (∀ (μ : ℝ),
+                    μ = min 1 (2 * (1 - √(t / q))) →
+                      μ * ((1 - b ^ 2) * u + 2 * b ^ 2 * t) / (1 + b ^ 2) < 1 - b / ((1 + b ^ 2) * √(p * q))) →
+                  t < 1 / 5 ∧ q > t ∧ u < (1 - 6 * t) / 3
+@Qutrit.U171.signed_full_price : ∀ {b : ℝ},
+  0 ≤ b →
+    b ≤ 1 →
+      ∀ {V : Qutrit.Frame},
+        Qutrit.Unitary V →
+          ∀ {w : Qutrit.Spec}, Qutrit.total w = 1 → Qutrit.Block V w → (1 - b ^ 2) * w 8 - 2 * b * w 0 ≤ 1
+@Qutrit.U171.signed_full_iff : ∀ {A B : ℝ},
+  0 ≤ A → 0 ≤ B → B ≤ 2 → (Qutrit.ASep (Qutrit.U171.signedSpec A B) ↔ A + B ^ 2 / 4 ≤ 1)
+@Qutrit.U171.signed_full_appt_iff : ∀ {A B : ℝ},
+  0 ≤ A → 0 ≤ B → B ≤ 2 → (Qutrit.APPT (Qutrit.U171.signedSpec A B) ↔ Qutrit.ASep (Qutrit.U171.signedSpec A B))
+'Qutrit.U171.signed_left_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_left_appt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.right_made_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.right_u_lt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_full_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_full_appt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+leanchecker --verbose timings (9 new modules + AuditU171; all 143/143 passed):
+CHECKED HollowTwo (3s)
+CHECKED SignedRows (2s)
+CHECKED SignedWeak (3s)
+CHECKED CompletePair (2s)
+CHECKED SignedLeft (3s)
+CHECKED RightBoxes (3s)
+CHECKED RightTakagi (2s)
+CHECKED RightEdges (5s)
+CHECKED RightArc (3s)
+CHECKED AuditU171 (2s)
+
+ALL_142_PLUS_AUDIT_CLEAN_REPLAY_PASSED
