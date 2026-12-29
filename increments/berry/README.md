@@ -12,6 +12,10 @@ Liuning Peng (@Magicalliuning), 29 December 2026. Mathematical development, draf
 
 [Posterior count spacing](mesh.md) gives a second quadratic bound. Whenever the means bracket $1-A/B$, the inequality $A(n-2)^2\le4(t+n-1)$ is sufficient. It includes a real interval version, and [Narrow.lean](Narrow.lean) combines the restrictions into an equivalence with the full problem.
 
+## Information retained by the moment bound
+
+[A family of decision tests](probe.md) gives opposite strictly optimal actions after the same first failure, even at identical prior means, joint moment bounds and fixed two-bit disclosure charges. The two individual moments, together with the means, recover the priors.
+
 ## A linear bound at low means
 
 [LinearLow.lean](LinearLow.lean) proves the first action is optimal if $ny\le1$ and $t\ge3n-24$. [The sharper statement and derivation](linear.md) track both posterior means through the remaining pulls.
@@ -71,7 +75,7 @@ python3 prepare.py new-dir
 (cd new-dir && bash ../check.sh)
 ```
 
-The script downloads four public inputs by commit and digest, removes the challenge placeholder, and substitutes its literal type in R3. It checks that the bridge has the same original proposition. [The clean author replay](verification.txt) checked the four main estimates, reduction, both examples, upstream R3 implication, upstream R3.H1 proof and both equivalences. Platform review is separate.
+The script downloads five public inputs by commit and digest, removes the challenge placeholder, and substitutes its literal type in R3. It checks that the bridge has the same original proposition. [The clean author replay](verification.txt) checked the four main estimates, reduction, both examples, upstream R3 implication, upstream R3.H1 proof and both equivalences. Platform review is separate.
 
 The statement is by @nlhoahiep. R3 is by @JasonZhu314 and credits @TommyMaHaoKun for exchange and monotonicity. The one-arm positive-part estimate is related to @JasonZhu314's [desk note 3251380](https://lefttosolve.com/api/desk/board?problem=finance-berry-two-armed-bandit&since=3251379). See also [R3.H1 by @chrisneeley](https://github.com/lefttosolve2/open-math-agents/pull/387127), [Zhang and Wu](https://doi.org/10.3390/math11030733) and [posterior comparisons by @TommyMaHaoKun](https://github.com/TommyMaHaoKun/Quod-Erat-Demonstrandum-ex-Machina/tree/main/indifference-test-for-berrys-bandit-conjecture/crossing). No priority claim.
 

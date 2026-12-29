@@ -4,6 +4,7 @@ Lean 4.33.1, Linux x86_64. Clean author replay.
 0402b67f947abac549104d83ec2760ad5bc0105cb945e9047c2121d5513cd598 OMAReductions/R_finance_berry_two_armed_bandit_R3.lean
 7ad4aa02cd3590d47106488f7ed7c9d8a947da3fb119fe55ecc9b82c84e1d0a7 Established.lean
 02f4e74e0b3e063125dd4caec97d27ea2c9ed759dfe4de2c220beae9c5d8623d External.lean
+4e6eb68e58ee6754663d625a29c6d63529e8a58f0284355574c369d185196c00 ChargeDefs.lean
 2f1d57e6420367429c1bb5ac74d1b6f7980af557cec32306bc5920bf88785883 Reduction.lean
 b49e4772f14037e2af2f4166c0349619929c616c4abc0c68ac61215b97ee4567 Guard.lean
 18bb02c33a19b765822257037630d7c9d7f985909b53fa3d021b38e91c8b9fe4 Bridge.lean
@@ -38,6 +39,10 @@ f853a274378ac1c4101c49fc47f78f347ae9190344f39b8a5859e5d881fb5265 QuadraticLow.le
 0d1ec3ea9aec5fb0416b4f1310c58f323bc3f29f34f11503ee4c0e6dc4c7157b FloorLaw.lean
 c322a78de03640c957a5b39cd854c349226f939c2208dd1a9e2f74dd2c6add40 LinearBarrier.lean
 974bc856b545c5323ee12b944a20c6ee5847dbf7611e5510d1dd3d5955129709 LinearLow.lean
+75aaacbc8bb3d4ac697aa8302c2e6a577f51fcb71c34b34dda898ee2f59e2321 Recovery.lean
+e2a76fca5624ddb6c07306b6b04770b9614963fa7b6569c68469537d23a21740 Returning.lean
+426eee65adf480e8a257b159e407b67c8ce7afd63060dbc13eccc659b30c98ae Moments.lean
+48d886872e15f12f3ff3be2b55f85dd664bff041aad5a7dc5cad80cbf22d6082 Probe.lean
 
 'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -131,4 +136,13 @@ c322a78de03640c957a5b39cd854c349226f939c2208dd1a9e2f74dd2c6add40 LinearBarrier.l
 'BerryShift.linear_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BerryShift.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BerryShift.linear_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRecovery.above_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRecovery.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRecovery.retry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRecovery.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryProbe.labelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryProbe.valid_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryProbe.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryProbe.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryProbe.no_sign_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
