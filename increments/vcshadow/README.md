@@ -34,6 +34,12 @@ Then $D$ is a nonempty antichain of VC dimension at most two and minimum size at
 
 Indeed the marked estimate gives $|K|\le |D|+1$. If $D$ attained its own shadow bound, the dimension-two theorem would give a complete layer and $K$ could add at most one edge to the resulting complete graph. [Two distinct neighbors at every remaining point](AlmostPair.lean) follow from tightness, so no new point could occur. Completeness of $K$ would give a complete link at $x$, which the preceding result rules out. This leaves exactly the stated one-unit gap.
 
+## A one-unit deficit in dimension two
+
+[**Sections.no_two_missing**](TwoMissing.lean) rules out a particular pair-shadow graph for a VC-two antichain of sets of size at least three with $|H_2(F)|\le |F|+1$. The graph cannot consist of a universal vertex $z$ with at least five neighbors, each of which has exactly two nonneighbors among the other neighbors of $z$.
+
+The more general [degree obstruction](DegreeObstruction.lean) uses [double counting](NearGraph.lean) to find a neighbor $a$ of $z$ in more members than its graph degree. For any neighbor $w$ of $z$ not adjacent to $a$, the common neighborhood of $z,w$ must be a clique. Otherwise the double section at $z,w$ spends the entire available unit, forcing its complementary projection to be shattering-extremal. [The section at $a$](LinkExcess.lean) inherits extremality and has no three-term inclusion chain, since $w$ cannot occur with $a$ and only $z$ is left to restore. Thus it has VC dimension at most one, contradicting the choice of $a$.
+
 ## Two equivalent counting problems
 
 [**conjecture_iff_projections** and **conjecture_iff_swaps**](ProjectionReduction.lean) each reduce **both** parts of Zhao–Ge 4.1 to a single counting inequality. These are equivalences, with the new inequalities still open here.
