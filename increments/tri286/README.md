@@ -4,6 +4,19 @@ Liuning Peng (@Magicalliuning), with OpenAI Codex (GPT-6) for mathematical devel
 
 [OEIS A286297](https://oeis.org/A286297) asks whether every column and both diagonal families are permutations of the nonnegative integers. The full conjecture remains open in this work.
 
+## Shift-free one-sided logarithmic energy reduction for all values `v ≥ 1` (`R1.H2.R4`)
+
+[UnifiedShiftFree.lean](UnifiedShiftFree.lean) (modular source: [ShiftFreeLogCost.lean](ShiftFreeLogCost.lean); guard: [UnifiedShiftFreeGuard.lean](UnifiedShiftFreeGuard.lean); standalone Lean 4.33.1 check against full `Mathlib` and the merged upstream parent `OMAReductions.R_oeis_a286297_R1`, zero `set_option`, default 200,000 heartbeats) eliminates **all** dependence on the unknown omitted column `c`, the inverse map `invH`, the active window `Active(N)`, and the entropy kernel `Φ` from `R1.H2.R3`, reducing `OMA.R_oeis_a286297_R1.H2` to two completely shift-free, one-sided open hypotheses expressed solely in terms of the concrete negative-column positions `x(g) = n - g` where `V n (-g) = v`:
+
+* **Automatic uniform early-count & finite early `Φ`-cost (`shift_free_early_cnt`, `shift_free_early_phi_bd`)**: from a single one-sided logarithmic early bound `√2 g - (n - g) ≤ log g + C` (over 8× weaker than `LRC07`'s `1/4` margin, with zero assumptions on `v = 0`), injectivity of `h` on `U` forces `#(U ∩ [0, ⌊s⌋]) ≤ s / √2 + (log N + C₁ + 2) / √2 + 1`, and the elementary telescoping bound `∑ (log k)² / k² ≤ ∑ 16 / (k √k) ≤ 32` bounds the entire early-mark `Φ`-cost (`i ≤ √2 h(i)`) by a fixed constant `O(1)`.
+* **Shift-free late weighted `L²` lower bound (`unified_shift_free_l2_lower`, `least_omission_shift_free_l2_lower`)**: combining with `least_omission_log_cost` (`μ / √2 < 49 / 100`) and eliminating the fixed shift `c` via elementary quadratic Cauchy-Schwarz proves unconditionally that late marks alone must satisfy:
+  `(3 / 50) * log M ≤ ∑_{g ∈ Icc g₀ M} (max 0 (x g - √2 g))² / g² + K_sf` for all sufficiently large `M`.
+* **Two completely shift-free, one-sided open hypotheses (`H1`, `H2`)**:
+  * **`H1`**: `∃ g₀ C, ∀ g ≥ g₀, 2 ≤ g → ∀ n ≥ g, V n (-g) = v → √2 g - (n - g) ≤ log g + C`.
+  * **`H2`**: `∀ g₀ x, (∀ g ≥ g₀, V (x g + g) (-g) = v) → ∀ M₁, ∃ M ≥ M₁, ∑_{g ∈ Icc g₀ M} (max 0 (x g - √2 g))² / g² ≤ (1 / 20) log M`.
+
+Both exported declarations (`unified_shift_free_l2_lower`, `main`) pass live upstream `tools/lint.py` (`ok: true`), compile cleanly in `134.52s` (`7.48 GiB` peak RSS) under `-DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true` with default heartbeats, and depend only on `[propext, Classical.choice, Quot.sound]`. Both `H1` and `H2` remain open.
+
 ## Unified entropy-optimal logarithmic `Φ`-cost reduction for all values `v ≥ 1` (`R1.H2.R3`)
 
 [UnifiedLogCost.lean](UnifiedLogCost.lean) (modular source: [LogCost.lean](LogCost.lean); guard: [UnifiedLogCostGuard.lean](UnifiedLogCostGuard.lean); standalone Lean 4.33.1 check against full `Mathlib` and the merged upstream parent `OMAReductions.R_oeis_a286297_R1`, zero `set_option`, default 200,000 heartbeats) unifies **all** values `v ≥ 1` (both `v = 1` and `v ≥ 2`, and both single-omission and two-omission cases simultaneously — completely eliminating the two-omission vs. single-omission case split) for `OMA.R_oeis_a286297_R1.H2`:
