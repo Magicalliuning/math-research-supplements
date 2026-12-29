@@ -47,4 +47,4 @@ def pairs(n,split=False):
     return dict(n=n,sites=sites,rs=rs,counts=counts,phi=phi,w=w,base=base,groups=keys,cap=out[0],num=out[1],scale=out[2],z=out[3],u=out[4])
 if __name__=='__main__':
     for n in map(int,sys.argv[1:]):
-        open(f'bounds/pair{n}.json','w').write(json.dumps(pairs(n)))
+        open(__import__('pathlib').Path(__file__).parent / f'pair{n}.json','w').write(json.dumps(pairs(n)))

@@ -19,8 +19,7 @@ def module(n):
     extra.append(min(bill(d,s)+bill(d*2,t)+a['phi'][d]*dist[len(sites)*s+t] for s in range(len(sites)) for t in range(len(sites))))
  assert sum(fee)+sum(z[s] for s in shell)-sum(extra)-a['base']==a['num']
  print(n,'price total',sum(fee)+sum(z[s] for s in shell),'parity',a['base'],'pair deduction',sum(extra),'cap',a['cap'])
- text=f"""import DelacorteRadialPairs
-import DelacorteRadialGroupSize
+ text=f"""import Orbit
 
 /- A checked orbit table. Equal radii may occur in distinct dihedral orbits.
    Prices were found by a relaxation and are used only through integer inequalities. -/
@@ -39,6 +38,9 @@ private def r : J ↪ Label {n} := ⟨fun j => ⟨2*j.val+{2*ds[0]-1},by have :=
   intro i j h; apply Fin.ext
   have u := congrArg Fin.val h
   change 2*i.val+{2*ds[0]-1} = 2*j.val+{2*ds[0]-1} at u; omega⟩
+private def coeff : Array ℕ := {fmt([0]+[a["phi"][d]*(N//d) for d in range(1,N//2+1)])}
+private def lo : Array ℤ := {fmt([v[0] for v in sites])}
+private def hi : Array ℤ := {fmt([v[1] for v in sites])}
 private def wt : Array ℤ := {fmt(W)}
 private def rows : Array ℤ := {fmt(fee)}
 private def level : Array ℤ := {fmt(R)}
@@ -53,18 +55,42 @@ private def rad (s : Orbit) := level[s.val]!
 private def col (c : Cell {n}) := price (which c)
 private def charge (j : J) := groupFees[j.val]!
 private def minSum (s t : Orbit) := metric[{len(sites)}*s.val+t.val]!
-private theorem wcheck : ∀ i : Label {n}, weight {n} i = wt[i.val]! := by decide +kernel
+private theorem table : ∀ d : Fin ({n}*{n}+1), mass {n} d.val = (↑(coeff[d.val]?.getD 0) : ℤ) := by
+  decide +kernel
+private theorem checkRec : ∀ i : Label {n}, (partialWeight coeff (i.val+1) {N+1} : ℤ) = wt[i.val]! := by
+  apply all_fin; decide +kernel
+private theorem wcheck (i : Label {n}) : weight {n} i = wt[i.val]! :=
+  (sum_weight table i).trans (checkRec i)
 private theorem rcheck : ∀ a : Cell {n}, radius {n} a = rad (which a) := by decide +kernel
 private theorem prices : ∀ i : Label {n}, ∀ s : Orbit, wt[i.val]! * rad s ≤ row i + price s := by
   decide +kernel
-private theorem geometry : ∀ a b : Cell {n}, minSum (which a) (which b) ≤
+private theorem tag_check : ∀ a : Cell {n},
+    lo[(which a).val]! = min |coord {n} a.1| |coord {n} a.2| ∧
+    hi[(which a).val]! = max |coord {n} a.1| |coord {n} a.2| := by decide +kernel
+private theorem table_check : ∀ i j : Orbit,
+    minSum i j = (lo[i.val]! - lo[j.val]!)^2 + (hi[i.val]! - hi[j.val]!)^2 := by decide +kernel
+private theorem geometry (a b : Cell {n}) : minSum (which a) (which b) ≤
     (coord {n} a.1 + coord {n} b.1)^2 + (coord {n} a.2 + coord {n} b.2)^2 := by
-  decide +kernel
-private theorem bill : ∀ (j : J) (s t : Orbit),
+  rw [table_check,(tag_check a).1,(tag_check b).1,(tag_check a).2,(tag_check b).2]
+  exact cheapest _ _ _ _
+private def ok (j : J) (s t : Orbit) :=
+  decide (
     charge j + parityCharge {n} (divs j) ≤
     (row (l j)+price s-wt[(l j).val]! * rad s) +
     (row (r j)+price t-wt[(r j).val]! * rad t) +
-    ((divs j).totient : ℤ) * minSum s t := by decide +kernel
+    ((divs j).totient : ℤ) * minSum s t)
+private def page (j : J) := (List.finRange {len(sites)}).all fun s => (List.finRange {len(sites)}).all (ok j s)
+{chr(10).join(f'private theorem page{j} : page {j} = true := by decide +kernel' for j in range(len(ds)))}
+private theorem pages (j : J) : page j = true := by
+  fin_cases j
+{chr(10).join(f'  · exact page{j}' for j in range(len(ds)))}
+private theorem bill (j : J) (s t : Orbit) :
+    charge j + parityCharge {n} (divs j) ≤
+    (row (l j)+price s-wt[(l j).val]! * rad s) +
+    (row (r j)+price t-wt[(r j).val]! * rad t) +
+    ((divs j).totient : ℤ) * minSum s t := by
+  have q := List.all_eq_true.mp (pages j) s (List.mem_finRange s)
+  exact of_decide_eq_true (List.all_eq_true.mp q t (List.mem_finRange t))
 
 theorem cap : OMA.S_oeis_a261177.a {n} ≤ {a['cap']} := by
   apply paired {n} {a['cap']} row col divs l r charge (fun d _ => group_card _ _)
