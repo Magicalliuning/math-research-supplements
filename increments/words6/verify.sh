@@ -15,13 +15,19 @@ lp=$(python3 -c 'import os,sys;print(os.pathsep.join(os.path.abspath(p) for p in
 "$lean" --version
 export LEAN_PATH="$out:$lp"
 export LEAN_NUM_THREADS=1
-for module in Alignment Ends Eight Conflict Period Finite Four Bridge Witness \
+mode=${1:-all}
+case "$mode" in
+  even) files=(Alignment Finite Blowup Repetition Boundary Facing Forced Paired Gaps EvenUpper Even) ;;
+  all) files=(Alignment Ends Eight Conflict Period Finite Four Bridge Witness \
   Bank Templates Masks Columns Pack Tables Canon Walk Pool Split \
-  Cases{0..13} Coverage Blowup Transfer Minimum Extra Packed Main Repetition Boundary Facing Forced; do
+  Cases{0..13} Coverage Blowup Transfer Minimum Extra Packed Main Repetition Boundary Facing Forced Paired Gaps EvenUpper Even) ;;
+  *) echo 'expected all or even' >&2; exit 2 ;;
+esac
+for module in "${files[@]}"; do
   echo "$module"
   "$lean" -j1 -R "$src" -o "$out/$module.olean" "$src/$module.lean" | tee "$out/$module.log"
 done
-python3 - "$out" <<'PY'
+python3 - "$out" "$mode" <<'PY'
 from pathlib import Path
 import re,sys
 seen=set()
@@ -33,7 +39,9 @@ for path in Path(sys.argv[1]).glob('*.log'):
         if not set(deps.split(', ')) <= {'propext','Classical.choice','Quot.sound'}:
             raise SystemExit((name,deps))
         seen.add(name)
-required={'eight','table_sound','cover7','minimum','enough_seven_masks','gap_free','main','EvenSide.necessary','EvenSide.lower'}
+required={'EvenSide.universal','EvenSide.still_sharp','EvenSide.lower','EvenSide.upper'}
+if sys.argv[2] == 'all':
+    required |= {'eight','table_sound','cover7','minimum','enough_seven_masks','gap_free','main','EvenSide.necessary','EvenSide.lower'}
 if not required<=seen:
     raise SystemExit('Missing axiom output: '+str(required-seen))
 print('Checked',len(seen),'axiom reports')

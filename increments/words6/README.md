@@ -1,4 +1,4 @@
-# Six left vertices and ordinary word representation
+# Ordinary word representation on even left sides
 
 Liuning Peng (Magicalliuning), with AI assistance from OpenAI Codex for the
 argument, formalization and checks. This directory concerns the least size
@@ -9,7 +9,30 @@ balanced bound. Their Lemma 6.1 also gives the four-copy upper bound.
 See also [Mozhui and Krishna](https://arxiv.org/abs/2506.01057).
 The fixed-side minimum is a separate question.
 
-## Result
+## Exact value for every even left side of size at least six
+
+Let U(n) be the bipartite incidence graph of n left letters and all
+subsets of those letters as right vertices. For every integer k ≥ 3,
+
+**R(U(2k)) = k + 1.**
+
+[Even.lean](Even.lean) proves the following results in the namespace
+`Words6.EvenSide` for ordinary uniform word representation.
+
+* `universal` proves this equality, including the empty and full
+  neighbourhoods. It is quantified over all k ≥ 3.
+* `still_sharp` obtains the same value for the induced subgraph
+  keeping just the right vertices missing between 1 and k−1 letters.
+* `exact_of_omissions` covers every finite right side containing those
+  neighbourhoods, allowing arbitrary further right vertices and repetitions.
+
+The proof uses no enumeration at fixed k. Its lower bound is the
+boundary argument below. Its upper bound uses a direct version of the
+paired construction of Mozhui and Krishna and Colbrook and Drysdale.
+Only 11 source modules are needed to check [Even.lean](Even.lean).
+The smaller six-left witness and its minimality have separate proofs.
+
+## The smallest four-copy witness on six left letters
 
 **The minimum is eight.** [Main.lean](Main.lean) proves
 `Words6.main` for Mathlib simple graphs on the disjoint union of a
@@ -256,6 +279,29 @@ Consequently the two right letters have the same strict order at every
 boundary. They share an unmarked left neighbour, so they alternate, a
 contradiction. Lifting smaller positive multiplicities rules them out too.
 
+## Constructing k+1 copies
+
+[Paired.lean](Paired.lean), [Gaps.lean](Gaps.lean) and
+[EvenUpper.lean](EvenUpper.lean) prove `upper` for any finite right side
+when k ≥ 2. Index the k left pairs by i from 0 through k−1 and call
+their letters b and a. Around the right occurrence numbered i+1,
+the two copies of that pair occur in the order b, a, b, a. Insert
+each right occurrence in one of four gaps according to its adjacency.
+
+| Neighbours in this pair | Position relative to b, a, b, a |
+|---|---|
+| neither | before the first b |
+| only b | after the first b |
+| both | after the first a |
+| only a | after the second b |
+
+The intervening occurrences of the other pairs reverse their internal
+order. Distinct left pairs exchange order between layers. The initial
+right occurrences are ordered by reversing the complete order at
+boundary 1. This breaks alternation between all distinct right letters,
+even those with identical neighbourhoods. The formal proof gives
+numerical positions and checks all three kinds of letter pairs.
+
 ## Replay
 
 Use Lean 4.33.1, Mathlib for that toolchain, Bash and Python 3. With
@@ -266,7 +312,8 @@ the path by the location of this directory.
 bash /path/to/increments/words6/verify.sh
 ```
 
-[verify.sh](verify.sh) compiles all 44 modules in dependency order into
-a fresh directory. All case data are included in the Lean sources.
+[verify.sh](verify.sh) compiles all 48 modules in dependency order into
+a fresh directory. Append `even` to the command to check just the 11 modules
+for the general even-side theorem. All case data are included in the Lean sources.
 The reported axiom sets are subsets of `propext`, `Classical.choice`
 and `Quot.sound`. These are author-side checks.
