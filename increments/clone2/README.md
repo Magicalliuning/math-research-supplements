@@ -2,6 +2,10 @@
 
 Liuning Peng · [ORCID](https://orcid.org/0009-0004-2819-1782) · 29 December 2026
 
+**[A strict upper bound of 0.574889663993](sharpen)** follows from joint estimates on thirteen signed moments in Abdul-Hadi's certificate. This is a written result with exact coefficient checks and Lean proofs of the new estimates. The unrestricted exact value remains open.
+
+[An all-degree polynomial comparison](ladder.md) pairs upper tests with feasible lower trials. Degree six suffices for an interval of initial parameters on the cycle, the singlet partial-swap moment curve, the rational gate direction and their finite mixtures.
+
 [A finite-moment counterexample in every degree](finite-moments.md) holds even for the same pure input and unitarily equivalent mixed blocks. The true Bell payoff and the endpoint resolvent differ in opposite directions.
 
 [An input-level counterexample](bell-probe.md) has identical two-party marginals and identical endpoint tests of every degree, yet the joint Bell scores differ by 1/8.
@@ -18,7 +22,7 @@ Liuning Peng · [ORCID](https://orcid.org/0009-0004-2819-1782) · 29 December 20
 
 Fix the left space $H$ and all three measurements in Section 6 of Nazeeh Abdul-Hadi's [Fixing one player in the two-copy quantum cloning game](https://github.com/nazeeh111/open-physics/blob/600eae0d05c7b6140492302c97634614fe476847/problems/two-copy-cloning/paper/fixed.tex#L490-L634). In that array, **the auxiliary space can be taken to be $H$**. The bound there was $16\dim H$. Each cell can be replaced by its canonical positive square factor while preserving its left marginal and weakly increasing the score after changing the right rotations. This holds even for singular marginals and zero cells.
 
-The array results start at the array formula. A [separate theorem](#a-separate-rank-theorem-at-the-physical-endpoints) below starts from the physical Bell contraction. The equivalence of that formula with the [unrestricted finite game](https://arxiv.org/abs/2608.00930) in both directions is used from the cited paper. No restriction is put on either player's dependence on the full question. The dimension of $H$ remains unbounded. This result gives no new numerical endpoint.
+The array results start at the array formula. A [separate theorem](#a-separate-rank-theorem-at-the-physical-endpoints) below starts from the physical Bell contraction. The equivalence of that formula with the [unrestricted finite game](https://arxiv.org/abs/2608.00930) in both directions is used from the cited paper. No restriction is put on either player's dependence on the full question. The dimension of $H$ remains unbounded. The dimension reduction alone gives no numerical endpoint.
 
 ## A test without right unitaries
 
