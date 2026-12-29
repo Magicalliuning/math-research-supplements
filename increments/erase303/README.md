@@ -330,3 +330,11 @@ A **separate Python computation** through five million terms found 6,721 arrival
 | 5,000,000 | 6,721 | 281 |
 
 All 281 unresolved values at the last cutoff ended in zero. The longest observed completed repair took 1,540,586 steps, and the oldest unresolved case had already waited 1,743,707 steps. No permanence can be inferred. To repeat, save the [OEIS table](https://oeis.org/A303462/b303462.txt) as `bfile` and run `python3 temporal.py` with assertions enabled. The reference file SHA-256 is `470d8ffe5189af031f8b1322c1000c06fd8ad89e71a952ed0b8c1dc8d4b6d9a1`. All 1,000 table entries, the digit identity, total digit length 34,489,243 and first missing value 1,999,959 agree with the available references, including the earlier five-million-term calculation by @Ho2ru in [note 2662958](https://lefttosolve.com/api/desk/board?problem=oeis-a303462&since=2662957). Only the first 96 terms of this record experiment have the Lean check.
+
+## Simultaneous projections at real time cutoffs
+
+Compile `ProjectionCuts` after `Growth`, then `Peaks`. For each fixed J there is a positive constant fraction of the first N terms, for arbitrarily large N, with the following property. At every depth j from 1 through J the entire interval of digits copied at that scale lies inside a single term. Contacts at endpoints are allowed. The containing terms may change with j.
+
+Precisely, let L(k) count the digits through k terms. At depth j the interval runs from ceil(L(k)/2^j) inclusive to ceil(L(k+1)/2^j) exclusive. Write N(s) for the largest k with L(k) ≤ 2^s. Each crossing at depth j costs a distinct old internal boundary, so there are at most N(s−j) such crossings among the first N(s) terms. The term-length estimate proved from the binary free fillings gives 2^s < (N(s)+1)(2s+7).
+
+Choose r slightly above 1/2 with r+…+r^J < 1. Along record highs of N(s)r^s the total crossing count is at most N(s)(r+…+r^J). Such highs occur arbitrarily late by the preceding length bound. The remaining terms give the theorem `projection_density`. No normality, independence or full-image hypothesis is used. This theorem alone says nothing about which digit words occur at the projected starts.
