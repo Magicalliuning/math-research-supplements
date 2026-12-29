@@ -94,3 +94,7 @@ This proves existence of gapless sums, without asserting that all sums are equal
 ## Two missing labels and the limit at three
 
 [The two-hole theorem](two.md) extends gapless balancing to two nonadjacent missing integers. An eight-label example rules out the corresponding assertion for three nonadjacent omissions.
+
+## At most two of each positive value
+
+[Two-copy inventory](thin.md) gives exact blocks for y₁ ≤ 2 and 4c+1 < (n+2)². For grouping without a length bound the inequality on c is unnecessary.
