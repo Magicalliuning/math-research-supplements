@@ -34,6 +34,15 @@ The following statements require no ordering or approximation hypotheses on the 
 
 These are the two directions behind the earlier [higher-value reduction PR](https://github.com/lefttosolve2/open-math-agents/pull/400095). That PR leaves two estimates open. The single-sum theorem also handles 1 and requires no separate estimate of T.
 
+## A separate first-moment reduction for 1
+
+[One.lean](One.lean) gives an alternative for positive columns. At k=1 let P be twice the sum of the first hinge in F, and U twice the sum of the next two hinges taken together as positive terms. Write q(n) = n²/√2. It suffices to prove both of the following open estimates.
+
+1. limsup (P(n)−q(n))/n ≤ 0.
+2. limsup (U(n)−q(n))/n > −2.
+
+The statements use the positions of 1 on the strictly negative side alone. They do not assume an order by distance or a bound on the positions of zeros. Subtract the estimates on the subsequence supplied by the second one, giving liminf F(n)/n < 1. The single-sum argument then applies. Neither direction of comparison with the hypotheses of the earlier reduction for ones is claimed.
+
 ## Proof and dependencies
 
 [Flux.lean](Flux.lean) uses the exact tail identity and weighted inequalities of [LRC07](https://github.com/lefttosolve2/open-math-agents/blob/8801a801e62d83169d87051b9b64e03da7dc8434/reductions/oeis-a286297.R1.H2.R1.lean). At a missing cut c, sum over marks to its left, replacing r and y in F by r+c and y+2c. The second difference vanishes on a tail. The resulting affine function has integer slope, which the moment obstruction forces to be positive.

@@ -1,6 +1,7 @@
 import Single
 import Two
 import Limits
+import One
 
 #print axioms OMA.solution
 #print axioms Tri286.term
@@ -82,3 +83,8 @@ import Limits
 #print axioms Tri286.reverse_cut
 #print axioms Tri286.two_negative_limit
 #print axioms Tri286.two_negative
+#print axioms Tri286.One.H1
+#print axioms Tri286.One.H2
+#print axioms Tri286.One.gap_at
+#print axioms Tri286.One.input_output
+#print axioms Tri286.One.main
