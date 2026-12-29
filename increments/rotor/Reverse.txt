@@ -1,8 +1,0 @@
-Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
-'RotorCycles.boundary_count' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RotorCycles.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
-1e1239c7d55df0aacbd34c7d8d44a36a7700d5874ebb4bb5b446040efd21886b  Reverse.lean
-'RotorCycles.exists_array' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RotorCycles.exact_range' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RotorCycles.score_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-exit 0

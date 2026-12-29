@@ -1,7 +1,0 @@
-import OMAReductions.R_oeis_a402155_R1_H4_R3
-import Mathlib
-
--- Credit: @Magicalliuning (Liuning Peng) with OpenAI Codex (GPT-6).
--- Source: https://oeis.org/A402155
--- See https://github.com/Magicalliuning/math-research-supplements/tree/dfea59907d84d8b4f5e6ba4c4cd1a39194ddb58a/increments/rotor
--- Uses: Ho2ru, parent board note 2743439, and @kamn, PR 188176 and the H1 forest.

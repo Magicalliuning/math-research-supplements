@@ -1,5 +1,0 @@
-import YangMillsThermalResponse
-#print axioms YangMillsThermalResponse.mixed_response
-#print axioms YangMillsThermalResponse.lower_trace
-#print axioms YangMillsThermalResponse.no_unit_translate
-#print axioms YangMillsThermalResponse.heat_coefficient

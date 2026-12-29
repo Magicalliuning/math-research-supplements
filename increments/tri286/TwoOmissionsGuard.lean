@@ -1,8 +1,0 @@
-import TwoOmissions
-
-#print axioms OMA.R_oeis_a286297_R1_H2_R1_H2_R4.two_omissions_structure
-#print axioms OMA.R_oeis_a286297_R1_H2_R1_H2_R4.two_omissions_residue_rigidity
-#print axioms OMA.R_oeis_a286297_R1_H2_R1_H2_R4.two_omissions_adj_no_RR
-#print axioms OMA.R_oeis_a286297_R1_H2_R1_H2_R4.two_omissions_gap_le3_no_RR
-#print axioms OMA.R_oeis_a286297_R1_H2_R1_H2_R4.single_omission_pos_strip
-#print axioms OMA.R_oeis_a286297_R1_H2_R1_H2_R4.main

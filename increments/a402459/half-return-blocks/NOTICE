@@ -1,8 +1,0 @@
-A402459 half-return bounds
-Copyright 2026 Liuning Peng
-Licensed under Apache License 2.0.
-
-The earlier A402459ShortOrderABC package and its OAI dependencies are
-external. The pinned checkout includes the original attribution and
-modification notices for the OpenAI proof and Steven Kearney's
-compatibility port. No endorsement is implied.

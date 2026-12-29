@@ -1,7 +1,0 @@
-Complementary half-return chart and mixing-defect bounds for A402459
-Copyright 2026 Liuning Peng
-Licensed under Apache License 2.0.
-
-The 16 reused Lean modules (HalfBasic.lean through Joint.lean) are verbatim from
-../coupled-returns. External ABC dependency via Magicalliuning/a402459-short-order-abc
-(67241a264059f0b31b31664fccd2479cd5b874c7) and steven-khimba/palomar936 on Lean 4.35.0-rc2.

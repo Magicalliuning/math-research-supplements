@@ -1,9 +1,0 @@
-A 0 180
-A 0 90
-radial
-A 0 135
-radial
-1,59352201,2,core;1,0,2,core
-A 0 270
-1,0,1,tail
-radial

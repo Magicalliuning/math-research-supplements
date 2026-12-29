@@ -1,4 +1,0 @@
-import WindowGap
-
-#print axioms OMA.R_oeis_a286297_R1_H2_R1_H1_R1_H1_R4.count_two_sided
-#print axioms OMA.R_oeis_a286297_R1_H2_R1_H1_R1_H1_R4.main

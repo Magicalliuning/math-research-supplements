@@ -1,5 +1,0 @@
-Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
-645ca77bca66bdb0ab3dde4ba65763473761b5096125a93720235bd979c4794f  Mono.lean
-e7a502023d8e09dcca16707d39c40868e71e262c3a6f4406169b478e44ff310f  MonoMain.lean
-'MonoBlocks.color_test' depends on axioms: [propext, Classical.choice, Quot.sound]
-exit 0
