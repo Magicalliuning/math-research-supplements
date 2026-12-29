@@ -27,6 +27,7 @@ The optional Python price search uses NumPy and SciPy. To regenerate one example
 |11|1,101,739|1,103,324|[1,102,564](Joint11.lean)|825|
 |12|1,936,342|1,940,064|[1,937,420](Joint12.lean)|1,078|
 |13|3,216,080|3,221,808|[3,218,170](Joint13.lean)|2,090|
+|8|137,617|137,830|[137,734](Joint8.lean)|117|
 <!-- more rows -->
 
 [Triples](Triples.lean) and [Ledger](Ledger.lean) allow all divisors d with two or three multiples. For example, on side 9, label 66 belongs to both (22,44,66) and (33,66). Each occurrence of a label receives a separate nonnegative allowance. Their total is checked against the slack of that label on the chosen orbit. This prevents double counting. For each group the allowances and the totient penalty must together reach the certified charge. The unallocated divisors retain their ordinary parity bound. The example files use exact integer arithmetic throughout.
@@ -34,3 +35,5 @@ The optional Python price search uses NumPy and SciPy. To regenerate one example
 A triple has only a few relevant combinations of orbits. If any one of its allowances reaches the charge, all other terms are nonnegative. Otherwise [the checker](Triples.lean) proves all three orbits are in the supplied short lists and considers every remaining triple. The geometric bound minimizes over coordinate interchanges and relative signs. The solver need not supply a proof of optimality of the prices, since any feasible set of charges yields a valid upper bound.
 
 Use `python3 cluster.py 9` and then `python3 tri_emit.py 9` in a scratch copy to generate an example. The comparison values are from the earlier pair table when available, and from prior local radial calculations including parity otherwise. The numerical checks do not assume an optimal board has any particular symmetry.
+
+The side-eight row illustrates the same formal method on a smaller board. [Pavlovsky reported the exact value 137,617 on 10 September 2015](https://dxdy.ru/post1052195.html#p1052195). The comparison value 137,830 is from our prior internal pair and divisor 16 and 21 calculation. The unconditional Joint8 theorem alone leaves 117 points and is no claim of numerical priority.
