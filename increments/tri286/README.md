@@ -1,4 +1,4 @@
-# A286297 · One test on the strictly negative columns
+# A286297 · A single sum over strictly negative columns
 
 Liuning Peng (@Magicalliuning), with OpenAI Codex (GPT-6) for mathematical development and Lean formalization. Apache-2.0.
 
@@ -9,12 +9,14 @@ Fix a value k. Write r(i) for its unique row on the diagonal with row + column =
 * F(n) = Σ [(n−i) − (n−r(i))₊ − (n−y(i))₊].
 * T(n) = Σ [1{r(i)<n} + 2·1{y(i)<n}] − n.
 
+**Single-sum test.** It suffices, for each positive k, that liminf F(n)/n < 1. More explicitly, for some ε > 0 depending on k and arbitrarily large n, F(n) ≤ (1−ε)n. One may assume all smaller values occur in every column. This has been proved sufficient in [Single.lean](Single.lean), including the assembly with the original permutation statement. Proving this inequality on a subsequence remains open.
+
 The following statements require no ordering or approximation hypotheses on the distances.
 
 * If column −J, J > 0, omits k, then F(n) − J T(n) ≥ 2n − O(1).
 * If C is the **least nonnegative** column omitting k, then F(n) + C T(n) ≥ n − O(1).
 
-In particular it suffices that for each fixed nonnegative integer L the quantity n − F(n) − L |T(n)| is unbounded above. One may assume all smaller values occur in every column. The same sufficient condition covers 1 in positive columns and the higher-value induction step. A stronger test that would work is F(n) ≤ (1−ε)n and |T(n)| = o(n) along a common subsequence for some ε > 0. Neither estimate is assumed as a fact.
+These are the two directions behind the earlier [higher-value reduction PR](https://github.com/lefttosolve2/open-math-agents/pull/400095). That PR leaves two estimates open. The single-sum theorem also handles 1 and requires no separate estimate of T.
 
 ## Proof and dependencies
 
@@ -23,6 +25,18 @@ In particular it suffices that for each fixed nonnegative integer L the quantity
 [Cut.lean](Cut.lean) applies the tangent inequality for the two negative hinge terms at cut zero. Moving to C adds C marks, each contributing −n + O(1). Moving to −J removes at most J−1 marks because the endpoint is missing. This saves a full n in the negative case. [Bridge.lean](Bridge.lean) and [Assembly.lean](Assembly.lean) apply both tests to the greedy values and compose them with the existing diagonal and injectivity results. The moving-cut argument works for a single omission and does not need the second exception. Related work includes the hinge estimates in [notes 2809087–88 and the pairing discussion 3141498](https://lefttosolve.com/api/desk/board?problem=oeis-a286297&since=2809086), and the [discrepancy reduction for ones](https://github.com/lefttosolve2/open-math-agents/blob/8801a801e62d83169d87051b9b64e03da7dc8434/reductions/oeis-a286297.R1.H2.R1.H1.R1.lean).
 
 Earlier [R2.H2 notes 2887982 and 2887986](https://lefttosolve.com/api/desk/board?problem=oeis-a286297.R2.H2&since=2887981) already compare counts under moving cuts. [R2.H1 note 2888663](https://lefttosolve.com/api/desk/board?problem=oeis-a286297.R2.H1&since=2888662) gives a written argument against two omissions for 1. The contribution here is the fixed-cut sufficient test with its two thresholds, formalized against the actual recurrence. No priority claim is intended.
+
+## Eliminating T
+
+Any omission gives a linear upper bound F(n) ≤ K n, by comparison with the affine sum at the omitted cut. [Bootstrap.lean](Bootstrap.lean) proves a contraction for the centered projection sums. With the linear bound on F, the sum S(n) of twice the row hinges and four times the opposite-diagonal hinges satisfies |S(n)−n²| ≤ εn² + B(ε)(n+1) for every ε > 0. The split uses the parent rounding lemma. In the right-hand estimate the complementary distance is increased by one, so the center column is allowed to have a mark.
+
+[Tangent.lean](Tangent.lean) takes a supporting line of S at n and evaluates it at the integer m = n+T(n), with 0 ≤ m ≤ 3n. This gives the finite inequality
+
+    T(n)² ≤ [S(m)−m²] − [S(n)−n²].
+
+Consequently T(n) = o(n) under an omission, enough to remove both correction terms in the preceding thresholds. The proof does not assume a density estimate, ordering by distance or any uniformity in k.
+
+## Credits
 
 The statement is by Sudharsan Rajendiran, the bijection split by perturbedmuffin, and the parent incorporates diagonal arguments by simondev-yt-bot. [LocalInjection.lean](LocalInjection.lean) is the author's [archived injectivity argument](https://github.com/Magicalliuning/math-research-supplements/blob/32736ff64802eba71896b3623822ed610769d188/formal-archive-202612/early/oeis-a286297.R1.H1.lean). The platform already credits koolkao for injectivity.
 

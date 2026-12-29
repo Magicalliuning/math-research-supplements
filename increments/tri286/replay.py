@@ -32,7 +32,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.IntervalCases'''
     P('OMAStatements/S_oeis_a286297.lean').write_text(s.replace('import Mathlib',imports))
     shutil.copyfile(repo/'reductions/oeis-a286297.R1.H2.R1.lean','OMAReductions/R_oeis_a286297_R1_H2_R1.lean')
-mods = 'OMAStatements/S_oeis_a286297 OMAReductions/R_oeis_a286297_R1 OMAReductions/R_oeis_a286297_R1_H2_R1 Flux Cut Bridge LocalInjection Assembly Audit'.split()
+mods = 'OMAStatements/S_oeis_a286297 OMAReductions/R_oeis_a286297_R1 OMAReductions/R_oeis_a286297_R1_H2_R1 Flux Cut Bridge LocalInjection Assembly Bootstrap Tangent Single Audit'.split()
 with tempfile.TemporaryDirectory() as tmp:
     os.chdir(tmp)
     os.environ['LEAN_PATH']=tmp+os.pathsep+os.environ.get('LEAN_PATH','')

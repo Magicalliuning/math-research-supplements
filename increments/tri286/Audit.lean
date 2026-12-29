@@ -1,4 +1,4 @@
-import Assembly
+import Single
 
 #print axioms OMA.solution
 #print axioms Tri286.term
@@ -21,3 +21,21 @@ import Assembly
 #print axioms Tri286.uniform
 #print axioms Tri286.surjective
 #print axioms Tri286.conditional_permutation
+#print axioms Tri286.split_bound
+#print axioms Tri286.centered_control
+#print axioms Tri286.sqrt_split
+#print axioms Tri286.projection_control
+#print axioms Tri286.mass
+#print axioms Tri286.both
+#print axioms Tri286.growth_control
+#print axioms Tri286.mass_extend
+#print axioms Tri286.tangent_cell
+#print axioms Tri286.tangent_bound
+#print axioms Tri286.tangent_square
+#print axioms Tri286.compare_zero
+#print axioms Tri286.upper_transfer
+#print axioms Tri286.upper_missing
+#print axioms Tri286.small_tilt
+#print axioms Tri286.upgrade
+#print axioms Tri286.single_test
+#print axioms Tri286.permutation_of_single_sum
