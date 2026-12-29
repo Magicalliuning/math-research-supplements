@@ -4,6 +4,14 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization 
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## A five-petal requirement on nine points
+
+[**Lubell.five_petals**](FanNine.lean) proves that a dimension-three failure on at most nine used points must use exactly nine. Some triple $T$ has a point $z$ outside it such that every pair in $T$ has exactly the same sole missing extension $z$. **All five** sets $T+i$ for the other five points $i$ are members of the original family. Containment in a larger member does not suffice for this conclusion. This is a necessary configuration, not an example of failure.
+
+The same theorem's general form applies to every $d\ge1$. Assume each $(d-1)$-set of support points is missing at least $m$ extensions in the shadow and there are at most $2d+2+m$ used points. Then a failure forces a $d$-face whose $(d-1)$-subsets have the same $m$ missing points, with all $d+2$ possible singleton extensions in the original family. See [LocalOmissions](LocalOmissions.lean) and [NinePoint](NinePoint.lean).
+
+For the proof, charge each member $A$ a share $1/\binom{|A|}d$ at each of its $d$-faces. The width of every link is at most $d+2$. If there are $k$ singleton extensions at a face, all nonsingleton extensions avoid those $k$ points. On $u$ remaining used points they pay at most $\binom u2/\binom{d+2}2$ together, by [LinkRatio](LinkRatio.lean) and the local Lubell inequality. Since $k+u\le d+2$, the total including $k/(d+1)$ is at most one unless all $d+2$ extensions are singletons. A mixed link has strict slack. See [LinkCapacity](LinkCapacity.lean) and [FanObstruction](FanObstruction.lean).
+
 ## A local rational weight test in every dimension
 
 For an actual $d$-face $T$, let $w(T)$ be the number of points in the union of the sets $A\setminus T$ over members $A$ containing $T$. Give a member $A$ total weight
