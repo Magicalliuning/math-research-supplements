@@ -180,6 +180,12 @@ This is the normalized estimate used on the dual side of U117. The next step pas
 
 This is a simultaneous feasibility result for the residual two rows. A complete proof of U117 must also handle the weak edges, choose the bases for an arbitrary input, cover the degenerate cases and assemble the factors.
 
+## Three compatible PPT edges in a prepared basis
+
+[WeakSplit.lean](WeakSplit.lean) constructs a common split of the budget in the positive metric I − min(1,r) zz†. It requires y₀ and y₁ to be orthogonal for that metric. Its formula uses a saturated rank-one term of the metric and the positive remainder. [StrongPair.lean](StrongPair.lean) covers the residual corner directly for r = 0, r ≥ 1 or b = 0. [ThreeEdges.lean](ThreeEdges.lean) proves edges for every prepared basis, with r ≥ 0, including r = 1 and the degenerate cases. The proof gives three ordinary and transposed positive two-row blocks whose allocations of the last row sum to I + r zz†. The shared-cost theorem handles the remaining interior.
+
+Passing to such a basis for an arbitrary pair of columns and assembling finite products on the original space are separate tasks.
+
 ## Reproduction
 
-Use Lean 4.33.1 and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies on LEAN_PATH. Run `bash replay.sh` in this directory in the full repository. The script checks the SHA-256 digest of BaseZ2.lean. Run `bash replay.sh --core` to build the 53 standalone modules through Primal using only Mathlib and this directory. For just the 22 modules through the joint feasibility theorem use `bash replay.sh --angles`. The script builds each selected module in a fresh output tree and runs leanchecker on each one. [Verification output](verification.txt) records the type and axiom reports from the successful author runs. This is neither an upstream verdict nor an external review.
+Use Lean 4.33.1 and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies on LEAN_PATH. Run `bash replay.sh` in this directory in the full repository. The script checks the SHA-256 digest of BaseZ2.lean. Run `bash replay.sh --core` to build the 56 standalone modules through ThreeEdges using only Mathlib and this directory. For just the 25 modules through the prepared-basis decomposition use `bash replay.sh --angles`. The script builds each selected module in a fresh output tree and runs leanchecker on each one. [Verification output](verification.txt) records the type and axiom reports from the successful author runs. This is neither an upstream verdict nor an external review.

@@ -7,9 +7,9 @@ trap 'rm -rf -- "$out"' EXIT
 export LEAN_PATH="$out:${LEAN_PATH:?Set LEAN_PATH to Mathlib and its dependencies}"
 export LEAN_NUM_THREADS=1
 lean --version
-modules=(Qutrit Faces Pencil Directions Rank Eight Design Singular Hull Dual Witness Spectral Slices Purity Contact Tangent Interval Normals Prefix Mesh Interpolate Grid PhasePairs Orthogonal PositiveRay Inner Gershgorin Clipped Relaxed Examples Arc Angle Weights MixedAngle Cross Payment Geometry GramMark BasisChange MatrixCross Control DomLift Projections Contraction LowerAngle TwoRows RankMark Unscaled ConeImage OperatorDual Feasibility Multipliers Primal)
+modules=(Qutrit Faces Pencil Directions Rank Eight Design Singular Hull Dual Witness Spectral Slices Purity Contact Tangent Interval Normals Prefix Mesh Interpolate Grid PhasePairs Orthogonal PositiveRay Inner Gershgorin Clipped Relaxed Examples Arc Angle Weights MixedAngle Cross Payment Geometry GramMark BasisChange MatrixCross Control DomLift Projections Contraction LowerAngle TwoRows RankMark Unscaled ConeImage OperatorDual Feasibility Multipliers Primal WeakSplit StrongPair ThreeEdges)
 if [[ ${1:-} = --angles ]]; then
-  modules=(Angle Weights MixedAngle Cross Payment Geometry GramMark BasisChange MatrixCross Control DomLift Projections Contraction LowerAngle TwoRows RankMark Unscaled ConeImage OperatorDual Feasibility Multipliers Primal)
+  modules=(Angle Weights MixedAngle Cross Payment Geometry GramMark BasisChange MatrixCross Control DomLift Projections Contraction LowerAngle TwoRows RankMark Unscaled ConeImage OperatorDual Feasibility Multipliers Primal WeakSplit StrongPair ThreeEdges)
 elif [[ ${1:-} != --core ]]; then
   base="${BASE_Z2:-../../two-qutrits/lean/BaseZ2.lean}"
   echo 'e919510a3d38978144f6b734f5501dba8d3d9ead6101bdfe1350a8cba686781d  '"$base" | sha256sum -c -

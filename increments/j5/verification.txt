@@ -697,6 +697,14 @@ Building Multipliers
 'Qutrit.U117.pair_via_multipliers' depends on axioms: [propext, Classical.choice, Quot.sound]
 Building Primal
 'Qutrit.U117.primal_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WeakSplit
+'Qutrit.U117.split_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.free_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.paid_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building StrongPair
+'Qutrit.U117.simple_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ThreeEdges
+'Qutrit.U117.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Angle
 replaying Angle
 Replaying Weights
@@ -741,4 +749,10 @@ Replaying Multipliers
 replaying Multipliers
 Replaying Primal
 replaying Primal
+Replaying WeakSplit
+replaying WeakSplit
+Replaying StrongPair
+replaying StrongPair
+Replaying ThreeEdges
+replaying ThreeEdges
 clean replay passed
