@@ -74,3 +74,7 @@ This standalone edition includes the statement definitions and the exact R3.H1 t
 ## Positive groups and odd target sums
 
 [The odd-target reduction](odd.md) is equivalent to the universal c ≤ n subproblem. It includes an unconditional proof for targets of odd part 1, 3 or 5 when c ≤ n or c+y₁ ≤ 2n, with monotonicity needed only for positive labels.
+
+## One-layer prescribed sums
+
+[Conditional Lean proof for c ≤ n](scan.md) formalizes @Alex-Bouchet's scan across the positive layers. The only remaining premise in this proof is a one-layer partition result, for which the cited classical theorem suffices.
