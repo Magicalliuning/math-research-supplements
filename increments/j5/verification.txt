@@ -763,6 +763,46 @@ Qutrit.GridContact.density {V : Frame} {w x : Spec} (h : GridContact V w x) :
 'Qutrit.density_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.density_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.GridContact.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building TopPencil
+'Qutrit.Cubic.cap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Cubic.eigen_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Cubic.partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building PositiveTest
+'Qutrit.Cubic.positive_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Cubic.cap_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building CubeTail
+'Qutrit.Cubic.moment_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Cubic.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building PartnerExclusion
+Qutrit.Cubic.exclude_first (V : Frame) (hv : Unitary V) : ¬Block V first
+'Qutrit.Cubic.partner_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Cubic.exclude_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Cubic.filter_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Cubic.eight_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Completions
+'Qutrit.TailSix.all_pencils' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.lower_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building FlagChoice
+'Qutrit.TailSix.flag_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.large_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building TailGate
+Qutrit.TailSix.uniform_iff : UniformFour ↔ TailGate
+'Qutrit.TailSix.flag_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.tail_to_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EffectPairing
+'Qutrit.TailSix.dual_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.effect_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building UniformEffects
+Qutrit.TailSix.effects_gate : UniformEffects ↔ TailGate
+'Qutrit.TailSix.effects_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.effects_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building TailSplit
+Qutrit.TailSix.density_split : ¬DensityQuestion ↔ (∃ V w, TailFailure V w) ∨ ∃ V w x, OuterFailure V w x
+'Qutrit.TailSix.TailFailure.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.tail_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.density_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Qutrit
 replaying Qutrit
 Replaying Faces
@@ -953,4 +993,24 @@ Replaying Physical
 replaying Physical
 Replaying Mixture
 replaying Mixture
+Replaying TopPencil
+replaying TopPencil
+Replaying PositiveTest
+replaying PositiveTest
+Replaying CubeTail
+replaying CubeTail
+Replaying PartnerExclusion
+replaying PartnerExclusion
+Replaying Completions
+replaying Completions
+Replaying FlagChoice
+replaying FlagChoice
+Replaying TailGate
+replaying TailGate
+Replaying EffectPairing
+replaying EffectPairing
+Replaying UniformEffects
+replaying UniformEffects
+Replaying TailSplit
+replaying TailSplit
 clean replay passed

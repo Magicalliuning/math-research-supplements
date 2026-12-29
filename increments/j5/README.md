@@ -13,6 +13,28 @@ Liuning Peng (Magicalliuning), 28–29 December 2026 UTC. AI disclosure: OpenAI 
 
 For comparison, [Open Quantum Problem 15 in formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/41f94edbb756c2e95d2d0f6dd96ad4288c98ea31/FormalConjectures/OpenQuantumProblems/15.lean) uses products of local density matrices and partial transposition on the second factor. It includes a general proof of absolute separability implying absolute PPT. Our code uses pure local factors and first partial transposition throughout. It does not import that file.
 
+## Uniform completion and the two remaining types of failure
+
+[TailSplit.lean](TailSplit.lean) proves **Qutrit.TailSix.density_split** for the full density-matrix question. A failure exists if and only if at least one of these two kinds of certificates exists.
+
+* **TailFailure** uses a genuine trace-one block-positive witness with ordered eigenvalues w. Write m = −w₁, n = −w₂, L = Σᵢ₌₃⁹ max(0,−wᵢ). It requires w₃ < 0, 2mn < L < n and mn/L + mL/n + nL/m > 1.
+* **OuterFailure** uses the strict grid contact below on a residual spectrum with λ₄ > λ₉ > 0. Write a = λ₁/λ₉ − 1, b = λ₂/λ₉ − 1, d = λ₃/λ₉ − 1. It requires a² + b² + d² + abd > 4, the earlier strict disk bound and the other conditions in Outside and Residual.
+
+Both retain the necessary PartnerTest described below. The alternatives need not be disjoint. TailFailure.density and GridContact.density give counterexamples in the given frames, conditional on finding certificates. Neither alternative has been ruled out.
+
+The distinction between the third root alone (PA) and the total negative mass after the first two (PB), and the three-increment inequality, come from [Pei Li and Bang-Hai Wang's analytic proof register](https://zenodo.org/records/25471971), note 99d04970. This reduction does not assume a rank bound on the negative subspace. No priority claim is made.
+
+1. [Completions.lean](Completions.lean) proves **all_pencils**. With a ≥ b ≥ d ≥ 0, fix the top three and the bottom entry at 1+a, 1+b, 1+d and 1. Every ordered completion passes both Hildebrand tests if and only if a² + b² + d² + abd ≤ 4.
+2. [FlagChoice.lean](FlagChoice.lean) proves that when w₃ < 0 the worst completion sets each remaining entry to 1+d on negative roots and 1 elsewhere. For L ≥ n use the test vector (1,1,(b+d)/2) to give a+((b+d)/2)² ≤ 2, then invoke U126. For L ≤ 2mn the U117 disk suffices.
+3. [TailGate.lean](TailGate.lean) proves **uniform_iff**. Absolute separability for every such completion under the determinant inequality is equivalent to the absence of the indicated strict score violation on actual witnesses. A violation gives explicit increments saturating the determinant via selected and the worst completion via flagged.
+4. [EffectPairing.lean](EffectPairing.lean) and [UniformEffects.lean](UniformEffects.lean) prove the same universal statement equivalent to separability of I + (a−d)X + (b−d)Y + R for all orthogonal rank-one projections X,Y taken from a unitary frame and every 0 ≤ R ≤ dI. R need not commute with the projections. The proof controls the full negative mass in the trace pairing with R. This is an equivalence of universal assertions. It leaves the tail score inequality to be proved.
+
+## An additional test for the partner spectrum
+
+[TopPencil.lean](TopPencil.lean) applies Hildebrand to the ordered spectrum r−wᵢ for r ≥ w₉. Its two PSD tests hold if and only if the first partial transpose of every orientation of w is bounded above by rI. This gives a necessary scalar test on w. There must exist an ordered partner z of trace one and the same purity, satisfying W333 jointly with w and z₉ ≤ r for every such r. Realizability still requires an actual block-positive witness.
+
+For the first list in MomentLimit below, [PositiveTest.lean](PositiveTest.lean) gives r = 97062/100000 by a positive vector for each real pencil. [CubeTail.lean](CubeTail.lean) bounds the cubic contribution of the other eight entries using (b−t)(t+c)² ≥ 0 for t ≤ b. [PartnerExclusion.lean](PartnerExclusion.lean) proves that **every** possible partner under the new upper bound has third moment less than 91823/100000. This contradicts W333 for the first list. Thus **exclude_first** rules out that entire witness spectrum in all frames. The earlier no_joint only excluded the displayed pair.
+
 ## Testing a pair of spectra
 
 [MomentLimit.lean](MomentLimit.lean) gives the two increasing lists
