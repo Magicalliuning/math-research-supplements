@@ -980,6 +980,89 @@ Building FivePencil
 Building FourthGap
 'Qutrit.Joint.Exposure.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.Joint.restricted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NeutralPencil
+'Qutrit.Neutral.singular_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Neutral.singular_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NeutralReal
+Qutrit.Neutral.real_pair {A B : M ℝ} (ha : NullTrace A) (hb : NullTrace B) : ∃ v, v ≠ 0 ∧ value A v = 0 ∧ value B v = 0
+'Qutrit.Neutral.real_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NeutralComplex
+Qutrit.Neutral.triple_zero {A B C : M ℂ} (ha : NullTrace A) (hb : NullTrace B) (hc : NullTrace C) :
+  ∃ v, v ≠ 0 ∧ star v ⬝ᵥ A *ᵥ v = 0 ∧ star v ⬝ᵥ B *ᵥ v = 0 ∧ star v ⬝ᵥ C *ᵥ v = 0
+'Qutrit.Neutral.phase_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Neutral.triple_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BalancedRow
+Qutrit.Neutral.balance {J : Type} [Fintype J] (X Y : Matrix J (Fin 3) ℂ) (hx : (Xᴴ * X).trace = 1)
+  (hy : (Yᴴ * Y).trace = 1) (hxy : (Xᴴ * Y).trace = 0) :
+  ∃ v p,
+    star v ⬝ᵥ v = 1 ∧
+      0 ≤ p ∧ p ≤ 1 ∧ star (X *ᵥ v) ⬝ᵥ X *ᵥ v = ↑p ∧ star (Y *ᵥ v) ⬝ᵥ Y *ᵥ v = ↑p ∧ star (X *ᵥ v) ⬝ᵥ Y *ᵥ v = 0
+'Qutrit.Neutral.normalized_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Neutral.mixed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Neutral.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BudgetBoxes
+'Qutrit.U711.box1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box14' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BudgetDomains
+'Qutrit.U711.P_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.D_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BudgetSplit
+'Qutrit.U711.easy_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.middle_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BudgetParameters
+'Qutrit.U711.top_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.middle_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BudgetInterior
+Qutrit.U711.costs_all {t h g : ℝ} (H : Domain t h g) :
+  Costs (limitC t h) (limitM t h) (firstFee h) (secondFee h g) (crossFee t h g)
+'Qutrit.U711.cap_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.det_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.costs_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BudgetPhysical
+Qutrit.U711.physical {a b g r₀ r₁ : ℝ} (h : Input a b g) (hr0 : 0 ≤ r₀) (hr1 : 0 ≤ r₁) (hu : r₀ ≤ (1 - b ^ 2) ^ 2)
+  (ht : r₀ + r₁ ≤ (1 - b ^ 2) ^ 2 + (2 * b) ^ 2 * g) : Allocation a b g r₀ r₁
+'Qutrit.U711.Input.units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RayMinimum
+'Qutrit.Ray.compact_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Ray.normalize_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Ray.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OneDirection
+Qutrit.Ray.selection {I : Type} [Fintype I] [DecidableEq I] {K : Set (SqM I)} (hk : IsCompact K) (hc : Convex ℝ K)
+  (hne : K.Nonempty) (hh : ∀ A ∈ K, IsHermitian A) (ho : ∀ A ∈ K, OneBad A)
+  (h : ∀ u ∈ unitSet I, ∃ B ∈ K, 0 ≤ energy B u) : ∃ A ∈ K, PosSemidef A
+'Qutrit.Ray.unique_worst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Ray.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building TwoDirections
+'Qutrit.Ray.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Ray.no_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ResidualCone
+'Qutrit.U711.candidates_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.candidates_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.select_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building CostCone
+'Qutrit.U711.lower_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.cost_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Deficit
+'Qutrit.U711.Pair.frob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.Pair.bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.Pair.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building DeficitCone
+'Qutrit.U711.plane_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.dir_product' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Qutrit
 replaying Qutrit
 Replaying Faces
@@ -1264,75 +1347,6 @@ Replaying FivePencil
 replaying FivePencil
 Replaying FourthGap
 replaying FourthGap
-clean replay passed
-
-Standalone --budget clean run
-Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
-Building Angle
-'Qutrit.U117.angle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-Building GramMark
-'Qutrit.U117.mark_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.U117.mixed_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
-Building NeutralPencil
-'Qutrit.Neutral.singular_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.Neutral.singular_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
-Building NeutralReal
-Qutrit.Neutral.real_pair {A B : M ℝ} (ha : NullTrace A) (hb : NullTrace B) : ∃ v, v ≠ 0 ∧ value A v = 0 ∧ value B v = 0
-'Qutrit.Neutral.real_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
-Building NeutralComplex
-Qutrit.Neutral.triple_zero {A B C : M ℂ} (ha : NullTrace A) (hb : NullTrace B) (hc : NullTrace C) :
-  ∃ v, v ≠ 0 ∧ star v ⬝ᵥ A *ᵥ v = 0 ∧ star v ⬝ᵥ B *ᵥ v = 0 ∧ star v ⬝ᵥ C *ᵥ v = 0
-'Qutrit.Neutral.phase_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.Neutral.triple_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-Building BalancedRow
-Qutrit.Neutral.balance {J : Type} [Fintype J] (X Y : Matrix J (Fin 3) ℂ) (hx : (Xᴴ * X).trace = 1)
-  (hy : (Yᴴ * Y).trace = 1) (hxy : (Xᴴ * Y).trace = 0) :
-  ∃ v p,
-    star v ⬝ᵥ v = 1 ∧
-      0 ≤ p ∧ p ≤ 1 ∧ star (X *ᵥ v) ⬝ᵥ X *ᵥ v = ↑p ∧ star (Y *ᵥ v) ⬝ᵥ Y *ᵥ v = ↑p ∧ star (X *ᵥ v) ⬝ᵥ Y *ᵥ v = 0
-'Qutrit.Neutral.normalized_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.Neutral.mixed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.Neutral.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
-Building BudgetBoxes
-'Qutrit.U711.box1' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.U711.box2' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.U711.box3' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.U711.box4' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.U711.box5' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.U711.box6' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.U711.box7' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.U711.box8' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.U711.box9' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.U711.box10' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.U711.box11' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.U711.box12' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.U711.box13' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.U711.box14' depends on axioms: [propext, Classical.choice, Quot.sound]
-Building BudgetDomains
-'Qutrit.U711.P_good' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.U711.D_good' depends on axioms: [propext, Classical.choice, Quot.sound]
-Building BudgetSplit
-'Qutrit.U711.easy_split' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.U711.middle_split' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.U711.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
-Building BudgetParameters
-'Qutrit.U711.top_split' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.U711.middle_order' depends on axioms: [propext, Classical.choice, Quot.sound]
-Building BudgetInterior
-Qutrit.U711.costs_all {t h g : ℝ} (H : Domain t h g) :
-  Costs (limitC t h) (limitM t h) (firstFee h) (secondFee h g) (crossFee t h g)
-'Qutrit.U711.cap_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.U711.det_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.U711.costs_all' depends on axioms: [propext, Classical.choice, Quot.sound]
-Building BudgetPhysical
-Qutrit.U711.physical {a b g r₀ r₁ : ℝ} (h : Input a b g) (hr0 : 0 ≤ r₀) (hr1 : 0 ≤ r₁) (hu : r₀ ≤ (1 - b ^ 2) ^ 2)
-  (ht : r₀ + r₁ ≤ (1 - b ^ 2) ^ 2 + (2 * b) ^ 2 * g) : Allocation a b g r₀ r₁
-'Qutrit.U711.Input.units' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.U711.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
-Replaying Angle
-replaying Angle
-Replaying GramMark
-replaying GramMark
 Replaying NeutralPencil
 replaying NeutralPencil
 Replaying NeutralReal
@@ -1353,4 +1367,18 @@ Replaying BudgetInterior
 replaying BudgetInterior
 Replaying BudgetPhysical
 replaying BudgetPhysical
+Replaying RayMinimum
+replaying RayMinimum
+Replaying OneDirection
+replaying OneDirection
+Replaying TwoDirections
+replaying TwoDirections
+Replaying ResidualCone
+replaying ResidualCone
+Replaying CostCone
+replaying CostCone
+Replaying Deficit
+replaying Deficit
+Replaying DeficitCone
+replaying DeficitCone
 clean replay passed

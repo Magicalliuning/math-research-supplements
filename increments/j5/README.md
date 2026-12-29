@@ -13,6 +13,16 @@ Liuning Peng (Magicalliuning), 28–29 December 2026 UTC. AI disclosure: OpenAI 
 
 For comparison, [Open Quantum Problem 15 in formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/41f94edbb756c2e95d2d0f6dd96ad4288c98ea31/FormalConjectures/OpenQuantumProblems/15.lean) uses products of local density matrices and partial transposition on the second factor. It includes a general proof of absolute separability implying absolute PPT. Our code uses pure local factors and first partial transposition throughout. It does not import that file.
 
+## Selection from single-vector tests
+
+[OneDirection.lean](OneDirection.lean) proves **Qutrit.Ray.selection** for arbitrary finite complex dimension. Let K be a nonempty compact convex set of Hermitian forms. Assume that no member is negative on both vectors of any orthonormal pair. If every unit vector has nonnegative expectation against some member of K, then one member of K is positive semidefinite. The hypotheses include the restriction on orthonormal pairs. Individual feasibility alone is insufficient.
+
+[RayMinimum.lean](RayMinimum.lean) maximizes the common lower bound of the quadratic form over unit vectors. If the best lower bound is negative, two linearly independent minimizers would give two orthogonal negative directions by projection. A test passing the minimizing line then increases the lower bound along a small segment, by a compactness argument. This formalizes the selection step in [Li and Wang, U711, note 571f2938](https://zenodo.org/records/25471971) without eigenvalue derivatives.
+
+[TwoDirections.lean](TwoDirections.lean) supplies the orthonormal-pair restriction by the Hilbert–Schmidt square bound. [ResidualCone.lean](ResidualCone.lean) works with all two-row remainders M between zero and the identity whose embedded subtraction is separable and whose partial transpose is above a fixed lower bound L. This set is compact and convex. If L satisfies the orthonormal-pair restriction, it suffices to realize the outstanding partial-transpose test on each vector separately. A common remainder then follows, and its 2×3 PPT criterion gives separability.
+
+[CostCone.lean](CostCone.lean), [Deficit.lean](Deficit.lean) and [DeficitCone.lean](DeficitCone.lean) specialize the criterion to the two unequal deficits. The theorem **plane_suffices** is conditional on the directional allocations. Constructing these for all the required states is still a separate step.
+
 ## Common local row and ordered allocation for the two-deficit branch
 
 These two independent inputs concern the 7,1,1 branch, with two orthogonal unit columns x,y and state I−(1−b²)xx†−2byy†, 0 < b ≤ √2−1. They formalize parts of [Pei Li and Bang-Hai Wang, U711](https://zenodo.org/records/25471971), notes 571f2938 and 040318c4. The full branch is not proved by the two inputs alone. For the equal-deficit endpoint see [SuEgg1207](https://isitsolved.com/journal/2612.01697/a-sharp-separability-bound-for-rank-two-subtractions-on-two). We did not replay that separate formalization.
@@ -29,7 +39,7 @@ The underlying common-zero theorem is [Damm and Faßbender, Proposition 13(a)](h
 
 The ordering k₀ ≤ k₁ allows transfer from the artificial pair A²,B²g to the actual costs using only the first and total inequalities. Neither r₁ ≤ B²g nor a probability-dependent change of allocations is needed. [BudgetSplit.lean](BudgetSplit.lean) proves the abstract costs lemma. [BudgetParameters.lean](BudgetParameters.lean) and [BudgetInterior.lean](BudgetInterior.lean) verify the two branches, with the latter proving **costs_all**. [BudgetBoxes.lean](BudgetBoxes.lean) expands fourteen polynomial identities in nonnegative bases and [BudgetDomains.lean](BudgetDomains.lean) checks their coverage and interpolation. All identities, signs, changes of variables and positive denominators are checked in Lean without imported numerical results.
 
-Run `bash replay.sh --budget` with Mathlib on LEAN_PATH for these ten modules and their two local prerequisites. The last section of verification.txt records this standalone clean build and replay. The earlier 142-module replay is unchanged.
+Run `bash replay.sh --budget` with Mathlib on LEAN_PATH for these ten modules and their two local prerequisites. These modules also build as part of the full replay.
 
 ## A necessary second-moment inequality on exposed faces
 
