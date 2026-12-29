@@ -1,6 +1,10 @@
-# Square purifications for the two-copy cloning game
+# Matrix and endpoint criteria for the two-copy cloning game
 
 Liuning Peng · [ORCID](https://orcid.org/0009-0004-2819-1782) · 29 December 2026
+
+[Endpoint trials with a certified error bound](endpoint-note.md) give a second reduction from the two endpoint vectors. A gain greater than $39/10^6$ over the cubic score forces a positive trial by depth three. Whether such trials exist is open here.
+
+## Square purifications
 
 Fix the left space $H$ and all three measurements in Section 6 of Nazeeh Abdul-Hadi's [Fixing one player in the two-copy quantum cloning game](https://github.com/nazeeh111/open-physics/blob/600eae0d05c7b6140492302c97634614fe476847/problems/two-copy-cloning/paper/fixed.tex#L490-L634). In that array, **the auxiliary space can be taken to be $H$**. The bound there was $16\dim H$. Each cell can be replaced by its canonical positive square factor while preserving its left marginal and weakly increasing the score after changing the right rotations. This holds even for singular marginals and zero cells.
 

@@ -1,4 +1,5 @@
 import Reverse
+import EndpointGame
 #print axioms Clone2.right_unitary
 #print axioms Clone2.overlap_bound
 #print axioms Clone2.upper_list
@@ -48,3 +49,14 @@ import Reverse
 #print axioms Clone2.Bell.split_average
 #print axioms Clone2.Bell.reverse_mass
 #print axioms Clone2.Bell.reverse_exact
+#print axioms Clone2.Bounds.completion
+#print axioms Clone2.Bounds.retained
+#print axioms Clone2.Bounds.wave_bound
+#print axioms Clone2.Bounds.contraction
+#print axioms Clone2.Bounds.sandwich
+#print axioms Clone2.Bounds.finite_detection
+#print axioms Clone2.Bounds.initial
+#print axioms Clone2.Bounds.uniform
+#print axioms Clone2.Bounds.score_margin
+#print axioms Clone2.Bounds.integer_tests
+#print axioms Clone2.Bounds.three_steps
