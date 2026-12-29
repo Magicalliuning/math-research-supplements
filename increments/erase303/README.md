@@ -44,3 +44,13 @@ Continue the commands above with `Residue` and `Connect` in that order. The latt
 Compile `Growth` after `Suffix`. The theorem `Suffix303.projected` works for any nonempty family of one-sided decimal strings closed under shifts, provided each member f has a member g with g(2j+1) = f(j) for every j. For any prescribed length h and lower bound B, some term index k ≥ B (zero-based) has a matching length-h prefix from the family at ceil(L/2), where L counts the digits before this term. The member can depend on k. No finiteness, periodicity or asymptotic frequency hypothesis is needed.
 
 The periodic case was argued informally by @Ho2ru in [parent note 2663211](https://lefttosolve.com/api/desk/board?problem=oeis-a303462&since=2663210). The proof here instead uses finite inventory growth. If every such head misses, a matching block of length 2c+d with c fixed contains a large subinterval in a single projected chunk. Its binary free fillings yield at least 2^d earlier terms. An inverse decimation of the shifted ray gives a new match of length 2c+2d with endpoint at most twice the original endpoint. Iteration contradicts the inventory bound. A seed of any required length comes from `every_suffix`.
+
+## A quadratic bound on the left context
+
+For every positive t and every string of t decimal digits, zeros allowed, the following statements hold.
+
+* `near` finds it within 10t² positions of arbitrarily late projected starts.
+* `near_term` finds it in arbitrarily late individual terms with at most 20t² digits to its left.
+* `short_suffix` finds it as a suffix with at most 20⌈t/2⌉² + 1 digits before it. This bounds the length of a witness, with no bound on when it first occurs.
+
+Compile `Marker` after `Growth`, then `Near`. The key device is a periodic digit string fixed by doubling and containing a prescribed word. Let A be the first power of two strictly above t, say A = 2^b, and use period P = 2A² − 1. The t residues starting at A belong to distinct orbits of multiplication by two modulo P. Indeed the order divides 2b+1, so a collision of distinct residues would give one going to the other in at most b positive steps. In those steps the representative is at least 2A and still strictly below P. Assign the desired digits to these orbits, then apply the family theorem to all shifts. Lifting the marked interval gives the corresponding bounds within single terms. The start parity is uncontrolled and the offset need not vanish.
