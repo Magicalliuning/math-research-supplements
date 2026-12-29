@@ -1,0 +1,7 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+6f6f85ca0939209151db22843fae0898c2196540b0d7e9cc85dfd417f3aac4e6  Events.lean
+'RotorCycles.recode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorCycles.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorCycles.feed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorCycles.R_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

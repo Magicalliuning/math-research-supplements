@@ -25,3 +25,20 @@ Each incomplete rotor phase has squared cost at most $2F(v)$ by harmonicity and 
 * [Left to Solve source](https://github.com/lefttosolve2/open-math-agents/tree/2297210169477f398f5c13ab96d9801c164cf052) gives the statement by Sudharsan Rajendiran, reductions including the doubling argument by @Zihanbubu, and [@kamn's H3 proof](https://github.com/lefttosolve2/open-math-agents/blob/2297210169477f398f5c13ab96d9801c164cf052/proofs/oeis-a402155.R1.H3.lean). The standalone file retains the definitions without the placeholder statement, selects the required geometric and rotor lemmas, exposes crossesLeft and adjusts tactics as described in the board instructions.
 * @joaotiagojose supplied [vertical potentials](https://lefttoask.com/contribute/7c3892b50f80b9bbaf38), [the quadratic certificate](https://lefttoask.com/contribute/210061e36231ab369c5f) and the [assembly and growth proof in notes 3161931, 3161933 and 3161936](https://lefttosolve.com/api/desk/board?problem=oeis-a402155.R1.H4&since=3161930). The file recompiles these arguments from source. The new proof begins in namespace `RotorEnergy`.
 * Use Lean 4.33.1 with matching Mathlib in a Lake project. Run `lake env lean -j1 Envelope.lean`. The file is self-contained over Mathlib and ends with the theorem signature and axiom checks. The accompanying transcript is a local check, independent of platform review.
+
+## A source cycle criterion
+
+`Events.lean` is a separate standalone check over the same definitions. It proves an equivalence for [the remaining integer doubling step](https://lefttosolve.com/p/oeis-a402155.R1.H4.R1.H1.R1.H1.R1.H2). The proof follows the actual walk from its first step. It uses the departures, termination, odometer and stack lemmas of [@kamn, PR 188176](https://github.com/kamn/open-math-agents/blob/58691f0e066bffccc8d7a36db3dd319459a48da6/proofs/oeis-a402155.R1.H4.R1.H1.lean#L16-L421), with a tactic separator adjusted. New results are in `RotorCycles`, by Liuning Peng with OpenAI Codex (GPT-6).
+
+Let $T(k)$ be the walker number of the $(k+1)$st landing at zero. Every four consecutive walkers include such a landing, so $T$ exists and $1\le T(k+1)-T(k)\le4$. At this time the source has made exactly $4k+1$ departures. It has sent $k$ chips to each of its east, north and west neighbors. Let $R(k)$ count returns to the source from its neighbors, excluding restarts. Then
+
+$$T(k)+R(k)=4k+1,\qquad 0\le R(k+1)-R(k)\le3.$$
+
+This fixes the input at the three neighbors before estimating the response. Define $D(n)=c(2n,0)-2c(n,0)$ and $J(k)=R(2k)-2R(k)$. For every natural bound $b$ the verified implications are
+
+* $|D|\le b$ everywhere implies $|J|\le4b+6$ everywhere.
+* $|J|\le b$ everywhere implies $|D|\le b+1$ everywhere.
+
+The reverse implication brackets an arbitrary $n$ by the two consecutive zero landings around it, with a separate argument before the first hit. Thus no time between hits is discarded. The existence of either bound is still open.
+
+Run `lake env lean -j1 Events.lean` separately. This file and `Envelope.lean` both include the statement definitions. The verification record is in `Events.txt`.
