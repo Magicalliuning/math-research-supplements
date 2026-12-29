@@ -29,3 +29,9 @@ For multi-file builds, use `lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"
 [Upper.lean](Upper.lean) proves `six_yes` on `(((xx)x)(x(xx)))`. Its two preassigned templates work with the given wiring. Ask whether the old successor sees the predecessor's cut colour. A negative answer allows A, a positive answer allows B because the reverse incidence would give a forbidden turn. `seven_yes` gives a fixed template on each of three shapes and their reflections. Here x is a leaf, parentheses are ordered binary branching. The shapes include the earlier [seven-leaf construction](../../research-20261229/supplements/F-星边着色/02-七叶替换与无限族.md).
 
 Compile Audit, Certificates and Upper after Model, in that order, using the same command pattern. A clean check on Lean 4.33.1 passed with only the standard axioms propext, Classical.choice and Quot.sound.
+
+## Sharp adaptive minimum and a seven-leaf classification
+
+[Ends.lean](Ends.lean), [Depth.lean](Depth.lean) and [Shapes.lean](Shapes.lean) follow Upper in this order. Every nontrivial universal replacement, even with unrestricted recolouring of the inside, has both extreme leaves at depth at least three. The proofs use the actual old inputs Ezero, Etwo and Ethree. Ezero forces all the primary colours at all three port vertices and excludes a common neighbour. Etwo and Ethree exclude a root-to-extreme edge by forcing an alternating continuation of length two against a positive old continuation.
+
+Consequently six leaves are necessary and sufficient, with the unique ordered shape `(((xx)x)(x(xx)))`, equal to its reflection. At seven leaves even adaptive replacements have precisely the six ordered shapes of `seven`, all admitting fixed templates. Each comes from replacing exactly one of the six leaves of the minimum tree by a cherry. This also follows directly from the depth condition, without searching through colourings.
