@@ -38,7 +38,7 @@ private theorem short_moment {ι : Type*} (s : Finset ι) (x y : ι → ℤ)
     obtain ⟨i, rfl⟩ := Finset.card_eq_one.mp h1
     simp
 
-private theorem ordered_eq (n : ℕ) (p : Label n ≃ Cell n)
+theorem ordered_eq (n : ℕ) (p : Label n ≃ Cell n)
     (sizes : ∀ d ∈ Finset.range (n*n+1), (group n d).card = n*n/d) :
     (∑ i : Label n, ∑ j : Label n, (Nat.gcd (i.val+1) (j.val+1) : ℤ) *
       ((coord n (p i).1 - coord n (p j).1)^2 + (coord n (p i).2 - coord n (p j).2)^2))

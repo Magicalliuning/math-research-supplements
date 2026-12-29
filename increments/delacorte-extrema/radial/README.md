@@ -37,3 +37,15 @@ A triple has only a few relevant combinations of orbits. If any one of its allow
 Use `python3 cluster.py 9` and then `python3 tri_emit.py 9` in a scratch copy to generate an example. The comparison values are from the earlier pair table when available, and from prior local radial calculations including parity otherwise. The numerical checks do not assume an optimal board has any particular symmetry.
 
 The side-eight row illustrates the same formal method on a smaller board. [Pavlovsky reported the exact value 137,617 on 10 September 2015](https://dxdy.ru/post1052195.html#p1052195). The comparison value 137,830 is from our prior internal pair and divisor 16 and 21 calculation. The unconditional Joint8 theorem alone leaves 117 points and is no claim of numerical priority.
+
+## Forced positions at the side-nine record
+
+[location9](Locations.lean) holds for every layout with score **at least 298,864**, including ties. Printed labels 60 and 72 must both occupy corners. Label 80 must occupy a corner or a cell immediately adjacent to a corner along the boundary. In the code, label i has index i − 1. The proof uses three separate integer upper certificates.
+
+| Excluded location | Ceiling |
+|---|---:|
+|[60 outside all four corners](Off60.lean)|298,622|
+|[72 outside all four corners](Off72.lean)|298,768|
+|[80 outside all twelve indicated cells](Inner80.lean)|298,534|
+
+The certificate tests only the allowed edges of each restricted problem. The search script uses a large penalty to find proposals. No penalty magnitude or optimization assumption is required by the Lean proofs. `PerBoard.lean` uses the original OMA natural-number objective evaluated on the inverse of the label-to-site layout.

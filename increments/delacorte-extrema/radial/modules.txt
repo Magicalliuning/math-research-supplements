@@ -1,1 +1,1 @@
-DelacorteDivisorVariance DelacorteRadialBound DelacorteRadialGroupSize DelacorteRadialPairs Pair9 Orbit Pair10 Pair11 Triples Ledger Joint9 Joint10 Joint11 Joint12 Joint13 Joint8
+DelacorteDivisorVariance DelacorteRadialBound DelacorteRadialGroupSize DelacorteRadialPairs Pair9 Orbit Pair10 Pair11 Triples Ledger Joint9 Joint10 Joint11 Joint12 Joint13 Joint8 PerBoard Off60 Off72 Inner80 Locations
