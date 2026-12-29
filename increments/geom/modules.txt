@@ -123,4 +123,12 @@ CylinderCriterion
 DenseCylinder
 BallWords
 FiniteAlphabet
+RoundedHull
+GridCells
+IntegerWords
+GridScale
+GridAverages
+GridPrices
+GridLimit
+GridWidths
 Audit

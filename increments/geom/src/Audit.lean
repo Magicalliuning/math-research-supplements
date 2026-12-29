@@ -8,6 +8,7 @@ import OffsetNecessity
 import ThresholdBridge
 import DenseCylinder
 import FiniteAlphabet
+import GridWidths
 
 #print axioms Wang.fiber_lift
 #print axioms Wang.joint_fibers
@@ -378,4 +379,31 @@ import FiniteAlphabet
 #print axioms SimplexCone.choose_lengths
 #print axioms SimplexCone.contacts
 #print axioms SimplexCone.scalar_slope
+#print axioms Wang.Grid.rounded_hull
+#print axioms Wang.Grid.hull_body
+#print axioms Wang.Grid.hull_near
+#print axioms Wang.Grid.hull_volumes
+#print axioms Wang.Grid.coordinate_bound
+#print axioms Wang.Grid.check_of_pointwise
+#print axioms Wang.Grid.quadrature
+#print axioms Wang.Grid.mass_limit
+#print axioms Wang.Grid.outer_limit
+#print axioms Wang.Grid.box
+#print axioms Wang.Grid.low_word
+#print axioms Wang.Grid.low_limit
+#print axioms Wang.Grid.affine_integral
+#print axioms Wang.Grid.test_tuple
+#print axioms Wang.Grid.exact_of_check
+#print axioms Wang.Grid.check_iff
+#print axioms Wang.Grid.integer_reduction
+#print axioms Wang.Grid.energyPrice_nonneg
+#print axioms Wang.Grid.structuredPrice_nonneg
+#print axioms Wang.Grid.check_implies_energyCut
+#print axioms Wang.Grid.energyCut_iff
+#print axioms Wang.Grid.check_iff_energyCut
+#print axioms Wang.Grid.energyCut_reduction
+#print axioms Wang.Grid.energyCut_split
+#print axioms Wang.Grid.energyCut_planar_22
+#print axioms Wang.Grid.energyCut_spatial_192
+#print axioms Wang.Grid.energyCut_four_1540
 
