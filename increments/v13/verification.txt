@@ -25,7 +25,9 @@ b61d26b850dfdf982c166c4980f91ce3706f7530a3cc362497df5d7c208e2826  Mattioni.lean
 b4be6ea8d51e9bb4cd7fe102a958e379339f1c52b4476d5d9dba55f7c2389aa9  Minimum.lean
 c663a85129f97a436e45ed1ad0cbccfeee7212efcf3283c8f65a2fc1af1dd5ae  Escape.lean
 13835c0df2bbe331f5ec6947b4b22adda3e9a65d3fd63f10a077cd8a19ecd552  Deep.lean
-bbf40cf6002878d3278d8d16f423be2ac209b78aa2583da88fac0f06e7d6d858  Audit.lean
+d469fe5aadc857a264ef5fde6de3df214ed1a157fcf6efece984a2956a087b69  Fork.lean
+71b3115ba47c2d69fe7efd1a54d16aeafe69421f0b116131b03da37887a19d4c  Long.lean
+06f82f52e101b685155617769221a21884b8b2579fef7cc28ef912d7e9ed2427  Audit.lean
 structure V13.Shape {ι : Type} (v : ι → E) : Prop
 number of parameters: 2
 fields:
@@ -158,4 +160,10 @@ def V13.within : {ι : Type} → (ι → E) → ι → ι → ℕ → Prop :=
 fun {ι} v r i n => Nat.brecOn (motive := fun n => ι → Prop) n (within._f v i) r
 'V13.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.depthFive' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed Boundary Tiles Cover Moment Blocking Simultaneous Main Cuts Support Chain Reach Coefficients Section Short Six Reference Fan Facet FanCheck Exact Mattioni Minimum Escape Deep Audit
+V13.escape133 {ι : Type} [Fintype ι] {v : ι → E} (h : Body (hull v)) {r a b : ι} (nr : v r ≠ centroid (hull v))
+  (ra : edge v r a) (ab : edge v a b) : ∃ i, ¬edge v r i ∧ ¬within v a i 3 ∧ ¬within v b i 3
+V13.depthSix {ι : Type} {v : ι → E} {r : ι} [Fintype ι] (h : Shape v) (size : Fintype.card ι ≤ 7)
+  (m : monoAt (hull v) (v r)) : ∃ i, ¬within v r i 5
+'V13.escape133' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.depthSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Boundary Tiles Cover Moment Blocking Simultaneous Main Cuts Support Chain Reach Coefficients Section Short Six Reference Fan Facet FanCheck Exact Mattioni Minimum Escape Deep Fork Long Audit

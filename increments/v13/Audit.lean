@@ -1,5 +1,5 @@
 import Minimum
-import Deep
+import Long
 open V13
 #print V13.Shape
 #print V13.unstable
@@ -95,3 +95,7 @@ example : ∃ v : Fin 14 → EuclideanSpace ℝ (Fin 3), Function.Injective v �
 #print V13.within
 #print axioms V13.escape
 #print axioms V13.depthFive
+#check V13.escape133
+#check V13.depthSix
+#print axioms V13.escape133
+#print axioms V13.depthSix
