@@ -309,3 +309,13 @@ By `RotorBlock.exact_failure` the negation of the complete four-clause statement
 For a sufficiently enlarged finite monitor, agreement makes all four differences at a vertex equal. The bottom values are the same integer $k$ across the chosen interval by the dipole argument. Equal-length source injections cancel. The resulting homogeneous discrete harmonic equation determines each successive row in the shrinking triangle. The reverse implication already sees the unbounded discrepancy of block counts at the source. These statements require genuine intervals of the original orbit. Constructing a harmonic function $ky$ in a box alone cannot refute the conjecture.
 
 `Column.lean` and `TiltTest.lean` by Liuning Peng with OpenAI Codex (GPT-6). After the preceding seven assembly scripts, run `python3 build_tilt.py` and `lake env lean -j1 TiltCheck.lean`. The log `tilt-check.txt` includes the inherited linter messages and the axiom audit.
+
+## Arbitrary finite time colorings
+
+In [PR 400869](https://github.com/lefttosolve2/open-math-agents/pull/400869) the final estimate permits **any** finite coloring of times, chosen once. For a block beginning at time $a$ and of length $h$, count the landings at zero. Only compare to a second block beginning at $b\ge a+h$ when the colors at $a,a+h,b,b+h$ are all equal. The existence of such a coloring and a uniform bound on these count differences is equivalent to all four claims. The coloring is allowed to use data beyond local rotor directions.
+
+For the interpolation define
+$$f(n)=c(n,0)-c(\lfloor n/2\rfloor,0)-c(\lceil n/2\rceil,0).$$
+It moves by at most one. Its even terms are exactly the doubling defects. Keep the parity and the colors at $n$ and both half-indices. This makes the equality of lengths persist on passing to either half. The hypothesis on disjoint intervals controls overlapping ones by exchanging the side lengths of the endpoint parallelogram. The drift needed by the general color lemma follows by comparing shifts of a long window with the dipole estimates and summing them over a sufficiently large finite set of targets. Thus the restricted count test implies bounded doubling. Conversely bounded discrepancy allows even the constant coloring.
+
+The exact reduction and the first two steps were checked separately on their relevant definitions. The combined proof also verifies the reverse direction relative to `Four` as `RotorRelative.complete`. By Liuning Peng with OpenAI Codex (GPT-6), using the preceding credited proofs. After the first eight assembly scripts run `python3 build_color.py` and `lake env lean -j1 ColorCheck.lean`. See `color-check.txt`.
