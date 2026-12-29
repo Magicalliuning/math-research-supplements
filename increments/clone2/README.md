@@ -26,6 +26,22 @@ Thus for the three-cycle conjecture the right side is $\tau/4$, where $\tau$ is 
 
 Write $X_k$ for the rectangular amplitudes of one list after its right rotations. Put $S=\sum_k P X_k$, $A=\sqrt{SS^*}$ and $R_k=X_kX_k^*$. The overlap $\operatorname{Re}\operatorname{Tr}(S^*P X_k)$ is at most $\operatorname{Tr}\sqrt{A^* P R_k P^* A}$. Summing shows $\|S\|_F^2\le L$. For the converse use $X'_k=\sqrt{R_k}U_k$, choosing a right unitary so $A^*P\sqrt{R_k}U_k$ is positive semidefinite. Expanding $\|\sum_k P X'_k-A\|_F^2\ge0$ gives $L\le\|\sum_k P X'_k\|_F^2$ for any prescribed $A$. All lists use the same $\sqrt{R_{ij}}$. Only the rotations vary, exactly as allowed in the array. The joint term depends solely on the marginals.
 
+## Removing all three measurements
+
+[Hubs.lean](Hubs.lean) proves `Clone2.hub_criterion`. At each fixed dimension, replace all three projective measurements by **zero products inside three lists**. The resulting test uses 41 positive semidefinite matrices on a single space.
+
+Keep $R_{ij}, B,C_i,D_j$ as above and add sixteen positive semidefinite $E_{ij}$. Require $E_x E_y=0$ for different cells, $C_i C_k=0$ for different rows and $D_j D_l=0$ for different columns. No relation is imposed between lists. Use the same total trace normalization on $R$. The exact test becomes
+$$
+\sum_{ij} L(I,E_{ij};(R_{ij}))
++\frac{L(I,B;(R_{ij})_{ij})}{16}
++\frac14\sum_i L(I,C_i;(R_{ij})_j)
++\frac14\sum_j L(I,D_j;(R_{ij})_i)
+\le 4w .
+$$
+The first occurrence of $L$ uses one cell at a time. All 64 square-root terms have the same form.
+
+For the forward direction, the canonical positive factor of a projected sum has range inside that projection. The same construction applies to a single cell. This supplies the three orthogonal lists. In the reverse direction, [Support.lean](Support.lean) projects onto their ranges and assigns the unused orthogonal complement to one label in each list. A right rotation in a one-cell term preserves its projected norm. The other nine sums use the simultaneous realization above. This proves both implications even when some labels have zero mass. It leaves the displayed inequality open at $4w=\tau/4$.
+
 ## Verification
 
 Use Lean 4.33.1 and Mathlib [v4.33.1](https://github.com/leanprover-community/mathlib4/tree/v4.33.1). From a built Mathlib workspace run `lake env bash /absolute/path/to/reproduce.sh`. The script builds the modules in order with fresh output and prints the axiom dependencies. The checked results use only `propext`, `Classical.choice`, and `Quot.sound`.
