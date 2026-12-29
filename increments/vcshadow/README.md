@@ -4,6 +4,16 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Seven-point gap-one classification and excluding small/layer double sections at single-hole pairs
+
+Five new modules complete the seven-point gap-one classification and establish global structural obstructions for single-hole pairs of dimension-three failures:
+
+* [**Sections.seven_gap_one_classify**](SevenClassify.lean) proves that every nonempty gap-one VC-2 antichain (`Large 2 F`, $|H_2(F)|\le |F|+1$) on at most seven used points is either a complete layer `Layer 2 F` or a single-omission layer `Q.powersetCard r \ {X}` with $3\le r$, $|Q|=r+2$, and $X\in\binom Q r$ (ruling out interior 20-member families on 7 points via two-point cut/twin counting).
+* [**Sections.one_hole_small_twins_rigid**](OneHoleRigidity.lean), [**Sections.one_hole_no_z_in_single_outside**](OneHoleTriple.lean), [**Sections.one_hole_forces_triple**](OneHoleTriple.lean), and [**Sections.one_hole_ten_classify_of_le_seven**](OneHoleTenCases.lean) prove sharp rigidity for small double sections at a single-hole pair `missingLink F x y = {z}` of any `Failure3` family (without minimal tightness): $|U|\le 6$ forces $|Q|\le 11$, $D = U^{(r)}$, $K = U^{(2)}\cup\{\{u_0,w_0\}\}$, and unique 4-set membership $\{x,y,u_0,w_0\}\in F$; with a single outside point $w$, $z\in U$ is ruled out in every dimension-three support size $n\ge 10$ and $z\notin U$ forces a single-hole triangle `missingLink F x u0 = missingLink F y u0 = {z}`.
+* [**Sections.tight_no_private_face**](TightOneHole.lean), [**Sections.one_hole_no_full_rest_all**](TightOneHole.lean), [**Sections.tight_one_hole_no_layer**](TightOneHole.lean), [**Sections.tight_one_hole_twins_ge_eight**](TightOneHole.lean), and [**Sections.ten_tight_one_hole_full_support**](TightOneHole.lean) prove that no minimal tight family `Tight d F` with $|F|\ge 2$ has a private $d$-face; consequently, for **every** minimal tight `Failure3` family of **arbitrary** support size $n$, the double section `twins x y F` at any single-hole pair can be **neither** `Layer 2` **nor** a single-omission layer `U.powersetCard r \ {X}` on any $U$, and therefore must satisfy `8 ≤ (usedPoints (twins x y F)).card` (forcing full support `usedPoints (twins x y F) = rest x y F` at $n = 10$).
+
+These five modules passed Lean 4.33.1 checks (zero `sorry`, zero warnings, axioms `[propext, Classical.choice, Quot.sound]`, reusing verified same-source ancestor `.olean` artifacts). No claim is made here regarding the full conjecture (the dimension-three residual window remains `10 ≤ n ≤ limit3 t`, with the eight-point gap-one theory and `n = 10` exclusion in progress).
+
 ## Ruling out nine-point dimension-three failures, seven-point gap-one completeness, and six-point classification
 
 Eleven new modules extend the dimension-two gap-one theory and raise the dimension-three support lower bound from nine to ten:
