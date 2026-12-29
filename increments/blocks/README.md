@@ -30,3 +30,20 @@ lake env bash -c 'LEAN_PATH="$PWD:$LEAN_PATH" lean Check.lean'
 ```
 
 The second file checks the conclusion against the full two-column type copied from the linked revision. It prints the axiom dependencies of the key lemmas. The standalone proof does not import any proposed solution or an unproved statement.
+
+## Unconditional pairing on intervals with three levels in one column
+
+In [LocalThree.lean](LocalThree.lean), `ThreeLevels.local_three` proves the full prefix-preserving pairing conclusion when, between each consecutive pair of tight prefix cuts, at least one input has span at most two. Which column is narrow may vary by interval. The other column has arbitrary span and the original monotone background is unrestricted. There is no unit repair hypothesis in this theorem. The general pairing question remains open when a strict interval needs wider support in both inputs.
+
+Here is the key argument in [Narrow.lean](Narrow.lean). Once the background has span at most one, normalize the narrow column y to start at zero. Leave x sorted and write d for the required residual. Strict inequalities at both ends and monotonicity of d+u put d in {0,1,2} and prevent 0 and 2 from both occurring. The target y has at least one 1. Equal mass and weight force the change of histogram from d to y to consist of r replacements of (1,1) by (0,2), with at least 2r+1 initial ones.
+
+Where u is constant the ones of d are contiguous. At most two of them are final in their runs. Among the remaining eligible left endpoints, one parity class supplies r disjoint adjacent pairs. Swapping the x values in these pairs realizes the replacements exactly. [Three.lean](Three.lean) proves the count and permutation steps. The argument is constructive at the level of finite sets. The Lean proof uses choice for the final permutation.
+
+The hypotheses H1 and H2 in the first reduction above are therefore settled on the subdomain with narrower span at most two. For a clean replay, compile UnitRepair first as above and then run
+
+```sh
+lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"
+for m in Three Narrow LocalThree ThreeCheck; do lean -o "$m.olean" "$m.lean"; done'
+```
+
+[Author replay](three-verification.txt) gives the hashes and axiom audit. The proof adapts the fibre matching idea also used by @dataventurex in PR 396123.

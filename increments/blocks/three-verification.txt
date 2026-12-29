@@ -1,0 +1,12 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+d5ce87eb16ff01d17a6dc9ae24535398b7baddcce8ad2b1609942b504acd1c37  UnitRepair.lean
+a6b5bc0ad16b40ce31cc8677dd80be874014c9dbd0a3d8a2501bc4360c4ee56e  Three.lean
+b107b6b20052252f01e2642a1f08088736905d5a3d1d98bfa0c6d109277bf863  Narrow.lean
+fe88b821423d024fcffc384817ebdfb1f8a5652fb42a3b95118530930d687716  LocalThree.lean
+726a601b8345a22773b05addf2c8ed1b67d149ae01959c0c4c5eb0d881712aa8  ThreeCheck.lean
+'ThreeLevels.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLevels.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLevels.strict_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLevels.patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLevels.local_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
