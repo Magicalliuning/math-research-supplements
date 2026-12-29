@@ -4,6 +4,18 @@ Liuning Peng · 29 December 2026 · Lean 4
 
 We prove results for several families of asymmetric convex bodies and give an equivalent formulation of [Wang's Open Problem 5](https://arxiv.org/pdf/1411.6190#page=16). **The general case remains open in this development.** The [formal statement](https://github.com/lefttosolve2/open-math-agents/blob/cf4f644a8c586c1be922c73d55e6c4e995d32dd1/statements/finance-convex-body-complete-mixability.lean) asks for every dimension $d\ge2$ and every $n\ge d+1$. All results below use a single joint probability law. The uniform marginal is normalized ambient Lebesgue measure.
 
+## A finite geometric test equivalent to the whole question
+
+[Wang.Width.finite_reduction](src/FiniteReduction.lean) proves the following equivalence. It suffices to take $n=d+1$ and check bounded full-dimensional intersections $P$ of finitely many closed half-spaces. Each bounding plane must touch $P$. Redundant supports are allowed. Take a finite list of linear forms $L_j$ from their normals and arbitrary offsets $t_j$, with repetition allowed, and define
+
+$$ f(x)=\sum_j |L_j x-t_j|-\|x\|^2. $$
+
+Among all tuples in $P$ of sum $nc_P$, keep only the points isolated by the sum equation together with all their active body and test hyperplanes. The remaining inequality is
+
+$$ \min_{\text{isolated tuples}}\sum_{i=1}^n f(x_i)\ \le\ n\,\mathbb E_{U(P)} f. $$
+
+The set in this minimum is [finite](src/PolyContacts.lean) for each input. The inequality is still required for **every** dimension, polytope and finite test list. This is a reduction, and the universal inequality remains open. [Proof, scope and sources](Widths.md).
+
 ## Fixed perimeter for every planar gauge and the full radial classification
 
 For a compact convex planar body $D$ with $0$ in its interior, let $p$ be its Minkowski functional. Set $C=\{x:p(x)+p(-x)\le2\}$. [Wang.Perimeter.gauge_perimeter](src/GaugePerimeter.lean) gives three points with uniform area marginals on $C$, zero vector sum and $p$-perimeter exactly 2. If $D=-D$, then $C=D$. The general construction is obtained by a [compact limit](src/PerimeterLimit.lean) of polygonal couplings.
@@ -118,7 +130,7 @@ The cross-dimensional projection argument uses a cylinder in dimension $n-1$, as
 
 ## Strengthening after the two-step reduction
 
-[Wang.interior_reduction and Wang.full_only](src/FullContact.lean) let us restrict to **exactly** $d+1$ affinely independent points, all in the interior of $K$, with $c$ strictly inside their convex hull. The first theorem uses the packing restriction. The second theorem works at any fixed count $n=k+2$ with just the single-intersection tests $n|K\cap(s-K)|<2|K|$ for all prefixes in $A^k$. Thus the full-dimensional step H2 in [the submitted reduction](https://github.com/lefttosolve2/open-math-agents/pull/399162) would suffice by itself. Neither that step nor the full conjecture has been proved.
+[Wang.interior_reduction and Wang.full_only](src/FullContact.lean) let us restrict to **exactly** $d+1$ affinely independent points, all in the interior of $K$, with $c$ strictly inside their convex hull. The first theorem uses the packing restriction. The second theorem works at any fixed count $n=k+2$ with just the single-intersection tests $n|K\cap(s-K)|<2|K|$ for all prefixes in $A^k$. Thus the full-dimensional step H2 in [the merged reduction](https://github.com/lefttosolve2/open-math-agents/pull/399162) would suffice by itself. Neither that step nor the full conjecture has been proved.
 
 Here is why one can drop the lower-dimensional case. A separating test obtained earlier vanishes around its contact set. The centroid is interior to $K$. Move the points a short common fraction towards it, keeping them in the zero region. The resulting open region inside $K$ has the centroid in its convex hull. [Wang.open_simplex](src/OpenSimplex.lean) finds a finite subset of that region whose hull contains a neighbourhood of the centroid. Perturb the centroid to miss the boundaries of the finitely many sub-hulls, take a minimal simplex there, then translate its vertices back. Every vertex stays inside the open region. The separating test remains unchanged throughout.
 
@@ -152,7 +164,7 @@ The project was developed with OpenAI Codex, which contributed mathematical argu
 
 The first twelve modules in [build order](modules.txt) reproduce dependencies from [Peng's simplex-cone development](https://github.com/Magicalliuning/convex-body-complete-mixability-bounds/tree/c78a11b3a7e0f7b791958259a5fac28674249b93/formalization/src/simplex-cone). The [statement definitions](src/Original.lean) and [ConeBase](src/ConeBase.lean) retain the three definitions from the statement credited to @nlhoahiep, blob `fb61d0ccf836f8178ab660908eee1d3d68f49f6c`. The expectation argument is from Peng's earlier Quadrature development. No unfinished upstream theorem is imported.
 
-All 101 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 264 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
+All 112 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 298 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
 
 With that Lean version and a prepared checkout of the pinned Mathlib and its compiled dependencies, run the following from this directory. Use absolute library paths.
 

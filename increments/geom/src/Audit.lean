@@ -3,6 +3,7 @@ import AtomLimit
 import ReserveChoice
 import MonotonePlane
 import GaugePerimeter
+import FiniteReduction
 
 #print axioms Wang.fiber_lift
 #print axioms Wang.joint_fibers
@@ -264,6 +265,40 @@ import GaugePerimeter
 #print axioms Wang.Perimeter.constant_perimeter
 #print axioms Wang.Perimeter.symmetric_fits
 #print axioms Wang.Perimeter.radial_classification
+#print axioms Wang.Positive.price
+#print axioms Wang.Positive.simultaneous
+#print axioms Wang.Width.area_id
+#print axioms Wang.Width.area_pot
+#print axioms Wang.Width.square_le
+#print axioms Wang.Width.pot_exact
+#print axioms Wang.Width.pot_deriv
+#print axioms Wang.Width.pot_ext
+#print axioms Wang.Width.Below.variance
+#print axioms Wang.Width.Below.reverse
+#print axioms Wang.Width.trace_rigidity
+#print axioms Wang.Width.labelled
+#print axioms Wang.Width.common_prices
+#print axioms Wang.Width.prices_exact
+#print axioms Wang.Width.at_center
+#print axioms Wang.Width.test_prices
+#print axioms Wang.Width.width_iff
+#print axioms Wang.Width.width_reduction
+#print axioms Wang.Width.score_line
+#print axioms Wang.Width.minimizer_rigid
+#print axioms Wang.Width.Rigid.rank
+#print axioms Wang.Width.Rigid.pinned
+#print axioms Wang.Width.pinned_contact
+#print axioms Wang.Width.rigid_min
+#print axioms Wang.Width.contact_iff
+#print axioms Wang.Width.contact_reduction
+#print axioms Wang.Width.isolated_iff
+#print axioms Wang.Width.finite_candidates
+#print axioms Wang.Width.polytest_iff
+#print axioms Wang.Width.approximate
+#print axioms Wang.Width.Approx.average
+#print axioms Wang.Width.pass_test
+#print axioms Wang.Width.finite_check_iff
+#print axioms Wang.Width.finite_reduction
 #print axioms SimplexCone.interval_mix
 #print axioms SimplexCone.choose_lengths
 #print axioms SimplexCone.contacts

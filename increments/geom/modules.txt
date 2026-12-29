@@ -98,4 +98,15 @@ PolygonPerimeter
 FiniteSupport
 PerimeterLimit
 GaugePerimeter
+PositiveMoments
+AbsolutePotential
+PotentialLaw
+TraceRigidity
+CommonPrices
+FiniteWidths
+WidthContact
+ContactRank
+PolyContacts
+TangentApproximation
+FiniteReduction
 Audit
