@@ -664,3 +664,68 @@ V13.Hard.shortLong (v : Fin 9 → V13.E) (h : V13.Body (V13.hull v)) (nz : v 0 �
 'V13.Hard.no114' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Hard.shortLong' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed Omission Compare RadialMean FanAdjustment Certificate Dual SortedSets HardData Hard00 Hard01 Hard02 Hard03 Hard04 Hard05 Hard06 Hard07 Hard08 Hard09 Hard10 Hard11 Hard12 Hard13 Hard14 Hard15 Hard16 Hard17 Hard18 Hard19 Hard20 HardMain HardAudit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+1d39fc12b5da03ea7c2d165ac2f9935303675cf7862c78ef680f40368bc89fa0  Registry.lean
+29872930954cb2a794a7714bca47d590009e4f3f82fa633be295776822197d0a  TreeWords.lean
+34ba59ae37b9457f14ab2168fb183a5e77330c6fcbe78ac3de9562b387b650d7  Terminal0.lean
+bc725408c3b22ee30b25608ef99d420d393393a103f5ec972b4b449f321a69d8  Terminal1.lean
+2241a297b57e41af0eb22a1d50791c5fb720eb9f61503cb686a2b3547cdfdcfb  Terminal2.lean
+b17978e29f1a5d3f69fad583deeb7ed4ce15ca7cf56a08ea0f5d76365dcad1d9  Terminal3.lean
+ab9a57696788e77d20aaf3b9fad3205d56721d9b044a3f2e407ba31d88e792e5  Terminal4.lean
+994339488a1b5f2597a9671fa47e8a6779701f56448a4f1d9d72dcd7828b5ede  Terminal5.lean
+41d0c6e938ca6a9ebc2417aefcdae0cb2055ef25356a07a5ec945e8df18fe13b  Terminal6.lean
+64bcfdcbe461330491895c3651c178910d4f7d9cf07c6ca4f4c353fa3e1a6543  Terminal7.lean
+4a3a8a2e88caa7f20f19b1f5cf9dadfde462747f3e9c4e4c5a32e0dee735da89  Extensions8X0.lean
+58a5e1a478df1b267f95b4dc082c6ed993469306d4e476481aab56b27888cf8f  Extensions8X1.lean
+88ca411f205e8ea16b10676196a3fb548525ead47ee71a844d65c30a76f44f4a  Extensions8X2.lean
+f51412dee087b193260a31d33532c1cff5939945927466127cd8aa8a16fd6716  Extensions8X3.lean
+1d611cac47048a8bf631999598a7e6c9914a41a79e4387dc769023683397f809  Extensions8X4.lean
+49a48be6d4d38a9f3ca9080dd3abc645127a108db2163c430a5af41848fbb07e  Extensions8X5.lean
+9735cf5f9bc177d01ec8b818dce32cecfc34214b755afcdfeae9b56d3f6b904c  Extensions8X6.lean
+aa4f5038a6e3a296c1622b1f2448136c8db1d55b33c0983486db54f1ab3c01ce  Extensions8X7.lean
+f76b21ae89c812d81b84d74d867cccf5869bb27167bb7f6c5c5ac9e66ec685c6  Extensions8X8.lean
+26b89f2fa526cac411d1228da92972eecf60052b990b720758a69cb3e0f1c792  Extensions7X0.lean
+fe2bcdd3d87c65e38d50eb835626dfb592c9a41a6c582998116ec6d2c798116d  Extensions7X1.lean
+9b73505b355d663237a9d752150ab263203a1d59e01017783ff5760d588577e7  Extensions7X2.lean
+b58c275bd62157b4da4adba20a53d554c54d8de54d803b6e061635f7183459eb  Extensions7X3.lean
+a0d44c5c2356481dfc32d98c30d64bd38ee61c6fae2b323525206fac110f8c05  Extensions6X0.lean
+a3c17fcee8ebb431f9270edf1acce440716218672ad9e92abb98a7a1d2af49d2  Extensions6X1.lean
+d010ea01ce6a42702f1ac32c53dcddedcf81eb5b864fa9671b49a8d45218da8e  Extensions5X0.lean
+8a2715d39ae1ff40427f8cdea6ef3473b2d08e599fc69aca5ae368a8a3fc213f  Extensions4X0.lean
+c79600822a049ea88a9cf8ae85537091f556845472cc0696c291cdc19457b0a5  Extensions3X0.lean
+28ea44c7311fda8d6678967e9f70309c928251e9abf9dcde46974b80f2b3735c  Extensions2X0.lean
+9e479507cc7659fea609f9c66795ba3061c006e6a177a38cc659bd2c04e26631  Extensions1X0.lean
+898365c1cbe1ec55c497871435e350bf0356d9f98a83cd061fb37681e44cb442  Census.lean
+723ee8485183a077cf928d0b5fd27be92c4710d84c24085d5def200aa61d6059  CensusAudit.lean
+def V13.Registry.pending : Prop :=
+V13.Registry.reject V13.Registry.t9_47 ∧
+  V13.Registry.reject V13.Registry.t9_84 ∧
+    V13.Registry.reject V13.Registry.t9_102 ∧
+      V13.Registry.reject V13.Registry.t9_109 ∧
+        V13.Registry.reject V13.Registry.t9_112 ∧
+          V13.Registry.reject V13.Registry.t9_113 ∧
+            V13.Registry.reject V13.Registry.t9_141 ∧
+              V13.Registry.reject V13.Registry.t9_142 ∧
+                V13.Registry.reject V13.Registry.t9_209 ∧
+                  V13.Registry.reject V13.Registry.t9_210 ∧
+                    V13.Registry.reject V13.Registry.t9_215 ∧
+                      V13.Registry.reject V13.Registry.t9_253 ∧
+                        V13.Registry.reject V13.Registry.t9_254 ∧
+                          V13.Registry.reject V13.Registry.t9_262 ∧
+                            V13.Registry.reject V13.Registry.t9_272 ∧
+                              V13.Registry.reject V13.Registry.t9_273 ∧
+                                V13.Registry.reject V13.Registry.t9_279 ∧
+                                  V13.Registry.reject V13.Registry.t9_280 ∧
+                                    V13.Registry.reject V13.Registry.t9_281 ∧
+                                      V13.Registry.reject V13.Registry.t9_282 ∧
+                                        V13.Registry.reject V13.Registry.t9_283 ∧
+                                          V13.Registry.reject V13.Registry.t9_284 ∧
+                                            V13.Registry.reject V13.Registry.t9_285
+V13.Registry.census (h : V13.Registry.pending) : ¬V13.attainable 9
+V13.Registry.lowerTen (h : V13.Registry.pending) : 10 ≤ V13.minimum
+'V13.Registry.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Registry.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Registry.census' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Registry.lowerTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Registry TreeWords Terminal0 Terminal1 Terminal2 Terminal3 Terminal4 Terminal5 Terminal6 Terminal7 Extensions8X0 Extensions8X1 Extensions8X2 Extensions8X3 Extensions8X4 Extensions8X5 Extensions8X6 Extensions8X7 Extensions8X8 Extensions7X0 Extensions7X1 Extensions7X2 Extensions7X3 Extensions6X0 Extensions6X1 Extensions5X0 Extensions4X0 Extensions3X0 Extensions2X0 Extensions1X0 Census CensusAudit

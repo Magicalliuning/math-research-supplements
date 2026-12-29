@@ -285,6 +285,14 @@ One may also add $2z\cdot v_q-D$ to the first expression only at a specified fou
 
 The coefficient source is the earlier public run.py, SHA-256 `078bcdb44de42cd8d795bcb409ce84071d0d29f2c880f1267d4f3626d160d102`. [HardData](HardData.lean) specifies the two apices 0 and 2, the special four-set {0,6,7,8}, the outside label 3, the matrices and directions. [SortedSets](SortedSets.lean) verifies that each fan's 56 possible four-sets are covered. The Hard00 through Hard20 modules verify the 112 local matrix inequalities, eight corner inequalities and the final strictly positive sum. The identities were converted into integer sums of squared norms and checked by the kernel. [Dual](Dual.lean) connects these checks to the geometric inequality. This takes care of one exceptional tree in the earlier lower-bound calculation. It does not establish that lower bound on its own.
 
+## Formal coverage of all nine-label blocking trees
+
+[Census](Census.lean) proves a conditional reduction of the nine-vertex exclusion to the 23 explicit parent maps in [TreeWords](TreeWords.lean). The remaining predicate is a conjunction of 23 named rejection tests. This step alone does not certify the numerical lower bound ten.
+
+The coverage argument is internal to Lean. Start with the root. Among labels not yet placed take a farthest one. A true blocker is strictly farther, so it must already be placed. Attach this new label to the chosen parent. [Registry](Registry.lean) proves the extension and transport rules. The Extensions modules check the root-preserving permutations for every attachment to a smaller representative. This handles all tie orders, since weak blocking of distinct vertices strictly increases the squared radius.
+
+At size nine the Terminal files handle 191 entries by depth, 54 by the three-mark test, 17 by two projection levels, and one by the exceptional matrix argument. The remaining 23 correspond to the earlier numerical data. The proof only needs coverage and does not rely on an external isomorphism oracle or the numerical count of representatives.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -295,6 +303,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 167 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 199 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.
