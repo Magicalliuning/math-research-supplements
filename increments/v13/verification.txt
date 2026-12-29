@@ -1225,3 +1225,22 @@ fun {ι} v p i => inner ℝ (spoke v i) (v (p i) - v i)
 'V13.Orbit.allPaths' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.exactCount' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed Stretch Stops Saturate TightSpan StretchAudit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+3f28a0fa2b2ad8ba8b2fc73fa5bb484f26c95f902851aa53f6fe34b33bbcdfa5  MaxMap.lean
+b6ea245a9db88147e44b57455ce04900cd55a28238fdd8f95a862dff9f143e33  Optimum.lean
+e804584613481a6e166a0d554b5cc8eb3a471aebedc65ccf54135492a8568102  MaxAudit.lean
+V13.Orbit.optimize {ι : Type} [Fintype ι] {v : ι → V13.E} {p : ι → ι} {r : ι} (h : V13.Shape v) (w : V13.works v r p) :
+  ∃ L, V13.Shape (⇑L ∘ v) ∧ V13.works (⇑L ∘ v) r p ∧ V13.Orbit.maximal (⇑L ∘ v) r p
+def V13.Orbit.maximal : {ι : Type} → (ι → V13.E) → ι → (ι → ι) → Prop :=
+fun {ι} v r p => ∀ L ∈ V13.Orbit.allowed v r p, |ContinuousLinearMap.det L| ≤ 1
+def V13.Orbit.allowed : {ι : Type} → (ι → V13.E) → ι → (ι → ι) → Set V13.Orbit.End3 :=
+fun {ι} v r p =>
+  {L | (∀ (i : ι), ‖L (V13.Orbit.spoke v i)‖ ≤ ‖V13.Orbit.spoke v r‖) ∧ ∀ (i : ι), i ≠ r → 0 ≤ V13.Orbit.score v p L i}
+def V13.Orbit.score : {ι : Type} → (ι → V13.E) → (ι → ι) → V13.Orbit.End3 → ι → ℝ :=
+fun {ι} v p L i => inner ℝ (L (V13.Orbit.spoke v i)) (L (v (p i) - v i))
+'V13.Orbit.compactMaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.bestMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.optimize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.strictRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed MaxMap Optimum MaxAudit

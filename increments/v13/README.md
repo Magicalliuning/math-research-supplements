@@ -330,6 +330,12 @@ Fix any parent map and root. Put $x_i=v_i-G$, $d_i=v_i-v_{p(i)}$. An off-root st
 
 V13.Orbit.fixed handles a prescribed rooted tree. V13.Orbit.exactCount gives the equivalence for the original problem at any count. V13.Orbit.allPaths specializes simultaneously to the seven root positions on a thirteen-vertex path and retains the section bounds above. This normalization does not exclude any of the seven cases on its own. It is independent of the external residual tree lists. See [StretchAudit](StretchAudit.lean) for the definition and axiom checks. The idea of testing changes of metric on a fixed solid is related to earlier affine-orbit computations. No priority claim is made.
 
+## Maximizing volume at fixed root radius
+
+[MaxMap](MaxMap.lean) and [Optimum](Optimum.lean) prove a second normalization for any prescribed rooted parent map. Center the labelled points at the volume centroid and let $R$ be the root radius. Among linear maps preserving the step inequalities and sending all centered points into the closed ball of radius $R$, maximize the absolute determinant. The admissible set is closed. The hull of the centered vectors contains a ball of some radius $a>0$, so the operator norm is at most $R/a$. The identity is admissible. Therefore the maximum exists and is at least one, and the maximizing map is invertible.
+
+After passing to this image, no further linear map preserving the steps and the ball bound at the new root radius can increase volume. This follows by composition. Every non-root vertex lies strictly inside that ball. This normalization and the preceding spanning test are separate existence results. Simultaneous attainment is not assumed.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -340,6 +346,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 492 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 495 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.
