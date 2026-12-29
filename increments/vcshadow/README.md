@@ -4,6 +4,18 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization 
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Dimension three with one full-codegree pair
+
+[**Sections.through_pair_shadow**](PairClassification.lean) proves both parts for $d=3$ whenever **one pair** occurs with every third point of the support. This closes the one-unit gap described below. No restriction is placed on member sizes beyond the original minimum. In any residual family at $d=3$, missing triples must therefore cover **every pair** of support points.
+
+The main step [**Sections.strict_allowance**](StrictMarks.lean) applies in all dimensions $d\ge3$. If two members differ by exchanging $x,y$, the allowance inequality below is strict. For a full-codegree pair in dimension three the only possible allowance is the empty set. The strict estimate removes that one unit.
+
+Here is the rigidity argument. In the marked Sauer bound, equality forces each low face containing no mark to be the direction set of a full cube. Indeed, at any coordinate the projection inequality, the double-section inequality and the count of lost marks must all be equalities. Removing a coordinate of an unmarked face then leaves a face in the double section. Iterating lifts the cube. See [MarkedRigidity](MarkedRigidity.lean).
+
+For a direction set of size at least $d-1$ avoiding marks, the entire cube avoids marks. If the top contained a mark, one could delete a direction outside the mark and obtain two comparable members containing it. Thus when all members have size at least $d-1$, the part avoiding every mark attains the unmarked Sauer bound on its actual low faces. Every member of size at least $d$ in that part lies in a full $d$-cube. See [MarkedExtremal](MarkedExtremal.lean).
+
+For the two-point projection, mark exactly the missing $(d-1)$-faces. A double-section member avoids these marks, has size at least $d$ and cannot lie in a three-cube. This proves strictness. With a full-codegree pair, the dimension-two result applied to the double section forces a complete link, reducing to the single-point result below. This proof uses the exact overlaps of the projected faces.
+
 ## Dimension three with one complete link
 
 [**Sections.hub_shadow**](HubClassification.lean) proves both parts at $d=3$ whenever there is a point $x$ on the support such that **every triple through $x$** belongs to the actual shadow. No coverage of triples avoiding $x$ is assumed. Consequently every point of a residual family at $d=3$ must lie in a missing triple.
@@ -14,9 +26,9 @@ Suppose the family has at least as many members as shadow faces, and at least fi
 
 Varying $y$ fills the original layer, both for sets containing $x$ and those avoiding it. Smaller supports follow from the earlier one-interior-rank theorem. The known ambient binomial bound in dimension three goes back to [Anstee and Sali (1997)](https://doi.org/10.1016/S0012-365X%2896%2900137-9). Here the right-hand side counts only the triples actually present.
 
-### A full-codegree pair in dimension three
+### Intermediate one-unit obstruction, now excluded
 
-[**Sections.through_pair_defect**](OneDefect.lean) is necessary, not sufficient, for a residual family at $d=3$. Suppose the pair $x,y$ occurs and every third point on the support occurs with the pair. Let $D$ consist of the sets avoiding $x,y$ that can be extended with either endpoint to a member. Define $K$ in the same way from $H_3(F)$.
+[**Sections.through_pair_defect**](OneDefect.lean) was a necessary condition on a residual family at $d=3$ before the strict marked estimate above excluded this case. Suppose the pair $x,y$ occurs and every third point on the support occurs with the pair. Let $D$ consist of the sets avoiding $x,y$ that can be extended with either endpoint to a member. Define $K$ in the same way from $H_3(F)$.
 
 Then $D$ is a nonempty antichain of VC dimension at most two and minimum size at least three. Its actual pair shadow equals $K$ and has exactly **one more pair than there are members of $D$**. The graph $K$ on the remaining points is incomplete and has minimum degree at least two. The projection of $F$ exceeds that of $H_3(F)$ by exactly one.
 
