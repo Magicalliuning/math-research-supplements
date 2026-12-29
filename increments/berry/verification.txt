@@ -34,6 +34,10 @@ d0eb8d213721cb45e926e0de80e69b0c0565bf8c96a6ec6a4a49c784c877d583 Pivot.lean
 7ae38a1d91ec7571ffc7a98b777990f15b771be2bcfcfe33f9b331e9eb6ae5c3 Rival.lean
 2911fd69bf7289012817ab746e0e8b2d2f0dea22fd1f227eaedca2209c09a022 RivalCount.lean
 f853a274378ac1c4101c49fc47f78f347ae9190344f39b8a5859e5d881fb5265 QuadraticLow.lean
+974626f9bdc9c67a24e5296ebd254e9f8d4efd725077400b6bdb9191b14762ef Free.lean
+0d1ec3ea9aec5fb0416b4f1310c58f323bc3f29f34f11503ee4c0e6dc4c7157b FloorLaw.lean
+c322a78de03640c957a5b39cd854c349226f939c2208dd1a9e2f74dd2c6add40 LinearBarrier.lean
+974bc856b545c5323ee12b944a20c6ee5847dbf7611e5510d1dd3d5955129709 LinearLow.lean
 
 'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -117,4 +121,14 @@ f853a274378ac1c4101c49fc47f78f347ae9190344f39b8a5859e5d881fb5265 QuadraticLow.le
 'BerryShift.low_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BerryShift.lower_example' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BerryShift.low_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryInformation.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryInformation.gain_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryInformation.value_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryInformation.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryInformation.one_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryInformation.short_after_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.linear_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.linear_example' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0

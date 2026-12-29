@@ -12,6 +12,10 @@ Liuning Peng (@Magicalliuning), 29 December 2026. Mathematical development, draf
 
 [Posterior count spacing](mesh.md) gives a second quadratic bound. Whenever the means bracket $1-A/B$, the inequality $A(n-2)^2\le4(t+n-1)$ is sufficient. It includes a real interval version, and [Narrow.lean](Narrow.lean) combines the restrictions into an equivalence with the full problem.
 
+## A linear bound at low means
+
+[LinearLow.lean](LinearLow.lean) proves the first action is optimal if $ny\le1$ and $t\ge3n-24$. [The sharper statement and derivation](linear.md) track both posterior means through the remaining pulls.
+
 ## A uniform quadratic bound at low means
 
 [QuadraticLow.lean](QuadraticLow.lean) proves the action order whenever $ny\le1$ and either $n\le9$ or $(3n-7)^2\le32(t+n-1)$. [Proof and example](low.md). The first mean can also be below $1/n$.
