@@ -11,6 +11,7 @@ Liuning Peng (@Magicalliuning), 29 December 2026. Developed and formalized with 
 | No permanent Fibonacci continuation | [actual_no_tail](ResultTail.lean) | Actual sequence and queue law |
 | Single-width finite certificates characterize the conjecture | [permutation_iff](Finite.lean) | Equivalence |
 | Ordinary prefixes and attained values have equivalent power-scale growth | [queue_growth_iff](Actual.lean) | Equivalence |
+| Disjunctivity of the raw stream and exact shift closure for one ending imply insertion | [Marker](Marker.lean) | Both conditions remain open |
 | Three finite sample estimates imply the exact permutation statement | [three_estimates](Combined.lean) | All three estimates remain open |
 
 The integrated route uses [small significant parts and rare long zero runs](Parts.lean) to obtain the growth input of [PR 385781](https://github.com/lefttosolve2/open-math-agents/pull/385781). That input yields [right branching](Growth.lean), so the only additional premise needed for [suffix exposure](Shift.lean) is the comparison of right and left deficits. [Bridge.lean](Bridge.lean) then gives surjectivity. The direct estimate in [Window.lean](Window.lean) is a separate route. Scope, attributions and proof details follow below.
@@ -157,3 +158,18 @@ Choose any family P containing 0 and all attained terms and contained in the set
 This works separately with the term set plus 0, with all prefixes, and with every choice between them. In particular, under growth a single permanent omission forces full growth of the failed shifts as well. Neither side of the equivalence has been established unconditionally.
 
 If m is omitted, appending a 1 and enough zeroes gives a leading block absent from every term, including the initial seed. At any sufficiently large decimal base b the bound in Window therefore loses at least one leading block, with a fixed multiple of the failed shifts as the error. If these failures lacked full growth, [Propagate.lean](Propagate.lean) would bound P at bʲ by (1+Cj)(b−1)ʲ. Full growth beats every such bound by regrouping powers. The converse follows because surjectivity makes P the entire set of natural numbers. See [AuditDichotomy.lean](AuditDichotomy.lean).
+
+## A route with no growth or frequency premise
+
+[Marker.lean](Marker.lean) gives a different conditional reduction of the missing-value step. Its two open conditions are the following.
+
+1. Every finite decimal word occurs somewhere in the raw stream. An occurrence may cross term boundaries. This property is called disjunctivity.
+2. There exists one nonempty terminal word w such that whenever a term ends in w and has at least two nonzero digits, the suffix beginning at its second nonzero digit is another whole term. The witness index is unrestricted.
+
+No frequency lower bound is imposed. Only the terms with this ending are tested, but the returned word must be a whole term. This distinction matters when applying the rule repeatedly.
+
+For any target m choose a marker consisting of a long positive run of ones followed by w. Seek the digits of m followed by this marker and one final 1. To get the block inside a single late term, ask for two adjacent copies beyond a long padding. Injectivity ensures that every late term is longer than the two copies together. A boundary cutting the first copy leaves the second copy intact.
+
+Cut before the final 1. The guarded prefix must already be a term, and it ends in w. Repeatedly delete the leading nonzero digit and any zeroes that follow it until the digits of m are exposed. The same terminal word survives each deletion. The marker keeps this term longer than any seed term and supplies a nonzero digit immediately after m. A final guarded cut yields the required occurrence.
+
+The guarded cut argument and first-nonzero split are adapted from [PR 385781](https://github.com/lefttosolve2/open-math-agents/pull/385781). [AuditMarker.lean](AuditMarker.lean) checks the six results.
