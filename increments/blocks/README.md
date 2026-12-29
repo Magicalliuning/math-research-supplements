@@ -1,5 +1,9 @@
 # Equal-size equal-sum integer blocks
 
+**Uniform range.** [All c ≤ 2n+floor(n/19)](shift.md), with the original m, cardinality, weight and inventory. [Lean theorem](ShiftRange.lean) · [clean replay](shift-verification.txt). The unrestricted problem remains open here.
+
+## Earlier ranges
+
 **Uniform range.** [All c ≤ 2n+floor(n/63)](linear.md), with the original m, cardinality, weight and inventory. [Lean theorem](LinearRange.lean) · [clean replay](linear-verification.txt). The unrestricted problem remains open here.
 
 ## Earlier results
