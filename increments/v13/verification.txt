@@ -1449,3 +1449,20 @@ fun {ι} v r p =>
 'V13.Orbit.thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.fromPathFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed Arbitrary Through ThroughAudit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+bc1b23bf67f4354c0fd22f3464d343c42b3fee0caf9f72b9c2e91dd634da4fcf  PositiveRise.lean
+bc5128de62b1ab8c528b67caf669a044bc579e8342dd2be01e2dd2ebe63f65b8  RankGap.lean
+12a214ba1a0b5552a621edbbfc6ce7672ca71f1df270c3fb9d042fdcea14d1e3  GapAudit.lean
+V13.Orbit.margin {ι : Type} [Fintype ι] {v : ι → V13.E} {p : ι → ι} {r : ι} (b : V13.Orbit.box v r)
+  (tree : V13.Orbit.rooted r p) {u : V13.E} (nz : u ≠ 0) :
+  ∃ i, i ≠ r ∧ ‖u‖ ^ 2 ≤ 96 * ↑(Fintype.card ι - 1) * V13.Orbit.loss v p u i
+V13.Orbit.margin13 {v : Fin 13 → V13.E} {r : Fin 13} {p : Fin 13 → Fin 13} (b : V13.Orbit.box v r)
+  (tree : V13.Orbit.rooted r p) {u : V13.E} (unit : ‖u‖ = 1) : ∃ i, i ≠ r ∧ 1 / 1152 ≤ V13.Orbit.loss v p u i
+def V13.Orbit.loss : {ι : Type} → (ι → V13.E) → (ι → ι) → V13.E → ι → ℝ :=
+fun {ι} v p u i => inner ℝ u (V13.Orbit.spoke v i) * inner ℝ u (v i - v (p i))
+'V13.Orbit.heightBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.projectedRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.margin13' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed PositiveRise RankGap GapAudit
