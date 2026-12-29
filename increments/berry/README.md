@@ -2,6 +2,8 @@
 
 Liuning Peng (@Magicalliuning), 29 December 2026. Mathematical development, drafting and Lean proofs with OpenAI Codex. Partial result. The full conjecture remains open in this work.
 
+[The equivalent remaining comparison](finalstep.md) combines the bounds at a single transition from a nonnegative to a negative action gap.
+
 ## Quadratic concentration bound
 
 [Uniform.lean](Uniform.lean) proves optimality for all positive real beta parameters with $s\le t$, $n\ge7$, $y\le1/n\le x$ and $2t\ge n^2-5n-1$. Here $x,y$ are the two prior means, $s,t$ are the concentrations and $n+1$ is the total number of pulls. A more general [sufficient condition and proof](uniform.md) covers an interval of means. Both residual branches still have uncovered cases.

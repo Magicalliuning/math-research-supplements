@@ -20,6 +20,7 @@ b64c0b5bc4da8873c427f689a1a6eb31e1e89f2a0fc1b1c7a559ad3e60319b97 Harmonic.lean
 d854a378ceccac5c474a1c7d2d967011d8ed86848ef1b3b603f8255371c5e4b3 Gain.lean
 311d3292a1402d7e2f644b6270b8e85a1ecb19a0416f7edf6285ed8e96847f79 Slice.lean
 8e156e7e46c11da7cbeafab5804287ef80442824624e933e9e42b53c3d63adaf Uniform.lean
+99b18e56a745e24bc97211538e5581480ae081411059587140c2e4f1c5dccb47 Frontier.lean
 
 'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -70,4 +71,8 @@ d854a378ceccac5c474a1c7d2d967011d8ed86848ef1b3b603f8255371c5e4b3 Gain.lean
 'BerryShift.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BerryShift.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BerryShift.near_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.first_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.frontier_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
