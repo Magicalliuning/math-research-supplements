@@ -42,3 +42,7 @@ Each frame still requires an upper bound over all placements of the other 78 lab
 
 To exceed 137,617, label 42 must occupy **one of 1, 6, 8, 48, 55, 62**. Outside these six seats, the upper bound is [137,611 when 12 is at 23](Limit23.lean) and [137,614 when 12 is at 47](Limit47.lean). The proof checks the actual fourfold centered score of the parent step. [Pavlovsky](https://dxdy.ru/post1052195.html#p1052195) reported the full numerical answer in 2015. This result verifies only a conditional part of the upper bound in Lean.
 The companion [four-step reduction](Reduction8.lean) uses the exact upstream import above. Compile it separately with the corresponding OMAReductions module available. The main certificate replay does not import it. The first step is the six-seat confinement. Subsequent steps ask for upper bounds at the remaining seats.
+
+## Branching on label 48
+
+Keep 60 at (0,0) and 72 at (0,8). If 80 is at (0,7), the upper bound is [298,845 with 48 at (8,8)](Sub9t7k80.lean), or [298,862 for all other locations of 48](Sub9t7k0.lean). Thus neither case can tie the record. PackedAxis and PackedPrice store each row of the integer potential in a natural number. The Lean checks use the decoded entries for every transition and final state.

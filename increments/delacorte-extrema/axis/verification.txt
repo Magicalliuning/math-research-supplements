@@ -75,3 +75,16 @@ OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H4_R1.main : OMA
  Quot.sound]
 Elapsed=0:04.56 RSS_KiB=6618332
 OK eight/Checked
+af9cfa12a3deb96ffae26d7209182bac8ce4cf099e43fc6423b81e6213d4145c  PackedAxis.lean
+OK split/PackedAxis
+62e3171cdc97a1d57e059afdff4866a8cfaaed8efc4105f2a7418f2d3fe73232  PackedPrice.lean
+'DelacorteRadialBound.Pack.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteRadialBound.Pack.Band.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteRadialBound.Pack.oneRow_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/PackedPrice
+b47376e7f8710ce7e6b6c49173f1e6cff425fd7fe261869ef3c4346584709aa5  Sub9t7k0.lean
+'DelacorteRadialBound.Pack.Sub9t7k0.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Sub9t7k0
+0018acb97e0b1047100748628d9389545fbea843e0d770975997c36a34ea2e75  Sub9t7k80.lean
+'DelacorteRadialBound.Pack.Sub9t7k80.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Sub9t7k80
