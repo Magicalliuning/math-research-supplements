@@ -1,5 +1,6 @@
 import Reverse
 import UniformFamily
+import QuarticThreshold
 #print axioms Clone2.right_unitary
 #print axioms Clone2.overlap_bound
 #print axioms Clone2.upper_list
@@ -70,3 +71,17 @@ import UniformFamily
 #print axioms Clone2.Bounds.trial_mono
 #print axioms Clone2.Bounds.uniform_family
 #print axioms Clone2.Bounds.eight
+#print axioms Clone2.Quartic.factor
+#print axioms Clone2.Quartic.bound
+#print axioms Clone2.Quartic.best
+#print axioms Clone2.Quartic.spectral_regular
+#print axioms Clone2.Quartic.sufficient
+#print axioms Clone2.Quartic.common
+#print axioms Clone2.Quartic.parameter
+#print axioms Clone2.Quartic.classify
+#print axioms Clone2.Quartic.reduce_degree_four
+#print axioms Clone2.Quartic.tight
+#print axioms Clone2.Quartic.all_swaps
+#print axioms Clone2.Quartic.no_cubic
+#print axioms Clone2.Quartic.family
+#print axioms Clone2.Quartic.mixture

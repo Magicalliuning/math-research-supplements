@@ -2,6 +2,8 @@
 
 Liuning Peng · [ORCID](https://orcid.org/0009-0004-2819-1782) · 29 December 2026
 
+[One parameter for the fourth-degree test](quartic.md) reduces a sufficient condition for the cubic upper bound to a moment inequality. We establish the degree threshold on the cycle and singlet partial-swap moment family.
+
 [Eight mixed directions](krylov.md) approximate the unrestricted supremum to within $10^{-11}$ while leaving both endpoint vectors, all responses and their dimensions free. The smaller optimization remains open.
 
 [Endpoint trials with a certified error bound](endpoint-note.md) give a second reduction from the two endpoint vectors. A gain greater than $39/10^6$ over the cubic score forces a positive trial by depth three. Whether such trials exist is open here.
