@@ -18,18 +18,21 @@ multiplier averaging (`R1.H1.R1`), without midpoint splitting (`R2.H3.R1`), and 
 separate odd-coverage assumptions (`R1.H2`, `R2.H1`, `R2.H2`):
 - `H1`: class-wise `10^d` small-product supply (verbatim matching `R1.H1.R1.H1` from #392646,
   so every tail/Cesàro reduction of `R1.H1.R1.H1` plugs directly into `H1`).
-- `H2`: a single 1-bit `11`-collision bound requiring that at each bit `r`, at most `1/4`
-  (`25%`, versus the stationary uniform fibbinary collision rate `(3 - √5)/4 ≈ 19.10%`)
-  of surviving `r`-bit fibbinary prefixes form a forbidden `11` pair at `(r - 1, r)`, up to
-  an additive error `C * 9^(d - (r - 2) / 8)`.
+- `H2`: a single 1-bit forbidden-`11` collision bound for `3 ≤ r`: at the non-stationary
+  initial bit `r = 3` (where uniform prefixes have `50%` trailing `1`s and exact `25%`
+  collision rate), at most `2/5` (`40%`) collide; for every `r ≥ 4` (where uniform fibbinary
+  prefixes have collision rate `≤ 20%`, asymptotically `(3 - √5)/4 ≈ 19.10%`), at most `1/4`
+  (`25%`) collide, up to additive error `C * 9^(d - (r - 2) / 8)`.
 
-Because `4 * B.card ≤ T.card + E` is equivalent to `3 * f r ≤ 4 * f (r + 1) + E`, iterating
-8 bits uses the sharp inequality `4^8 = 65536 < 65610 = 10 * 3^8` (and `4^8 - 3^8 < 9 * 3^8`)
-to obtain `f (8 * j + 2) ≤ 10 * f (8 * (j + 1) + 2) + 9 * C * 9^(d - j)` directly without
-any Perron-Frobenius matrix weights. Telescoping across all `d + Nat.log 256 u + 1` bytes
-forces `k < Hits.card`, and greedy pigeonhole (`force_hit`) forces `k ∈ terms (16^d)` for
-every positive integer `k`. Zero `ℝ`, zero `sorry`, zero `decide +kernel`. Both hypotheses
-remain open.
+Unconditionally at `r = 2`, `u * P i ≡ 1 (mod 4)` forces bit `1` to be `0`, so `f 3 = f 2`
+with zero loss; combining `r = 3` (`3 * f 3 ≤ 5 * f 4 + E`) with six `25%` steps uses
+`5 * 4^6 = 20480 < 21870 = 10 * 3^7` to give `f 2 ≤ 10 * f 10 + 9 * E` for the first byte,
+while every subsequent byte `j ≥ 1` uses `4^8 = 65536 < 65610 = 10 * 3^8` to give
+`f (8 * j + 2) ≤ 10 * f (8 * (j + 1) + 2) + 9 * C * 9^(d - j)`. Every bit `r ≥ 3` enjoys
+at least a `5` to `15` percentage-point safety margin above the uniform fibbinary baseline.
+Telescoping across all `d + Nat.log 256 u + 1` bytes forces `k < Hits.card`, and greedy
+pigeonhole (`force_hit`) forces `k ∈ terms (16^d)` for every positive integer `k`. Zero `ℝ`,
+zero `sorry`, zero `decide +kernel`. Both hypotheses remain open.
 -/
 
 namespace OMA.R_oeis_a266191_R7
@@ -45,17 +48,19 @@ def H1 : Prop :=
     K * 10 ^ d < ((Finset.range (16 ^ d)).filter
       (fun i => P i < 256 ^ d ∧ P i % 4 = r)).card
 
-/-- Single-bit `25%` (`1/4`) forbidden-`11` collision bound for each odd multiplier `u`:
-at most one quarter of surviving `r`-bit fibbinary prefixes collide at `(r - 1, r)`, up to
-additive error `C * 9^(d - (r - 2) / 8)`. -/
+/-- Single-bit forbidden-`11` collision bound for each odd multiplier `u`: at `r = 3` at most
+`40%` (`2/5`, fifteen points above uniform `25%`) collide, and for `r ≥ 4` at most `25%`
+(`1/4`, five to eight points above uniform `16.7%..20.0%`) collide, up to additive error
+`C * 9^(d - (r - 2) / 8)`. -/
 def H2 : Prop :=
   let P := fun i : ℕ => (a (i + 2) * a (i + 3)).divMaxPow 2
   ∀ u : ℕ, Odd u → ∃ C : ℕ, ∀ d r : ℕ,
-    2 ≤ r → r < 8 * (d + Nat.log 256 u + 1) + 2 →
+    3 ≤ r → r < 8 * (d + Nat.log 256 u + 1) + 2 →
     let S := (Finset.range (16 ^ d)).filter (fun i => P i < 256 ^ d ∧ P i % 4 = u % 4)
     let T := S.filter (fun i => IsFibbinary (u * P i % 2 ^ r))
     let B := T.filter (fun i => (u * P i).testBit (r - 1) = true ∧ (u * P i).testBit r = true)
-    4 * B.card ≤ T.card + C * 9 ^ (d - (r - 2) / 8)
+    if r = 3 then 5 * B.card ≤ 2 * T.card + C * 9 ^ d
+    else 4 * B.card ≤ T.card + C * 9 ^ (d - (r - 2) / 8)
 
 section Helpers
 
@@ -360,8 +365,27 @@ private lemma iterate_quarter {f : ℕ → ℕ} {k E : ℕ}
   norm_num at h8
   omega
 
+private lemma iterate_first_byte {f : ℕ → ℕ} {E : ℕ}
+    (h3 : 3 * f 3 ≤ 5 * f 4 + E)
+    (hrest : ∀ t : ℕ, t < 6 → 3 * f (4 + t) ≤ 4 * f (4 + t + 1) + E) :
+    f 3 ≤ 10 * f 10 + 9 * E := by
+  have hind : ∀ m : ℕ, m ≤ 6 →
+      3 ^ m * f 4 + 3 ^ m * E ≤ 4 ^ m * f (4 + m) + 4 ^ m * E := by
+    intro m
+    induction m with
+    | zero => intro _; simp
+    | succ m ih =>
+      intro hm
+      have h1 := Nat.mul_le_mul_left 3 (ih (by omega))
+      have h2 := Nat.mul_le_mul_left (4 ^ m) (hrest m (by omega))
+      rw [show 4 + (m + 1) = 4 + m + 1 by omega, pow_succ, pow_succ]
+      linarith
+  have h6 := hind 6 le_rfl
+  norm_num at h6
+  omega
+
 private lemma start_fib {v P : ℕ} (hv : Odd v) (hmod : P % 4 = v % 4) :
-    IsFibbinary (v * P % 4) := by
+    IsFibbinary (v * P % 4) ∧ IsFibbinary (v * P % 8) := by
   have hvm : v % 4 = 1 ∨ v % 4 = 3 := by
     have := Nat.odd_iff.mp hv
     omega
@@ -370,9 +394,11 @@ private lemma start_fib {v P : ℕ} (hv : Odd v) (hmod : P % 4 = v % 4) :
     rcases hvm with h | h
     · rw [h]
     · rw [h]
-  rw [hprod]
-  unfold IsFibbinary
-  decide
+  have h4 : IsFibbinary (v * P % 4) := by rw [hprod]; unfold IsFibbinary; decide
+  have h8 : IsFibbinary (v * P % 8) := by
+    have hmod8 : v * P % 8 = 1 ∨ v * P % 8 = 5 := by omega
+    rcases hmod8 with h | h <;> (rw [h]; unfold IsFibbinary; decide)
+  exact ⟨h4, h8⟩
 
 private lemma geom_sum_le (k : ℕ) :
     ∑ j ∈ Finset.range k, 10 ^ j * 9 ^ (k - j) ≤ 9 * 10 ^ k := by
@@ -430,32 +456,80 @@ theorem main : H1 → H2 → type_of% @OMA.S_oeis_a266191.main := by
   let S := (Finset.range (16 ^ d)).filter (fun i => P i < 256 ^ d ∧ P i % 4 = u % 4)
   change K * 10 ^ d < S.card at hd
   let f : ℕ → ℕ := fun r => (S.filter (fun i => IsFibbinary (u * P i % 2 ^ r))).card
+  have hf2 : f 2 = S.card := by
+    unfold f
+    rw [Finset.filter_true_of_mem]
+    intro i hi
+    have hmod : P i % 4 = u % 4 := (Finset.mem_filter.mp hi).2.2
+    simpa only [show (2 : ℕ) ^ 2 = 4 by decide] using (start_fib hu_odd hmod).1
+  have hf3 : f 3 = S.card := by
+    unfold f
+    rw [Finset.filter_true_of_mem]
+    intro i hi
+    have hmod : P i % 4 = u % 4 := (Finset.mem_filter.mp hi).2.2
+    simpa only [show (2 : ℕ) ^ 3 = 8 by decide] using (start_fib hu_odd hmod).2
   have hbyte : ∀ j : ℕ, j < d + L →
       f (8 * j + 2) ≤ 10 * f (8 * (j + 1) + 2) + 9 * C * 9 ^ (d - j) := by
     intro j hj
-    let k0 := 8 * j + 2
     let E := C * 9 ^ (d - j)
-    have hstep : ∀ t : ℕ, t < 8 → 3 * f (k0 + t) ≤ 4 * f (k0 + t + 1) + E := by
-      intro t ht
-      let r := k0 + t
-      have hrlo : 2 ≤ r := by dsimp [r, k0]; omega
-      have hrhi : r < 8 * (d + L) + 2 := by dsimp [r, k0]; omega
-      have hdiv : (r - 2) / 8 = j := by dsimp [r, k0]; omega
-      have hcoll := hC d r hrlo hrhi
-      let B := (S.filter (fun i => IsFibbinary (u * P i % 2 ^ r))).filter
-        (fun i => (u * P i).testBit (r - 1) = true ∧ (u * P i).testBit r = true)
-      change 4 * B.card ≤ f r + C * 9 ^ (d - (r - 2) / 8) at hcoll
-      rw [hdiv] at hcoll
-      have hspl := collision_split S P u r (by omega)
-      change f (r + 1) + B.card = f r at hspl
-      change 3 * f r ≤ 4 * f (r + 1) + E
-      omega
-    have hiter := iterate_quarter hstep
-    rw [show k0 + 8 = 8 * (j + 1) + 2 by dsimp [k0]; omega] at hiter
     have hE_eq : 9 * C * 9 ^ (d - j) = 9 * E := by dsimp [E]; ring
-    dsimp only [k0] at hiter
-    rw [hE_eq]
-    exact hiter
+    by_cases hj0 : j = 0
+    · subst hj0
+      have h3_step : 3 * f 3 ≤ 5 * f 4 + E := by
+        have hcoll := hC d 3 (by decide) (by omega)
+        let B := (S.filter (fun i => IsFibbinary (u * P i % 2 ^ 3))).filter
+          (fun i => (u * P i).testBit (3 - 1) = true ∧ (u * P i).testBit 3 = true)
+        change (if (3 : ℕ) = 3 then 5 * B.card ≤ 2 * f 3 + C * 9 ^ d
+          else 4 * B.card ≤ f 3 + C * 9 ^ (d - (3 - 2) / 8)) at hcoll
+        rw [if_pos rfl] at hcoll
+        have hspl := collision_split S P u 3 (by decide)
+        change f 4 + B.card = f 3 at hspl
+        dsimp only [E]
+        rw [Nat.sub_zero]
+        omega
+      have hrest : ∀ t : ℕ, t < 6 → 3 * f (4 + t) ≤ 4 * f (4 + t + 1) + E := by
+        intro t ht
+        let r := 4 + t
+        have hrlo : 3 ≤ r := by dsimp [r]; omega
+        have hrhi : r < 8 * (d + L) + 2 := by dsimp [r, L]; omega
+        have hne3 : r ≠ 3 := by dsimp [r]; omega
+        have hdiv : (r - 2) / 8 = 0 := by dsimp [r]; omega
+        have hcoll := hC d r hrlo hrhi
+        let B := (S.filter (fun i => IsFibbinary (u * P i % 2 ^ r))).filter
+          (fun i => (u * P i).testBit (r - 1) = true ∧ (u * P i).testBit r = true)
+        change (if r = 3 then 5 * B.card ≤ 2 * f r + C * 9 ^ d
+          else 4 * B.card ≤ f r + C * 9 ^ (d - (r - 2) / 8)) at hcoll
+        rw [if_neg hne3, hdiv] at hcoll
+        have hspl := collision_split S P u r (by omega)
+        change f (r + 1) + B.card = f r at hspl
+        change 3 * f r ≤ 4 * f (r + 1) + E
+        omega
+      have hiter := iterate_first_byte h3_step hrest
+      rw [show 8 * 0 + 2 = 2 by decide, show 8 * (0 + 1) + 2 = 10 by decide, hf2, ← hf3, hE_eq]
+      exact hiter
+    · let k0 := 8 * j + 2
+      have hstep : ∀ t : ℕ, t < 8 → 3 * f (k0 + t) ≤ 4 * f (k0 + t + 1) + E := by
+        intro t ht
+        let r := k0 + t
+        have hrlo : 3 ≤ r := by dsimp [r, k0]; omega
+        have hrhi : r < 8 * (d + L) + 2 := by dsimp [r, k0]; omega
+        have hne3 : r ≠ 3 := by dsimp [r, k0]; omega
+        have hdiv : (r - 2) / 8 = j := by dsimp [r, k0]; omega
+        have hcoll := hC d r hrlo hrhi
+        let B := (S.filter (fun i => IsFibbinary (u * P i % 2 ^ r))).filter
+          (fun i => (u * P i).testBit (r - 1) = true ∧ (u * P i).testBit r = true)
+        change (if r = 3 then 5 * B.card ≤ 2 * f r + C * 9 ^ d
+          else 4 * B.card ≤ f r + C * 9 ^ (d - (r - 2) / 8)) at hcoll
+        rw [if_neg hne3, hdiv] at hcoll
+        have hspl := collision_split S P u r (by omega)
+        change f (r + 1) + B.card = f r at hspl
+        change 3 * f r ≤ 4 * f (r + 1) + E
+        omega
+      have hiter := iterate_quarter hstep
+      rw [show k0 + 8 = 8 * (j + 1) + 2 by dsimp [k0]; omega] at hiter
+      dsimp only [k0] at hiter
+      rw [hE_eq]
+      exact hiter
   have htele := telescope hbyte (d + L) le_rfl
   have hsum_err : ∑ j ∈ Finset.range (d + L), 10 ^ j * (9 * C * 9 ^ (d - j)) ≤
       9 * C * (9 + 10 ^ L) * 10 ^ d := by
@@ -482,12 +556,6 @@ theorem main : H1 → H2 → type_of% @OMA.S_oeis_a266191.main := by
           ≤ 9 * C * 10 ^ d * 10 ^ L := Nat.mul_le_mul_left _ (pow_ten_sum_le L)
         _ = 9 * C * 10 ^ L * 10 ^ d := by ring
     linarith
-  have hf2 : f 2 = S.card := by
-    unfold f
-    rw [Finset.filter_true_of_mem]
-    intro i hi
-    have hmod : P i % 4 = u % 4 := (Finset.mem_filter.mp hi).2.2
-    simpa only [show (2 : ℕ) ^ 2 = 4 by decide] using start_fib hu_odd hmod
   let M := 8 * (d + L) + 2
   let Hits := S.filter (fun i => IsFibbinary (u * P i))
   have htop_eq : f M = Hits.card := by
