@@ -408,6 +408,24 @@ $$
 
 This also applies when $A$ is singular. If $\|AR\|\le\|R\|$, then $\|A\|_F^2\le3$. [DetBound.lean](DetBound.lean) proves the row determinant inequality by the vector product identity and Cauchy–Schwarz. The arithmetic-geometric mean inequality on the three squared row norms then gives $|\det A|\le1$. The forward implication is the perturbation and sparsification result above.
 
+## A complete six-step certificate of failure under changes of metric
+
+For a fixed full-dimensional vertex list $v$, root $r$ and prescribed parent map with $p(i)\ne i$ off the root, exactly one of these alternatives holds.
+
+* Some invertible linear image of $v$ satisfies every weak step for this map.
+* There are at most six off-root indices and nonnegative real coefficients $q_i$ such that
+
+$$
+\sum_i q_i (u\cdot x_i)(u\cdot d_i)\ge0\quad\text{for every }u,
+\qquad \sum_i q_i x_i\cdot d_i>0.
+$$
+
+Here $x_i=v_i-G$, $d_i=v_i-v_{p(i)}$. The second condition asks for a nonzero positive semidefinite symmetric three-by-three matrix. Its determinant can vanish. This matters when all the obstructing matrices are singular. The weights need not be rational.
+
+[MetricCone](MetricCone.lean) expresses positive definite metrics as an open convex set of six real coordinates. A square root recovers an invertible linear image. [Alternative](Alternative.lean) separates this open cone from the intersection of the closed step halfspaces, then uses real duality and sparsification. [SixReject](SixReject.lean) tests the separating form on the identity and on the identity plus a nonnegative rank-one perturbation to prove necessity. Conversely any positive definite metric dominates a positive scalar multiple of the identity. The remainder can be factored, and summing the directional inequalities on its rows proves strict positivity on the original metric.
+
+[SixAudit](SixAudit.lean) proves V13.Orbit.sixCount and sixPaths. Thus nonexistence at a given count is equivalent to such an obstruction for **every** full-dimensional vertex configuration and every candidate map. For a fixed thirteen-vertex path the quantifier over maps drops out. The support bound is uniform. The actual subset and weights may depend on the configuration. The missing step is coverage of the continuous configuration space. No finite sample or external residual list is treated as coverage.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -418,6 +436,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 512 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 516 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.

@@ -1362,3 +1362,28 @@ V13.Orbit.maximal_iff {ι : Type} [Fintype ι] {v : ι → V13.E} {p : ι → ι
 'V13.Orbit.certifies' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.maximal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed DetBound Optimality
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+840f4812de15cafb6ce7c5f52f1f150505a202c98473ab7084de1a754c6d9e0c  MetricCone.lean
+199d0d1145f277a250f47d5524589532e09d538d60d3b58293efb8ef446a714b  Alternative.lean
+0e5723147fbb482fa8ac53d004b6b7808ad8b4437d5589da724485d7fc98785f  SixReject.lean
+b204f606d7d3fc3e1f44dcf13eb40b0a3cb7906342fee9720d6034f856e4ba2a  SixAudit.lean
+V13.Orbit.six_iff {ι : Type} {v : ι → E} {p : ι → ι} {r : ι} [Fintype ι] (h : Shape v)
+  (diff : ∀ (i : ι), i ≠ r → p i ≠ i) : (∀ (L : E ≃ₗ[ℝ] E), ¬works (⇑L ∘ v) r p) ↔ excludes v r p
+V13.Orbit.sixCount (n : ℕ) :
+  ¬attainable n ↔
+    ∀ (v : Fin n → E), Shape v → ∀ (r : Fin n) (p : Fin n → Fin n), (∀ (i : Fin n), i ≠ r → p i ≠ i) → excludes v r p
+V13.Orbit.sixPaths (k : Fin 7) :
+  (¬∃ v, Shape v ∧ works v (pathRoot k) (toward k)) ↔ ∀ (v : Fin 13 → E), Shape v → excludes v (pathRoot k) (toward k)
+def V13.Orbit.excludes : {ι : Type} → (ι → E) → ι → (ι → ι) → Prop :=
+fun {ι} v r p =>
+  ∃ s q,
+    s.card ≤ 6 ∧
+      (∀ i ∈ s, i ≠ r ∧ 0 ≤ q i) ∧
+        0 < ∑ i ∈ s, q i * inner ℝ (spoke v i) (v i - v (p i)) ∧ ∀ (u : E), 0 ≤ ∑ i ∈ s, q i * loss v p u i
+'V13.Orbit.fullFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.eitherMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.six_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.sixCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.sixPaths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed MetricCone Alternative SixReject SixAudit
