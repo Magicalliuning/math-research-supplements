@@ -1,0 +1,39 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+a84117047b6af1a3c0bef4df274a1303fd57a01a06d97ae3766f0ffecead9fe0  OpenProtocol.lean
+802100f617363fa45c682a0da51b5ac5a827b9425aabc219876e6b99588bb224  MaskLaw.lean
+'OMA.S_half_connected_spanning_subgraphs.Masks.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Masks.equal_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Masks.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+70ee94bdaff2a958efa214a265deaf8555db78dcc1b28ee1af3e73320de86b78  MaskEntropy.lean
+'OMA.S_half_connected_spanning_subgraphs.Masks.uniform_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Masks.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Masks.cost_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Masks.same_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+b0ef1a2026ec728fdc27eeb8c48c6166a6c94c54807e84c9e86c9800d3434d4f  PrismCounts.lean
+'OMA.S_half_connected_spanning_subgraphs.Prism.left_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Prism.right_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Prism.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+f9b04b0477442b68d6a6ef122d5cd006ba1948c238977f12b57683b19a615691  PrismView.lean
+'OMA.S_half_connected_spanning_subgraphs.Prism.left_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Prism.right_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Prism.counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+5605178e74f4c5d3b309844f98d592c7430cd84559107113703637dfd90e27de  PrismMoments.lean
+'OMA.S_half_connected_spanning_subgraphs.Prism.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Prism.isolated_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_half_connected_spanning_subgraphs.Prism.pair_agreement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+435209d3309d0f455f88c0b8b2e39abb2477ff11efcafd69222322fe05b4eb7b  PatternFamily.lean
+OMA.S_half_connected_spanning_subgraphs.Masks.family (k : ℕ) (hk : 1 ≤ k) :
+  ∃ N L H v,
+    N = 3 * (2 * (k + 1)) + (3 * (2 * (k + 1)) * 2 * (k + 1) + k) ∧
+      ∀ (z : ℕ),
+        (H z).edgeSet.ncard = (H 0).edgeSet.ncard ∧
+          connectingCount (H z) ≡ 2 * z [MOD 2 ^ (k + 1)] ∧
+            Function.Injective (message (H z) v) ∧
+              cost (H z) v = cost (H 0) v ∧ ∃ e, ∀ (F : State (H z)), readout (H 0) v (e F) = readout (H z) v F
+'OMA.S_half_connected_spanning_subgraphs.Masks.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T02:40:47Z
+exit 0
