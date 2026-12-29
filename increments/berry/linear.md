@@ -47,4 +47,4 @@ If $m\ge j+3$, then $4(j-2+(m-1)/2)\le3n-16$. By the sharper sufficient conditio
 
 For this remaining range the comparison in [restricted](Rival.lean) is available directly, since $(1-p)t+m\le t+j+2$. Thus both cases in the posterior shortfall induction close. Theorems `diagonal` and `recovery_test` in [LinearLow.lean](LinearLow.lean) separate the propagation from this estimate. Finally $(c+1)(3n-16)\le4(t+2)$ follows from $nc\le t$ and $3n\le t+24$.
 
-The open sufficient condition `CannotRecover` in the same file concerns only two posteriors of one concentration. Its failure alone would not refute the original problem. The unrestricted comparison remains open. See [reproduction and credit](README.md) for the pinned inputs and axiom checks.
+The sufficient condition `CannotRecover` in the same file concerns only two posteriors of one concentration. It is proved under the displayed bounds. The [integer recurrence](arithmetic.md) shows it cannot hold in general, which leaves the original problem open. The unrestricted comparison remains open. See [reproduction and credit](README.md) for the pinned inputs and axiom checks.

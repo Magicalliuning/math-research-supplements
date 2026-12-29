@@ -43,6 +43,15 @@ c322a78de03640c957a5b39cd854c349226f939c2208dd1a9e2f74dd2c6add40 LinearBarrier.l
 e2a76fca5624ddb6c07306b6b04770b9614963fa7b6569c68469537d23a21740 Returning.lean
 426eee65adf480e8a257b159e407b67c8ce7afd63060dbc13eccc659b30c98ae Moments.lean
 48d886872e15f12f3ff3be2b55f85dd664bff041aad5a7dc5cad80cbf22d6082 Probe.lean
+8f94749b998de93527b2b60c5b799546d240cccc5e520870383ed1197f252dc8 Duel.lean
+f4036b3310fafb1b4d9493e6959c487756e0650c11cafd23741a59749958bf48 SinglePrior.lean
+e45d514ff49463d19d25d5f34e921ae3b97d12163bf5742bc446e6b11de61454 FailureTie.lean
+6cefe9e53018b501c35761696e6354e280fcfd7aa7cf92ac00e9bd81ad99746f Cell.lean
+ee2393e1537b0b751382215f66102222969a9cbf6c7a6b04e9d25a52ec2a0827 CheckCell.lean
+66d117a378ec0863afa35e56435950a7cb91da3b0ecf33bb848269017c097dfb Grid.lean
+5cf5c67b6c28d9195e564252fe52618e0ee49e9c4fcdd539fe134c2b54db59b5 Discard.lean
+d0087c8c4d21e14d28932a6c25e3c19943be04f87b31d66b263866938efc1101 Dense.lean
+c6c6949f2cc196a71b7b353a8901b55dcef271ed5a4a14c51bcf0e97bd874e93 Arithmetic.lean
 
 'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -145,4 +154,20 @@ e2a76fca5624ddb6c07306b6b04770b9614963fa7b6569c68469537d23a21740 Returning.lean
 'BerryProbe.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BerryProbe.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BerryProbe.no_sign_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.duel_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.lattice_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.must_duel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.one_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.unique_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.reversal_at_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.tie_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'exact_probe' does not depend on any axioms
+'BerryGrid.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryGrid.grid_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryGrid.positive_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryGrid.not_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryGrid.test_scope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryGrid.order_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryGrid.real_priors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryGrid.grid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0

@@ -8,6 +8,10 @@ Liuning Peng (@Magicalliuning), 29 December 2026. Mathematical development, draf
 
 [A weighted test at the first failure](allowance.md) further restricts any least violation. In the low-mean case its opponent history must be empty.
 
+## Exact arithmetic and the low-mean test
+
+[An integer recurrence](arithmetic.md) using every positive update size is equivalent to the entire positive-real problem. It certifies a counterexample to a stronger auxiliary test only. [A boundary comparison at a unique tie](tie.md) still suffices for the low-mean remainder.
+
 ## A bound for intermediate means
 
 [Posterior count spacing](mesh.md) gives a second quadratic bound. Whenever the means bracket $1-A/B$, the inequality $A(n-2)^2\le4(t+n-1)$ is sufficient. It includes a real interval version, and [Narrow.lean](Narrow.lean) combines the restrictions into an equivalence with the full problem.
