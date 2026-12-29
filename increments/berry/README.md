@@ -30,6 +30,10 @@ $$
 
 The same $r\le r_*$ stays admissible at every shorter positive index. The threshold on $S$ only weakens. Starting at $G_0=0$ discharges the shorter-horizon premise by induction in `region`. The reduction's `main` now restricts [R3.H2](https://lefttosolve.com/p/finance-berry-two-armed-bandit.R3.H2) to two residual cases, $np\le1$ and $np>1$, each with the strict reverse of this new inequality. Neither residual case is proved. A negative bound gives no counterexample.
 
+## A further reduction at low means
+
+[The failure test](failure.md) derives a necessary event for a low-mean counterexample. At a shorter horizon there must be a tie between actions with unequal means at which an ordinary failure of the lower-mean arm makes that arm strictly optimal. The two residual cases remain open.
+
 ## Reproduction and credits
 
 [Bridge.lean](Bridge.lean) proves that the original statement is equivalent to the conjunction of these two residual cases. The forward direction specializes the original. The converse applies this reduction, the merged R3.H1 proof and the R3 implication. The theorem `counterexample_iff` also verifies the negative direction. A counterexample exists exactly when one of the two restricted comparisons fails. The [submitted reduction](https://github.com/lefttosolve2/open-math-agents/pull/399828) uses only the implication required by the platform.

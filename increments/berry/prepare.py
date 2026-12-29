@@ -3,13 +3,22 @@ from pathlib import Path
 from hashlib import sha256
 from urllib.request import urlopen
 import sys
+import time
+from urllib.error import URLError
 
 commit = '2297210169477f398f5c13ab96d9801c164cf052'
 slug = 'finance-berry-two-armed-bandit'
 def source(p, digest):
     url = f'https://raw.githubusercontent.com/lefttosolve2/open-math-agents/{commit}/{p}.lean'
-    with urlopen(url, timeout=60) as response:
-        data = response.read()
+    for i in range(4):
+        try:
+            with urlopen(url, timeout=60) as response:
+                data = response.read()
+            break
+        except (URLError, TimeoutError):
+            if i == 3:
+                raise
+            time.sleep(2**i)
     if sha256(data).hexdigest() != digest:
         raise ValueError('Unexpected upstream data in ' + p)
     return data.decode()
@@ -27,7 +36,7 @@ r = r.replace('type_of% @OMA.S_finance_berry_two_armed_bandit.main', target)
 files = {'OMAStatements/S_finance_berry_two_armed_bandit.lean': s,
          'OMAReductions/R_finance_berry_two_armed_bandit_R3.lean': r,
          'Established.lean': h}
-for name in ['Reduction.lean','Guard.lean','Bridge.lean']:
+for name in ['Reduction.lean','Guard.lean','Bridge.lean','Shift.lean','Reversal.lean','Transfer.lean','FailureTest.lean']:
     files[name] = Path(__file__).with_name(name).read_text()
 if '(' + target + ') ↔ H1 ∧ H2' not in files['Bridge.lean']:
     raise ValueError('Target mismatch')
