@@ -643,6 +643,12 @@ See [Peng's calculation for the lower bound eleven](https://hexagonmath.org/2612
 
 [SplitMean](SplitMean.lean) then eliminates the two sets of common moments separately over the apices, retaining the true spatial volume fractions. The local expression uses twice the matrix convention of [Peng's earlier split certificate](https://hexagonmath.org/2612.01593v1), so the corresponding step and interval multipliers must also be doubled. These lemmas establish a checking rule. They do not check the particular boxes or the interval cover.
 
+## Only the 24 split-moment tests remain at size ten
+
+[Last24](Last24.lean) removes the last five ordinary cases. Entries 112, 113 and 349 each use two apices with three volume comparisons. Entry 347 uses three apices and six comparisons. Entry 706 uses three apices without comparisons. These five files add $3(169+24)+(253+48)+253=1133$ positive forms. In total 14,213 forms have been checked for 100 of the 124 maps.
+
+V13.BranchTen.final24 expresses ten-vertex existence as a disjunction over the 24 remaining full-dimensional realization tests. V13.BranchTen.lower24 gives the corresponding lower-bound equivalence. These are the maps with the closed projection boxes in the earlier split-moment certificate. The checks above do not use those boxes. This remains a reduction to 24 maps, with no change to the unconditional formal interval.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -653,6 +659,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 730 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 736 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.

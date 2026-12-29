@@ -2209,3 +2209,24 @@ fun {n} ts b =>
 'V13.Gram.blockForm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Gram.splitReject' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed RadialSplit SplitProof SplitMean CheckSeries
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+46bc674ec954cfa3915e1b7a4f4772d48b1271892977c0b9b8657c4deb06cd59  Extra112.lean
+'V13.BranchTen.T112.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+56018aa986e9cd03ec4c668d2140a3f0c5bb9f31f3148d6bb482bcdd415c21b7  Extra113.lean
+'V13.BranchTen.T113.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+0f93ec19b1c2e6154bc12a63c953dfd3837535840c6c4266082bb7ec300eebd5  Extra349.lean
+'V13.BranchTen.T349.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+bab80d48b47b1f47343724bbc30ad2b656443d58c0f8dfeb42555b86b1cf1308  Extra706.lean
+'V13.BranchTen.T706.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+f4020953f83783ad9da22d1b55ad6a034f0dbc5a5d7a15b1d70d938f668ccf77  Extra347.lean
+'V13.BranchTen.T347.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Extra112 Extra113 Extra349 Extra706 Extra347
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+7d7069c3b9d83fb915a7c88c416730a495679a6ca80e4b66458229b0a6b596a6  Last24.lean
+V13.BranchTen.final24 : V13.attainable 10 ↔ ∃ j, V13.BranchTen.realizations (V13.BranchTen.split24 j)
+V13.BranchTen.lower24 : 11 ≤ V13.minimum ↔ ∀ (j : Fin 24), ¬V13.BranchTen.realizations (V13.BranchTen.split24 j)
+'V13.BranchTen.final24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.BranchTen.lower24' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Last24
