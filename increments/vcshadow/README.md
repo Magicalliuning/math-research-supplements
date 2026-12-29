@@ -4,6 +4,16 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization 
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## A necessary grid after two exchanges, for arbitrary missing degrees
+
+Let $F$ be a residual family at $d=3$ on $n$ used points. Write $t$ for an upper bound on all missing pair degrees and $s=7t+4$. If $r\ge2$ and
+
+$$n>(r-1)(2s+3)+(t+1)(s+1)+1+s,$$
+
+then [**Sections.forced_grid**](ExchangePetals.lean) gives the following. For any distinct $x,y,z$ one can choose a fourth point $w$ and $r$ distinct petals of size one over a common nonempty core. Each core-plus-petal set lifts to four actual members of $F$ by adjoining one of $x,y$ and one of $z,w$, in all four combinations. More strongly, [four_petals](ExchangePetals.lean) works for every $w$ adjacent to $z$ in the pair shadow of the double section at $x,y$.
+
+[ExchangeDepth](ExchangeDepth.lean) proves that the first double section falls at most $t$ short of its pair shadow. Its pair shadow has at most $3t$ missing neighbors per point among the other $n-2$ points. The second double section is a VC-one antichain of size at least $n-s$. For each of its used points $i$, a missing triple through $x,i$ supplies a forbidden partner. The positive-petal bound below applies with the original ground set and these partners.
+
 ## A finite bound from one pair in dimension three
 
 For distinct support points $x,y$ let $c(x,y)$ be the number of third support points not forming a shadow triple with them. Suppose $c(x,y)\le1$ and $c(x,a)+c(y,a)\le m$ for each other support point $a$.
