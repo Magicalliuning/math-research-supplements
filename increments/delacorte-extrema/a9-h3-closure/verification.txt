@@ -1,0 +1,42 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Host: VM-203 (k3s-compute, x86_64 Linux)
+Date: 2026-12-29 UTC
+27 active modules: Base9.lean, Cert_H1_c{0..5}_S{1,2}.lean, Close_H1.lean, Cert_H2_c{0..5}_S{1,2}.lean, Close_H2.lean
+
+=== Axiom Audit (#print axioms) ===
+'OMA.R_oeis_a261177_R1_H1_R1_H4_R2_H1_R1_H3_R1_H1_R1_H1.proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_oeis_a261177_R1_H1_R1_H4_R2_H1_R1_H3_R1_H2_R1_H1.proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Independent Kernel Replay (leanchecker -v) ===
+replaying Base9     -> OK (ELAPSED=5.03s MAXRSS=5973248KB)
+replaying Close_H1  -> OK (ELAPSED=4.49s MAXRSS=5985524KB)
+replaying Close_H2  -> OK (ELAPSED=4.48s MAXRSS=5985192KB)
+
+=== SHA-256 (src/*.lean) ===
+ca7265408d98096188d88850b7c9e38559ebfce10e8007ea70909dbb251e31c8  src/Base9.lean
+93d68930b421fed68900da6de33cc4a24815ff5145775a1bbb64e581fb105e50  src/Cert_H1_c0_S1.lean
+7115a945657a25b96f63c39397bf026b9b1f8dfe2a3f45f300802af73227750f  src/Cert_H1_c0_S2.lean
+ca8b5d6622c27088f5f396660bca04b25a2c6d8de226f694aad3af6d89e843a0  src/Cert_H1_c1_S1.lean
+295466d677535f56f1c6cb8abd1c9b02ebede8132fd3c4d09100ddbabc650c94  src/Cert_H1_c1_S2.lean
+377d9cb77b37527d8e9177d0bb91528baafe978b90403ad2070bc770b650cd8d  src/Cert_H1_c2_S1.lean
+597ac768f0fd53f2911c9629caa2fca98794678249bb4de5ca3442acc3ad7a51  src/Cert_H1_c2_S2.lean
+8421ab8af8b154aeb6b8ffce144dd9e073387604327cbfe6088a667b50043cde  src/Cert_H1_c3_S1.lean
+e552457da09a80c3a47a7990ac7bf119b0795e729489c1fc5d9beab06a52e536  src/Cert_H1_c3_S2.lean
+3cc5e1997d44eef6446980ce6cae04a5abcd2052376503136bca1ed9fbb49130  src/Cert_H1_c4_S1.lean
+57beb5d929e0eb3d3a167b7488978ce71d5cfce76ebbac3dd0bfffbd11f09085  src/Cert_H1_c4_S2.lean
+2af33f54363811f54f2299c05eda0b602614faa3548c1382cd158c4a14b54edd  src/Cert_H1_c5_S1.lean
+3ae15e59b43fc074585bc6c75cb4e5fa55a9c3d8359bd34c77fc6b722cf6eb25  src/Cert_H1_c5_S2.lean
+c24cd4e39a6358b35bb7119478220386c99ad3aea7afb09308090f5231952c46  src/Close_H1.lean
+6a566908e3382f9117da879f9f0323fbfbfccdc770c506ff2b80cfb3043eb0dd  src/Cert_H2_c0_S1.lean
+f487cc56765153f0b830a366503dc2f81c7f8fa55db5f44a171d0ef78f2ca70c  src/Cert_H2_c0_S2.lean
+2764aeb2a10aac7cba442969f9041918578752ed8945e866ba1c10e7cadaf876  src/Cert_H2_c1_S1.lean
+5f988702cc8c3d36dd7a0846115339c25eb624e7ae29696336c8130bd0fe37c1  src/Cert_H2_c1_S2.lean
+c6432912a9eb1a34d286fba3276babb45c1bb91c874dda860ead63188b88fc11  src/Cert_H2_c2_S1.lean
+38f775c8e032e3beec2d7c71b1e493d11a3da093b258ca18e310d2a602f39261  src/Cert_H2_c2_S2.lean
+d28f18bf2d8e73e4c87293735dcf12db9b3529012d9c65bad115e490df018ee0  src/Cert_H2_c3_S1.lean
+3e18993676a043a49a07e5fdea717c5c4d6036feeb2d973f13ad37c4f7d02bf3  src/Cert_H2_c3_S2.lean
+2addf26448fefdf65a7e9ccfc2126da05cda6c76e0ca7e2a72a643ecee94366f  src/Cert_H2_c4_S1.lean
+2a7d73e7ebd4407060177384b968f6f7ebf1d8883fd54103ba788a76c9dcf847  src/Cert_H2_c4_S2.lean
+1fee6aa17229eb039b039145588d9e5fd5d1aea95501423148ab8ee9d35ef818  src/Cert_H2_c5_S1.lean
+207e37975a458dc4470fdc078af9c5d929aa21a12f5743249e5d22956b57c824  src/Cert_H2_c5_S2.lean
+22a45f69ffde6874490ebbea7763d2baa74f9f86e201cd9240aa7c0fdc8aa5a9  src/Close_H2.lean
