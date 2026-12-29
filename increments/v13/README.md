@@ -594,6 +594,17 @@ for every such endpoint $y$. No common numerical value of $d$ is asserted.
 
 [CompactWalk](CompactWalk.lean) proves compactness of the endpoint sets by adjoining the last step as a closed condition and projecting a compact product. If the closed convex hull covered the body, its minimum projection would give an actual endpoint at axial coordinate at most $-1/3$. Closed halfspaces and the root ball propagate from endpoints to that hull. The two integral certificates then contradict the necessary first intermediate point. Strict separation gives the displayed gap.
 
+## Ten vertices reduced to 124 explicit parent maps
+
+[CompactTen](CompactTen.lean) gives two equivalent formulations.
+
+* V13.BranchTen.tenLists says a ten-vertex witness exists exactly when one of the 124 maps in [TenLabels](TenLabels.lean) admits a full-dimensional list of distinct extreme points satisfying its off-root dot-product inequalities at the true volume centroid. No mono-instability hypothesis is included in that finite list of tests.
+* V13.BranchTen.compact124 says $11\le V_U$ exactly when the six-step obstruction holds on the entire normalized cube for those same maps. A single failed obstruction there recovers a witness with at most ten vertices. The lower bound of ten then forces the count to be ten.
+
+[Family](Family.lean) generalizes the attachment and transport proofs, now using the unrestricted height theorem. The Attach modules check 4,020 rooted relabellings. At size ten the TenTips files dispatch 402 entries by the four-step obstruction, 146 by the three-mark test and 47 by the two-level condition. Of the 719 terminal entries, 124 remain. These numbers describe the indexing. The exhaustiveness proof generates every possible attachment in Lean and does not take the numbers or isomorphism enumeration on trust.
+
+See [Peng's calculation for the lower bound eleven](https://hexagonmath.org/2612.01593v1) for earlier arithmetic certificates. This reduction requires no earlier ten-label arithmetic data. It leaves the 124 actual tests to be discharged.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -604,6 +615,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 576 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 615 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.

@@ -1780,3 +1780,89 @@ fun K R => K ⊆ closure ((convexHull ℝ) (V13.Shell.ends K (V13.centroid K) R 
 'V13.Shell.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Shell.directionGap' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed CompactWalk Separate
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+7271d82f80aa14f4c69dc1a61821347cfd34513521d2b663736eea593e782054  Family.lean
+'V13.Family.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Family.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Family.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Family.viaGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+e33ff2282ec8ed70d66a000fc59b53a140faff9cb2ebddd00d637ca691ffb56e  TenLabels.lean
+33e6f6921cd35d7a27c0a98fb4b21978967346401f721eb0d86a159d74932138  TenTips0.lean
+6d281efb1c004d136cf6c79c4e609c38ba48e463b1d2d4ddf246afc6c6801e30  TenTips1.lean
+8b9d9dff0b626ac73bcf90884b5bd316baf87d9d6ec0d6d4b801dc0ffcfd7af7  TenTips2.lean
+Passed Family TenLabels TenTips0 TenTips1 TenTips2
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+91a883d0ff8e7d910be3aeb6ecd9e910fa06946ccbd529ccce8116db50e46ace  TenTips3.lean
+5334a6d146df93289b6e6db1a4599ec837b43e1fe78d3cd8f7dde31e1b66abb5  TenTips4.lean
+d263a12d184d7578c2b55a65c877f79eafa81b27180bcfe2446a92b16d6417f9  TenTips5.lean
+52c4778ea9f94dd5cb5fdc6d48b06b856c2f99ded82721c33bebfc5b48eb0506  TenTips6.lean
+dd02323305d58046d19ac83b4edf52786a04136c95e2cc72121e2bee86d18981  TenTips7.lean
+6a6ad195c98213a1abae3420b9a76625213e0dcdc05e32f45000d58461f952bf  TenTips8.lean
+f4e0c8dffa24f852b60b981302b3cd8e62d33071c056d0c1332c47283b9cd641  TenTips9.lean
+40d8a358f1a443c7d0981cea407b7803f9ab0336749dd399e2142d2c5d5ff255  TenTips10.lean
+Passed TenTips3 TenTips4 TenTips5 TenTips6 TenTips7 TenTips8 TenTips9 TenTips10
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+8f3c0424a5d2d24af65bce1be1af3da5e53dbc9da7e61d8ce165a0e0b76ff5d6  Attach9At0.lean
+310088aae6de98bb7c404c5ff758e938489df19b0dabe76628e59f457938349a  Attach9At1.lean
+31da7baa296aedf2f1bfc3f242b85c1e60fd24ff2525034b5b8d0175cb4b7b87  Attach9At2.lean
+d5e020271adb3a9796668ffbb89fddd3a0e7b67216bf144594f4e76c4cb7f02e  Attach9At3.lean
+6ebc3429d8099dd34669e17f2b04f5b27d90fd217c4f16b89c81c7bcef1fd717  Attach9At4.lean
+85d95c802f8b34b18e06f8d0a6c5c7a358741714fb0717b5a80d44ef857c19cf  Attach9At5.lean
+Passed Attach9At0 Attach9At1 Attach9At2 Attach9At3 Attach9At4 Attach9At5
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+638a47ec59a281ad503cca43d748bfe74e822d12557abbbed739429125661d07  Attach9At6.lean
+9872e8614fc4ed180f5af9432b3f6fbf5693b269a3dfb6bdd5ca9fba35d190c6  Attach9At7.lean
+487af3f17eb71443b5cc28a73a17507d21d57eec5baf363db97136ed2dcca8ef  Attach9At8.lean
+e6af3921628db4b3065bcc6412f52a5f8f08cbd2c4d5b3303da5a52e4fba2f4d  Attach9At9.lean
+27a9549326b4ce2b9b668eb2ca1c44dce80c14abb2d698cd678b0b42464aa064  Attach9At10.lean
+Passed Attach9At6 Attach9At7 Attach9At8 Attach9At9 Attach9At10
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+16e1ba73f74469e8b216374855e3c2edc28f1d8a4dd7961e0ec186131a6c8091  Attach8At0.lean
+6e57570c45f36d30651f07614c0e4e011b4a0d076cdd3679fecc430583f66841  Attach8At1.lean
+bf9b5c9d98aa74f4af5751adf8c67db37116fe179317c8997d57d2538bd3f458  Attach8At2.lean
+a8e2930c9a64efe5693282eba2f9801f6a478ddedeb103e4b427b17f74d644c2  Attach8At3.lean
+19318680cf5ff673afc2557105dcc181a640ac139934a3b90d867629b3d84db1  Attach8At4.lean
+cd761998864f04b0a9b879bbd6b2ba1339bdceccb4310bc8b6d992ed8ef97e2f  Attach7At0.lean
+af529720877c699f579d0a627def70a31c4c3696d54ee6602ef259f59dab8874  Attach7At1.lean
+Passed Attach8At0 Attach8At1 Attach8At2 Attach8At3 Attach8At4 Attach7At0 Attach7At1
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+7e7bf78785bded44b15556894cd52fd3542afc93765abc6602f0d889b2b1b07d  Attach6At0.lean
+1235fa9769931c4389df9390c85d1775b3769e47593932b7d6f55c22a7fdd1ab  Attach5At0.lean
+10b7c29cfe3a06f2ae0e8e6378631c6284e672cb3fff5d64ae8a7a6de194ce19  Attach4At0.lean
+429e6ec1cfa033765e8c19bdc72068f0c5017fdc4a82ad25689bd8aaa1d6fb3a  Attach3At0.lean
+3e6241a78884c70260cf5b14ebf1e5ff359f865da249f559930ad415ffc9dd43  Attach2At0.lean
+49f6f3e3d4a3f77300ca7a0fda7c6ae991390d9e0b5a3a6252dccc5214233d2c  Attach1At0.lean
+755887577fd155c4ec856a206fed4bb16b4b83eb3f2dbe651eaa99d5d6b64e1c  TenReduction.lean
+def V13.BranchTen.pending : Prop :=
+∀ (j : Fin 124), V13.Family.reject 9 (V13.BranchTen.residual j)
+def V13.Family.reject : ℕ → {m : ℕ} → V13.Registry.Word m → Prop :=
+fun N {m} p =>
+  ∀ (v : V13.Registry.I N → V13.E),
+    V13.Shape v →
+      ∀ (l : V13.Registry.I m → V13.Registry.I N),
+        Function.Injective l →
+          V13.monoAt (V13.hull v) (v (l 0)) → (∀ (i : V13.Registry.I m), V13.edge v (l (p i)) (l i)) → False
+V13.BranchTen.ten_iff : ¬V13.attainable 10 ↔ V13.BranchTen.pending
+V13.BranchTen.lower_iff : 11 ≤ V13.minimum ↔ V13.BranchTen.pending
+'V13.BranchTen.ten_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.BranchTen.lower_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+9a9eef8c437153ef1d787d523d9b5d411b082f3bd2c30085334b69479a0981d8  CompactTen.lean
+def V13.BranchTen.realizations : Fin 124 → Prop :=
+fun j =>
+  ∃ v,
+    V13.Shape v ∧ ∀ (i : Fin 10), i ≠ 0 → V13.blocked (V13.centroid (V13.hull v)) (v i) (v (V13.BranchTen.residual j i))
+V13.BranchTen.tenLists : V13.attainable 10 ↔ ∃ j, V13.BranchTen.realizations j
+V13.BranchTen.compact124 :
+  11 ≤ V13.minimum ↔
+    ∀ (j : Fin 124) (v : Fin 10 → V13.E), V13.Orbit.box v 0 → V13.Orbit.excludes v 0 (V13.BranchTen.residual j)
+'V13.BranchTen.tree' depends on axioms: [propext]
+'V13.BranchTen.concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.BranchTen.tenLists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.BranchTen.compact124' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Attach6At0 Attach5At0 Attach4At0 Attach3At0 Attach2At0 Attach1At0 TenReduction CompactTen
