@@ -107,3 +107,12 @@ Moreover, at arbitrarily late interior cuts the prefix of the containing term be
 Thus arbitrarily late and arbitrarily large earlier terms reappear at the start of a later term, followed by the same digit d and then only zeroes. The number of zeroes can vary. The proof gives no prescribed digit, and does not claim this for every earlier term.
 
 [Returns.lean](Returns.lean) combines the unbounded significant parts theorem with guarded cuts. Strip the final zeroes from a term with a sufficiently large remaining part. The prefix before its last nonzero digit is larger than every value in a prescribed finite history. It must occur earlier, hence after that history. The finite pigeonhole principle fixes the digit independently of the history. See [AuditReturns.lean](AuditReturns.lean).
+
+## A sufficient pair of finite estimates for R2.H1
+
+[Parts.lean](Parts.lean) proves the following conditional reduction. Fix b > 1. At scale k put Q = bᵏ, R = (b−1)ᵏ, N = Q² and M = floor(Q/R). Sample the distinct values at zero-based indices from 12 through N−1.
+
+* For arbitrarily large k, more than 10 QR sampled values have significant part in [10,N). The significant part is obtained by deleting all final zeroes.
+* For all sufficiently large k, at most QR sampled values are divisible by 10ᴹ.
+
+These are open hypotheses for every b. The second one allows exceptions of arbitrary size. Remove its exceptional values at a scale satisfying both conditions. Each survivor is uniquely specified by a parent below N, a digit in 1 through 9, and fewer than M trailing zeroes. The parent really occurred by the greedy cut rule. A cover of the attained values below N with at most R² elements would encode at most 9 MR² ≤ 9 QR survivors, contradicting the first estimate. This proves the upstream growth conclusion at exponent 2k. [AuditParts.lean](AuditParts.lean) checks the two helper lemmas and the reduction.
