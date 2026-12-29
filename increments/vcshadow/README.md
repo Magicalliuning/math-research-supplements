@@ -4,6 +4,12 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization 
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## One more larger member
+
+[**VCShadow.few_failure_clique**](UpperClique.lean) shows that if the full conclusion fails with at most $d+2$ larger members, there are exactly $d+2$ of them and every two distinct larger members differ by exactly one point in each direction. In particular the full conclusion holds in this range if their sizes vary, or two of them are at exchange distance greater than one. This is a necessary condition only.
+
+Suppose $B,C$ are larger members with $|B\setminus C|\ge2$ in a minimal tight family. Reserve two points of $B\setminus C$ and one point of $B$ outside each of the other larger members except $B,C$. Extend the reserved points to $U\subseteq B$ of size $d+2$. As before, $U$ is private to $B$. Now $|C\cap U|\le d$. Some $(d+1)$-subset $X$ of $C$ retains the entire intersection but is not contained in $U$. Adjoin $X$ to the original small members first. A dependence using it would shatter $X$ in the original family. Since $X$ has the same trace on $U$ as $C$, we can still adjoin all $d+2$ facets. This gives $d+3$ additional independent rows. See [ExtraProjection](ExtraProjection.lean). In a counterexample the minimal tight subfamily must already use all $d+2$ larger members by the unrestricted support theorem below.
+
 ## Unrestricted support with at most $d+1$ larger members
 
 [**VCShadow.few_large_shadow**](FreeSupport.lean) proves the actual-shadow bound and the equality equivalence whenever at most $d+1$ members have size greater than $d+1$. There is **no restriction** on the support, sizes of these larger members, or number of $(d+1)$-members. This supersedes the transversal requirement in the earlier argument below.
