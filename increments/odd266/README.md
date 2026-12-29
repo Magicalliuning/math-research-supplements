@@ -9,6 +9,7 @@ Liuning Peng (@Magicalliuning) · 29 December 2026 · OpenAI Codex (GPT-6) contr
 | Which pairs can be reached by legal choices? | [connected](PairGraph.lean) and [forced_finish](PairLift.lean) |
 | What remains after allowing one alternative choice? | [door_iff](Door.lean), [seen_criterion and seed_criterion](Propagation.lean) |
 | Which static conditions are equivalent to odd coverage? | [main and necessary](OddSet.lean) |
+| Can ordinary density one replace either condition? | [Dense.lean](Dense.lean) and [a relative count](Relative.lean) |
 | Which test suffices at the least missing value? | [minimal_iff](Minimal.lean) |
 | Why must we keep track of unused numbers? | [collision](PrefixCheck.lean) and [zero_charge](Information.lean) |
 | Why are matches at each finite depth insufficient on their own? | [separation](NoFull.lean) |
@@ -260,6 +261,19 @@ If $x$ has been seen and $xt$ is fibbinary, all sufficiently long shifted copies
 The distinction between the two conditions is visible on abstract sets. The set $\{1,3\}$ has no unbounded intersection, but fails the shift condition. The odd numbers not divisible by 7 are closed under shifts with $k$ a positive multiple of 3. They fail the second condition at $t=3$ because long shifted copies of 3 are compatible while 7 is missing. These examples illustrate the logic and are not orbits of A266191.
 
 The standalone reduction adapts the carry transitions and separated repetition argument from @drdedge's [#373742](https://github.com/lefttosolve2/open-math-agents/pull/373742), which credits @IvanTrendafilov, and the bit lemmas of @MonMothma1ABY's [#392646](https://github.com/lefttosolve2/open-math-agents/pull/392646). The adaptations are identified in the source. See [Apache 2.0](LICENSE) and [upstream attribution](NOTICE).
+
+## Ordinary density and a sharper deficit test
+
+[Dense.lean](Dense.lean) shows that ordinary relative density one among the odds cannot replace either condition in [#400984](https://github.com/lefttosolve2/open-math-agents/pull/400984). Fix any $B\ge1$. Both examples contain every positive odd number through $B$ and have density one among the odds.
+
+* Keep an odd $x$ if $x\le B$, or if every $t>0$ with $65536^t\le x$ has $xt$ non-fibbinary. Each fixed multiplier sees only finitely many retained compatible values, so saturation holds. Long shifted copies of 1 are excluded. At most $39366^d$ odd numbers below $65536^d$ are excluded, by a union bound using only the three possible two-bit blocks.
+* Delete only $2^{B+2}+1$ from the odd numbers. Shift expansion holds everywhere in the remaining set, but saturation fails for the multiplier 1.
+
+These sets test the logic of the criteria. They are not claimed to be greedy trajectories.
+
+[SparseCounts.lean](SparseCounts.lean) and [Relative.lean](Relative.lean) give a positive alternative. Write $F(N)$ for the number of fibbinary integers in $[0,N)$, including 0, and $E(N)$ for the number of positive odd integers there missing from the **entire** sequence. For each fixed $t>0$, there is $H>0$ such that the compatible odd values below $HN$ number at least $F(N)$. Append a short odd residue correction to each fibbinary word so the result is divisible by the odd part of $t$. The quotient determines the starting word.
+
+If saturation holds, a single missing odd integer forces $F(N)\le C+E(HN)$ for some positive $H$ and constant $C$ and every $N$. Indeed, except for finitely many values, an entire fixed multiplier neighborhood would have to be missing. Consequently, R1.H2 is equivalent to saturation together with the condition that for every positive $H$ and every $C$, some $N$ has $C+E(HN)<F(N)$. Neither condition has been established on the greedy orbit.
 
 ## Verification
 
