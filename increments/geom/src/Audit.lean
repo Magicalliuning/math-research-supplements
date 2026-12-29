@@ -5,6 +5,7 @@ import MonotonePlane
 import GaugePerimeter
 import FiniteReduction
 import OffsetNecessity
+import ThresholdBridge
 
 #print axioms Wang.fiber_lift
 #print axioms Wang.joint_fibers
@@ -319,6 +320,21 @@ import OffsetNecessity
 #print axioms Wang.SignTest.unpenalized
 #print axioms Wang.SignTest.alt_unpenalized
 #print axioms Wang.SignTest.even_data_countertest
+#print axioms Wang.Pointwise.positive_body
+#print axioms Wang.Pointwise.body_positive
+#print axioms Wang.Pointwise.map_absolute
+#print axioms Wang.Pointwise.centroid_integral
+#print axioms Wang.Pointwise.centroid_image
+#print axioms Wang.Pointwise.subtype_law
+#print axioms Wang.Pointwise.exact_to_pointwise
+#print axioms Wang.Pointwise.pointwise_to_exact
+#print axioms Wang.Pointwise.endpoint_iff
+#print axioms Wang.Pointwise.threshold_iff
+#print axioms Wang.Pointwise.pointwise_checks
+#print axioms Wang.Pointwise.dimension_split
+#print axioms Wang.Pointwise.endpoint_lift
+#print axioms Wang.Pointwise.critical_9000_iff
+#print axioms Wang.Pointwise.residual_9000
 #print axioms SimplexCone.interval_mix
 #print axioms SimplexCone.choose_lengths
 #print axioms SimplexCone.contacts
