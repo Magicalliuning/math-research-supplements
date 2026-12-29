@@ -8,7 +8,18 @@ export LEAN_PATH="$out:${LEAN_PATH:?Set LEAN_PATH to Mathlib and its dependencie
 export LEAN_NUM_THREADS=1
 lean --version
 modules=(Qutrit Faces Pencil Directions Rank Eight Design Singular Hull Dual Witness Spectral Slices Purity Contact Tangent Interval Normals Prefix Mesh Interpolate Grid PhasePairs Orthogonal PositiveRay Inner Gershgorin Clipped Relaxed Examples)
+if [[ ${1:-} != --core ]]; then
+  base="${BASE_Z2:-../../two-qutrits/lean/BaseZ2.lean}"
+  echo 'e919510a3d38978144f6b734f5501dba8d3d9ead6101bdfe1350a8cba686781d  '"$base" | sha256sum -c -
+  cp "$base" "$out/BaseZ2.lean"
+  modules+=(BaseZ2 RankTwo PairExclusion)
+fi
 for name in "${modules[@]}"; do
+  if [[ "$name" = BaseZ2 ]]; then
+    echo 'Building BaseZ2'
+    (cd "$out"; lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -o BaseZ2.olean BaseZ2.lean)
+    continue
+  fi
   echo "Building $name"
   lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$out/$name.olean" "$name.lean"
 done

@@ -105,6 +105,17 @@ The relaxed vectors need not be spectra of block-positive witnesses. This distin
 
 [Examples.lean](Examples.lean) checks the two Hildebrand matrices in each example by completing squares. The four-level vector (28,13,11,11,10,10,10,10,10) has S = 113, E = 791, L = 109 and a negative linear budget. It passes the optimized test since L² − 15E = 16. In contrast (7,7,3,3,3,3,3,3,3) has E = 63 and L = 7, so the relaxed test fails. The second example belongs to the known rank-two family with t = 4/3. It provides no counterexample to absolute separability.
 
+## Adding the sharp rank-two constraint
+
+[RankTwo.lean](RankTwo.lean) imports the earlier [BaseZ2.lean](../../two-qutrits/lean/BaseZ2.lean) from this repository. It converts positive tensor products to the finite pure-product cone, using the explicit two-row theorem and rank-two construction. The rank-two threshold has prior work by [Kuprel](https://isitsolved.com/journal/2612.01686/absolute-separability-for-singular-spectra-and-a-sharp-two) and [Romain Kocupyr](https://hexagonmath.org/2612.02322v2). No rank-four or rank-five native calculations are used. This supplies the inequality 1 + √2(wᵢ + wⱼ) ≥ 0 for all distinct indices of a normalized block-positive witness. Theorem actual_vs_relaxed confirms absolute separability of the two-level example above despite failure of WeakPass.
+
+[PairExclusion.lean](PairExclusion.lean) proves a simultaneous test. Subtract s times (3,1,…,1) and t times (1+√2,1+√2,1,…,1) with s,t ≥ 0. Write M = 8√2(λ₁+λ₂) − (1+2√2)S. The sufficient conditions are
+
+    11s + (9+2√2)t < S,
+    E − 2sL − 2tM + 15s² + 2(10√2−11)st + (15−4√2)t² ≤ 0.
+
+Theorem three_gain gives an exact comparison for (25,20,10,10,10,10,10,10,10). At s = 2 and t = 7 the conditions hold. This spectrum fails the single-ray relaxation. Its purity excess stays positive after rank-two subtraction alone for every real t. The comparison concerns these methods only.
+
 ## Reproduction
 
-Use Lean 4.33.1 and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies on LEAN_PATH. Run `bash replay.sh` in this directory. The script builds each module in a fresh output tree and runs leanchecker on each one. [Verification output](verification.txt) records the type and axiom reports from the successful author run. This is neither an upstream verdict nor an external review.
+Use Lean 4.33.1 and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies on LEAN_PATH. Run `bash replay.sh` in this directory in the full repository. The script checks the SHA-256 digest of BaseZ2.lean. Run `bash replay.sh --core` to build the thirty standalone modules through Examples using only Mathlib and this directory. The script builds each module in a fresh output tree and runs leanchecker on each one. [Verification output](verification.txt) records the type and axiom reports from the successful author run. This is neither an upstream verdict nor an external review.
