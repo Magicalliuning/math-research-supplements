@@ -42,3 +42,15 @@ The parent file is submitted as [PR 399861](https://github.com/lefttosolve2/open
 * The last two steps require controlling all completions of six adjacent and one diagonal three-label placements, respectively.
 
 See also the separate conditional [side-eight submission](https://github.com/lefttosolve2/open-math-agents/pull/400391). Platform checker verdicts, merges and credits are separate events.
+
+## Exact reduction for orders 10 through 13
+
+[Orders 10 and 11](oeis-a261177.R1.H1.R1.H4.R2.H2.R1.lean) · [Orders 12 and 13](oeis-a261177.R1.H1.R1.H4.R2.H3.R1.lean)
+
+These two single-file reductions apply the [shortlist equivalence](../duality/PrimeLists.lean) to the corresponding hypotheses of the parent. They also remove an additive constant from each profit row using the spatial moments of the fixed composites. Write aⱼ = gcd(p,j) − 1, with composite j at (xⱼ,yⱼ). The part of the profit that varies over a hole (u,v) is
+
+    (Σ aⱼ)(u²+v²) − 2(Σ aⱼ xⱼ)u − 2(Σ aⱼ yⱼ)v.
+
+The row constant Σ aⱼ(xⱼ²+yⱼ²) is charged once in the total budget. Each live prime can use its own list of m best holes, with m the number of live primes. The minimum column price may be shifted to zero before eliminating zero rows. Conversely, Hall's theorem moves a full optimal assignment to the lists without decreasing the live row profits. The shortened prices then certify the same bound as the full assignment cover. See `short_iff` and `single_row` in either file.
+
+The resulting numbers of edge inequalities for sides 10, 11, 12, 13 are 225, 289, 400 and 529, respectively. Each hypothesis retains all canonical injections of composites at its order. Comparing retained and omitted entries is required to verify a list. The maxima remain open here. Checks include the upstream statement guard and printed axioms, with the parent staged locally. The two files have the same standalone lemmas in separate namespaces because each upstream step is checked independently.

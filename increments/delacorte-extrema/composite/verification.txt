@@ -31,3 +31,21 @@ OMA.R_oeis_a261177_R1_H1_R1_H4_R2_H1_R1.main : OMA.R_oeis_a261177_R1_H1_R1_H4_R2
 'OMA.R_oeis_a261177_R1_H1_R1_H4_R2_H1_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
 Elapsed=0:05.99 RSS_KiB=6579404
 OK next9/Checked
+
+1f30c3789bae7218a9f9af781a6b865906d61e1f3ab57a282f565a516e1979a4  oeis-a261177.R1.H1.R1.H4.R2.H2.R1.lean
+OMA guard: ok
+OMA.R_oeis_a261177_R1_H1_R1_H4_R2_H2_R1.main : OMA.R_oeis_a261177_R1_H1_R1_H4_R2_H2_R1.H1 →
+  OMA.R_oeis_a261177_R1_H1_R1_H4_R2_H2_R1.H2 → OMA.R_oeis_a261177_R1_H1_R1_H4_R2.H2
+'OMA.R_oeis_a261177_R1_H1_R1_H4_R2_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_oeis_a261177_R1_H1_R1_H4_R2_H2_R1.short_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_oeis_a261177_R1_H1_R1_H4_R2_H2_R1.single_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_oeis_a261177_R1_H1_R1_H4_R2_H2_R1.active_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+9dcd92c5a8687fd260c372bea6331a5c4090542275ac9857ff11786cbd7d0ab9  oeis-a261177.R1.H1.R1.H4.R2.H3.R1.lean
+OMA guard: ok
+OMA.R_oeis_a261177_R1_H1_R1_H4_R2_H3_R1.main : OMA.R_oeis_a261177_R1_H1_R1_H4_R2_H3_R1.H1 →
+  OMA.R_oeis_a261177_R1_H1_R1_H4_R2_H3_R1.H2 → OMA.R_oeis_a261177_R1_H1_R1_H4_R2.H3
+'OMA.R_oeis_a261177_R1_H1_R1_H4_R2_H3_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_oeis_a261177_R1_H1_R1_H4_R2_H3_R1.short_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_oeis_a261177_R1_H1_R1_H4_R2_H3_R1.single_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_oeis_a261177_R1_H1_R1_H4_R2_H3_R1.active_prices' depends on axioms: [propext, Classical.choice, Quot.sound]

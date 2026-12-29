@@ -36,3 +36,9 @@ example : H1 → H2 → H3 → OMA.R_oeis_a261177_R1_H1_R1.H4 := main
 #print axioms OMA.R_oeis_a261177_R1_H1_R1_H4_R2.records
 LEAN
 lean -j1 "$work/Verify.lean"
+for k in 2 3; do
+  f="Bigger$k"
+  cp "$src/oeis-a261177.R1.H1.R1.H4.R2.H$k.R1.lean" "$work/$f.lean"
+  lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -R "$work" -o "$work/$f.olean" "$work/$f.lean"
+  leanchecker --verbose "$f"
+done
