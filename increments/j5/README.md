@@ -2,7 +2,15 @@
 
 Liuning Peng (Magicalliuning), 28–29 December 2026 UTC. AI disclosure: OpenAI Codex developed the Lean proofs, checked the builds and prepared this exposition. This is a partial formalization of the full problem. The complete unequal positive two-column branch U117, the U126 all-effect bound and their spectral consequences are proved here. The eight tests on general spectra have not all been discharged.
 
-## New branch result on three specified spectral entries
+## Cubic estimate for every complex block-positive witness
+
+[Marginal.lean](Marginal.lean) proves **Qutrit.Wick.W333**. For any trace-one Hermitian W nonnegative on all complex product vectors of two qutrits, let P = Tr(W²) and S be the first partial transpose. Then
+
+    Tr(W³) + Tr(S³) ≥ 3P − 73/64 − 3P²/4.
+
+This is the cubic bound of [Pei Li and Bang-Hai Wang, Supplement §S9.2](https://zenodo.org/records/25472047), proof register W333, note ea453ba3. [CubicWitness.lean](CubicWitness.lean) transfers it to the witness spectrum and proves **exclude_sample**. The negative vector in ScalarLimit.lean cannot be the spectrum of any block-positive witness. The theorem remaining_face adds the cubic filter to the six-equal-tail reduction. No claim is made that this filter alone closes that face.
+
+## Branch result on three specified spectral entries
 
 [EffectSpectra.lean](EffectSpectra.lean), theorem **Qutrit.U126.three_values**, gives absolute separability for every feasible spectrum with
 
@@ -235,9 +243,9 @@ This uses the three-root quantities of Li–Wang note 99d04970 (PA). Testing the
 
 saturate the state determinant and give weighted sum am + bn + dℓ equal to the score. Theorem witness_to_counterexample returns a trace-one failure in the very same frame. The hard part is proving the inequality for all genuine witnesses.
 
-[ScalarLimit.lean](ScalarLimit.lean) proves that the estimates from the two arcs and the purity bound are insufficient on their own. The ordered vector (−43,−25,−24,32,32,32,32,32,32)/100 satisfies those scalar bounds strictly and has a negative pairing with a feasible three-increment spectrum. There is no claim that it is the spectrum of a block-positive operator.
+[ScalarLimit.lean](ScalarLimit.lean) proves that the estimates from the two arcs and the purity bound are insufficient on their own. The ordered vector (−43,−25,−24,32,32,32,32,32,32)/100 satisfies those scalar bounds strictly and has a negative pairing with a feasible three-increment spectrum. The cubic argument below excludes every block-positive realization of this example.
 
-[CubicScalar.lean](CubicScalar.lean) proves the final scalar step of Li–Wang W333, note ea453ba3. [CubicObstruction.lean](CubicObstruction.lean) proves that the scalar example cannot meet the W333 cubic lower bound with any partner spectrum of the same purity. Applying this exclusion to a real witness still needs a proof of the matrix and marginal hypotheses of W333. The cubic inequality itself is not asserted here.
+[CubicScalar.lean](CubicScalar.lean) proves the final scalar step of Li–Wang W333, note ea453ba3. [CubicObstruction.lean](CubicObstruction.lean) proves that the scalar example cannot meet the W333 cubic lower bound with any partner spectrum of the same purity. CubicWitness.lean uses the matrix theorem to discharge that hypothesis.
 
 ## Cubic matrix inequality from a finite moment formula
 
@@ -247,7 +255,13 @@ saturate the state determinant and give weighted sum am + bn + dℓ equal to the
 
 The Lean conclusion uses real parts of traces and an explicit entrywise definition of the joint contraction. [WickThree.lean](WickThree.lean) and [WickFunctional.lean](WickFunctional.lean) replace the Gaussian expectation by independent fourth-root phases on three coordinates. The nonempty supports of sizes three, two and one receive weights 1, 1 and 3 per support. For degree (3,3) this gives the six Wick contractions, including multiplicities. There is no sampling argument.
 
-[WickBlocks.lean](WickBlocks.lean) proves positive semidefiniteness of the slice at every vector and nonnegativity of its averaged determinant. [WickTraces.lean](WickTraces.lean), [WickSums.lean](WickSums.lean) and [WickSwitch.lean](WickSwitch.lean) identify the cyclic trace products and cancel the two mixed terms under exchange of factors. The marginal estimates needed to obtain the numerical W333 bound remain separate.
+[WickBlocks.lean](WickBlocks.lean) proves positive semidefiniteness of the slice at every vector and nonnegativity of its averaged determinant. [WickTraces.lean](WickTraces.lean), [WickSums.lean](WickSums.lean) and [WickSwitch.lean](WickSwitch.lean) identify the cyclic trace products and cancel the two mixed terms under exchange of factors. The next step establishes the marginal estimates needed for the W333 bound.
+
+## From the contraction to W333
+
+* [WickEnergy.lean](WickEnergy.lean) uses four phases to control a complementary two-row plane. [WickRow.lean](WickRow.lean) tests an off-diagonal block X against a two-row PPT matrix with cross block −X. The diagonal scales s,t can be chosen whenever st ≥ ‖X‖²_F. The previously formalized 2×3 PPT theorem then bounds the squared Frobenius norm by the product of the two row traces, including zero trace.
+* [WickDiagonal.lean](WickDiagonal.lean) combines the plane and row bounds. [WickRotate.lean](WickRotate.lean) passes to an eigenbasis of one marginal while keeping the other marginal fixed, preserving the joint contraction, trace and purity.
+* [Marginal.lean](Marginal.lean) orders both marginal spectra, applies the two estimates after exchanging factors and invokes marginal_final. [CubicWitness.lean](CubicWitness.lean) diagonalizes the partial transpose, checks its purity and obtains a necessary inequality solely in the original spectral coordinates.
 
 ## Reproduction
 

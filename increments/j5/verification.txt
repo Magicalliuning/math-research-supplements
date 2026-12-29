@@ -1,4 +1,3 @@
-Full build including BaseZ2, both spectral arcs, the negative-root test and the cubic scalar lemmas.
 Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Building Qutrit
 'Qutrit.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -201,6 +200,25 @@ Building EffectEdge
 'Qutrit.U126.effect_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
 Building RowDirections
 'Qutrit.U126.unspent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickThree
+'Qutrit.Wick.wick_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickFunctional
+'Qutrit.Wick.wick_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.triple_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickBlocks
+'Qutrit.Wick.slice_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickTraces
+'Qutrit.Wick.first_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.second_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.third_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickSums
+'Qutrit.Wick.expand_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.expand_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickSwitch
+'Qutrit.Wick.both_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.side_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickInequality
+'Qutrit.Wick.cubic_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
 Building BaseZ2
 'Zeta2.radical_range' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Zeta2.knot_order' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -682,6 +700,27 @@ Building CubicScalar
 'Qutrit.Cubic.marginal_final' depends on axioms: [propext, Classical.choice, Quot.sound]
 Building CubicObstruction
 'Qutrit.Cubic.sample_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickEnergy
+'Qutrit.Wick.plane_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickRow
+'Qutrit.Wick.row_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickDiagonal
+'Qutrit.Wick.row0_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.weight_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickRotate
+'Qutrit.Wick.both_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Marginal
+'Qutrit.Wick.axes_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.Axes.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qutrit.Wick.W333 {W : Big} (hw : BlockPositive W) (ht : trace W = 1) :
+  3 * (tr2 W).re - 73 / 64 - 3 * (tr2 W).re ^ 2 / 4 ≤ (tr3 W).re + (tr3 (revA W)).re
+'Qutrit.Wick.marginal_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.joint_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.W333' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building CubicWitness
+'Qutrit.Wick.spectral_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.exclude_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.remaining_face' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Qutrit
 replaying Qutrit
 Replaying Faces
@@ -802,6 +841,20 @@ Replaying EffectEdge
 replaying EffectEdge
 Replaying RowDirections
 replaying RowDirections
+Replaying WickThree
+replaying WickThree
+Replaying WickFunctional
+replaying WickFunctional
+Replaying WickBlocks
+replaying WickBlocks
+Replaying WickTraces
+replaying WickTraces
+Replaying WickSums
+replaying WickSums
+Replaying WickSwitch
+replaying WickSwitch
+Replaying WickInequality
+replaying WickInequality
 Replaying BaseZ2
 replaying BaseZ2
 Replaying RankTwo
@@ -830,40 +883,16 @@ Replaying CubicScalar
 replaying CubicScalar
 Replaying CubicObstruction
 replaying CubicObstruction
-clean replay passed
-
-Clean rebuild and replay of the independent third moment modules.
-Building WickThree
-'Qutrit.Wick.wick_third' depends on axioms: [propext, Classical.choice, Quot.sound]
-Building WickFunctional
-'Qutrit.Wick.wick_form' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.Wick.triple_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
-Building WickBlocks
-'Qutrit.Wick.slice_det' depends on axioms: [propext, Classical.choice, Quot.sound]
-Building WickTraces
-'Qutrit.Wick.first_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.Wick.second_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.Wick.third_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
-Building WickSums
-'Qutrit.Wick.expand_second' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.Wick.expand_third' depends on axioms: [propext, Classical.choice, Quot.sound]
-Building WickSwitch
-'Qutrit.Wick.both_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Qutrit.Wick.side_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
-Building WickInequality
-'Qutrit.Wick.cubic_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
-Replaying WickThree
-replaying WickThree
-Replaying WickFunctional
-replaying WickFunctional
-Replaying WickBlocks
-replaying WickBlocks
-Replaying WickTraces
-replaying WickTraces
-Replaying WickSums
-replaying WickSums
-Replaying WickSwitch
-replaying WickSwitch
-Replaying WickInequality
-replaying WickInequality
+Replaying WickEnergy
+replaying WickEnergy
+Replaying WickRow
+replaying WickRow
+Replaying WickDiagonal
+replaying WickDiagonal
+Replaying WickRotate
+replaying WickRotate
+Replaying Marginal
+replaying Marginal
+Replaying CubicWitness
+replaying CubicWitness
 clean replay passed
