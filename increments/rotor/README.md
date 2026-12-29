@@ -102,3 +102,19 @@ The equivalences leave one open estimate. They neither prove nor disprove the bo
 To reproduce, copy this directory to an empty work directory inside a Lean 4.33.1 Lake project with Mathlib. Run `python3 build_equivalence.py` and then `lake env lean -j1 Full.lean`. The script checks SHA-256 for the public external sources. Its optional first argument supplies a local source directory for an offline replay. The proof code in `Equivalence.lean.in` is the last section of this assembly. The transcript includes the assembled source hash. Original proofs are credited in the corresponding sections. The new assembly and equivalences are by Liuning Peng with OpenAI Codex (GPT-6).
 
 The combined build emitted linter suggestions inside the imported PR 188176 material. The log preserves them. All seven audited endpoints have only the three standard axioms. A separate [formalization by Yuvan](https://github.com/kahlio76/a402155-lean) addresses the first three conjectures using the finite simulation convention and is independent of this assembly.
+
+## Reading every landing count from a finite array of digits
+
+`Readout.lean` works directly with the number $n$ of walkers. The comparison proof allows signed integer tables and directed cycles. Attributions for the included parts of `Residue.lean` apply here. The new results `RotorCycles.boundary_count` and `RotorCycles.readout` are by Liuning Peng with OpenAI Codex (GPT-6). Run `lake env lean -j1 Readout.lean` as a standalone check.
+
+For context, [Ferudun §2.8](https://oeis.org/A402155/a402155.txt) uses balance, nonnegativity and the absence of last-exit cycles to certify the actual departure counts. Its surplus argument already preserves the absorbed counts when cycles are removed. See also [Kager and Levine](https://pi.math.cornell.edu/~levine/rrdiamond.pdf) on strong abelianity. Here the signed cut compares boundary currents directly, bypassing identification of the actual departure counts.
+
+Take any array $d$ of digits $0,1,2,3$ supported in $[-H,H]\times[1,H]$. Put $b_0=0$. For $t=0,\ldots,H$, update simultaneously by
+
+$$b_{t+1}(x,y-1)=4b_t(x,y)-b_t(x,y+1)-b_t(x-1,y)-b_t(x+1,y)+d(x,y)-A(d,x,y).$$
+
+Let $b=b_{H+1}$. Accept the array if $b(x,0)=n\mathbf1_{x=0}$ for **every** $x$. Only finitely many entries can be nonzero, by `support_sweep`. For every integer $m$ the exact result is
+
+$$c(n,m)=b(m,1)+\lfloor(d(m,1)+3)/4\rfloor.$$
+
+Indeed $4b+d$ above the axis and zero elsewhere is an exact signed balance solution. Comparing any two such solutions in both orders using the finite cut fixes the inflow at every axis site. There is no requirement that the candidate array itself be attainable as the actual final arrows. The radius bounds the input digits only and creates no artificial sink.
