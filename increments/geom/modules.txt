@@ -95,4 +95,7 @@ FiniteMotion
 TurnDomain
 TurnMotion
 PolygonPerimeter
+FiniteSupport
+PerimeterLimit
+GaugePerimeter
 Audit

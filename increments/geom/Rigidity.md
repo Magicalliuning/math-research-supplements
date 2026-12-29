@@ -9,7 +9,7 @@ The [orthant comparison](Orthant.md) gives a reserve $S_i$ in every row. At thre
 For a compact convex set $K\subset\mathbb R^2$ with interior and $0\in K$, consider three points with common law $U(K)$ and almost surely constant sum $b$. Impose the additional condition that almost surely there exist $r_i\in[0,1]$ with $X_i\in r_i K$ and $\sum_i r_i\le 2$. [Fits and RadialTriple](src/TripleSupport.lean) express these quantifiers directly.
 
 * Either $b=0$ and $K=-K$, or there is a linear isomorphism taking $K$ to the solid coordinate triangle $D$ and $b$ to $(1,1)$.
-* In the triangle case such a coupling exists. This proves an [if and only if](src/TripleRigidity.lean) for every body lacking symmetry about the chosen origin. No converse for all origin-symmetric bodies is needed or asserted here.
+* In the triangle case such a coupling exists. This proves an [if and only if](src/TripleRigidity.lean) for every body lacking symmetry about the chosen origin. The symmetric converse follows from [the independent perimeter construction](Perimeter.md). Together they give [radial_classification](src/GaugePerimeter.lean), with both directions fully formalized.
 
 The statement concerns an added restriction. The [unit square example](src/RadialBoundary.lean) separates three different requirements. A coupling with constant sum exists. A coupling with the row reserves exists. They cannot hold for a single coupling about the corner.
 

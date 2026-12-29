@@ -2,8 +2,7 @@ import Curved
 import AtomLimit
 import ReserveChoice
 import MonotonePlane
-import RadialBoundary
-import PolygonPerimeter
+import GaugePerimeter
 
 #print axioms Wang.fiber_lift
 #print axioms Wang.joint_fibers
@@ -253,6 +252,18 @@ import PolygonPerimeter
 #print axioms Wang.Perimeter.Fan.three_cycle
 #print axioms Wang.Perimeter.Fan.period_three
 #print axioms Wang.Perimeter.Fan.polygon_perimeter
+#print axioms Wang.Perimeter.Support.lower
+#print axioms Wang.Perimeter.Support.finite
+#print axioms Wang.Perimeter.Support.approx
+#print axioms Wang.Perimeter.Support.body
+#print axioms Wang.Perimeter.integral_approximants
+#print axioms Wang.Perimeter.uniform_approximants
+#print axioms Wang.Perimeter.Support.perimeter
+#print axioms Wang.Perimeter.support_gauge
+#print axioms Wang.Perimeter.gauge_perimeter
+#print axioms Wang.Perimeter.constant_perimeter
+#print axioms Wang.Perimeter.symmetric_fits
+#print axioms Wang.Perimeter.radial_classification
 #print axioms SimplexCone.interval_mix
 #print axioms SimplexCone.choose_lengths
 #print axioms SimplexCone.contacts

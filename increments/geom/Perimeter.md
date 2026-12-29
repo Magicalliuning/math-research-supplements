@@ -28,6 +28,18 @@ This is a swap, a linear involution, and a translation. Conjugating each involut
 
 There are finitely many charts. [FiniteMotion](src/FiniteMotion.lean) selects a measurable branch, discards the preimages of exceptional states and uses injectivity on the remaining set. [TurnMotion](src/TurnMotion.lean) checks injectivity because a regular output determines the next planar point uniquely, hence also the preceding point by the zero-sum relation. The preceding label follows from the unique form at that point. These steps prove invariance of volume. Cyclically repeating the move returns to the original state almost surely. The first coordinate of the normalized product has uniform law on $C$, giving [all three marginals](src/PolygonPerimeter.lean).
 
+## Passing to an arbitrary gauge
+
+[Support](src/FiniteSupport.lean) assumes a continuous positively homogeneous function $p$ with a supporting linear form at every point and $p(x)+p(-x)>0$ for $x\ne0$. On the unit sphere the width has a positive minimum $m$. By compactness a finite selection of supports has maximum $p_n$ with
+
+$$ 0\le p(x)-p_n(x)\le\frac{m}{4(n+1)}\|x\|. $$
+
+Thus $C\subset C_n=\{p_n(x)+p_n(-x)\le2\}\subseteq\overline B(0,4/m)$. The indicators of $C_n$ converge everywhere to the indicator of $C$, including on the boundary because every approximating body contains $C$. This gives convergence of normalized area integrals by domination.
+
+For each triple of bounded continuous test functions use the polygonal coupling to choose one admissible triple whose cost is at most its expected cost. Take a convergent subsequence in the fixed ball cubed. The error estimate controls $p_n$ even at these moving points. The limiting triple satisfies both identities and the test inequality. [Compact moment separation](src/PerimeterLimit.lean) gives one coupling satisfying all the marginal conditions.
+
+For a Minkowski functional, [support_gauge](src/GaugePerimeter.lean) obtains a supporting linear form by separating the radial boundary point from the open interior and normalizing the separator. Compactness and the interior condition imply positivity away from zero. When the body is symmetric, $p(-x)=p(x)$, so the unit body itself carries the marginals. The scale factors $r_i=p(X_i)$ give exactly the radial condition required in [the classification](Rigidity.md). This limit argument gives a law. The deterministic period-three extension above is proved for the finite maximum case.
+
 ## Related proofs
 
 The fixed-perimeter idea appears in [Peng's earlier analytic note](https://github.com/Magicalliuning/math-research-supplements/blob/a19c2f8578eab78790ec65fd87d774763aca25f0/research-20261229/geometry-graphs/A/GAUGE_PERIMETER.md). The proof here uses finite charts and the additional interval coordinate. [Boulden, §2.3](https://zenodo.org/records/25027076) constructs ordinary planar zero-sum triples for symmetric bodies. [Peng's earlier Lean proof](https://github.com/lefttosolve2/open-math-agents/pull/386539) gives ordinary three-copy mixability in all dimensions under central symmetry. This result adds an exact perimeter restriction in the planar setting. No priority claim is made. Uniformity is on the symmetrized body $C$. This does not establish Wang's claim for the possibly asymmetric body $\{p\le1\}$.
