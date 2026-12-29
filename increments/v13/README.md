@@ -517,6 +517,12 @@ The last root representative, [root 6](Orbit6.lean), uses the five Arm6Part modu
 
 [CloudBounds](CloudBounds.lean) additionally allows different choices of points within a label's error ball in separate pair tests, provided there is a rooted parent map on the labels and the radius comparisons to the root remain possible. This is preparatory for allowing several vertices in each ball. The present neighborhood covers one reference family and does not decide the minimum.
 
+## Arbitrarily many vertices near the thirteen reference points
+
+[ManyPoints](ManyPoints.lean) removes the restriction of one vertex per reference label. Assign every actual vertex to one of the 13 labels with every label used. The same nonzero linear map $X$ is used throughout. For every assigned vertex the centered error must be at most $3\|X\|_F$ from its assigned reference image. Then there cannot be exactly one strict maximum at the uniform volume centroid.
+
+[Clusters](Clusters.lean) chooses a farthest vertex in each group, breaking ties arbitrarily. Outside the group of the root its blocker has strictly greater radius and therefore lies in a different group. The group maxima increase strictly along the resulting parent edges. The chosen parent need not be the farthest vertex in its own group. This is why the implementation allows separate witnesses for different pairs. [OrbitConfirm](OrbitConfirm.lean) exposes the Boolean branch checks needed to reuse the same data in this stronger theorem.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -527,6 +533,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 554 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 557 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.

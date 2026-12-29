@@ -1615,3 +1615,20 @@ fun K => (V13.mass K)⁻¹ • ∫ (x : V13.E) in K, x
 'V13.Tube.noSingle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Tube.fullOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed Symmetry CloudBounds Arm6Part0 Arm6Part1 Arm6Part2 Arm6Part3 Arm6Part4 Orbit6 FullOrbit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+324d424f03124ee961ed3fdb874e3f44ae0ff44eb662bff037d34a636680b965  Clusters.lean
+848049e945a0418894e9edfb38ccf04e628ab9b39b752c7030aa977716c9584e  OrbitConfirm.lean
+'V13.Tube.kernel5' depends on axioms: [propext, Classical.choice, Quot.sound]
+0c9bd29240cbb94c9400755f1382e86772d1179781e92286bf1565ea55cf10d1  ManyPoints.lean
+V13.Tube.many {ι : Type} [Fintype ι] {v : ι → V13.E} {f : ι → V13.Tube.Labels} {X : Fin 3 → V13.E} (h : V13.Shape v)
+  (nz : ∃ i, X i ≠ 0) (c : V13.Tube.clustered v f X) : ¬∃! x, V13.unstable (V13.hull v) (V13.centroid (V13.hull v)) x
+def V13.Tube.clustered : {ι : Type} → (ι → V13.E) → (ι → V13.Tube.Labels) → (Fin 3 → V13.E) → Prop :=
+fun {ι} v f X => Function.Surjective f ∧ ∀ (i : ι), V13.Tube.nearPoint V13.Tube.sample X (f i) (spoke v i)
+def V13.Tube.nearPoint : V13.Tube.Data → (Fin 3 → V13.E) → V13.Tube.Labels → V13.E → Prop :=
+fun P X i x => ‖x - V13.Gram.lin X (P i)‖ ≤ 3 * V13.Tube.size X
+'V13.Tube.freeBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.clusterTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.coverRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Tube.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Clusters OrbitConfirm ManyPoints
