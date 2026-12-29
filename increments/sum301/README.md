@@ -26,3 +26,19 @@ The guarded cut proof is adapted from [@bjquinn, PR 385781](https://github.com/l
 The supplied dependencies are extracts of [Left to Solve at 8801a801](https://github.com/lefttosolve2/open-math-agents/tree/8801a801e62d83169d87051b9b64e03da7dc8434). The statement by Sudharsan Rajendiran is retained through the definitions. The first reduction by @qxy2003 is retained through its hypotheses, and the step by @Viking78Bot is included. This omits the open parent declaration and all uses of it. See LICENSE and NOTICE.
 
 From a Mathlib project with Lean 4.33.1, run `lake env bash /path/to/sum301/replay.sh`. The clean build prints the axioms for the five results. The local check used only propext, Classical.choice and Quot.sound.
+
+## A finite certificate at a single width
+
+[Transfer.lean](Transfer.lean) proves a counting bound in any base b > 1. Consider a finite set S of n-digit words, allowing left padding with zeroes. The reverse de Bruijn transition prepends d and deletes the last digit. Suppose each word outside an exceptional set B admits all b transitions within S. For a prescribed k-digit prefix p, with k ≤ n, let C(p) count its occurrences at the start of words of S. Then
+
+    (b−1)|S| + |B| ≤ bᵏ ((b−1) C(p) + |B|).
+
+Indeed, prepend the leading digit of p to each word beginning with the remaining k−1 digits. Each output has at most b preimages. Removing up to |B| exceptions gives the one-step estimate, which iterates. This uses no distribution hypothesis on words at other widths.
+
+[Finite.lean](Finite.lean) applies the bound in base ten. Each stored integer must be witnessed, **without padding**, as a prefix of a real term at an index in [12,N). If
+
+    (10ᵏ−1)|B| < 9|S|,
+
+then every positive m with 10m+1 < 10ᵏ occurs before N. The proof also locates a later exposing term before N. The set S may be a subset of the observed dictionary. Theorem `Sum301.permutation_iff` proves that the original conjecture is equivalent to the existence of such a finite certificate for every k. In the reverse direction, surjectivity supplies a whole finite dictionary by taking large multiples of powers of ten. Existence for unbounded k remains open.
+
+The replay now includes six more axiom checks in [AuditFinite.lean](AuditFinite.lean). The graph operation is standard. The theorem here gives the explicit bound and its application to the actual greedy sequence.
