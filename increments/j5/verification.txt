@@ -676,6 +676,10 @@ Building LowerAngle
 'Qutrit.U117.mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.U117.dominated_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.U117.joint_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building TwoRows
+'Qutrit.U117.basic_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.twin_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.twin_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Angle
 replaying Angle
 Replaying Weights
@@ -704,4 +708,6 @@ Replaying Contraction
 replaying Contraction
 Replaying LowerAngle
 replaying LowerAngle
+Replaying TwoRows
+replaying TwoRows
 clean replay passed
