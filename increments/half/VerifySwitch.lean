@@ -1,3 +1,4 @@
+import Gain
 import Xor
 namespace OMA.S_half_connected_spanning_subgraphs.Join.Switch
 
@@ -19,4 +20,13 @@ example : {n : ℕ | ∃ G : SimpleGraph (Fin n),
 #print axioms infinite_iff
 #print axioms profile_iff
 #print axioms strict_xor
+end OMA.S_half_connected_spanning_subgraphs.Join.Switch
+
+namespace OMA.S_half_connected_spanning_subgraphs.Join.Switch
+#check path_gain
+#check compression_floor
+#check half_floor
+#print axioms path_gain
+#print axioms compression_floor
+#print axioms half_floor
 end OMA.S_half_connected_spanning_subgraphs.Join.Switch

@@ -29,3 +29,17 @@ Let W(X) be this count, C the number of connected spanning subgraphs, and T the 
 * [strict_xor](Xor.lean) proves W(X △ Z) < W(X)+W(Z) whenever both gains are positive. For each separated state the consistent assignments are closed under symmetric difference. This gives inclusion in the union of the two sets of counted states. The two sets have a common witness whenever both are nonempty. Keep all host edges except those incident to b. Compression ensures that the remaining vertices can still reach a. This witness includes all available interior paths and private contacts.
 
 [VerifySwitch](VerifySwitch.lean) checks the left side of the unbounded equivalence against the expanded OMA definition. See [the Lean output](switch-verification.txt). No statement here assumes a graph exists for arbitrary integer counts.
+
+## How small can a positive gain be?
+
+Write n for the order and let d be the degree of b in the compressed host. If i and j are private neighbors of a assigned opposite labels, and a path of length L joins them in the interior of H, then
+
+    W(X) · 2^(d+L+2) ≥ Y(H).
+
+The theorem [path_gain](Gain.lean) works for every such path. It applies to the full graph even when a and b are adjacent. Given any wired state, force both private edges and the path to be present. Temporarily isolate b and find the resulting component of a. Restore every previously present edge at b except those going into that component. The result has exactly two components, separates the terminals and witnesses the cut. Recording the original bits at b, on the path and on the two forced contacts recovers the input. [Trim](Trim.lean) checks separation, coverage and the counting argument.
+
+Whenever W(X) is positive, such a path exists and may be chosen simple. Since d and L are both at most n−1, the following coarser statement holds uniformly for every strict compression.
+
+    C(H(X)) ≤ 2^(2n) · (C(H(X)) − C(H)).
+
+In particular, if H(X) is a half graph and H is not, then the change in reliability is at least 2^(−2n−1). The bound is for a move from the compressed host. It places no lower bound on the absolute difference between two arbitrary nonzero gains.
