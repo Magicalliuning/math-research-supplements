@@ -341,7 +341,7 @@ Choose r slightly above 1/2 with r+…+r^J < 1. Along record highs of N(s)r^s th
 
 ## Recoverability counting and multiscale free-digit windows
 
-Compile `Repaint` after `Peaks` and `Rows`, then `WindowCounts`. For any term `p` having room `o + 2*v + 2 ≤ (W p).length` and any replacement `f : Fin (v - 1) → Fin 10` for the `v - 1` mutable free digits inside `[o, o + 2*v)` (leaving the first pair intact to preserve the leading digit, and leaving the last one or two digits outside the window), truncating to `keepLen p` yields a strictly earlier term `i < p` (`Painted.crop`). Conversely, `i`, the offset `o`, the parity `(cut p + o) % 2`, the truncation length `cutBack p ∈ {1, 2}`, and at most two spared suffix digits recover `p` uniquely once the original window of length `2*v` is specified (`Painted.recover`).
+Compile `Repaint` after `Peaks` and `Rows`, then `WindowCounts`. For any term `p` having room `o + 2*v + 2 ≤ (W p).length` and any replacement `f : Fin (v - 1) → Fin 10` for the `v - 1` mutable free digits inside `[o, o + 2*v)` (leaving the first pair intact to preserve the leading digit, and leaving the last one or two digits outside the window), truncating to `keepLen p` yields a strictly earlier term `i < p` (`Suffix303.crop`). Conversely, `i`, the offset `o`, the parity `(cut p + o) % 2`, the truncation length `cutBack p ∈ {1, 2}`, and at most two spared suffix digits recover `p` uniquely once the original window of length `2*v` is specified (`Painted.recover`).
 
 This yields the general recoverability counting bound `free_fiber_bound`: any predicate `Bad (forcedWindow p o v) (freeDigits p o v)` whose `freeDigits` fiber over every fixed half-scale forced window has cardinality at most `M` holds for at most `220 * N * M / 10^(v - 1)` terms `p < N` with room at offset `o`. Derived consequences include:
 
@@ -363,7 +363,61 @@ Compile `LongPrefix`, `Normality`, and `BlockNormality` after `WindowCounts` (cl
   * `oddDigitCount_close`: tiling each term below `M` into windows of length `2 * (Nat.sqrt (Nat.log 2 M) + 2)` and applying `free_fiber_bound` yields `oddDigitCount d M / (M / 2) → 1 / 10`.
   * `simple_normality`: combining with `D (2 * t) = D t` (`digitCount_split`) proves `Tendsto (fun M => (digitCount d M : ℝ) / M) atTop (nhds (1 / 10))` for every `d : Fin 10`.
 * `BlockNormality.lean` (SHA-256 `b13acbaad24df23aebf5b1c852eb5060eccfd7e895ac5fae9ad6ee7915ac8aad`):
-  * `mixed_pattern_close`: conditional concentration on every tiled window gives `#{t < M/2 | D(2(t+a)+1) = uf a ∧ D(t+shift+b) = ud b} = #{t < M/2 | D(t+shift+b) = ud b} / 10^kf + o(M)` for any `kf ≥ 1`, `shift : ℕ`, `uf : Fin kf → Fin 10`, `ud : Fin kd → Fin 10`.
+  * `mixed_pattern_close`: conditional concentration on every tiled window gives `#{t < M/2 | D(2(t+a)+1) = uf a ∧ D(t+shift+b) = ud b} = #{t < M/2 | D(t+shift+b) = ud b} / 10^kf + o(M)` for any `kf ≥ 1`, `shift : ℕ` (`_hshift : shift ≤ 1`), `uf : Fin kf → Fin 10`, `ud : Fin kd → Fin 10`.
   * `base10_normality`: strong induction on word length `k` (splitting start positions by parity so both halves shrink to `⌈k/2⌉, ⌊k/2⌋ < k`) proves unconditionally that for every `k : ℕ` and every decimal word `u : Fin k → Fin 10`, `Tendsto (fun M => (wordCount u M : ℝ) / M) atTop (nhds (1 / 10^k))` on the actual greedy digit stream `D` of OEIS A303462 (`D i = (tape (terms (i+1))).getD i 0`).
 
 Honest status: these are unconditional author-verified Lean 4.33.1 theorems (not yet reviewed by any external PR or platform adjudication). They do **not** resolve `H2` (full surjectivity of A303462 onto all positive integers), because normality along all digit positions does not yet control the sparse subset of term-start positions `cut p`.
+
+## Wave-4 extensions: effective TV/KL normality, sharp `(3/2) log₁₀` length/cut bounds, dense image, parity obstructions, and unconditional explicit families
+
+Sixteen additional Lean 4.33.1 modules extend the chain above (all independently compiled on two Linux/WSL2 hosts with `-DwarningAsError=true`, zero `sorry`, zero custom axioms, every exported theorem depending only on `[propext, Classical.choice, Quot.sound]`).
+
+### Compile order and module summary
+
+1. **`ParityRatio.lean`** (after `Rows`, SHA-256 `ec71f445e9a7809037ce48b44d71eeacaabbd760306842daf09f3559b89698ff`):
+   * `local_ratio_suffices`, `global_ratio_suffices`, `local_ext_ratio_suffices`: guarded parity-ratio criteria reducing surjectivity to bounding same-parity completion counts relative to total earlier completions.
+2. **`FrequencyBounds.lean`** (after `LongPrefix`, SHA-256 `53034995b1d2725cae86026d1f5507193fcebd9e239f827acbbb1ca1788cbc6d`):
+   * `stream_freq_bound`: quantitative frequency concentration directly on `D` with explicit error rates.
+3. **`SharpLength.lean`** (after `FrequencyBounds`, SHA-256 `59860fd8a45ba92646c1e3c7e6858276891b46b0edd76d1149c5dfbb9faf03b2`):
+   * `length_le_three_halves_log10_real`: improves the unconditional term-length upper bound from `2 log₁₀ p + 5` to `(3/2) log₁₀ p + O(1)` (matching the parity-split information rate).
+4. **`SharpCut.lean`** (after `SharpLength`, SHA-256 `3a0db70786d08fc5b6bcf70ab437943188ec940118c779d8aaf046ff4dc0418e`):
+   * `cut_ge_log10`, `cut_le_three_halves_log10`: two-sided asymptotic bounds `log₁₀ N - O(1) ≤ cut N / N ≤ (3/2) log₁₀ N + O(1)` on cumulative digit length.
+5. **`ParityCounts.lean`** (after `SharpCut`, SHA-256 `00fe3d2346da697574e35fbaf08f9da00b0f887690b6b179c83b1eb36916a799`):
+   * `odd_length_lower_bound`, `start_parity_lower_bound`: unconditional lower bounds on odd-length terms and both start-parity classes among the first `N` terms.
+6. **`ParityObstruction.lean`** (after `ParityRatio` and `ParityCounts`, SHA-256 `0f2a3c7855bde6c4f8d1cf553df69c7eaa1744091db99b7d90b14b06443095a9`):
+   * `even_par0_ratio_suffices`, `odd_or_trailing_zero_suffices`: sharp parity-conditioned descent criteria.
+7. **`TVNormality.lean`** (after `BlockNormality`, SHA-256 `329b3f319c905977bb9280ca7c939bed0e3043ad2d91da6bc8fd9c5147d69d6b`):
+   * `tv_bound`: explicit total-variation distance bound `TV(empLaw h M, unif h) ≤ O(h · 10^h / (log₂ M)^(1/4))` for all block widths `h ≥ 1`.
+8. **`EffectiveNormality.lean`** (after `TVNormality`, SHA-256 `6e2028c80bd9884ad7e6cc73524103726921c0a02b41560d3b547bda7e10a7c3`):
+   * `digit_freq_rate`, `block_lower_explicit`: effective quantitative convergence rates and explicit first-occurrence scales for every `h`-digit block.
+9. **`DenseImage.lean`** (after `EffectiveNormality` and `SharpCut`, SHA-256 `0d051b7cbf89571382bfc5a63e15ae6a4c461c0155a39289a89a72d34c4ba261`):
+   * `dense_image_all`: unconditional polynomial-rate density of the attained image across all decimal scales.
+10. **`ResidueDense.lean`** (after `DenseImage`, SHA-256 `eb5e1d6b329ad356c931e8c8650dc9e01256fc9b0c78c236198bd6fc5d6dbdd8`):
+    * `residue_class_dense_explicit`, `residue_class_dense_poly`: unconditional quantitative density of attained values in every decimal residue class `r mod 10^k`.
+11. **`KLNormality.lean`** (after `TVNormality`, SHA-256 `aea6d2c3fe8454c2f391c26f6bc0b0af70960df09377f2d8a04c2c952fe64f84`):
+    * `klDiv_convex_sum`, `klDiv_prod_chain_rule`, `klDiv_joint_mixture_bound`, `klDiv_subset_drop`, `klDiv_subset_add`, `kl_cut_step`, `kl_bound`, `shannon_entropy_lower`, `event_kl_bound`, `missing_blocks_kl_bound`: unconditional Kullback–Leibler divergence bound `D_KL(empLaw h M ‖ unif h) ≤ 65 * h^2 / (log₂ M)^(1/2)` (dropping the `10^h` exponential factor from `tv_bound` to polynomial `h^2`!), exact Shannon entropy rate lower bound `H(empLaw h M) ≥ h log 10 - O(h^2 / √(log₂ M))`, and event/missing-block Pinsker-free KL bounds.
+12. **`KLEffective.lean`** (after `KLNormality`, SHA-256 `975f048fa5aff0ab6938303631740cafdd0cd2d748b24d75adbceab53bfa695e`):
+    * `kl_tendsto_zero`, `entropy_rate_tendsto`, `block_first_occurrence_kl` (cuts the `log₂ M` exponent for first occurrence of every `h`-block from `10^(2h)` down to `25000 * h^2 * 10^h + 1`), `growing_window_seen_fraction` (growing block width `h` with `M ≥ 2^(25000 * c * h^2)` sees `≥ 1 - 1/c` of all `10^h` blocks), and `event_avoid_measure_bound`.
+13. **`Repunits.lean`** (after `Growth`, SHA-256 `a7e544f6cc6b3b96f8b2e71d1e49c6cb3a0a8a569a856bee49977fd2b3dcd9bf`):
+    * `periodic_ray_parity_attained`, `either_even_or_odd_const_attained`, `repunit_attained`, `single_digit_attained`, `periodic_doubled_orbit_attained`: unconditional appearance of every decimal repunit `c * (10^d - 1) / 9` (`1 ≤ c ≤ 9`, `d ≥ 1`), every single digit `1..9`, and parity-explicit periodic doubled-orbit families.
+14. **`ZeroSparse.lean`** (after `Growth`, SHA-256 `0b063f79ad061b0e9c86e3c38c551555c64c1ce8f5bf36839a32b08a16fe7910`):
+    * `even_len_odd_zeros_attained`, `expandZero_attained`, `odd_pow_ten_attained`, `explicit_sqrt_attained_card`, `two_digit_pair_attained`: using zero-run parity elimination (an even cut inside a `0^r` run violates `Erasure.next ≠ 0`), proves unconditionally with no parity disjunction that **every** even-length positive integer whose odd-indexed decimal digits are `0` (`expandZero n` for all `n ≥ 1`, giving `10^k - 1` explicit attained integers below `10^(2k)`, including all odd powers `10^(2k+1)`), plus at least one of `10 d₁ + d₂` or `10 d₂ + d₁` for all `d₁, d₂ ∈ {1..9}`, appears in A303462.
+15. **`AffineParity.lean`** (after `Repunits` and `ZeroSparse`, SHA-256 `ba17b9a838fbc95926933b4e1a7e7425ce9fb8982e4735475850598c17bfa061`):
+    * `term_len_lt_cut` (`p ≥ 10 → (W p).length < cut p`, eliminating self-reference), `free_digit_decrement_descent`, `rich_u_affine_descent`, `non_pow_ten_parity_locked`, `repunit_or_expandZero_b_affine_descent`: proves descent on `R1.H2.R3.H2` whenever `b` is a repunit or in `expandZero`, or `u` has any non-minimal free digit at either parity, locking every remaining non-power-of-10 prefix `u` to a single constant start parity for all `n ≥ 20`.
+16. **`AperiodicRays.lean`** (after `Growth`, SHA-256 `82e3fd896db5eede7efc3e16a33c444776d2034fda98e01fbb6f008deb37ae4d`):
+    * `toeplitz_rays`, `toeplitz_no_run_four`, `toeplitz_factor_card_le` (linear factor complexity `≤ 8 h`), `toeplitz_projected_occurs`, `toeplitz_aperiodic_attained`: proves closure of the 2-automatic Toeplitz (`v₂(n+1) mod 2`) ray family under `Growth.Rays` and unconditional appearance, for every pair of distinct nonzero digits `a, b ∈ {1..9}` and every length `d ≥ 1`, of an explicit aperiodic doubled-Toeplitz `d`-digit integer using only `{a, b}` with no run of `8` equal digits (disjoint from all repunits and zero-interleaved integers for `d ≥ 8`).
+
+### Upstream Open Math Agents PR status (honest accounting as of 2026-12-29)
+
+* **Merged on `lefttosolve2/open-math-agents`**:
+  * [PR #400118](https://github.com/lefttosolve2/open-math-agents/pull/400118): `reductions/oeis-a303462.R1.H2.R2.lean` (decimal residue coverage and descent).
+  * [PR #400571](https://github.com/lefttosolve2/open-math-agents/pull/400571): `reductions/oeis-a303462.R1.H2.R3.lean` (descent on ordered affine orbits).
+  * [PR #403096](https://github.com/lefttosolve2/open-math-agents/pull/403096): `proofs/oeis-a303462.R1.H2.R2.H1.lean` (decimal residue coverage).
+  * (External contributor `@qwe75983`, [PR #403767](https://github.com/lefttosolve2/open-math-agents/pull/403767): `proofs/oeis-a303462.R1.H2.R3.H3.lean`, guarded truncation.)
+* **Open PRs awaiting CI/merger (author-verified, clean 1-file diffs)**:
+  * [PR #403565](https://github.com/lefttosolve2/open-math-agents/pull/403565): `reductions/oeis-a303462.R1.H2.R2.H2.R1.lean` (average descent via polynomial density and guarded truncation).
+  * [PR #403604](https://github.com/lefttosolve2/open-math-agents/pull/403604): `reductions/oeis-a303462.R1.H2.R2.H2.R2.lean` (guarded parity-ratio reduction).
+  * [PR #403871](https://github.com/lefttosolve2/open-math-agents/pull/403871): `proofs/oeis-a303462.R1.H2.R3.H1.lean` (infinite affine branches with prescribed initial word).
+  * [PR #406283](https://github.com/lefttosolve2/open-math-agents/pull/406283): `reductions/oeis-a303462.R1.H2.R3.H2.R2.lean` (parity-locked minimal-prefix descent, with pre-verified companion step proofs `H1` and `H2` ready upon merge).
+
+Full surjectivity (`oeis-a303462.R1.H2`) remains **open**.
