@@ -23,3 +23,10 @@ The following are the separate hypotheses of [LeftStep](../axis/LeftStep.lean). 
 The [aggregate proof](oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3.lean) uses [Reduction8](../axis/Reduction8.lean) as its sole import, with no intermediate LeftStep assumption. It checks all 58 leaf certificates in one file against H3. The local one-thread run took about 650 seconds, with about 4.61 GiB sampled peak anonymous memory. Resident file mappings are additional. Upstream validation remains separate.
 - [Compact recertification of the six possible seats for 42](oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H1.lean)
 - [Compact recertification of the three outer seats](oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H2.lean)
+- [Side eight, full right-edge bound including the record branch](oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H4.lean)
+
+## Direct package for the entire 24-at-57 step
+
+All four immediate children of [Reduction8.lean](../axis/Reduction8.lean) now have self-contained proofs. The short paths are the files ending in H4.R1.H1 through H4.R1.H4. The H3 file includes 58 certificate tables. H4 includes 65, with a direct score identity and the exchange of labels 32 and 64. Neither of these two files depends on a further reduction. The four proofs use 132 tables in all. Local compilation and axiom checks against the exact statement guard passed. For H4, 1,824,693 bytes, the check used 693 seconds on one thread with 5.32 GiB sampled peak anonymous memory, plus mapped files. These figures describe the local test, not a platform verdict.
+
+See [the exact maximum and its witness](../axis/SharpStep.lean). For context, Cameron-Lyons has also reported [an unrestricted computer search for orders six through eight](https://lefttosolve.com/api/desk/board?problem=oeis-a261177&since=3324495). These direct files check only the indicated order-eight step in Lean and do not use the external search.
