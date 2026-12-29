@@ -260,6 +260,17 @@ $$
 
 The same weights work for all functions. In particular, changing the apex changes the cells but preserves the normalized mixed moment. The proof in [SimplexWeights](SimplexWeights.lean) identifies the maximal coefficient on each cell with its unique barycentric coordinate. The weighted integration formula then gives both identities. This proves the geometric premise of a class of certificate arguments. A certificate for each remaining tree is a separate problem.
 
+## A tetrahedron and one more point
+
+[Compare.lean](Compare.lean) proves the volume comparison used in [the earlier ten-vertex calculation](https://gist.github.com/Magicalliuning/6d54f71fb8e9b816896f052b8c7ccf47) and [PR 298458](https://github.com/lefttosolve2/open-math-agents/pull/298458) by changing the apex. Take a full-dimensional tetrahedron $S$ and any point $q$ in a compact convex three-dimensional body $K$ containing $S$. For $t=\operatorname{vol}(S)/\operatorname{vol}(K)$, there are nonnegative coefficients on the four corners with
+
+$$
+\sum_i a_i=1,\qquad \sum_i b_i=1-t,\qquad
+t q=\sum_i (a_i-b_i)v_i.
+$$
+
+The proof uses only the common first moments of five-point decompositions. [Omission](Omission.lean) records how much of each decomposition omits a given label. In a list of five points these five numbers sum to one, and their weighted point is independent of the apex. Some decomposition must contain $S$. Otherwise all these vectors of weights would be supported on the four affinely independent corners. They would all be equal, but each corner has zero omitted weight in its own decomposition. This contradicts the sum. Subtract the weights from a decomposition containing $S$ from those of the fan with apex $q$, then rescale to the ambient volume. No assumption about which facets are visible is needed. This supplies a geometric lemma for the exceptional tree numbered 114 in the earlier calculation. It leaves the certificate verification for that calculation open in this development.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -270,6 +281,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 134 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 137 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.

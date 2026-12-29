@@ -541,3 +541,32 @@ V13.Partition.sameMixedMoment {ι : Type} [Fintype ι] {v : ι → V13.E} (h : V
 'V13.Partition.secondMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Partition.sameMixedMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed Fibre Coefficient Triple ThreeLowest WeightedSpace LexWeights LexCells Pull PullInt SimplexWeights Moments MomentAudit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+a96fcf1fe7331ec5a6db3265e5f372aaf8847b9440fb8b1a3cb5d6ba2401cdce  Omission.lean
+bb25180759d77efbc74c45a7df3e760626907fe4a9bd23d1231153798227fe69  Compare.lean
+d60de7f1d4d780f8aacedf5d1c5936f8bd14e4403a0fe22e438259e13ca2089d  CompareAudit.lean
+def V13.Partition.compares : {ι : Type} → [Fintype ι] → [DecidableEq ι] → (ι → V13.E) → ι → ℝ → Prop :=
+fun {ι} [Fintype ι] [DecidableEq ι] v q t =>
+  ∃ a b,
+    (∀ (i : ι), 0 ≤ a i) ∧
+      (∀ (i : ι), 0 ≤ b i) ∧
+        ∑ i ∈ V13.Partition.rest q, a i = 1 ∧
+          ∑ i ∈ V13.Partition.rest q, b i = 1 - t ∧ ∑ i ∈ V13.Partition.rest q, (a i - b i) • v i = t • v q
+V13.Partition.missingMean {ι : Type} [Fintype ι] [DecidableEq ι] {v : ι → V13.E} (h : V13.Body (V13.hull v)) (r : ι)
+  (b : ℝ) (u : V13.E) :
+  ∑ i, V13.Partition.omitWeight v r i * V13.aff b u (v i) =
+    ∑ i, V13.aff b u (v i) - 4 * V13.aff b u (V13.centroid (V13.hull v))
+V13.Partition.volumeCompare {ι : Type} [Fintype ι] [DecidableEq ι] {v : ι → V13.E} {K : Set V13.E}
+  (ambient : V13.Body K) (sub : Set.range v ⊆ K) (n : Fintype.card ι = 5) (q : ι)
+  (ai : AffineIndependent ℝ fun i => v ↑i) :
+  V13.Partition.compares v q (V13.mass (V13.Partition.region v (V13.Partition.rest q)) / V13.mass K)
+V13.Partition.widthBound {ι : Type} [Fintype ι] [DecidableEq ι] {v : ι → V13.E} {q : ι} {t : ℝ}
+  (h : V13.Partition.compares v q t) (u : V13.E) (a b : ℝ) (lower : ∀ (i : ι), i ≠ q → a ≤ inner ℝ u (v i))
+  (upper : ∀ (i : ι), i ≠ q → inner ℝ u (v i) ≤ b) : t * inner ℝ u (v q) ≤ b - (1 - t) * a
+'V13.Partition.missingMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Partition.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Partition.fiveCompare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Partition.volumeCompare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Partition.widthBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Omission Compare CompareAudit
