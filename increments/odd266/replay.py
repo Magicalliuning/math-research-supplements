@@ -40,7 +40,7 @@ def files():
                 'Growth', 'Switch', 'Bridges', 'CheckSwitch', 'Ratios', 'Forbidden', 'CheckRatio',
                 'Count', 'Supply', 'CheckCount', 'Tails', 'CheckTails',
                 'Trace', 'Occupancy', 'OddSupply', 'Lengths', 'CheckTrace',
-                'Reflect', 'Proxy', 'CheckReflect', 'Join', 'TestWindow', 'CheckJoin']:
+                'Reflect', 'Proxy', 'CheckReflect', 'Join', 'TestWindow', 'CheckJoin', 'Seam', 'CheckSeam']:
         yield mod, (root / (mod + '.lean')).read_text(encoding='utf-8')
 
     yield 'SparseLiteral', (root / 'Sparse.lean').read_text(encoding='utf-8').replace(

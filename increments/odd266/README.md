@@ -136,6 +136,13 @@ Let $G_r(N)$ be the subset of shifts in the same set admitting a witness which a
 
 Choose the second width at least as large as the first. The size cutoff only gets looser, so the number of passing shifts is unbounded. For every $j$, one passing shift has $n\ge j$. Its winning value is larger than $2^j u$ and the window theorem shows that $2^j u$ is compatible. Greedy selection therefore places $2^j u$ in the earlier prefix. This simultaneously handles $j=0$ and arbitrarily large $j$. The argument imposes no distributional assumption directly on the target's own appearances.
 
+## One bit in the square range
+
+[Seam.lean](Seam.lean) proves a more precise statement when $z$ is odd and $z<B^2$. Still assume $F((B+1)z)$. Write $z=aB+b$ with $0\le b<B$. Then
+$$F(z)\quad\Longleftrightarrow\quad a+b<B\quad\Longleftrightarrow\quad b<B/2\ \text{ and }\ a+1<B.$$
+
+Outside the last row $a=B-1$, only the top bit of $b$ needs testing. Indeed if $b\ge B/2$, a simultaneous pass would require both $a$ and $a+b+Ba$ to be even, contrary to the oddness of $b$. With $b<B/2$ one has $3b<B$. A carry in the middle would force $F(a+1)$, hence $3(a+1)<2B$ outside the last row. These two inequalities preclude the carry. The final theorem applies this one-bit test at a greedy winner.
+
 ## Verification
 
 Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches four hash-pinned upstream sources, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1, R2 and a local copy of Sparse.lean called SparseLiteral.lean. It builds in a fresh temporary directory. [Audit.lean](Audit.lean), [CheckComparison.lean](CheckComparison.lean), [CheckSwitch.lean](CheckSwitch.lean), [CheckRatio.lean](CheckRatio.lean), [CheckCount.lean](CheckCount.lean), [CheckTails.lean](CheckTails.lean), [CheckTrace.lean](CheckTrace.lean), [CheckReflect.lean](CheckReflect.lean), [CheckJoin.lean](CheckJoin.lean) and [CheckSparse.lean](CheckSparse.lean) print the axiom dependencies. The expected set is propext, Classical.choice and Quot.sound.
