@@ -1,5 +1,7 @@
 # Equal-size equal-sum integer blocks
 
+- **Bounded-support range through `4n` (and all `K ≤ 8, 2K ≤ n`).** [All `2K ≤ n, c ≤ 4n, K ≤ 11` and all `K ≤ 8, 2K ≤ n`](shift-two.md), with the original `m`, block size `n`, block sum `c`, and nonincreasing inventory (including unconditional `Shift-by-2` length repair and zero-budget repair for all `K` with `2K ≤ n, 3n < c ≤ 4n`, settling all `K = 7, n ≥ 14` and `K = 8, n ≥ 16` instances). [Lean theorem](ShiftTwoRange.lean) · [clean replay](shift-two-verification.txt).
+
 - **Small block count (unrestricted n, K, c).** [All m ≤ 3](three-blocks.md), with unrestricted `n ≥ 2`, `K ≥ 1`, `c ≥ K` and nonincreasing inventory. [Lean theorem](ThreeBlocks.lean) · [clean replay](three-blocks-verification.txt).
 
 **Bounded-support range.** [All 2K ≤ n and c ≤ 3n](full-three.md), with the original m, cardinality, weight and inventory. [Lean theorem](FullThreeRange.lean) · [clean replay](full-three-verification.txt). This removes the `c + 4 ≤ 3n` boundary gap of [wide.md](wide.md) ([Lean theorem](WideRange.lean) · [clean replay](wide-verification.txt)) and the `c + K ≤ 3n + 1` gap of [support.md](support.md) ([Lean theorem](SupportRange.lean) · [clean replay](support-verification.txt)), and settles all `K = 5, n ≥ 10` and `K = 6, n ≥ 12` instances via `2c ≤ Kn`. The unrestricted problem remains open here.
