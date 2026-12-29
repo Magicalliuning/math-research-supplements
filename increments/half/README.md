@@ -1,6 +1,6 @@
 # Half-connected graphs via terminal assignments and double copies
 
-Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical development, Lean code and checking. Research increment 22, 29 December 2026 (UTC+8).
+Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical development, Lean code and checking. Research increment 23, 29 December 2026 (UTC+8).
 
 [Philip Weiss, MathOverflow 516850](https://mathoverflow.net/questions/516850) asks for infinitely many distinct orders of finite simple graphs with exactly half their spanning subgraphs connected. **The unbounded-order question remains open here.** The fixed graph and the idea of using two copies are due to [yuka30240, Left to Solve note 3296440](https://lefttosolve.com/api/desk/board?problem=half-connected-spanning-subgraphs&since=3296439). That note supplies the conic and discusses approximation. This increment gives a checked construction, an obstruction in the interior of the graph, and a spacing theorem for the arithmetic candidates.
 
@@ -37,6 +37,8 @@ The [terminal assignment proof](assignments.md) reduces the original question in
 [A test of the information retained by conditional entropies](probe.md) compares two graphs with the same new-vertex isolation law, identical charges of a recoverable transcript and different answers at half. See [OpenAI source and license](NOTICE-OpenAI.md).
 
 [Exact neighborhood multiplicities](bags.md) gives a two-way integer formulation at fixed order and edge count. It includes the signed correction discarded by the three-part congruence.
+
+[A gap in valuations](gap.md) doubles the precision of the tripartite test formula. Omitting all neighborhoods of a necessary shape still allows every even low residue while excluding half.
 
 ## Exact reduction in a subclass
 
