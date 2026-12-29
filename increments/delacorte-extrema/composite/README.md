@@ -1,0 +1,35 @@
+# Delacorte maxima via composite placements and exact integral assignment
+
+Liuning Peng (@Magicalliuning), with OpenAI Codex assistance in research and Lean formalization. The original problem is [OEIS A261177](https://oeis.org/A261177). The [parent](https://github.com/lefttosolve2/open-math-agents/blob/5f73127882de7fa99ba0ef8b43f070bfea2f1195/reductions/oeis-a261177.R1.H1.R1.lean) by @jeremymccartycollective-ai asks for the remaining upper bounds on sides 9 through 13. The contest grids have already been certified as lower bounds by [@Abomination81's reduction](https://github.com/lefttosolve2/open-math-agents/blob/5f73127882de7fa99ba0ef8b43f070bfea2f1195/reductions/oeis-a261177.R1.lean), crediting @thehalvo for the passage to the maximum.
+
+## What changes
+
+For N = n², write C for the composite labels and P for the primes together with 1. Place only C by an injection x into the square. The unoccupied cells form R. With D denoting squared distance and W(i,j) = gcd(i,j), put
+
+* B = the sum of D over ordered cell pairs.
+* K = the sum of (W(i,j) − 1) D(x(i),x(j)) over ordered pairs of composites.
+* M(i,s) = the sum over composites j of (W(i,j) − 1) D(s,x(j)), for i in P and s in R.
+
+All distinct labels in P are coprime. Hence the best ordered score extending x is B + K + 2 times the maximum assignment profit of M. The assignment profit is also the **minimum** of ∑u + ∑v over integer prices with u(i) + v(s) ≥ M(i,s). This identity follows by Hall's theorem applied to tight edges of a minimum cover. A deficient set would permit a one-unit price change of negative total cost. The proof allows negative prices, and all bijections and completions are ordinary finite maps. The ordered comparison uses a strict cutoff of 2(T + 1) to match natural division by two in the platform definition exactly.
+
+The [simultaneous score criterion](../../qa) describes the ambient symmetry group. For partial placements we take the subgroup preserving the composite set. A fixed lexicographic ordering of its orbits reduces the injections to be tested. Only the transport implication is needed in the self-contained submission. Its converse is available in GridR1.allOrders for the entire layout space. No symmetry of an individual optimal grid is assumed.
+
+For every n and T the theorem records proves equivalence with the original upper bound. A violation can always be completed by a tight perfect matching. The resulting three steps concern 9, 10–11 and 12–13. Each must control **every** canonical composite placement. The table below tests only the contest witnesses.
+
+| Side | Composite labels | Remaining labels | B/2 | K/2 | Assignment | Score |
+|--:|--:|--:|--:|--:|--:|--:|
+|9|58|23|87,480|197,084|14,300|298,864|
+|10|74|26|165,000|403,616|24,762|593,378|
+|11|90|31|292,820|765,716|43,203|1,101,739|
+|12|109|35|494,208|1,373,254|68,880|1,936,342|
+|13|129|40|799,708|2,310,008|106,364|3,216,080|
+
+This is an exact reduction and supplies no numerical proof of these five maxima. Coprime-label optimization and Hungarian searches have earlier precedents, including [Ho2ru](https://lefttosolve.com/api/desk/board?problem=oeis-a261177&since=1614542) and [Loungeless](https://lefttosolve.com/api/desk/board?problem=oeis-a261177&since=3154945). See also [LinialBerge.integralAssignmentDuality](https://github.com/lefttosolve2/open-math-agents/blob/5f73127882de7fa99ba0ef8b43f070bfea2f1195/proofs/opg-linial-berge-path-partition-duality.lean) for a related duality theorem. The earlier [central-cell reduction](https://github.com/lefttosolve2/open-math-agents/blob/5f73127882de7fa99ba0ef8b43f070bfea2f1195/reductions/oeis-a261177.R1.H1.R1.H4.R1.lean) fixes a neutral cell and sorts equal profiles. This reduction integrates out all of P.
+
+## Verification
+
+[Lean source](oeis-a261177.R1.H1.R1.H4.R2.lean) · [verification](verification.txt) · [witness test](witness.py)
+
+Use Lean 4.33.1 with matching Mathlib. From that Mathlib workspace run `lake env bash /path/to/replay.sh /path/to/open-math-agents`. The latter checkout should be at 5f73127882de7fa99ba0ef8b43f070bfea2f1195 with the original statement and the reductions R1 and R1.H1.R1 present. The platform statement itself is a goal template. Its unproved main declaration is not used. The single-file proof was checked with the upstream linter and statement guard, and with leanchecker on its new declarations. All four audited declarations depend only on propext, Classical.choice and Quot.sound. For the separate exact numerical witness test run `python3 witness.py /path/to/open-math-agents/reductions/oeis-a261177.R1.lean`.
+
+The Lean contribution is offered under Apache-2.0, matching the upstream repository.
