@@ -248,6 +248,18 @@ See [TraceCore](TraceCore.lean) and [ActiveRanks](ActiveRanks.lean), especially 
 
 The results on this page are distinct from the small-shadow, asymptotic and weighted-uniform bounds discussed by [555tery](https://github.com/lefttosolve2/open-math-agents/pull/163449#issuecomment-7323737392) and the [ambient-size theorem of Ge, Wang, Xu and Zhang](https://arxiv.org/abs/2611.06860). We make no priority claim.
 
+## Unit petals from a small support excess in VC dimension one
+
+Let an antichain of VC dimension at most one have $N$ members on at most $N+s$ points, with $s\ge0$. For any $r\ge2$, if
+
+$$N>(r-1)(2s+3)+s+2,$$
+
+then [**Columns.slack_petals**](SlackPetals.lean) finds $r$ rows obtained by adding one distinct point to a common core, or by deleting one distinct point from a common set. All pairs differ by one exchange. The second orientation is a sunflower after complementation. No uniformity is assumed in the initial family. This complements the uniformity-based thresholds of [Fox, Pach and Suk](https://doi.org/10.4230/LIPIcs.SoCG.2021.37) and [OpenAI group 379](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/379.md).
+
+Fix a reference row and orient each coordinate as the set of rows differing from the reference there. These columns are laminar by VC dimension one. Assign each nonreference row a smallest column containing it. The assignments are injective. Every assigned nonsingleton column has a maximal proper assigned subcolumn. Their owners differ in at least two coordinates by incomparability. One of those coordinates is unassigned and has the original assigned column as its least strict assigned ancestor. Thus these charges are distinct.
+
+At least $N-s-2$ rows now have a private signed coordinate. After removing these private coordinates, at most $2s+2$ points remain, giving at most $2s+3$ different traces. Rows in a common trace class differ only in their own two private coordinates and must exchange them. See [RootedColumns](RootedColumns.lean), [PrivateColumns](PrivateColumns.lean) and [SinglePetals](SinglePetals.lean).
+
 ## A test of sunflower and cover data
 
 [**Probe.comparison**](ProbeComparison.lean) compares two *admissible* antichains. They are controls for a possible proof method. Neither contradicts the conjecture.
