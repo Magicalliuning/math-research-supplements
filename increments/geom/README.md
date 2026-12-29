@@ -4,6 +4,20 @@ Liuning Peng · 29 December 2026 · Lean 4
 
 We prove two families of results for asymmetric convex bodies and give an equivalent formulation of [Wang's Open Problem 5](https://arxiv.org/pdf/1411.6190#page=16). **The general case remains open in this development.** The [formal statement](https://github.com/lefttosolve2/open-math-agents/blob/cf4f644a8c586c1be922c73d55e6c4e995d32dd1/statements/finance-convex-body-complete-mixability.lean) asks for every dimension $d\ge2$ and every $n\ge d+1$. All results below use a single joint probability law. The uniform marginal is normalized ambient Lebesgue measure.
 
+## An explicit bound for arbitrary bodies
+
+[Wang.explicit_count](src/GeometricBound.lean) gives a joint law with the exact sum for **every** full-dimensional compact convex body in dimension $d\ge1$ whenever
+
+$$ n\ge d(d+1)^{d+1}. $$
+
+In particular [planar_54 and spatial_768](src/GeometricBound.lean) give unconditional sufficient counts of 54 in the plane and 768 in three dimensions in the original formulation. These bounds are far from the conjectured counts. The growth in $d$ is much worse than in [Shmalo's linear bound](https://github.com/yspennstate/complete-mixability-linear-bound/blob/main/main.tex) and [Fang and Wu's high-dimensional result](https://zenodo.org/records/25495153). The present proof has no external analytic hypotheses.
+
+A body-specific version is [Wang.sufficient_count](src/GeometricBound.lean). Let $S=K\cap(2c-K)$, with $c$ the centroid. It suffices that some even integer $m$ between $d$ and $n$ satisfies
+
+$$ m|K|\le n(1-d/m)^d |S|. $$
+
+The proof uses the nonnegative separating test from [Obstruction](src/Obstruction.lean). Start with $n-m+d$ units of barycentric mass on at most $d+1$ zero-cost points. [VertexReserve](src/VertexReserve.lean) removes $n-m$ unit entries, leaving mass $d$ at a barycentre $y\in K$. The remaining $m$ entries can be filled in reflected pairs about $w=(d/m)y+(1-d/m)c$. Their available region contains $(d/m)y+(1-d/m)S$. Integrating the tuple inequality over that region contradicts strict separation under the displayed condition. See [PairReserve](src/PairReserve.lean). Finally [CentroidDepth](src/CentroidDepth.lean) proves $c+(c-K)/d\subset K$ by shrinking the body toward a point and taking a limit. This gives $|S|\ge d^{-d}|K|$. Choosing $m=d(d+1)$ yields the stated bound.
+
 ## Asymmetric bodies
 
 * [Wang.curved_sharp](src/Curved.lean) treats the following three-dimensional bodies for every $0\le a<1$, in any invertible linear coordinates.
@@ -63,7 +77,7 @@ The project was developed with OpenAI Codex, which contributed mathematical argu
 
 The first twelve modules in [build order](modules.txt) reproduce dependencies from [Peng's simplex-cone development](https://github.com/Magicalliuning/convex-body-complete-mixability-bounds/tree/c78a11b3a7e0f7b791958259a5fac28674249b93/formalization/src/simplex-cone). The [statement definitions](src/Original.lean) and [ConeBase](src/ConeBase.lean) retain the three definitions from the statement credited to @nlhoahiep, blob `fb61d0ccf836f8178ab660908eee1d3d68f49f6c`. The expectation argument is from Peng's earlier Quadrature development. No unfinished upstream theorem is imported.
 
-All 46 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 98 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
+All 50 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 113 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
 
 With that Lean version and a prepared checkout of the pinned Mathlib and its compiled dependencies, run the following from this directory. Use absolute library paths.
 

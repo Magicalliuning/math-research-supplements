@@ -1,5 +1,6 @@
 import Curved
 import AtomLimit
+import GeometricBound
 
 #print axioms Wang.fiber_lift
 #print axioms Wang.joint_fibers
@@ -99,4 +100,19 @@ import AtomLimit
 #print axioms Wang.domination_bound
 #print axioms Wang.atom_bound
 #print axioms Wang.simplex_atom_limit
+#print axioms Wang.homothetic_law
+#print axioms Wang.scaling_lower
+#print axioms Wang.affine_depth
+#print axioms Wang.centroid_reflection
+#print axioms Wang.peel_vertices
+#print axioms Wang.reserve
+#print axioms Wang.central_fraction
+#print axioms Wang.displaced_fraction
+#print axioms Wang.pair_rows
+#print axioms Wang.pair_volume_bound
+#print axioms Wang.shifted_sum
+#print axioms Wang.sufficient_count
+#print axioms Wang.explicit_count
+#print axioms Wang.planar_54
+#print axioms Wang.spatial_768
 
