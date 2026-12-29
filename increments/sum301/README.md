@@ -14,6 +14,7 @@ Liuning Peng (@Magicalliuning), 29 December 2026. Developed and formalized with 
 | No eventually constant nonzero residue modulo any power of ten | [greedy_residue](EndActual.lean) | Unconditional |
 | No permanent Fibonacci continuation | [actual_no_tail](ResultTail.lean) | Actual sequence and queue law |
 | Equal six-digit heads, parities and least unused value can give different choices | [no_summary](Collision.lean) | Kernel-checked real cuts after 548 and 606 terms |
+| Exact insertion at the least gap and uniform pre-decision visibility | [least_gap and uniform](Lookahead.lean) | Unconditional |
 | Guarded-window inventory across A301743 and A303462 | [coincide](comparison/CommonWindow.lean) | Exact intersection and finite bounds |
 | Complete families of failed descents in each arithmetic progression | [progression_trees](ArithmeticTrees.lean) | Under full growth and one permanent omission |
 | Single-width finite certificates characterize the conjecture | [permutation_iff](Finite.lean) | Equivalence |
@@ -321,3 +322,13 @@ In particular each such root gives 10ᵏ consecutive attained values that admit 
 The mechanism is related to the [A303462 propagation and interval argument](https://github.com/Magicalliuning/math-research-supplements/blob/ba4ae7867d26322d83a58e10821c0294d857f403/increments/erase303/Thick.lean). Here the proof first works among ordinary prefixes. [ThickFlow.lean](ThickFlow.lean) counts an absent descendant against every incomplete stuck root. Combining this estimate with the missing leading block inequality forces full growth of the complete stuck roots. [RichFailure.lean](RichFailure.lean) uses extra digits to clear the seed and to guard the last cut. A smaller suffix representative in any intermediate family could be truncated to a smaller prefix representative of the root. Appending a bounded number of digits then places the root in the desired arithmetic progression while retaining the required depth.
 
 The resulting `ordinary_progression_test` asks, under full growth, for just one ordinary arithmetic progression where stuck values lack full growth. No particular progression is proved to work. [AuditThick.lean](AuditThick.lean) checks the thirteen results.
+
+## Exact pre-decision horizon, including the shortest admissible remainder
+
+[Lookahead.lean](Lookahead.lean) compares three observables at a cut after n terms. The digits supplied by the first n−1 sums are already known. Their remainder after removing the first n terms is the ordinary decimal expansion of r. For n ≥ 12 we have **r > n**. The queue law makes r greater than every previously selected term, and those n terms are positive and distinct.
+
+* For a candidate no longer than r, an infinite valid continuation with that next value exists exactly when it is positive, unused and a prefix of r leaving either no digit or a nonzero first remaining digit. The continuation need not be greedy.
+* If m is the least missing positive integer, then m ≤ r without any length assumption. The cut test is equivalent to actual selection of m and to the existence of the infinite continuation.
+* At every n ≥ max(12,10ᵏ), the pre-decision tape extends strictly more than k digits beyond the cut. For all 0 < m < 10ᵏ at once, a guarded match on the resulting infinite stream equals the match on the already known tape. An unused such m admits an infinite continuation exactly on that match.
+
+[QueueLaw.lean](QueueLaw.lean) exposes the existing proof of the finite rule and its continuation witness, adapted from [PR 385781](https://github.com/lefttosolve2/open-math-agents/pull/385781). The application uses the actual lexicographic definition and handles the full-word cut separately. The quantitative horizon says how much is visible. It does not say which words the queue will later offer. [AuditLook.lean](AuditLook.lean) checks the nine results.
