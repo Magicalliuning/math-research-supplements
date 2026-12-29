@@ -28,3 +28,13 @@ done
 ```
 
 The clean build reported only `propext`, `Classical.choice` and `Quot.sound` for `lift`, `grids` and `every_suffix`.
+
+## Reduction to changing one leading digit
+
+Write a term as x = b·10^k + r, with b a single nonzero digit and 0 < r < 10^k. Consider the following local requirement. Some term y < x has the same remainder r modulo 10^k. Its index may be later. It may simply have a smaller leading digit, and it need not equal r.
+
+In `Residue.lean`, every residue modulo every power of ten occurs arbitrarily late. Given a positive m, take d with m < 10^d. Choose the **least value** among all terms congruent to m modulo 10^d. If it is at least 10^d, the local requirement decreases it at a scale k ≥ d, preserving its residue modulo 10^d. This contradicts minimality. The converse uses y = r. Thus the requirement is equivalent to R1.H2 on the actual orbit.
+
+The two conditions are separate even for infinite sets. All positive integers above nine meet every residue class but fail the local requirement at 11. The powers of ten meet the requirement vacuously and miss residue 2 modulo 10. The local requirement remains unproved for A303462.
+
+Continue the commands above with `Residue` and `Connect` in that order. The latter contains the reduction and its application to the unconditional suffix theorem, with the same three axioms. `Descent.lean` is the standalone version of the reduction for the Open Math Agents parent module. It was also compiled separately with the same audit.
