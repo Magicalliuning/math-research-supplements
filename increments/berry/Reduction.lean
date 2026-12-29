@@ -135,7 +135,7 @@ theorem margin (k : ℕ) (a b c d r : ℝ) (ha : 0 < a) (hb : 0 < b)
   ring
 
 lemma extend_back {k a b x r : ℝ} (ha : 0 < a) (hb : 0 < b) (hk : 0 ≤ k)
-    (hr : 0 ≤ r) (hx : 0 ≤ x) (h : r*(b+(k+1)) ≤ x*(a+b+(k+1))) :
+    (hx : 0 ≤ x) (h : r*(b+(k+1)) ≤ x*(a+b+(k+1))) :
     r*(b+k) ≤ x*(a+b+k) := by
   rcases le_total x r with hxr | hxr
   · linarith
@@ -158,7 +158,7 @@ theorem region (k : ℕ) (a b c d r : ℝ) (ha : 0 < a) (hb : 0 < b)
     have h' := h
     rw [Nat.cast_succ] at h'
     have z := extend_back (a := c+1) (b := d) (k := (k : ℝ)) (x := b/(a+b))
-      (by positivity) hd (by positivity) hr (by positivity)
+      (by positivity) hd (by positivity) (by positivity)
       (by rwa [show c+1+d = c+d+1 by ring])
     rw [show c+1+d = c+d+1 by ring] at z
     have hprev := ih z (by

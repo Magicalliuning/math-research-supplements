@@ -1,0 +1,21 @@
+Lean 4.33.1, Linux x86_64. Clean local replay in dependency order.
+
+83a0db0ce8dd1b86d8b3da60fa4114aec8b87184139b0a96920f2cd904e556be OMAStatements/S_finance_berry_two_armed_bandit.lean
+0402b67f947abac549104d83ec2760ad5bc0105cb945e9047c2121d5513cd598 OMAReductions/R_finance_berry_two_armed_bandit_R3.lean
+7ad4aa02cd3590d47106488f7ed7c9d8a947da3fb119fe55ecc9b82c84e1d0a7 Established.lean
+2f1d57e6420367429c1bb5ac74d1b6f7980af557cec32306bc5920bf88785883 Reduction.lean
+b49e4772f14037e2af2f4166c0349619929c616c4abc0c68ac61215b97ee4567 Guard.lean
+18bb02c33a19b765822257037630d7c9d7f985909b53fa3d021b38e91c8b9fe4 Bridge.lean
+
+'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'low_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'high_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_finance_berry_two_armed_bandit_R3.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'original_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'counterexample_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

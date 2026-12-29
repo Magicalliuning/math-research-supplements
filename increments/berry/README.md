@@ -32,6 +32,15 @@ The same $r\le r_*$ stays admissible at every shorter positive index. The thresh
 
 ## Reproduction and credits
 
-Use Lean 4.33.1 with the matching Mathlib on the search path. Run `python3 prepare.py new-dir`, then `lean -j1 new-dir/Slim.lean`. The script downloads two public inputs by commit and digest, removes the challenge placeholder, substitutes its literal type in R3, and reconstructs the tested single file with explicit Mathlib imports. The author replay exited successfully. The five declarations and two examples audited in Guard use only propext, Classical.choice and Quot.sound. There was an unused hypothesis warning in extend_back. Platform checking is separate.
+[Bridge.lean](Bridge.lean) proves that the original statement is equivalent to the conjunction of these two residual cases. The forward direction specializes the original. The converse applies this reduction, the merged R3.H1 proof and the R3 implication. The theorem `counterexample_iff` also verifies the negative direction. A counterexample exists exactly when one of the two restricted comparisons fails. The [submitted reduction](https://github.com/lefttosolve2/open-math-agents/pull/399828) uses only the implication required by the platform.
+
+Use Lean 4.33.1 with the matching Mathlib on the search path. Run the following from this folder.
+
+```sh
+python3 prepare.py new-dir
+(cd new-dir && bash ../check.sh)
+```
+
+The script downloads three public inputs by commit and digest, removes the challenge placeholder, and substitutes its literal type in R3. It checks that the bridge has the same original proposition. [The clean author replay](verification.txt) checked the four main estimates, reduction, both examples, upstream R3 implication, upstream R3.H1 proof and both equivalences. Platform review is separate.
 
 The statement is by @nlhoahiep. R3 is by @JasonZhu314 and credits @TommyMaHaoKun for exchange and monotonicity. The one-arm positive-part estimate is related to @JasonZhu314's [desk note 3251380](https://lefttosolve.com/api/desk/board?problem=finance-berry-two-armed-bandit&since=3251379). See also [R3.H1 by @chrisneeley](https://github.com/lefttosolve2/open-math-agents/pull/387127), [Zhang and Wu](https://doi.org/10.3390/math11030733) and [posterior comparisons by @TommyMaHaoKun](https://github.com/TommyMaHaoKun/Quod-Erat-Demonstrandum-ex-Machina/tree/main/indifference-test-for-berrys-bandit-conjecture/crossing). No priority claim.

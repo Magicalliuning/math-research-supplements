@@ -20,20 +20,20 @@ dst = Path(sys.argv[1])
 dst.mkdir()
 s = source('statements/' + slug, 'f9c83d617964940be1e7c79699baa28348f6e3317130786aac390ba0bf82a9fd')
 r = source('reductions/' + slug + '.R3', '314ea61068925323a69408d4ea2aecc91c8ef8332b551e96bfede3c04a432e56')
+h = source('proofs/' + slug + '.R3.H1', '7ad4aa02cd3590d47106488f7ed7c9d8a947da3fb119fe55ecc9b82c84e1d0a7')
 target = s.split('theorem main : ')[1].split(' := by')[0]
 s = s[:s.index('/-- With a higher')]+s[s.index('end OMA.'):]
 r = r.replace('type_of% @OMA.S_finance_berry_two_armed_bandit.main', target)
-files = [s, r] + [Path(__file__).with_name(name).read_text() for name in ['Reduction.lean','Guard.lean']]
-s='''import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
-'''
-for data in files:
-    s+='\n'.join(line for line in data.splitlines() if not line.startswith('import '))+'\n'
-if sha256(s.encode()).hexdigest() != '2a6032705aa4e5b62a4b3e075172a53df92ae14508ae19cd3e2d4a2ffdc9ebb4':
-    raise ValueError('Replay source mismatch')
-(dst/'Slim.lean').write_text(s)
+files = {'OMAStatements/S_finance_berry_two_armed_bandit.lean': s,
+         'OMAReductions/R_finance_berry_two_armed_bandit_R3.lean': r,
+         'Established.lean': h}
+for name in ['Reduction.lean','Guard.lean','Bridge.lean']:
+    files[name] = Path(__file__).with_name(name).read_text()
+if '(' + target + ') ↔ H1 ∧ H2' not in files['Bridge.lean']:
+    raise ValueError('Target mismatch')
+for name, data in files.items():
+    if any(bad in data for bad in ['sorry','admit','native_decide','\naxiom ']):
+        raise ValueError(name)
+    (dst/name).parent.mkdir(exist_ok=True)
+    (dst/name).write_text(data)
+    print(sha256(data.encode()).hexdigest(), name)
