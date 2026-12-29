@@ -4,6 +4,22 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization 
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## A mixed family with few members larger than the minimum allowed size
+
+**Both the inequality and the equality classification hold** if there are at most $d+1$ members of size greater than $d+1$ and all but at most one of these larger members $C$ have a set $E_C$ of at most $d+1$ points outside $C$ meeting every other member. The number of members of size $d+1$ is unrestricted. In particular, on at most $2d+3$ points the second assumption is automatic by taking $E_C=Q\setminus C$. Opposite pairs are allowed. In the general version the ground set can be arbitrarily large.
+
+Here is the proof. If a nonempty family has at least as many members as shadow faces, take an inclusion-minimal such subfamily. It has equality and deleting any member preserves the shadow. The hypotheses above pass to this subfamily. Suppose it contains a larger member $B$, choosing the exceptional one if present.
+
+For each of the at most $d$ other larger members $C$, use the indicated $E_C$. When $|E_C|=d+1$, fix a missing trace $P_C$ there. It is nonempty since $C$ realizes the empty trace. For each member $A\ne C$, mark a point in $A\cap E_C$, choosing one outside $P_C$ if $P_C\subseteq A\cap E_C$. Retaining the point when shrinking $A$ preserves both nonemptiness of the trace and avoidance of $P_C$. If $|E_C|\le d$ only nonemptiness matters.
+
+Extend the marks in $A$ to a $d$-set $W_A\subset A$. Choose a representative $Y_A$ of size $d+1$ between $W_A$ and $A$. For $B$ choose two distinct representatives $Y,Z$ extending $W_B$. All representatives are distinct by the marked points and the antichain condition. Some other member contains $W_B$ because deletion preserves the shadow. It cannot be a tested larger member, so it has size $d+1$ and meets $B$ exactly in $W_B=Y\cap Z$.
+
+The representatives have independent incidence rows on the actual $d$-shadow. Indeed, take the support of a nonzero relation. All moments through order $d$ vanish by uniformity. For each tested $C$, the mass of the empty trace on $E_C$ is zero. For $|E_C|=d+1$ this follows since a nonzero top moment would give all traces by inclusion-exclusion, including the missing one. The only representative avoiding $E_C$ is $Y_C$, so it has coefficient zero. The remaining support consists of original small members and possibly $Y,Z$. Every supported representative is shattered by the support. On $Y$ all those traces are already realized by the original family, since $B$ supplies the full trace and the member meeting $B$ in $W_B$ supplies the trace of $Z$. The same argument excludes $Z$, then the VC bound excludes a relation on the original small members alone.
+
+This gives an extra independent row, contradicting equality. The minimal family therefore has only size $d+1$. Apply the formalized uniform theorem and the saturation of a complete layer to conclude for the original family. The argument uses a different matrix from the full row rank conjecture for the original members.
+
+The exact statements are [sparse_shadow and short_sparse_shadow](SparseClassification.lean). The other modules are [Fence](Fence.lean), [Representatives](Representatives.lean) and [SparseUpper](SparseUpper.lean). This proves a sufficient condition, so in particular a counterexample on $2d+3$ points must have at least $d+2$ larger members.
+
 ## A necessary condition for a row dependence
 
 Assume $|Q|>2r$ and each member has size $r$ or at least $|Q|-r$. This rank condition is automatic for $|Q|=2d+3$. The following result strengthens the [previous no-opposite-pair criterion](../../partial-results-20261228/shadows/ShadowEndRanks.lean).
