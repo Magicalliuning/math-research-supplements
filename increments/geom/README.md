@@ -4,6 +4,16 @@ Liuning Peng · 29 December 2026 · Lean 4
 
 We prove results for several families of asymmetric convex bodies and give an equivalent formulation of [Wang's Open Problem 5](https://arxiv.org/pdf/1411.6190#page=16). **The general case remains open in this development.** The [formal statement](https://github.com/lefttosolve2/open-math-agents/blob/cf4f644a8c586c1be922c73d55e6c4e995d32dd1/statements/finance-convex-body-complete-mixability.lean) asks for every dimension $d\ge2$ and every $n\ge d+1$. All results below use a single joint probability law. The uniform marginal is normalized ambient Lebesgue measure.
 
+## One point in a sumset is enough
+
+[Fully checked equivalence](src/DenseCylinder.lean). For each $K$ with volume centroid $c$ and $n\ge2$, the uniform law has an exact $n$-point coupling if and only if every compact subset $B$ of $K\times[0,1]$ satisfying
+
+$$ n|B|>(n-1)|K| $$
+
+contains $n$ points, with repetition allowed, whose sum is $(nc,n-1)$. Here $|B|$ is volume in one extra dimension. There is no convexity assumption on $B$.
+
+The equivalent test for a **prescribed** closed set $A$ of permitted atoms only asks about $B$ that contain $(K\cap A)\times[0,1]$. The common marginal must then be dominated by the original normalized volume off $A$. This version directly applies to the steps of the contact reductions. The forward implication even covers a whole inner cylinder of sums. [Proof and precise scope](Cylinder.md).
+
 ## A finite geometric test equivalent to the whole question
 
 [Wang.Width.finite_reduction](src/FiniteReduction.lean) proves the following equivalence. It suffices to take $n=d+1$ and check bounded full-dimensional intersections $P$ of finitely many closed half-spaces. Each bounding plane must touch $P$. Redundant supports are allowed. Take a finite list of linear forms $L_j$ from their normals and arbitrary offsets $t_j$, with repetition allowed, and define
@@ -163,7 +173,7 @@ For the proof, normalize a separating test $g\ge0$ with positive minimum tuple c
 
 Use complementary cost thresholds $t$ and $m-t$ on the two colours. The [averaging argument](src/Threshold.lean) leaves a set of mass greater than $1-1/n$ containing no eligible pair for any vertex prefix. [LargeSet](src/LargeSet.lean) retains a compact subset, adds the vertices, and checks pair avoidance. Compactness allows a uniform thickening, so all prefixes sufficiently close to the vertices work simultaneously. The complement in $K$ gives the cover.
 
-[The independent R3 submission](https://github.com/lefttosolve2/open-math-agents/pull/399384) uses the compact pair-free formulation. Its high-dimensional input is an explicit hypothesis, alongside a low-dimensional construction problem. The equivalence in this repository requires no imported high-dimensional result.
+[The merged R3 reduction](https://github.com/lefttosolve2/open-math-agents/pull/399384) uses the compact pair-free formulation. Its high-dimensional input is an explicit hypothesis, alongside a low-dimensional construction problem. The equivalence in this repository requires no imported high-dimensional result.
 
 ## Why the permitted atoms may have to be tiny
 
@@ -181,7 +191,7 @@ The project was developed with OpenAI Codex, which contributed mathematical argu
 
 The first twelve modules in [build order](modules.txt) reproduce dependencies from [Peng's simplex-cone development](https://github.com/Magicalliuning/convex-body-complete-mixability-bounds/tree/c78a11b3a7e0f7b791958259a5fac28674249b93/formalization/src/simplex-cone). The [statement definitions](src/Original.lean) and [ConeBase](src/ConeBase.lean) retain the three definitions from the statement credited to @nlhoahiep, blob `fb61d0ccf836f8178ab660908eee1d3d68f49f6c`. The expectation argument is from Peng's earlier Quadrature development. No unfinished upstream theorem is imported.
 
-All 118 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 332 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
+All 124 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 362 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
 
 With that Lean version and a prepared checkout of the pinned Mathlib and its compiled dependencies, run the following from this directory. Use absolute library paths.
 

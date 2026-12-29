@@ -6,6 +6,7 @@ import GaugePerimeter
 import FiniteReduction
 import OffsetNecessity
 import ThresholdBridge
+import DenseCylinder
 
 #print axioms Wang.fiber_lift
 #print axioms Wang.joint_fibers
@@ -335,6 +336,36 @@ import ThresholdBridge
 #print axioms Wang.Pointwise.endpoint_lift
 #print axioms Wang.Pointwise.critical_9000_iff
 #print axioms Wang.Pointwise.residual_9000
+#print axioms Wang.Layer.off_closed
+#print axioms Wang.Layer.test_of_free
+#print axioms Wang.Layer.minimize_sum
+#print axioms Wang.Layer.row_bound
+#print axioms Wang.Layer.compare_rows
+#print axioms Wang.Layer.free_iff
+#print axioms Wang.Layer.sum_two
+#print axioms Wang.Layer.take_first
+#print axioms Wang.Layer.interval_sums
+#print axioms Wang.Layer.deficit_avg
+#print axioms Wang.Layer.low_loss
+#print axioms Wang.Layer.sums_over
+#print axioms Wang.Layer.free_middle
+#print axioms Wang.Layer.under_slice
+#print axioms Wang.Layer.under_mass
+#print axioms Wang.Layer.under_sum
+#print axioms Wang.Layer.top_test
+#print axioms Wang.Layer.free_top_iff
+#print axioms Wang.Layer.middle_iff
+#print axioms Wang.Layer.cylinder_iff
+#print axioms Wang.Layer.cylinder_reduction
+#print axioms Wang.Layer.mass_volume
+#print axioms Wang.Layer.threshold_volume
+#print axioms Wang.Layer.hit_free
+#print axioms Wang.Layer.hit_exact
+#print axioms Wang.Layer.additive_reduction
+#print axioms Wang.Layer.additive_contacts
+#print axioms Wang.Layer.shift_bound
+#print axioms Wang.Layer.shifted_average
+#print axioms Wang.Layer.tube
 #print axioms SimplexCone.interval_mix
 #print axioms SimplexCone.choose_lengths
 #print axioms SimplexCone.contacts
