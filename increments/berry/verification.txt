@@ -18,6 +18,8 @@ fe13e78b22a915630abd7d20449a7f62a0b57e7c01997b2cba6c6b544fd70135 Witness.lean
 b64c0b5bc4da8873c427f689a1a6eb31e1e89f2a0fc1b1c7a559ad3e60319b97 Harmonic.lean
 74bf3599deb7a39c50c09c9a29254d14f804b612e4b665cb4eac3726a309e300 Seven.lean
 d854a378ceccac5c474a1c7d2d967011d8ed86848ef1b3b603f8255371c5e4b3 Gain.lean
+311d3292a1402d7e2f644b6270b8e85a1ecb19a0416f7edf6285ed8e96847f79 Slice.lean
+8e156e7e46c11da7cbeafab5804287ef80442824624e933e9e42b53c3d63adaf Uniform.lean
 
 'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -62,4 +64,10 @@ d854a378ceccac5c474a1c7d2d967011d8ed86848ef1b3b603f8255371c5e4b3 Gain.lean
 'BerryShift.improved' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BerryShift.inside1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BerryShift.inside2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.low_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.near_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0

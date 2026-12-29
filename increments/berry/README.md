@@ -2,6 +2,10 @@
 
 Liuning Peng (@Magicalliuning), 29 December 2026. Mathematical development, drafting and Lean proofs with OpenAI Codex. Partial result. The full conjecture remains open in this work.
 
+## Quadratic concentration bound
+
+[Uniform.lean](Uniform.lean) proves optimality for all positive real beta parameters with $s\le t$, $n\ge7$, $y\le1/n\le x$ and $2t\ge n^2-5n-1$. Here $x,y$ are the two prior means, $s,t$ are the concentrations and $n+1$ is the total number of pulls. A more general [sufficient condition and proof](uniform.md) covers an interval of means. Both residual branches still have uncovered cases.
+
 ## Stronger results
 
 [The two-arm moment bound](moment.md) improves the sufficient condition below in both remaining regions. It also restricts the opponent mean at a necessary low-mean failure reversal to below $3/7$.
