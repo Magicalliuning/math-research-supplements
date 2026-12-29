@@ -7,8 +7,10 @@ trap 'rm -rf -- "$out"' EXIT
 export LEAN_PATH="$out:${LEAN_PATH:?Set LEAN_PATH to Mathlib and its dependencies}"
 export LEAN_NUM_THREADS=1
 lean --version
-modules=(Qutrit Faces Pencil Directions Rank Eight Design Singular Hull Dual Witness Spectral Slices Purity Contact Tangent Interval Normals Prefix Mesh Interpolate Grid PhasePairs Orthogonal PositiveRay Inner Gershgorin Clipped Relaxed Examples Arc Angle Weights MixedAngle Cross Payment Geometry GramMark BasisChange MatrixCross Control DomLift Projections Contraction LowerAngle TwoRows RankMark Unscaled ConeImage OperatorDual Feasibility Multipliers Primal WeakSplit StrongPair ThreeEdges EffectBudget EffectCore EffectEdge RowDirections)
-if [[ ${1:-} = --angles ]]; then
+modules=(Qutrit Faces Pencil Directions Rank Eight Design Singular Hull Dual Witness Spectral Slices Purity Contact Tangent Interval Normals Prefix Mesh Interpolate Grid PhasePairs Orthogonal PositiveRay Inner Gershgorin Clipped Relaxed Examples Arc Angle Weights MixedAngle Cross Payment Geometry GramMark BasisChange MatrixCross Control DomLift Projections Contraction LowerAngle TwoRows RankMark Unscaled ConeImage OperatorDual Feasibility Multipliers Primal WeakSplit StrongPair ThreeEdges EffectBudget EffectCore EffectEdge RowDirections WickThree WickFunctional WickBlocks WickTraces WickSums WickSwitch WickInequality)
+if [[ ${1:-} = --wick ]]; then
+  modules=(WickThree WickFunctional WickBlocks WickTraces WickSums WickSwitch WickInequality)
+elif [[ ${1:-} = --angles ]]; then
   modules=(Angle Weights MixedAngle Cross Payment Geometry GramMark BasisChange MatrixCross Control DomLift Projections Contraction LowerAngle TwoRows RankMark Unscaled ConeImage OperatorDual Feasibility Multipliers Primal WeakSplit StrongPair ThreeEdges)
 elif [[ ${1:-} != --core ]]; then
   base="${BASE_Z2:-../../two-qutrits/lean/BaseZ2.lean}"

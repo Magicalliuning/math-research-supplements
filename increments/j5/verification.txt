@@ -1,3 +1,4 @@
+Full build including BaseZ2, both spectral arcs, the negative-root test and the cubic scalar lemmas.
 Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Building Qutrit
 'Qutrit.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -829,4 +830,40 @@ Replaying CubicScalar
 replaying CubicScalar
 Replaying CubicObstruction
 replaying CubicObstruction
+clean replay passed
+
+Clean rebuild and replay of the independent third moment modules.
+Building WickThree
+'Qutrit.Wick.wick_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickFunctional
+'Qutrit.Wick.wick_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.triple_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickBlocks
+'Qutrit.Wick.slice_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickTraces
+'Qutrit.Wick.first_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.second_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.third_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickSums
+'Qutrit.Wick.expand_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.expand_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickSwitch
+'Qutrit.Wick.both_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.side_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickInequality
+'Qutrit.Wick.cubic_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying WickThree
+replaying WickThree
+Replaying WickFunctional
+replaying WickFunctional
+Replaying WickBlocks
+replaying WickBlocks
+Replaying WickTraces
+replaying WickTraces
+Replaying WickSums
+replaying WickSums
+Replaying WickSwitch
+replaying WickSwitch
+Replaying WickInequality
+replaying WickInequality
 clean replay passed
