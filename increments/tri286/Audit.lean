@@ -22,6 +22,10 @@ import Recovery
 import MeanInput
 import SquareCost
 import MeanCover
+import Packed
+import PackedSound
+import Thirty
+import OneChoice
 
 #print axioms OMA.solution
 #print axioms Tri286.term
@@ -239,3 +243,41 @@ import MeanCover
 #print axioms Tri286.SortCost.mean_cover
 #print axioms Tri286.SortCost.permutation_of_mean
 #print axioms Tri286.SortCost.rank_implies_mean
+#print axioms Tri286.Packed.initial
+#print axioms Tri286.Packed.blockers
+#print axioms Tri286.Packed.insert
+#print axioms Tri286.Packed.valid
+#print axioms Tri286.Packed.verify
+#print axioms Tri286.Packed.chunk0
+#print axioms Tri286.Packed.chunk100
+#print axioms Tri286.Packed.chunk200
+#print axioms Tri286.Packed.chunk300
+#print axioms Tri286.Packed.chunk400
+#print axioms Tri286.Packed.chunk500
+#print axioms Tri286.Packed.chunk600
+#print axioms Tri286.Packed.chunk700
+#print axioms Tri286.Packed.chunk800
+#print axioms Tri286.Packed.chunk900
+#print axioms Tri286.Packed.chunk1000
+#print axioms Tri286.Packed.chunk1100
+#print axioms Tri286.Packed.rows
+#print axioms Tri286.Packed.checked
+#print axioms Tri286.Packed.usedY
+#print axioms Tri286.Packed.start
+#print axioms Tri286.Packed.updatedY
+#print axioms Tri286.Packed.bump
+#print axioms Tri286.Packed.step
+#print axioms Tri286.Packed.at_bit
+#print axioms Tri286.Packed.verified_cell
+#print axioms Tri286.Packed.records
+#print axioms Tri286.Packed.table_eq
+#print axioms Tri286.Packed.mark
+#print axioms Tri286.Packed.record
+#print axioms Tri286.Packed.history
+#print axioms Tri286.Packed.test
+#print axioms Tri286.Packed.observe
+#print axioms Tri286.Packed.nextBit
+#print axioms Tri286.Packed.collision
+#print axioms Tri286.Packed.example_checked
+#print axioms Tri286.Packed.actual_collision
+#print axioms Tri286.Gate.one_choice

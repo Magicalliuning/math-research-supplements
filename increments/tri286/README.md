@@ -40,6 +40,19 @@ Related [root notes 2809114 and 2809278](https://lefttosolve.com/api/desk/board?
 
 The comparison of observations and recoverable outputs is motivated by the [OpenAI protocol definitions](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Protocol.lean). No code or theorem from the synthetic arithmetic cohomology project is used in these proofs.
 
+## Two thirty-symbol histories still leave a choice
+
+[Packed.lean](Packed.lean) supplies a finite row table for the zeros on rays 0 through 1100. [PackedSound.lean](PackedSound.lean) proves that the bit tests check the first admissible row and connects the table to the original Lean recurrence.
+
+[Thirty.lean](Thirty.lean) compares two actual prefixes in parity coordinates. For the next ray n, let m be the least unused opposite label y and d the least unused positive column. A history symbol records whether an input ray is left (including the center) and whether the same index is an opposite label of a left mark. The two prefixes agree on both 30-symbol histories immediately before m and n, the one symbol at m, the parities of n and m, and the three remaining right attack masks. The normalized widths n−m−2d and n−m−2L(m) are both one. The absolute indices are deliberately omitted from this observation.
+
+| n | m | d | Left endpoint at m+1 already used | Next row | Next column |
+|---:|---:|---:|:---:|---:|---:|
+| 960 | 397 | 281 | No | 679 | 281 |
+| 1100 | 455 | 322 | Yes | 1879 | −779 |
+
+The records admit opposite next sides. In [OneChoice.lean](OneChoice.lean) the width-one test for any value identifies the only possible positive column and the exact extra checks, including availability of m+1. The counterexample concerns a deterministic simplification of the history idea in [Ho, Section 4](https://arxiv.org/abs/2609.31336v2). It leaves open a branching verification that reads more input. It does not rule out bounded rank displacement.
+
 ## A finite bound using only positive advances
 
 [Price.lean](Price.lean) proves the following inequality for any finite list of right marks, and [FinitePrice.lean](FinitePrice.lean) specializes it to the actual triangle. Order the positive-column marks on the first N rays by x = row + column. Put y = row − column, let p be the column, and use zero-based indices j. For every n there is a split 0 ≤ b ≤ n such that
