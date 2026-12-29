@@ -1,0 +1,12 @@
+Ternary determinant bounds for A402459
+Copyright 2026 Liuning Peng
+Licensed under Apache License 2.0.
+
+PowerABC.lean adapts the preliminary radical estimates and power-form bound
+in Solution.lean of Liuning Peng's A402459ShortOrderABC at
+https://github.com/Magicalliuning/a402459-short-order-abc/tree/67241a264059f0b31b31664fccd2479cd5b874c7.
+The declarations have been moved into ChordABC and made public.
+
+The OAI sources are external dependencies. The pinned base checkout includes
+the original attribution and modification notices for the OpenAI proof and
+Steven Kearney's compatibility port. No endorsement is implied.
