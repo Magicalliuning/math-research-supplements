@@ -4,6 +4,18 @@ Liuning Peng (@Magicalliuning), with OpenAI Codex (GPT-6) for mathematical devel
 
 [OEIS A286297](https://oeis.org/A286297) asks whether every column and both diagonal families are permutations of the nonnegative integers. The full conjecture remains open in this work.
 
+## Flux-slope `Φ`-cost + constant-free shift-free `L¹` reduction of merged `R1.H2.R2.H2` (`R1.H2.R2.H2.R1`)
+
+[UnifiedFluxL1.lean](UnifiedFluxL1.lean) (modular source: [FluxSlopeLogCost.lean](FluxSlopeLogCost.lean); guard: [UnifiedFluxL1Guard.lean](UnifiedFluxL1Guard.lean); standalone Lean 4.33.1 check against full `Mathlib` and the merged upstream parent `OMAReductions.R_oeis_a286297_R1_H2_R2`, zero `set_option`, default 200,000 heartbeats) directly reduces the **already-merged** unified single-omission flux step `OMA.R_oeis_a286297_R1_H2_R2.H2` (`#403564`) to constant-free shift-free `L¹` hypotheses on negative-column positions `x(g) = n - g` where `V n (-g) = v`:
+
+* **Unconditional flux-slope `Φ`-cost theorem (`flux_slope_ge_one_log_cost`, no omitted-column assumption)**: whenever every negative column `-g` (`g ≥ 1`) is covered by `v` and the zero-cut flux satisfies `(999 / 1000) * n ≤ F(n)` for all `n ≥ H₁` (in particular whenever `F(n)/n → q ≥ 1`), exact piecewise-linear interpolation of `Hsum` + FTC integration against `dt / t²` proves unconditionally:
+  `(499 / 1000) * log N ≤ (μ / √2) * A + ∑_{i ∈ Active₀(N), 1 ≤ i} Φ(z_cut(i, N)) + K`.
+* **Since `μ / √2 < 490 / 1000 < 499 / 1000`**, `flux_slope_ge_one_shift_free_l1_refuted` refutes `F(n)/n → q ≥ 1` directly from:
+  * **`H1`** (`a = 1` early bound, >8× weaker than `LRC07`): `√2 * g - (n - g) ≤ log g + C`;
+  * **`H2`** (constant-free `L¹` harmonic bound + asymptotic upper slope `√2`): `(∃ B : ℝ, liminf ∑ (x g - √2 g)_+ / g / log M ≤ B) ∧ (∀ δ > 0, eventually x g ≤ (1 + δ) * √2 * g)`.
+
+All three exported declarations (`flux_slope_ge_one_log_cost`, `flux_slope_ge_one_shift_free_l1_refuted`, `main`) pass live upstream `tools/lint.py` (`ok: true`), compile cleanly in `85.26s` (`7.06 GiB` peak RSS) under `-DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true` with default heartbeats, and depend only on `[propext, Classical.choice, Quot.sound]`. Both `H1` and `H2` remain open.
+
 ## Unconditional window elimination for the zero-label step (`R1.H2.R1.H1.R1.H1.R5`)
 
 [ZeroHoleOnly.lean](ZeroHoleOnly.lean) (guard: [ZeroHoleOnlyGuard.lean](ZeroHoleOnlyGuard.lean); standalone Lean 4.33.1 check against full `Mathlib` and the merged upstream parent `OMAReductions.R_oeis_a286297_R1_H2_R1_H1_R1`, zero `set_option`, default 200,000 heartbeats) **unconditionally eliminates the window hypothesis `w = n - m - 2*p`** from the merged `WindowGap` reduction `R1.H2.R1.H1.R1.H1.R4` (`#403240`), reducing the zero-label estimate `OMA.R_oeis_a286297_R1_H2_R1_H1_R1.H1` to two completely decoupled, window-free pure-`ℕ` hole bounds on `R`-steps (`r n < n`):
