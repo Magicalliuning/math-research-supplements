@@ -584,6 +584,16 @@ Here is the application of the two certificates. Center at $G$ and measure lengt
 
 For the earlier height result and its different section-area argument see [Peng's height-four notes](../../thirteen-vertices/HEIGHT4.md). See also the geometric exclusions in [0thomas's PR 351492](https://github.com/lefttosolve2/open-math-agents/pull/351492). The Lean proof above does not use the earlier interval tables. There is no numerical interval change here.
 
+## A strict directional gap for arbitrary convex bodies
+
+[Separate](Separate.lean) extends the four-step obstruction beyond finite hulls. For **every compact convex body with nonempty interior in three-space** and every $R\in K$ distinct from the uniform centroid $G$, the closed convex hull of endpoints of four weak steps from $R$ does not cover $K$. Intermediate points can be anywhere in the body. Equivalently there exist $z\in K$, a direction $u$ and $d>0$ such that
+$$
+u\cdot(y-G)+d\le u\cdot(z-G)
+$$
+for every such endpoint $y$. No common numerical value of $d$ is asserted.
+
+[CompactWalk](CompactWalk.lean) proves compactness of the endpoint sets by adjoining the last step as a closed condition and projecting a compact product. If the closed convex hull covered the body, its minimum projection would give an actual endpoint at axial coordinate at most $-1/3$. Closed halfspaces and the root ball propagate from endpoints to that hull. The two integral certificates then contradict the necessary first intermediate point. Strict separation gives the displayed gap.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -594,6 +604,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 574 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 576 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.

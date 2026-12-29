@@ -1764,3 +1764,19 @@ fun K => (V13.mass K)⁻¹ • ∫ (x : V13.E) in K, x
 'V13.Shell.arbitraryHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Shell.tall' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed ChartFrame SupportRegion TailBounds FixedFaces FirstBend FirstMark NoFour
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+51f929a7242952a9484d54184b378992033d192dc0eda2aa517a4a7df79667f3  CompactWalk.lean
+669390c06195ec106042742240d5e3236ef07ebe3c67aa4e71a67db5356bc99b  Separate.lean
+V13.Shell.directionGap {K : Set V13.E} {R : V13.E} (h : V13.Body K) (memR : R ∈ K) (ne : R ≠ V13.centroid K) :
+  ∃ u z d,
+    z ∈ K ∧
+      0 < d ∧
+        ∀ (y : V13.E),
+          V13.Walk K (V13.centroid K) 4 R y → inner ℝ u (y - V13.centroid K) + d ≤ inner ℝ u (z - V13.centroid K)
+def V13.Shell.cover4 : Set V13.E → V13.E → Prop :=
+fun K R => K ⊆ closure ((convexHull ℝ) (V13.Shell.ends K (V13.centroid K) R 4))
+'V13.Shell.endsCompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Shell.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Shell.directionGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed CompactWalk Separate
