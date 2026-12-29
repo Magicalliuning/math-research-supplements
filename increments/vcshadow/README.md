@@ -4,6 +4,18 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization 
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Improved bound from one high-incidence point
+
+[**Sections.dense_shadow**](TighterSupport.lean) proves both conclusions in dimension three when the actual support has more than
+
+$$98t^2+84t+4$$
+
+points and each pair of support points lies in at most $t$ missing triples. For example, at $t=2$ any failure has at most 564 used points. The argument does not exhaust these finite cases. The case $t\le1$ is proved without a size restriction below.
+
+We can replace the sunflower extraction in the first quadratic bound by a single high-incidence column. On the remaining $n-4$ points the second double section has at least $n-4-7t$ members, all of size at least two. If no point occurs in more than $L=14t+11$ members and the section has more than $2L$ members, the columns through a given row are nested. Otherwise the two columns realize all four patterns, since their union misses a row. A smallest such column gives a private point by incomparability. Choosing one per row leaves at most $7t$ points, which must still cover every row. This limits the section to $7tL$ members. See [HeavyPoint](HeavyPoint.lean).
+
+Beyond the displayed bound a point lies in at least $L+1$ rows. This is enough for the simultaneous-variation argument below, which needs only a common point, not equality of all pairwise intersections. This improves the constant without changing the range of missing degrees allowed.
+
 ## Dimension three at bounded missing pair degree
 
 [**Sections.bounded_missing_shadow**](QuadraticSupport.lean) proves both parts in dimension three for any antichain in the question whose support size $n$ satisfies
