@@ -4,6 +4,7 @@ import Limits
 import One
 import LateOnes
 import Wide
+import Parity
 
 #print axioms OMA.solution
 #print axioms Tri286.term
@@ -129,3 +130,15 @@ import Wide
 #print axioms Tri286.Ranks.scale_ratio
 #print axioms Tri286.Ranks.wide_from_parent
 #print axioms Tri286.Ranks.zero_relaxation
+#print axioms Tri286.Parity.rights
+#print axioms Tri286.Parity.closeRank
+#print axioms Tri286.Parity.between
+#print axioms Tri286.Parity.bounded_drop
+#print axioms Tri286.Parity.barrier
+#print axioms Tri286.Parity.opposite_rows
+#print axioms Tri286.Parity.zero_lists
+#print axioms Tri286.Parity.count_below
+#print axioms Tri286.Parity.contract
+#print axioms Tri286.Parity.lower_labels
+#print axioms Tri286.Parity.zero_floor
+#print axioms Tri286.Parity.parent_zero

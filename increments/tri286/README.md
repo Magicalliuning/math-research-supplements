@@ -68,6 +68,12 @@ At M = 2 the threshold on ones is unchanged and the coefficient allowed for zero
 
 [Harmonic.lean](Harmonic.lean) sums the constant part of the rank costs using a harmonic bound. With p = 2k − ⌊k/M⌋ iterations the constant D·2ᵖ is larger, but (k+1)²·2ᵖ ≤ 4M²N. This pays for the harmonic factor and keeps the total distance excess subquadratic.
 
+## Reducing the zero-label estimate to positive-column ranks
+
+[Parity.lean](Parity.lean) proves a conditional bound. Order the zeros in positive columns by x = row + column, and let R(x) count them strictly before x. If each of their positive column numbers p satisfies |p−R(x)| ≤ K, then √2·j ≤ zⱼ + 2K + 1 for every j. The rank bound itself remains open.
+
+The sorting idea is related to [Boon Suan Ho, Greedy queens and the golden ratio, Section 3](https://arxiv.org/abs/2609.31336v2). The diagonal coordinates here have the same parity, giving y = x−2p. The reference x−2R(x) may decrease. Counting distinct original rows in an interval shows that the drop is at most 2K+1. At x = zⱼ this confines all sufficiently small opposite labels to a known prefix or to earlier nonpositive marks, which closes the induction. Ho’s result on the unrestricted chessboard is not used as an assumption.
+
 ## Proof and dependencies
 
 [Flux.lean](Flux.lean) uses the exact tail identity and weighted inequalities of [LRC07](https://github.com/lefttosolve2/open-math-agents/blob/8801a801e62d83169d87051b9b64e03da7dc8434/reductions/oeis-a286297.R1.H2.R1.lean). At a missing cut c, sum over marks to its left, replacing r and y in F by r+c and y+2c. The second difference vanishes on a tail. The resulting affine function has integer slope, which the moment obstruction forces to be positive.
