@@ -4,6 +4,19 @@ Liuning Peng (@Magicalliuning), with OpenAI Codex (GPT-6) for mathematical devel
 
 [OEIS A286297](https://oeis.org/A286297) asks whether every column and both diagonal families are permutations of the nonnegative integers. The full conjecture remains open in this work.
 
+## One side of the positive rank bound suffices for the zeros
+
+Write R(x) for the number of strictly positive-column marks of a fixed value on rays i < x. Suppose each such mark on ray i has column p ≤ R(i)+K, for K ≥ 1. There is no lower bound assumed for p relative to its rank.
+
+* For any value and any x ≤ z, [AdvanceWindow.lean](AdvanceWindow.lean) proves 17(R(z)−R(x)) ≤ 8(z−x)+17(68K+1).
+* For value zero, [AdvanceZero.lean](AdvanceZero.lean) proves √2 j ≤ s+70K+1 if the zero in column −j lies on ray s. This gives the zero-label step of the [reduction for ones](https://github.com/lefttosolve2/open-math-agents/blob/8801a801e62d83169d87051b9b64e03da7dc8434/reductions/oeis-a286297.R1.H2.R1.H1.R1.lean) from the advance hypothesis alone. Our [earlier split](https://github.com/lefttosolve2/open-math-agents/pull/400542) also assumed bounded lag. The advance hypothesis remains open.
+
+Choose u minimizing 17R(i)−8i on [x,z]. Put b = R(u), m = R(z)−b. Among the m positive marks from u through z−1, at most K have column at most b. For the others set t = R(i)−b, A = row+b+K−u, B = p−b. The minimum property and advance bound give 8(A+B) ≤ 17t+8K and B ≤ t+K. Each of A, B, A−B is injective by the row, column and opposite-diagonal conditions. Encode A−B as 2(A−B) if nonnegative and 2(B−A)−1 otherwise. With E denoting the encoding,
+
+    4E + 8A + 24B ≤ 34t + 32K.
+
+The three injective lists have combined coefficient 36. Summing their triangular lower bounds yields m ≤ 68K+1. See [SparseRight.lean](SparseRight.lean). The interval estimate prevents a future positive mark from supplying an arbitrarily small opposite label relative to a cut, which is the only use of the rank estimates in the subsequent zero-label argument.
+
 ## Parity balance and the gap-six obstruction
 
 Let U(t) and Y(t) be the two indicators that t is respectively the input or opposite label of a mark in a strictly negative column. For p in {0,1} define

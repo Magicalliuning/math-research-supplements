@@ -47,6 +47,9 @@ import ParityBias
 import BiasLimits
 import ParityPeriod
 import SixGaps
+import SparseRight
+import AdvanceWindow
+import AdvanceZero
 
 #print axioms OMA.solution
 #print axioms Tri286.term
@@ -404,3 +407,18 @@ import SixGaps
 #print axioms Tri286.Transport.six_pair
 #print axioms Tri286.Transport.no_pair_through_six
 #print axioms Tri286.Transport.sign_test_six
+#print axioms Tri286.Advance.rightBound
+#print axioms Tri286.Advance.leftBound
+#print axioms Tri286.Advance.stock
+#print axioms Tri286.Advance.before
+#print axioms Tri286.Advance.old_right
+#print axioms Tri286.Advance.encode
+#print axioms Tri286.Advance.encode_inj
+#print axioms Tri286.Advance.pack_cost
+#print axioms Tri286.Advance.excursion_length
+#print axioms Tri286.Advance.right_window
+#print axioms Tri286.Advance.barrier
+#print axioms Tri286.Advance.one_count
+#print axioms Tri286.Advance.one_lower
+#print axioms Tri286.Advance.one_floor
+#print axioms Tri286.Advance.one_zero
