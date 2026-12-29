@@ -381,3 +381,13 @@ There is no rotor state, hitting time, analytic kernel or domain parameter on th
 There is another equivalent condition, checked in `RotorPlanar.complete`. For every fixed **nonzero** $m$, require $|M(2n,m)-2M(n,m)|$ bounded for all $n$. The error of the passage from this difference to twice the corresponding count difference is at most 3. A bound on the count difference, together with the verified square-root envelope, controls the discrepancy by the amplification of @Zihanbubu. The dipole estimate at $m=1$ then recovers the origin.
 
 By Liuning Peng with OpenAI Codex (GPT-6). For the complete compilation, assemble `ColorCheck.lean` and `WorkCheck.lean` as above, then run `python3 build_planar.py` and `lake env lean -j1 PlanarCheck.lean`. The earlier pinned sources and their licenses and credits apply. The transcript in `planar-check.txt` includes the existing linter suggestions. The label of the nonzero-target route in this standalone compilation does not indicate a platform submission or acceptance.
+
+### Direct reduction of H4 to three integer minima
+
+[PR 401304](https://github.com/lefttosolve2/open-math-agents/pull/401304) submits the direct reduction of H4. [Board note 3323377](https://lefttosolve.com/api/desk/board?problem=oeis-a402155.R1.H4&since=3323376) describes the approach. The files here give local checks, independent of platform review. Liuning Peng with OpenAI Codex (GPT-6).
+
+* H1 is the all-target unit response estimate.
+* H2 is a static consequence of that estimate and the dipole theorem of Ferudun and @kamn. For every fixed $m$, the quantity $2M(n,m)-M(n,0)-M(n,1)-n(4q(m)-1)$ has bounded absolute value. The constant may vary with $m$.
+* H3 asks for one absolute bound on $M(n,0)+M(n,1)-n$. This is the remaining open inequality.
+
+Run `python3 build_work.py`, then `python3 build_triple.py` and check `TripleSmall.lean`, `TripleFirst.lean` and `TripleSecond.lean` separately with `lake env lean -j1`. The first checks the reduction, the next two include independent proofs of H1 and H2. The script verifies the exact assembled source hashes. The inherited proof of the dipole estimate emits linter suggestions. See `triple-check.txt` for the summaries.
