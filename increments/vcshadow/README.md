@@ -260,6 +260,14 @@ Fix a reference row and orient each coordinate as the set of rows differing from
 
 At least $N-s-2$ rows now have a private signed coordinate. After removing these private coordinates, at most $2s+2$ points remain, giving at most $2s+3$ different traces. Rows in a common trace class differ only in their own two private coordinates and must exchange them. See [RootedColumns](RootedColumns.lean), [PrivateColumns](PrivateColumns.lean) and [SinglePetals](SinglePetals.lean).
 
+### Forcing the addition orientation
+
+[**Columns.positive_petals**](OrientedPetals.lean) gives actual single-point petals with no complementation. Assume each point occurring in the rows has a forbidden partner in the given ground set, with which it never occurs. The partners can be chosen so that no point is used as a partner more than $t$ times. Under the preceding VC-one and size assumptions, it suffices that
+
+$$N>(r-1)(2s+3)+(t+1)(s+1)+1.$$
+
+Indeed a negative leaf is a point omitted just once. A point forbidden with it can only occur in the exceptional row. Its index must be unassigned, as that row was already assigned the negative coordinate. This charges at most $t(s+1)$ negative leaves to at most $s+1$ unassigned positions. The positive leaves in the same trace class have a common core, even retaining the negative coordinates. The same estimates give $|A|\le(t+2)(s+1)$ for any row taken as the reference.
+
 ## A test of sunflower and cover data
 
 [**Probe.comparison**](ProbeComparison.lean) compares two *admissible* antichains. They are controls for a possible proof method. Neither contradicts the conjecture.
