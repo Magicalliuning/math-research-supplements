@@ -1158,3 +1158,39 @@ Nat.find nonempty
 'V13.least' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.intervalTen' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed Ten TenFullAudit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+d7cfd7c6725702a16f9511b838107522532483f2fb0a5ed3ce7723192ee86972  MultiMoment.lean
+461c393a9f1322909141279985b9785988f3746c7aff0dd378880a4f0f5e8470  AdjustMany.lean
+a525e68bf200ef5ba40b7b61f0d0a0835450841974de64eeb657494f67b9f00b  Pivot.lean
+768d322dd24a5d1e2d0473a17710a805b626ecd3c765ff123d8f76243ecd870f  GeometryAudit.lean
+V13.Partition.multiple {ι J A : Type} [Fintype ι] [Fintype J] [Fintype A] {v : ι → V13.E} [Nonempty A]
+  (h : V13.Body (V13.hull v)) (r : A → ι) (L : J → V13.E →ₗ[ℝ] V13.E) (d : A → J → V13.E) (t : A → J → ℝ) (c : A → ℝ)
+  (cancel : ∀ (j : J), ∑ a, t a j = 0)
+  (test :
+    ∀ (a : A) (s : Finset ι),
+      s.card = 4 → r a ∈ s → c a < V13.Partition.combined (V13.Partition.centerLabel v) L (d a) (t a) s) :
+  ∑ a, c a < 0
+V13.Partition.chargedFans {ι I A : Type} [Fintype ι] [Fintype I] [Fintype A] [DecidableEq ι] {v : ι → V13.E}
+  (h : V13.Body (V13.hull v)) (base : ι) (r : A → ι) (k : I → V13.Partition.Charge ι) (d₀ : V13.E) (t₀ c₀ : ℝ)
+  (d : A → V13.E) (t c : A → ℝ) (sum : t₀ + ∑ a, t a = 0)
+  (g : ∀ (i : I), V13.Partition.Charge.good (V13.Partition.centerLabel v) (k i))
+  (root :
+    ∀ (s : Finset ι),
+      s.card = 4 →
+        base ∈ s →
+          c₀ ≤
+            V13.Partition.expr (V13.Partition.centerLabel v) d₀ t₀ s +
+              ∑ i, V13.Partition.Charge.bonus (V13.Partition.centerLabel v) (k i) s)
+  (others :
+    ∀ (a : A) (s : Finset ι),
+      s.card = 4 → r a ∈ s → c a ≤ V13.Partition.expr (V13.Partition.centerLabel v) (d a) (t a) s) :
+  c₀ + ∑ a, c a + ∑ i, ((k i).c + (k i).d) ≤ 0
+V13.Gram.checkPivot {n : ℕ} (r : Fin n) (ts : List (V13.Gram.Term n)) (M : V13.Gram.Mat n) (qs : List ℕ)
+  (pass : V13.Gram.validMatrix (V13.Gram.plus M (V13.Gram.combine ts qs)) = true) : V13.Gram.positiveGiven r ts M
+'V13.Partition.projectMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Partition.multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Partition.chargeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Partition.chargedFans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Gram.checkPivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed MultiMoment AdjustMany Pivot GeometryAudit

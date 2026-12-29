@@ -311,6 +311,12 @@ The final five results cover [281](C281Result.lean), [282](C282Result.lean), [28
 
 This is a formalization of a known numerical bound. See [NotoriousPyro's earlier moment method](https://github.com/lefttosolve2/open-math-agents/pull/271385) and [Peng's earlier integer certificate](https://gist.github.com/Magicalliuning/6d54f71fb8e9b816896f052b8c7ccf47). The leaf-extension argument, geometric reductions and Lean replay were developed separately. The matrix data for the remaining types come from the latter source.
 
+## Multiple projections and several tetrahedron comparisons
+
+[MultiMoment.lean](MultiMoment.lean) allows a finite family of linear maps on three-space, including singular projections. For each apex and map, form the same expression as in the two-apex test on the transformed centered vectors, with separate directions and scalars. At a fixed apex, sum over maps **before** bounding the result below on each four-set. If each map's scalars sum to zero over the nonempty family of apices, the resulting strict lower bounds must have negative sum. The proof uses the original spatial fractions for every map. No blocking condition on individual projected steps is assumed.
+
+[AdjustMany.lean](AdjustMany.lean) allows several simultaneous five-point comparisons on the distinguished fan of a radial test, each with its own four-set and outside label. [Pivot.lean](Pivot.lean) supplies a kernel-checkable integer elimination criterion for positivity after adding nonnegative step forms. [GeometryAudit.lean](GeometryAudit.lean) checks the resulting theorem types and axioms. The motivating ten-label tests are in [Peng's earlier paper](https://hexagonmath.org/2612.01593v1). These general lemmas do not yet verify that numerical enumeration.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -321,6 +327,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 483 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 487 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.
