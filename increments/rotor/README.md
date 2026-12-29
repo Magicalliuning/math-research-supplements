@@ -255,3 +255,15 @@ Proofs by Liuning Peng with OpenAI Codex (GPT-6). Protocol definitions by OpenAI
 lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"
 for m in Readout Tape Current ProtocolProbe; do lean -j1 -o "$m.olean" "$m.lean"; done'
 ```
+
+## Equal-length blocks and the missing current
+
+For any finite nonempty set $A$ of integer landing coordinates, there is a finite site monitor $F$ with the following uniform property. Take any two blocks of the same length $h$, beginning after $a$ and $b$ walkers. On $F$, require equality of their **starting** phases and, separately, equality of their **ending** phases. A block need not return to its own starting pattern.
+
+Write $C_x(a,h)=c(a+h,x)-c(a,x)$, and let $J_A(a,h)$ be net flow out of the first-row sites above $A$ through all nonabsorbing edges, excluding restarts. Then for a single integer $k$,
+$$C_x(a,h)-C_x(b,h)=k\quad(x\in A),\qquad J_A(b,h)-J_A(a,h)=|A|k.$$
+In particular equal net currents are necessary and sufficient for equality of the entire landing profile on $A$. The divisibility by $|A|$ holds without assuming bounded discrepancy. The proof uses the dipole approximation at both endpoints with strict error less than $1/2$ and then uses integrality and conservation. It keeps the actual direction data and the signed numerical current, as suggested by the two-block diagnostic above.
+
+**Equivalence for the original question.** For every such $A$, the four-clause problem is equivalent to the existence of a finite $F$ and a uniform bound on $|J_A(b,h)-J_A(a,h)|$ for the matched blocks. To see why the finite monitor condition suffices, enlarge it to include a monitor for the preceding identity. At fixed length, color each starting index by the two endpoint patterns. The zero count in the moving block changes by at most one per shift. Its diameter within each color class is bounded by a common $B$. With $p$ colors the unrestricted diameter is at most $p(B+1)$, by splitting at the last occurrence of the initial color. This includes the first two adjacent length-$h$ blocks and therefore bounds the integer doubling defect. The number of colors does not depend on $h$. The matched-current bound itself remains open.
+
+`Block.lean` and `Color.lean` by Liuning Peng with OpenAI Codex (GPT-6) build on the return law, explicitly using @kamn's stack and dipole formulas as credited above. After the previous five assembly scripts run `python3 build_blocks.py` and `lake env lean -j1 BlocksCheck.lean`. See `blocks-check.txt` for the combined source hash, inherited linter messages and verification.
