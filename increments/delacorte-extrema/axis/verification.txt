@@ -88,3 +88,16 @@ OK split/Sub9t7k0
 0018acb97e0b1047100748628d9389545fbea843e0d770975997c36a34ea2e75  Sub9t7k80.lean
 'DelacorteRadialBound.Pack.Sub9t7k80.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK split/Sub9t7k80
+984bfbb5eb095856a5be88ec8a2a383a7ed1cd626e51e71b25fcfec5fae7a3ba  Sub9t17k0.lean
+'DelacorteRadialBound.Pack.Sub9t17k0.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Sub9t17k0
+8ee7b752f0817eb4b1e70b3497bbc6796aa0c7b8f435feae88bbfbf0060ba229  Sub9t17k79.lean
+'DelacorteRadialBound.Pack.Sub9t17k79.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Sub9t17k79
+43e656878237bc1292ec3ebb0e195b7eb28bedb63e1063ee0c28d01058b04a44  Sub9t17k80.lean
+'DelacorteRadialBound.Pack.Sub9t17k80.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Sub9t17k80
+c031a57c6cbeb43f604bdb2823b49b7c7cc32f24510d43c3de8f3ec8ed105f53  Five.lean
+'DelacorteRadialBound.Nine.east_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteRadialBound.Nine.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Five

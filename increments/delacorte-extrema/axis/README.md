@@ -46,3 +46,7 @@ The companion [four-step reduction](Reduction8.lean) uses the exact upstream imp
 ## Branching on label 48
 
 Keep 60 at (0,0) and 72 at (0,8). If 80 is at (0,7), the upper bound is [298,845 with 48 at (8,8)](Sub9t7k80.lean), or [298,862 for all other locations of 48](Sub9t7k0.lean). Thus neither case can tie the record. PackedAxis and PackedPrice store each row of the integer potential in a natural number. The Lean checks use the decoded entries for every transition and final state.
+
+If 80 is at (1,8), then depending on the position of printed label 48 the bounds are [298,814 at (8,8)](Sub9t17k80.lean), [298,812 at (8,7)](Sub9t17k79.lean) and [298,850 elsewhere](Sub9t17k0.lean).
+
+[Theorem Nine.five](Five.lean) joins both splits with the earlier seven-frame equivalence. Only five placements remain. With 60 at (0,0) and 72 at (0,8), the remaining positions of 80 are (0,1), (1,0), (8,0) and (8,8). With 72 at (8,8), only (0,8) remains for 80. There is no restriction on the placements of the other 78 labels. The bounds do not settle the whole maximum.
