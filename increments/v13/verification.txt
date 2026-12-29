@@ -1387,3 +1387,32 @@ fun {ι} v r p =>
 'V13.Orbit.sixCount' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.sixPaths' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed MetricCone Alternative SixReject SixAudit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+32a9b710a77c9a86e482cd52673c4b53aad4c03dbc071c1225264dd938a0398a  Anchor.lean
+d5db4829e527536f02762809cafe22bd5d3ccd4f09a0ebf701b079cf3e69335d  MaxTriple.lean
+0f9734f1922e3914acafea329b3651449a6b6d58e94d2e9973eb2ebf1ff72ed5  Box.lean
+a70cd6f5be8a3c9c75bb93a912d683b660d711a1a8423a6a0c4f1926d828193c  BoxAudit.lean
+V13.Orbit.boxedCount (n : ℕ) :
+  ¬attainable n ↔
+    ∀ (r : Fin n) (p : Fin n → Fin n),
+      (∀ (i : Fin n), i ≠ r → p i ≠ i) → ∀ (v : Fin n → E), Shape v → box v r → excludes v r p
+V13.Orbit.boxedPaths (k : Fin 7) :
+  (¬∃ v, Shape v ∧ works v (pathRoot k) (toward k)) ↔
+    ∀ (v : Fin 13 → E), Shape v → box v (pathRoot k) → excludes v (pathRoot k) (toward k)
+def V13.Orbit.axis : Fin 3 → E :=
+fun i => WithLp.toLp 2 (Pi.single i 1)
+def V13.Orbit.box : {ι : Type} → (ι → E) → ι → Prop :=
+fun {ι} v r => v r = 0 ∧ (∀ (j : Fin 3), axis j ∈ Set.range v) ∧ ∀ (i : ι) (k : Fin 3), |(v i).ofLp k| ≤ 1
+def V13.Orbit.excludes : {ι : Type} → (ι → E) → ι → (ι → ι) → Prop :=
+fun {ι} v r p =>
+  ∃ s q,
+    s.card ≤ 6 ∧
+      (∀ i ∈ s, i ≠ r ∧ 0 ≤ q i) ∧
+        0 < ∑ i ∈ s, q i * inner ℝ (spoke v i) (v i - v (p i)) ∧ ∀ (u : E), 0 ≤ ∑ i ∈ s, q i * loss v p u i
+'V13.Orbit.shiftCenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.boxed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.boxedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.boxedPaths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Anchor MaxTriple Box BoxAudit

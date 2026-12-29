@@ -426,6 +426,14 @@ Here $x_i=v_i-G$, $d_i=v_i-v_{p(i)}$. The second condition asks for a nonzero po
 
 [SixAudit](SixAudit.lean) proves V13.Orbit.sixCount and sixPaths. Thus nonexistence at a given count is equivalent to such an obstruction for **every** full-dimensional vertex configuration and every candidate map. For a fixed thirteen-vertex path the quantifier over maps drops out. The support bound is uniform. The actual subset and weights may depend on the configuration. The missing step is coverage of the continuous configuration space. No finite sample or external residual list is treated as coverage.
 
+## Bounded coordinates for the six-step alternative
+
+[Box.lean](Box.lean) reduces nonexistence at any count to the six-step test on lists in $[-1,1]^3$ with root at zero and all three coordinate unit vectors present. At thirteen vertices this leaves only nine other labels (27 scalar coordinates) for each discrete choice of the three axis labels. The hull always contains the fixed coordinate tetrahedron. Full dimension and the requirement of distinct extreme points are retained.
+
+[Anchor](Anchor.lean) transports extreme points and the normalized volume integral by translation. After moving the root to zero, choose a triple of vertices maximizing the absolute determinant. [MaxTriple](MaxTriple.lean) proves this maximum is positive and uses the determinant formula for basis coordinates to put every vertex in the cube. This change of coordinates need not preserve Euclidean blocking. The test on the transformed list asks about **all** invertible linear images, so the inverse change keeps a witness available. Conversely, if a normalized full-dimensional list has no six-step obstruction for a prescribed map with no off-root self-loops, [SixReject](SixReject.lean) recovers an invertible image satisfying all steps. That image gives the required solid.
+
+V13.Orbit.boxedPaths is the specialized equivalence for any of the seven paths. This gives a bounded domain, not a completed cover. The extreme-point condition may fail on the boundary of a family of lists, and no uniform conditioning bound on the metric is assumed.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -436,6 +444,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 516 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 520 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.
