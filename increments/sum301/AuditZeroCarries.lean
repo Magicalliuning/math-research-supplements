@@ -1,0 +1,20 @@
+import ZeroCarries
+
+#print axioms Sum301.ZeroCarries.zc_add_nzM_add_carryAt_le
+#print axioms Sum301.ZeroCarries.zc_eq_zeroCarries
+#print axioms Sum301.ZeroCarries.zeroCarries_add_nz_le
+#print axioms Sum301.ZeroCarries.zeroCarries_le_nzDeficit
+#print axioms Sum301.ZeroCarries.zeroCarries_le_carries
+#print axioms Sum301.ZeroCarries.zeroCarries_comm
+#print axioms Sum301.ZeroCarries.maxZeroRun_add_le_zeroCarries
+#print axioms Sum301.ZeroCarries.maxZeroRun_add_le_nzDeficit
+#print axioms Sum301.ZeroCarries.sumZeroRun_step_zeroCarries
+#print axioms Sum301.ZeroCarries.sumZeroRun_le_zeroCarries
+#print axioms Sum301.ZeroCarries.sumZeroRun_add_queue_nz_le
+#print axioms Sum301.ZeroCarries.term_zeroRun_add_nz_le
+#print axioms Sum301.ZeroCarries.bounded_nz_implies_linear_zeroRun
+#print axioms Sum301.ZeroCarries.bounded_nz_implies_linear_v10
+#print axioms Sum301.ZeroCarries.bounded_nz_implies_linear_len
+#print axioms Sum301.ZeroCarries.div7_avoid_mod3_implies_linear_len
+#print axioms Sum301.ZeroCarries.no_late_zeroCarries_bounds_zeroRun_and_len
+#print axioms Sum301.ZeroCarries.greedy_infinitely_many_zeroCarries_or_linear_len

@@ -436,3 +436,38 @@ None of the results below prove or refute the permutation conjecture. [QueueBoun
 * **Exact prefix-loss complement bound (`loss_add_prefixes_le_pow`, `loss_add_prefixes_lt_pow`, `density_one_implies_window_h2`).** For every right-truncation-closed predicate `P`, failed one-digit left shifts satisfy `(B n).card + (A n).card ≤ 10^n` (strict when `(A n).card < 10^n`), directly bridging asymptotic prefix density `1` to `Window.H2`.
 
 [AuditQueueBounds.lean](AuditQueueBounds.lean) checks all 21 theorems. All depend only on `propext`, `Classical.choice`, and `Quot.sound` under Lean 4.33.1 with `-DautoImplicit=false -DrelaxedAutoImplicit=false` (verified cleanly with zero warnings in a 34-module replay on 29 December 2026).
+
+## Modular DAG obstructions, unconditional polynomial `O(n³)` length ceilings, eventual-divisor classification, and zero-producing carry budgets
+
+None of the results below prove or refute the permutation conjecture. Four new verified modules strengthen the unconditional arithmetic, modular, and growth-bound theory of OEIS A301743:
+
+### 1. Guarded-prefix modular DAGs and coprime/LTE/repunit residue exclusions ([ModObstructions.lean](ModObstructions.lean))
+
+* **Modular DAG `nz`-bound (`guarded_mod_dag_bounds_nz`).** If `a i % q ∈ P` eventually on a `Valid ∧ Guarded` stream and `rank ≤ R` strictly increases along every transition `c → (10^t * (10 * c + d)) % q` (`1 ≤ d ≤ 9`) within `P`, then every late term satisfies `nz (a i) ≤ L + 1 + R`.
+* **9-locking, repunit, 3-adic LTE, and mod-21/63/99 exclusions.** `greedy_no_eventually_mod_9m_mul_m` rules out eventual constancy of `a i % (9 * m)` at every multiple of `m` (for all `m` coprime to `10` with `¬ (m ∣ 9)`), `greedy_no_eventually_repunit_mul_m` rules out multiples of `m ∣ (10^k - 1)`, `greedy_div3_forces_mod27_oscillation` shows eventual `3 ∣ a i` forces `a i % 27` to oscillate, `greedy_div7_forces_mod3_oscillation` / `greedy_div7_avoid_mod3_bounds_nz` show eventual `7 ∣ a i` forces `a i % 3` to oscillate (and avoiding any mod-3 class forces `nz (a i) ≤ L + 2`), `greedy_mod9_const_rules_out_mod7_0_and_4` rules out `0, 4 mod 7` under constant mod 9, and `greedy_no_eventually_mod99_ne10` rules out 90 of the 99 residue classes mod 99.
+
+### 2. Unconditional `O(n²)` zero-run/valuation and `O(n³)` decimal-length ceilings ([PolyLength.lean](PolyLength.lean))
+
+Collapses the unconditional upper bounds on OEIS A301743 from exponential Fibonacci ceilings ([QueueBounds.lean](QueueBounds.lean)) down to explicit low-degree polynomials:
+
+* **Universal base-10 zero-run carry law (`maxZeroRun_add_le`).** For all positive integers `x, y > 0`, `maxZeroRun (D (x + y)) ≤ max (maxZeroRun (D x)) (maxZeroRun (D y)) + carries x y`.
+* **Polynomial ceilings on OEIS A301743.** Telescoping `sumZeroRun_step` against `QueueBounds.queue_carries_le_quad` proves unconditionally for every `n : ℕ`:
+  * `2 * maxZeroRun (D (a n)) ≤ n * (n + 1) + 4` (`term_zeroRun_le_quad`, `O(n²)`),
+  * `2 * v10 (a n) ≤ n * (n + 1) + 4` (`term_v10_le_quad`, `O(n²)`),
+  * `2 * (D (a n)).length ≤ (n + 1) * (n * (n + 1) + 6)` (`term_len_le_cubic`, `O(n³)`),
+  * `a n < 10 ^ ((n + 1) * (n * (n + 1) + 6))` (`term_lt_pow_cubic`),
+  * `O(n⁴)` bounds on `(digitStr a n).length` and pending queue remainder length `(D r).length` (`digitStr_len_le_quartic`, `queue_len_le_quartic`).
+
+### 3. Complete eventual-divisor dichotomy and degree-dropping bounds under `10 ∣ a i` ([DivisorSparsity.lean](DivisorSparsity.lean))
+
+* **Complete eventual-divisor classification (`greedy_eventual_dvd_forces_div10_or_eq_three`).** Unconditionally on OEIS A301743, for **every** integer `m > 1`, if `m ∣ a i` eventually then either `m = 3` or `Nat.lcm m 10 ∣ a i` holds for infinitely many `i` (in particular `7 ∣ a i` forces `70 ∣ a i` i.o., `9 ∣ a i` forces `90 ∣ a i` i.o., and `2` or `5` forces `10 ∣ a i` i.o.).
+* **Exponential sparsity and failure of `FullGrowth` (`greedy_dvd_seven_levels_le`, `greedy_dvd_nine_levels_le`, `greedy_dvd_three_levels_le`, `greedy_dvd_three_seven_nine_not_fullGrowth`).** Eventual divisibility by `7` or `9` forces `(levels (Set.range a) n).card ≤ S + (n + 1) * 10^(L + 1) * 2^n`; eventual `3 ∣ a i` forces `≤ S + (n + 1) * 10^(L + 1) * 4^n`; hence `FullGrowth (Set.range a)` rules out eventual divisibility by `3`, `7`, or `9`.
+* **Degree-dropping ceilings under eventual `10 ∣ a i` (`no_adj_nz_of_div10`, `maxZeroRun_add_le_of_no_adj_nz`, `v10_add_le_succ_of_no_adj_nz`, `div10_linear_zeroRun`, `div10_linear_v10`, `div10_quad_len`).** Eventual `10 ∣ a i` excludes adjacent nonzero digits past the seed prefix `L`, yielding a carry-independent constant-step law `maxZeroRun (D (x + y)) ≤ max (maxZeroRun (D x)) (maxZeroRun (D y)) + (2 * L + 3)`, collapsing `maxZeroRun` and `v10` from `O(n²)` to linear `O(n)` and `(D (a n)).length` from `O(n³)` to quadratic `O(n²)`.
+
+### 4. Zero-producing carries, joint `maxZeroRun + nz` budgets, and linear-length regimes ([ZeroCarries.lean](ZeroCarries.lean))
+
+* **Exact base-10 carry/nonzero-digit prefix invariant (`zc_add_nzM_add_carryAt_le`, `zeroCarries_add_nz_le`).** For all `x, y, M : ℕ`, `zc x y M + nzM (x + y) M + carryAt x y M ≤ nzM x M + nzM y M`, yielding `zeroCarries x y ≤ min (carries x y) (nzDeficit x y)` and sharpening `PolyLength` to `maxZeroRun (D (x + y)) ≤ max (maxZeroRun (D x)) (maxZeroRun (D y)) + zeroCarries x y` (`maxZeroRun_add_le_zeroCarries`, `maxZeroRun_add_le_nzDeficit`).
+* **Joint conservation ceiling and two-degree collapse under bounded `nz` (`sumZeroRun_add_queue_nz_le`, `term_zeroRun_add_nz_le`, `bounded_nz_implies_linear_len`, `div7_avoid_mod3_implies_linear_len`).** For every `n ≥ 11`, `sumZeroRun a n + nz r ≤ 2 + ∑ i ∈ Ico 1 n, nz (a i)`. Any uniform bound `nz (a i) ≤ K` (including `7 ∣ a i` avoiding a residue mod 3) collapses decimal length by two full degrees to linear `(D (a n)).length ≤ K * (K * n + 3)`.
+* **Unconditional zero-producing-carry / linear-length dichotomy (`greedy_infinitely_many_zeroCarries_or_linear_len`).** Unconditionally, either infinitely many adjacent sums contain a zero-producing carry (`0 < zeroCarries (a i) (a (i + 1))`), or `maxZeroRun` and `v10` are uniformly bounded, `¬ Vanishes a`, and `(D (a n)).length = O(n)`.
+
+[AuditModObstructions.lean](AuditModObstructions.lean) checks 12 theorems, [AuditPolyLength.lean](AuditPolyLength.lean) checks 19 theorems, [AuditDivisorSparsity.lean](AuditDivisorSparsity.lean) checks 19 theorems, and [AuditZeroCarries.lean](AuditZeroCarries.lean) checks 18 theorems (68 new theorems total). All depend only on `propext`, `Classical.choice`, and `Quot.sound` under Lean 4.33.1 with `-DautoImplicit=false -DrelaxedAutoImplicit=false` (verified cleanly with zero warnings in an independent fresh-directory replay on 29 December 2026).
