@@ -18,3 +18,4 @@ Coordinates start at zero. Printed label 60 is fixed at (0,0). All remaining lab
 |---|---|---:|
 |(8,8)|(0,1)|[298,766](Frame9_80_1.lean)|
 |(0,8)|(8,7)|[298,862](Frame9_8_79.lean)|
+|(8,8)|(0,7)|[298,795](Frame9_80_7.lean)|
