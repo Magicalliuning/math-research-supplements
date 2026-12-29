@@ -8,6 +8,7 @@ Liuning Peng (@Magicalliuning) · 29 December 2026 · OpenAI Codex (GPT-6) contr
 | --- | --- |
 | Which pairs can be reached by legal choices? | [connected](PairGraph.lean) and [forced_finish](PairLift.lean) |
 | What remains after allowing one alternative choice? | [door_iff](Door.lean), [seen_criterion and seed_criterion](Propagation.lean) |
+| Which static conditions are equivalent to odd coverage? | [main and necessary](OddSet.lean) |
 | Which test suffices at the least missing value? | [minimal_iff](Minimal.lean) |
 | Why must we keep track of unused numbers? | [collision](PrefixCheck.lean) and [zero_charge](Information.lean) |
 | Why are matches at each finite depth insufficient on their own? | [separation](NoFull.lean) |
@@ -244,6 +245,21 @@ Call this one-step option available arbitrarily late for $u$ if it exists at unb
 For either criterion a recurrent core $x$ provides arbitrarily late options for every $u$ sharing a multiplier with $x$. The theorem `propagate` shows that any property of odd integers containing 1 and 3 and closed under common multipliers holds everywhere. The proof uses even walks in the class 3 graph for the properties at $x$ and $3x$ simultaneously, and a separate link between $u$ and $9u$.
 
 There is a concrete remaining obstruction. If both seeds recur but the sequence fails to cover all positive integers, some odd target has arbitrarily late one-step options, yet at all sufficiently late stages every legal intermediate choice opening that target is **strictly more expensive** than the greedy winner. None of the static connectivity results rules out such persistent undercutting.
+
+## An exact static criterion just for odd coverage
+
+[OddSet.lean](OddSet.lean) proves both directions of a reduction of [R1.H2](https://lefttosolve.com/p/oeis-a266191.R1.H2). Let $C$ be the set of odd positive integers that actually occur. For a positive multiplier $t$, let $N_t$ be the set of odd $x$ such that $xt$ is fibbinary. Then $C$ is the set of all positive odd integers if and only if both conditions hold.
+
+1. For every $x\in C$ and every $B$, some $k\ge B$ has $(2^k+1)x\in C$.
+2. For every $t>0$, if $C\cap N_t$ is unbounded, then $N_t\subseteq C$.
+
+No recurrence of a single ray is assumed. The first condition applies to values already seen. In the second condition the multiplier stays fixed as the observed values grow. Neither condition has been proved for this orbit.
+
+If $x$ has been seen and $xt$ is fibbinary, all sufficiently long shifted copies preserve this property because their blocks do not touch. The first condition therefore makes $C\cap N_t$ unbounded, so the second propagates membership across every shared multiplier. A simultaneous induction at $n$ and $3n$ transfers from 1 and 3 to both odd classes. The finite base uses explicit pairs for the 100 odd numbers from 5 through 203, checked by the Lean kernel. The reverse direction follows directly from full odd coverage.
+
+The distinction between the two conditions is visible on abstract sets. The set $\{1,3\}$ has no unbounded intersection, but fails the shift condition. The odd numbers not divisible by 7 are closed under shifts with $k$ a positive multiple of 3. They fail the second condition at $t=3$ because long shifted copies of 3 are compatible while 7 is missing. These examples illustrate the logic and are not orbits of A266191.
+
+The standalone reduction adapts the carry transitions and separated repetition argument from @drdedge's [#373742](https://github.com/lefttosolve2/open-math-agents/pull/373742), which credits @IvanTrendafilov, and the bit lemmas of @MonMothma1ABY's [#392646](https://github.com/lefttosolve2/open-math-agents/pull/392646). The adaptations are identified in the source. See [Apache 2.0](LICENSE) and [upstream attribution](NOTICE).
 
 ## Verification
 
