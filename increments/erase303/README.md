@@ -114,3 +114,13 @@ Compile `Stable` after `Least`. Suppose m with d decimal digits is absent. There
 The proof does more than extract a subsequence. Prescribe the first d+1 digits and embed the odd offsets in a fixed periodic ray using the doubling construction. The projected-start theorem and the suffix lift give a uniform bound on context length, valid for every even width and all the remaining free digits. Among extensions of widths divisible by twice the ray period, take one with as few possible bounded contexts as possible. Any longer such extension with a nonzero digit immediately after the selected word can only lose contexts, by guarded truncation. Minimality forces its context set to stay exactly the same. Repeating the selected word is one such extension.
 
 In `constant_obstruction` the context length cutoff S can be set to any value at least 20(d+1)². Even when the later copies are altered arbitrarily at the even relative offsets after the first copy, with the first added digit kept nonzero, the context set up to S digits stays fixed. The statement does not assume that these occurrences have the same absolute start parity.
+
+## An equivalent criterion using affine iterations
+
+Compile `Powers` after `Stable`. For a positive integer b of r digits put T(x) = 10^r x + b. Start from 0 < u < b. Suppose the entire orbit u, T(u), T²(u), … occurs as a subsequence of A303462 in that order. The following single descent requirement for all such orbits is equivalent to the permutation conjecture.
+
+* At **one** positive depth n, some y with 0 ≤ y < u has Tⁿ(y) in the image. No timing restriction is imposed on this occurrence.
+
+In fact, by `affine_obstruction`, any omitted m would force a fixed positive u and arbitrarily long b starting with m followed by 1 for which the requirement fails at **every** depth. To see the order constraint, each new block starts with a nonzero digit. Removing it therefore gives a shorter admissible prefix. Greed puts that shorter nonempty number earlier in the orbit. The reverse implication of the criterion uses y = 0, n = 1.
+
+The unresolved part is obtaining the smaller starter on such orbits. The two new modules use only the three axioms listed above in the author-side checks.
