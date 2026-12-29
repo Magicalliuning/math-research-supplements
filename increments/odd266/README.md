@@ -79,6 +79,23 @@ From each small product, the next three terms are at most $4^{H_d}$ by the three
 
 These conditions do not refer to adjacent pairs. The first counts new large odd values and the second counts extremely high powers of two. At a common scale, every term with odd part at least $16^d$ and valuation below $2^d$ is encoded injectively by its odd part and valuation. Its odd part appears as an actual term by greedy halving. This costs at most $5^d 2^d=10^d$ positions. The second estimate adds at most another $10^d$. Each deleted position spoils at most two adjacent pairs. In either residue class at least $\lfloor11^d/3\rfloor-4\cdot10^d$ pairs remain below the required product threshold $256^d$. Dividing by $10^d$ gives an unbounded lower bound.
 
+## Bounding all large odd parts using only the first odd appearances
+
+[Trace.lean](Trace.lean) and [Occupancy.lean](Occupancy.lean) prove the following finite inequalities without either tail hypothesis. Write $a(i)=2^{e_i}c_i$ with $c_i$ odd. Fix $M\ge\max(4,n+3)$ and let $E$ consist of the **actual odd values** at least $M$ among $a(1),\ldots,a(n+3)$. Each value enters the sum once. Write $T(x)$ for the explicit base-four bound of [R2](https://github.com/lefttosolve2/open-math-agents/pull/344571), called `span` here. Set
+$$C(u)=4+2\lfloor\log_2 u\rfloor+2T(u^2),\qquad D(u)=\lfloor\log_2 C(u)\rfloor,$$
+$$W(n,M)=\sum_{u\in E}(2C(u)+2)\big(2(D(u)-D(M))+1\big).$$
+
+Then, counting positions in the same prefix,
+$$\#\{i:c_i\ge M\}\le W(n,M),\qquad \#\{i:e_i\ge C(M)+2\}\le 2W(n,M).$$
+
+**Proof.** Whenever $i$ and both preceding cores are at most $t$, the subset-sum estimate gives $e_i<C(t)+2$ for $i\ge4$. Start at a position with $c_i\ge M$. If $e_i>2C(c_i)+1$, move to the larger of the two preceding cores. Its cost is at least twice the current cost, so its depth increases by at least one. The process goes strictly backwards and ends at a position $j$ with core $u\ge M$ and $e_j\le 2C(u)+1$. Halving puts $u$ itself in $E$. The pair $(u,e_j)$ determines $j$ by injectivity. Since each step goes back at most two positions, the original offset $i-j$ is at most $2(D(u)-D(M))$. Counting offsets avoids counting different paths to the same index. The second bound follows because each high exponent must have a large core one or two places earlier.
+
+[OddSupply.lean](OddSupply.lean) shows that $12 W(11^d,16^d)\le11^d$ for arbitrarily large $d$ would imply the full small-product estimate of #392646. This concerns only first appearances and needs no bound on the multiplicity of a ray. The file also gives a separate sufficient condition on further odd tails for the high-valuation estimate of [#400372](https://github.com/lefttosolve2/open-math-agents/pull/400372).
+
+[Lengths.lean](Lengths.lean) removes the weights from the hypothesis. Let $B_d$ be the total binary length of the odd terms at least $16^d$ among the first $11^d+3$ terms. It suffices to have
+$$3145728(d+1)^2 B_d\le11^d$$
+for arbitrarily large $d$. Indeed each exceptional odd term then has at most $11^d$ bits. Its weight is at most $262144(d+1)^2$ times its binary length. The constant is a sufficient bound. Establishing a small enough odd tail is open, as is the separate problem of extending low-bit matches for a specified multiplier.
+
 ## Verification
 
-Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches four hash-pinned upstream sources, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1 and R2. It builds in a fresh temporary directory. [Audit.lean](Audit.lean), [CheckComparison.lean](CheckComparison.lean), [CheckSwitch.lean](CheckSwitch.lean), [CheckRatio.lean](CheckRatio.lean), [CheckCount.lean](CheckCount.lean) and [CheckTails.lean](CheckTails.lean) print the axiom dependencies. The expected set is propext, Classical.choice and Quot.sound.
+Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches four hash-pinned upstream sources, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1 and R2. It builds in a fresh temporary directory. [Audit.lean](Audit.lean), [CheckComparison.lean](CheckComparison.lean), [CheckSwitch.lean](CheckSwitch.lean), [CheckRatio.lean](CheckRatio.lean), [CheckCount.lean](CheckCount.lean), [CheckTails.lean](CheckTails.lean) and [CheckTrace.lean](CheckTrace.lean) print the axiom dependencies. The expected set is propext, Classical.choice and Quot.sound.
