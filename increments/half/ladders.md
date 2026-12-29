@@ -21,3 +21,24 @@ Thus D′ = D. This is exactly the local signed difference in the [three-termina
 Since C ≤ L,R ≤ U, one round gives L′,R′,C′ ≤ 6U and U′ ≤ 8U. Consequently U″ ≤ 52U whereas T″ = 64T. After eight rounds, the fraction U/T is at most (13/16)^4 < 1/2. It cannot increase in later rounds.
 
 This holds for every starting graph. Whenever another graph attaches only at the final three marks, every component in the ladder piece must touch one of them if the union is to be connected. Hence **even an arbitrary growing partner at these marks cannot restore half** after eight rounds. See [no_partner](Consecutive.lean) for the embedding, coverage and edge-disjointness conditions and [the author-side output](ladder-verification.txt) for the Lean checks. The case of additional edges to older interior vertices remains outside this argument.
+
+## Allowing an independent choice of edges back to x
+
+Keep x distinct from both a and b at the start. At each round take the ordinary new rung and optionally include either or both extra edges px,qx in the host graph. When counting spanning subgraphs all host edges, including the new ones, are ordinary independent fair choices. After each round p,q replace the two moving marks and x remains fixed.
+
+[Backlinks](Backlinks.lean) computes the exact signed difference from the counts **before** the round.
+
+| Extra edges | New D |
+| --- | --- |
+| Neither | D |
+| px | D − U − R |
+| qx | D + U + L |
+| Both | 2D |
+
+If L and R are initially positive, they stay positive. Since L,R ≤ U and D=L−R, the two one-sided choices give at most −2R and at least 2L respectively. It follows that the final absolute difference is one **if and only if** it was initially one and every round was plain. This conclusion allows a different choice at every round. To use the original one-edge seed, do one plain round first to make x distinct from both moving marks.
+
+Even without the positivity assumption, coverage is uniformly bounded. For a round with total-count multiplier s in {8,16,32}, we have
+
+    4U′ = s(U+L+R+C),    8L′,8R′ ≤ 7sU.
+
+It follows that every two rounds decrease the coverage fraction by a factor at most 29/32. Thus 16 or more rounds make a half hit impossible for any partner meeting only the final three marked vertices, since 2·29^8 < 32^8. See [unit_history, history_bound, no_history_partner](UnitHistory.lean) and the [Lean checks](history-verification.txt). This leaves open extensions with contacts to other older vertices.
