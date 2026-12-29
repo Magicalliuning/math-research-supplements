@@ -199,3 +199,17 @@ Two kernel-checked forecasts use no later cuts or later terms as inputs.
 | 96 | 217 | {131,132} | 217, 220, 223 | 133, 141, 133 | 133 or 141 occurs at an index from 97 to 99 |
 
 The finite certificates are sufficient implications. They do not amount to an assumption of infinite recurrence. The examples were selected by inspecting finite data, then independently proved from the indicated starting prefixes by Lean.
+
+## Average descent and a transfer from A301743
+
+For n ≥ 0 let A(n) be the set of attained values below 10^n, with zero added as the empty word. If a positive x in this set has d+1 digits, call it stuck when x mod 10^d is nonzero and **no** smaller attained value has that same remainder. Count values, independently of when they occur.
+
+The theorem `average_iff` proves an equivalent criterion for A303462. It suffices that the proportion of stuck values in A(n) tend to zero. Thus any counterexample would have a positive proportion of stuck values at infinitely many cutoffs. The proportion is not proved to vanish. Using only a finite initial orbit to label values as stuck would be invalid because a smaller representative might occur later.
+
+The argument has three steps.
+
+1. For every odd q ≥ 3, `size_bound` proves 10^(2q) ≤ 300q² · |A(2q)|. Encode a q-digit word and another q−1 digits in an actual earlier term. Apply `projected` to shifts and affine permutations of the first word modulo q. Oddness makes two invertible on the indices. Insert the other word in the free places. Recover both words using the emitted term, the offset, two affine parameters and one lost digit. The term has at most 2q digits. The periodic counting idea is due to [@Ho2ru](https://lefttosolve.com/api/desk/board?problem=oeis-a303462&since=2663210). The displayed bound is weaker than the later informal frequency estimate on that board. It has a direct Lean proof here.
+2. For every width k > 0, `growth` finds arbitrarily large n with |A(n+k)| > (10^k − 1/2) · |A(n)|. A permanent upper bound by this factor would contradict step 1 by exponential decay.
+3. A failed deletion of one leading digit maps to the least attained value with that suffix. This value is stuck, and the original leading digit suffices to recover the source. Consequently there are at most ten failed deletions per stuck value. Now the [general leading-block lemma for A301743](https://github.com/Magicalliuning/math-research-supplements/blob/6b10770793119f82409b88dcd109af561cb66c5a/increments/sum301/Window.lean) applies with the growth premise proved here. It gives an attained value starting with any prescribed m followed by 1. Guarded truncation then gives m.
+
+For a fresh replay, compile `Size` after `Powers`, then `High`. Run `python3 prepare_window.py` once and compile the generated `WindowHelper`, then `Average`. The script checks the pinned source hash and extracts only the three generic counting lemmas by Liuning Peng with OpenAI Codex, changing the import and namespace. No conjecture or sequence-specific implication about A301743 is assumed.
