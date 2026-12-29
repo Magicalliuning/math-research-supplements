@@ -28,6 +28,8 @@ import Thirty
 import OneChoice
 import Pairing
 import PairTail
+import Remaining
+import BothWays
 
 #print axioms OMA.solution
 #print axioms Tri286.term
@@ -288,3 +290,10 @@ import PairTail
 #print axioms Tri286.Pairing.mixed_progressions
 #print axioms Tri286.Pairing.short_pair
 #print axioms Tri286.Pairing.paired_cover
+#print axioms Tri286.Gate.unspent
+#print axioms Tri286.Gate.shrinks
+#print axioms Tri286.Gate.spend
+#print axioms Tri286.Gate.recurring_hit
+#print axioms Tri286.Gate.closed_tail
+#print axioms Tri286.Pairing.first_deadline
+#print axioms Tri286.Pairing.marks_outside

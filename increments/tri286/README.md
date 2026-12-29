@@ -35,9 +35,11 @@ The two diagonal labels give a parity-preserving permutation with distinct signe
 
 [PairTail.lean](PairTail.lean) uses this fact in the pairing restriction of [vavo, root note 3141498](https://lefttosolve.com/api/desk/board?problem=oeis-a286297&since=3141497). For two omissions at c and c+d with d = 1 or 2, the sum of the shifted left indicator and the opposite output indicator is eventually one. The calculation bypasses asymptotic projection densities by testing both directions in each residue class. In particular, arbitrarily late pairs of marks to the right of c with input labels x and x+d ensure that at least one of the two columns contains the value. The recurrence for individual marks alone does not guarantee these pairs.
 
+[BothWays.lean](BothWays.lean) converts the recurrence into actual row bounds. For every v, C and parity, there is a mark of that parity in a column below −C by row 14C+11+v and another in a column above C before row 1024(12C+10+v). The columns are not specified in advance. This proves recurrence on each side without giving a deadline for an individual target column.
+
 ## Opportunities and delays on the actual trajectory
 
-[Gate.lean](Gate.lean) ignores only the column when looking for a mark of value v at a cell. A row is an opportunity if no earlier v attacks it via the row or either diagonal. Through any cutoff T, v+1 opportunities are sufficient for a hit by T. If the column stays unserved, each such opportunity spends a different smaller value. One opportunity with all the smaller values blocked by earlier cells on any of the four lines is necessary and sufficient. This is a finite criterion. Infinite recurrence of opportunities is not established.
+[Gate.lean](Gate.lean) ignores only the column when looking for a mark of value v at a cell. A row is an opportunity if no earlier v attacks it via the row or either diagonal. Through any cutoff T, v+1 opportunities are sufficient for a hit by T. If the column stays unserved, each such opportunity spends a different smaller value. One opportunity with all the smaller values blocked by earlier cells on any of the four lines is necessary and sufficient. [Remaining.lean](Remaining.lean) shows that every opportunity before a hit strictly decreases the number of unspent smaller values. Thus a permanent omission eventually has no opportunities. This is a finite criterion. Infinite recurrence of opportunities is not established.
 
 [Delay.lean](Delay.lean) proves two distinct statements about the true row number.
 
