@@ -8,6 +8,7 @@ Liuning Peng (@Magicalliuning), 29 December 2026. Developed and formalized with 
 | --- | --- | --- |
 | One fixed nonzero digit d occurs in arbitrarily late pairs a(j) = 10ᵗ (10 a(i) + d) with i < j | [greedy_fixed_digit](ReturnActual.lean) | Unconditional for the actual greedy sequence |
 | Removing all trailing zeroes leaves an unbounded set of values | [unbounded_parts](Significant.lean) | Every valid stream |
+| Every listed terminal alphabet is escaped arbitrarily late | [leave_row](RankCases.lean) | Ten checked carry-rank assignments |
 | No eventually constant nonzero residue modulo any power of ten | [greedy_residue](EndActual.lean) | Unconditional |
 | No permanent Fibonacci continuation | [actual_no_tail](ResultTail.lean) | Actual sequence and queue law |
 | Equal six-digit heads, parities and least unused value can give different choices | [no_summary](Collision.lean) | Kernel-checked real cuts after 548 and 606 terms |
@@ -253,3 +254,11 @@ The optional cross-sequence check is separate from the main replay. See [compari
 The proof exhibits a single target 4075 at two **pre-decision** opportunities. After 548 terms the choice is 407. After 606 terms the choice is 4075. Both cuts have head 407514, odd term-string and unmatched lengths, and least unused value 53. The numerical bit saying whether 407 is already used distinguishes the pair. There is no claim that one bit suffices for other cuts or other targets.
 
 [Seed.lean](Seed.lean) derives the twelve-term seed using the method of [PR 385781](https://github.com/lefttosolve2/open-math-agents/pull/385781). [Certify.lean](Certify.lean) proves soundness of a checker for a proposed next term. It verifies the nonzero guard, freshness, and prior use of all required shorter cuts, and updates the exact queue by appending the adjacent sum with its actual carry. The candidate trace comes from [Lars Blomberg's OEIS b-file](https://oeis.org/A301743/b301743.txt). The files Stage120 through Stage606 verify each transition and the intermediate states by Lean kernel reduction. Neither an imported table assertion nor a trusted external evaluator is used. These finite statements do not establish recurrence at arbitrary scales.
+
+## Restrictions on eventual units digits
+
+[Transport.lean](Transport.lean) uses the adjacent sum rule to transport arbitrarily wide digit windows. For each width and lower bound on a returned term's index there is a finite H. Every sufficiently late adjacent sum has a shift of at most H decimal places whose low digits agree with those of a term past that bound. A term containing the end of the sum may be cut internally. If the cut prefix is long, it is itself a late term by guarded truncation. If it is short, shifting past it exposes the preceding term.
+
+[TerminalRanks.lean](TerminalRanks.lean) converts this statement into a necessary condition for an eventual units alphabet R that excludes zero. The allowed transitions go from x to (x+y+c) modulo 10, keeping both endpoints and y in R. The incoming carry c is 0 or 1. A rank strictly increasing along all such transitions rules out R. Indeed, if the units are eventually in R, every fixed number of terminal digits is eventually in R by guarded truncation. Starting with arbitrarily long blocks of rank at least j, the bounded shift theorem gives arbitrarily long blocks of rank at least j+1. The finite maximum rank makes this impossible.
+
+[RankCases.lean](RankCases.lean) checks ten assignments. In particular arbitrarily late units must lie outside {1,2,3,4}, and arbitrarily late units must lie outside {5,6,7,8}. The same holds for any subset of a listed row. These are exclusions, not a classification of which digits recur. The rank proof requires a nonzero units alphabet. It does not exclude a tail of multiples of ten. See [AuditRank.lean](AuditRank.lean).
