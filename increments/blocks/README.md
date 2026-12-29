@@ -78,3 +78,11 @@ This standalone edition includes the statement definitions and the exact R3.H1 t
 ## One-layer prescribed sums
 
 [Conditional Lean proof for c ≤ n](scan.md) formalizes @Alex-Bouchet's scan across the positive layers. The only remaining premise in this proof is a one-layer partition result, for which the cited classical theorem suffices.
+
+## A single missing label
+
+[Gap.lean](Gap.lean) proves a balancing lemma for the single-layer approach. Partition {1,…,N} with at most one missing label into m≥1 groups of unrestricted cardinality, allowing empty groups. Assume the sum is at least Nm. In **every** partition minimizing the sum of squared group sums, the attained sums form an integer interval. [GapEnergy.lean](GapEnergy.lean) proves the exchange bound. The squared-sum method also appears in [@dataventurex's R3](https://github.com/lefttosolve2/open-math-agents/pull/394521).
+
+For a hypothetical gap between sums ≤l and ≥l+2, a smaller label on the low side and a larger label on the high side must straddle the missing label r. Otherwise some consecutive pair could be exchanged. A zero here means no item, so a high row cannot contain any value ≤r. Swapping r−1 with r+1 preserves energy and reverses the sides of the two rows. Their remaining entries have the same total. If both remainders are nonempty, choose one entry from each. They are distinct, and both must exceed r since each is on the high side in one optimum. In one of the two optima the smaller is low and the larger high, a contradiction. Thus l=r−1. Every high row must now be a singleton by the single-item transfer bound. This contradicts the mean condition. The two-optimum argument is in [GapCross.lean](GapCross.lean).
+
+This proves existence of gapless sums, without asserting that all sums are equal. For [replay](gap-verification.txt) use the same environment as above with modules Positive, GapEnergy, GapCross, Gap and GapCheck in that order.
