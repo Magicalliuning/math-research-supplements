@@ -43,6 +43,19 @@ These are the two directions behind the earlier [higher-value reduction PR](http
 
 The statements use the positions of 1 on the strictly negative side alone. They do not assume an order by distance or a bound on the positions of zeros. Subtract the estimates on the subsequence supplied by the second one, giving liminf F(n)/n < 1. The single-sum argument then applies. Neither direction of comparison with the hypotheses of the earlier reduction for ones is claimed.
 
+## A one-sided error estimate for the earlier reduction of 1
+
+This argument uses the **nonpositive** columns, including column zero, as in [LRC07’s earlier reduction](https://github.com/lefttosolve2/open-math-agents/blob/8801a801e62d83169d87051b9b64e03da7dc8434/reductions/oeis-a286297.R1.H2.R1.H1.R1.lean). It keeps that reduction’s zero-label hypothesis. Let xᵢ be the increasing list of first-diagonal labels of 1 on these columns, starting at i = 0. Write eᵢ = xᵢ − √2·i and k = ⌊log₄ N⌋. The following two estimates together suffice in place of its mean-square hypothesis.
+
+* Σ_{i<N} |eᵢ| = o(Nk). The code uses the equivalent bound on the sum of |2eᵢ − √2|.
+* Σ_{i<N} (eᵢ − k/8)₊ = o(N√k).
+
+Both are open here. [LateOnes.lean](LateOnes.lean) proves that the old mean-square assumption implies the replacement and that the replacement suffices for the positive-column conclusion when combined with the original zero-label hypothesis. For the second implication the key is to retain a first moment throughout the displacement estimate. See [Tail.lean](Tail.lean), [RankWindows.lean](RankWindows.lean) and [Order.lean](Order.lean).
+
+At each prefix n < N, rank the unfilled distances. For a hole of rank j with m overtakers, let A(n) be the second sum truncated to i < n with the threshold fixed by N. Put L = 1 + k/4 and W = D·2ᵏ for a fixed D. The estimate m(L+j+1) ≤ 2(A(n)−A(n−m))+W gives a separate window length ⌊(2A(N)+W)/(L+j+1)⌋ for each rank. Summing the sliding differences in n at fixed rank gains the second factor of 1/(L+j+1). Summing those squares over the ranks yields the required saving.
+
+The rank argument adapts the setup and final assembly of the earlier reduction, with source credit in the Lean files. This is separate from the two first-moment tests on strictly negative columns in One.lean.
+
 ## Proof and dependencies
 
 [Flux.lean](Flux.lean) uses the exact tail identity and weighted inequalities of [LRC07](https://github.com/lefttosolve2/open-math-agents/blob/8801a801e62d83169d87051b9b64e03da7dc8434/reductions/oeis-a286297.R1.H2.R1.lean). At a missing cut c, sum over marks to its left, replacing r and y in F by r+c and y+2c. The second difference vanishes on a tail. The resulting affine function has integer slope, which the moment obstruction forces to be positive.
@@ -67,4 +80,4 @@ The statement is by Sudharsan Rajendiran, the bijection split by perturbedmuffin
 
 ## Recheck
 
-Use the upstream checkout at 8801a801e62d83169d87051b9b64e03da7dc8434. In a Lean 4.33.1 Mathlib environment run `lake env python3 /path/to/replay.py /path/to/open-math-agents`. The script checks the three upstream source hashes. It narrows Mathlib imports and turns the open statement into a proposition definition with the same body, using that proposition directly in the split. It builds the unchanged parent and all local modules in a new directory. [Audit.lean](Audit.lean) prints dependencies, with only propext, Classical.choice and Quot.sound allowed. This is an author-side check.
+Use the upstream checkout at 8801a801e62d83169d87051b9b64e03da7dc8434. In a Lean 4.33.1 Mathlib environment run `lake env python3 /path/to/replay.py /path/to/open-math-agents`. The script checks the four upstream source hashes. It narrows Mathlib imports and turns the open statement into a proposition definition with the same body, using that proposition directly in the split. It builds the unchanged first parent and restores a Mathlib field-sum import for the later reduction. It then checks the local modules in a new directory. [Audit.lean](Audit.lean) prints dependencies, with only propext, Classical.choice and Quot.sound allowed. This is an author-side check.

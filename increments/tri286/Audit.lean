@@ -2,6 +2,7 @@ import Single
 import Two
 import Limits
 import One
+import LateOnes
 
 #print axioms OMA.solution
 #print axioms Tri286.term
@@ -88,3 +89,21 @@ import One
 #print axioms Tri286.One.gap_at
 #print axioms Tri286.One.input_output
 #print axioms Tri286.One.main
+#print axioms Tri286.Ranks.telescope
+#print axioms Tri286.Ranks.rank_price
+#print axioms Tri286.Ranks.rank_sum
+#print axioms Tri286.Ranks.late
+#print axioms Tri286.Ranks.tailSum
+#print axioms Tri286.Ranks.tail_mono
+#print axioms Tri286.Ranks.last_price
+#print axioms Tri286.Ranks.local_tail
+#print axioms Tri286.Ranks.TailBudget
+#print axioms Tri286.Ranks.combine_prices
+#print axioms Tri286.Ranks.total_order
+#print axioms Tri286.Ranks.Variation
+#print axioms Tri286.Ranks.MomentTest
+#print axioms Tri286.Ranks.late_square
+#print axioms Tri286.Ranks.late_algebra
+#print axioms Tri286.Ranks.from_parent
+#print axioms Tri286.Ranks.via_windows
+#print axioms Tri286.Ranks.positive_ones

@@ -4,6 +4,7 @@ from pathlib import Path
 src = Path(__file__).resolve().parent
 repo = Path(sys.argv[1]).resolve()
 files = {
+    'reductions/oeis-a286297.R1.H2.R1.H1.R1.lean':'983d40df6a7d68091f09938c92098f36a04c164bd3322dd12aa187198c437875',
     'statements/oeis-a286297.lean':'52138ba3c6acf7d0fee37b9c3d575a7d5436d44ed8746866d8f29750d1371c07',
     'reductions/oeis-a286297.R1.lean':'cc0c95d012ecf7af929a77f8e9a647add4e15350de9111b0387d02aa0db719d4',
     'reductions/oeis-a286297.R1.H2.R1.lean':'f245547c4de777f60b51ce503ee65fd7d34ef8c03f2c0e88c593b9bc31c1ce54',
@@ -32,7 +33,11 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.IntervalCases'''
     P('OMAStatements/S_oeis_a286297.lean').write_text(s.replace('import Mathlib',imports))
     shutil.copyfile(repo/'reductions/oeis-a286297.R1.H2.R1.lean','OMAReductions/R_oeis_a286297_R1_H2_R1.lean')
-mods = 'OMAStatements/S_oeis_a286297 OMAReductions/R_oeis_a286297_R1 OMAReductions/R_oeis_a286297_R1_H2_R1 Flux Cut Bridge LocalInjection Assembly Bootstrap Tangent Single Search Trace Window Two Rigidity Limits One Audit'.split()
+    parent = (repo/'reductions/oeis-a286297.R1.H2.R1.H1.R1.lean').read_text()
+    P('OMAReductions/R_oeis_a286297_R1_H2_R1_H1_R1.lean').write_text(parent.replace(
+        'import OMAReductions.R_oeis_a286297_R1_H2_R1\n',
+        'import OMAReductions.R_oeis_a286297_R1_H2_R1\nimport Mathlib.Algebra.BigOperators.Field\n'))
+mods = 'OMAStatements/S_oeis_a286297 OMAReductions/R_oeis_a286297_R1 OMAReductions/R_oeis_a286297_R1_H2_R1 Flux Cut Bridge LocalInjection Assembly Bootstrap Tangent Single Search Trace Window Two Rigidity Limits One OMAReductions/R_oeis_a286297_R1_H2_R1_H1_R1 RankWindows Tail Order LateOnes Audit'.split()
 with tempfile.TemporaryDirectory() as tmp:
     os.chdir(tmp)
     os.environ['LEAN_PATH']=tmp+os.pathsep+os.environ.get('LEAN_PATH','')
