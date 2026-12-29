@@ -143,6 +143,19 @@ $$F(z)\quad\Longleftrightarrow\quad a+b<B\quad\Longleftrightarrow\quad b<B/2\ \t
 
 Outside the last row $a=B-1$, only the top bit of $b$ needs testing. Indeed if $b\ge B/2$, a simultaneous pass would require both $a$ and $a+b+Ba$ to be even, contrary to the oddness of $b$. With $b<B/2$ one has $3b<B$. A carry in the middle would force $F(a+1)$, hence $3(a+1)<2B$ outside the last row. These two inequalities preclude the carry. The final theorem applies this one-bit test at a greedy winner.
 
+## At least half in the unrestricted square
+
+Let $B$ be a power of two at least 8. Form the full set $S$ of odd $z<B^2$ such that $(B+1)z$ is fibbinary. Then
+$$|S|\le 2\,|\{z\in S:F(z)\}|.$$
+
+[Match.lean](Match.lean) constructs an injection from failures into successes. [Half.lean](Half.lean) proves the cardinality bound and a version with a correction for any subset. For $B=8$ the six eligible arguments are $1,9,29,33,57,61$, and the three successes are $1,9,33$.
+
+Write $D=B/2$, $z=aB+b$. Outside the last row a failure has $b\ge D$ and a carry. The product's top block is $a+1$, also at least $D$ by the strict leading-bit bound. The low seam forces $a$ odd. Removing the two leading bits and the final one leaves $x=a+1-D$ and $y=b-D-1$. Then $x,y,x+y$ are even fibbinary integers, $2x<D$, $2y+1<D$, and $4\mid y$. Send the pair $(a,b)$ to $(2x,2y+1)$. Its two blocks and their sum pass the required tests.
+
+For the last row $a=B-1$, send $b\ge D$ to $(D,b-D)$. Send $b<D$ to $(1,b)$ if $b\equiv1\pmod8$ and to $(0,b)$ otherwise. These choices avoid the interior images. The proof supplies an explicit inverse on all images.
+
+For any $A\subseteq S$, let $E$ consist of failures in $A$ whose matched successes lie outside $A$. Then $|A|\le 2|\{z\in A:F(z)\}|+|E|$. In particular the half bound cannot simply be assumed for a sample restricted by divisibility or the greedy sequence. This is an arithmetic result about the square range. The fixed-width comparison in [PR #400585](https://github.com/lefttosolve2/open-math-agents/pull/400585) remains open.
+
 ## Verification
 
 Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches four hash-pinned upstream sources, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1, R2 and a local copy of Sparse.lean called SparseLiteral.lean. It builds in a fresh temporary directory. [Audit.lean](Audit.lean), [CheckComparison.lean](CheckComparison.lean), [CheckSwitch.lean](CheckSwitch.lean), [CheckRatio.lean](CheckRatio.lean), [CheckCount.lean](CheckCount.lean), [CheckTails.lean](CheckTails.lean), [CheckTrace.lean](CheckTrace.lean), [CheckReflect.lean](CheckReflect.lean), [CheckJoin.lean](CheckJoin.lean) and [CheckSparse.lean](CheckSparse.lean) print the axiom dependencies. The expected set is propext, Classical.choice and Quot.sound.
