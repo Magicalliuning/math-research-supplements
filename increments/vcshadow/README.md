@@ -4,6 +4,19 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization 
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Equivalent remaining problem
+
+[**VCShadow.conjecture_iff_no_residual**](Residual.lean) reduces the full conjecture to the nonexistence of the single family described by `ResidualFamily`. This reduction retains both directions of equality. It uses the earlier [minimal tight family](../../partial-results-20261228/shadows/ShadowTight.lean) and [one-interior-rank theorem](../../partial-results-20261228/shadows/ShadowOneMiddle.lean). A failure of the inequality itself also yields such a family. No proof of nonexistence is asserted.
+
+For the statement in this directory, a **larger member** has size strictly greater than $d+1$. The residual family has all of the following properties at once.
+
+* The actual shadow and family have equal size. Every proper nonempty subfamily has strictly more shadow faces than members. Two different member sizes occur strictly between $d$ and $|\bigcup F|-d$, so at least $2d+3$ points are used.
+* At least $d+4$ members are larger. Removing any $d$ members still leaves a pair sharing a $(d+1)$-face. At the minimum size $m$, some pair of larger-than-$m$ members shares an $m$-face. Three larger members violate the fixed-differences condition below.
+* A nonempty face of size below $d$ has a nonzero signed inclusion moment while all its strict supersets up to size $d$ have zero moments. The bound on the largest member below holds for the same family.
+* The two-rank and end-rank cases split into an invertible incidence matrix or the indicated support obstructions in the code. Singularity is never required as a premise of the original question.
+
+The files here reduce the minimum $d$ in this formal residual problem to two. [Zhao and Ge, Theorem 4.4](https://arxiv.org/pdf/2611.24505#page=8) also treats $d=2$ on paper. That additional theorem is not assumed in this Lean equivalence.
+
 ## Two sizes with points outside the upper support
 
 [**VCShadow.two_rank_cut_injective**](TwoRankBound.lean) proves full row rank on the actual $d$-shadow for sizes $d+1$ and $b>d+1$ when every smaller member uses a point outside the union of the larger members. The outside point can depend on the member. This gives the inequality. This result alone does not classify equality. In the reverse direction, any dependence in a two-size family has a nonzero support in which **some smaller member is covered by the union of the larger ones**.
