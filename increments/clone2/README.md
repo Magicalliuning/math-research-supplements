@@ -2,6 +2,8 @@
 
 Liuning Peng · [ORCID](https://orcid.org/0009-0004-2819-1782) · 29 December 2026
 
+[A finite-moment counterexample in every degree](finite-moments.md) holds even for the same pure input and unitarily equivalent mixed blocks. The true Bell payoff and the endpoint resolvent differ in opposite directions.
+
 [An input-level counterexample](bell-probe.md) has identical two-party marginals and identical endpoint tests of every degree, yet the joint Bell scores differ by 1/8.
 
 [A rational gate witness](gate-witness.md) excludes every common parameter at or above 0.29803 in the fourth-degree test. The parameter 1/4 still passes on that endpoint direction.
