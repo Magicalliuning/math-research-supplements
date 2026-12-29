@@ -118,13 +118,26 @@ of the six labels also has a three-copy word. The proof allows a different
 permutation for each family. This step certifies the templates themselves.
 A separate coverage argument is required to settle the minimum.
 
+## Certified incidence table
+
+[Columns.lean](Columns.lean) and [Pack.lean](Pack.lean) pack families
+side by side into bits of natural numbers. Starting from the 26 templates,
+five successive stages apply swaps with the next left label, retaining
+the identity as one option. [Tables.lean](Tables.lean) provides the
+six intermediate tables as numerals and proves each equality to its
+defining recursion by kernel reduction. This gives 18,720 columns with
+repetitions allowed. By `table_sound`, for each bit position j the masks
+having bit j set form a simultaneously three-representable family. Thus
+a nonzero bitwise intersection suffices to certify a family. The remaining
+question is whether all required intersections are nonzero.
+
 ## Replay
 
 Use Lean 4.33.1 with Mathlib for that toolchain. From a Mathlib project with
 the files in its root, run
 
 ```sh
-for module in Alignment Ends Eight Conflict Period Finite Four Bridge Witness Bank Templates Masks; do
+for module in Alignment Ends Eight Conflict Period Finite Four Bridge Witness Bank Templates Masks Columns Pack Tables; do
   LEAN_PATH=. lake env lean -o "$module.olean" "$module.lean" || exit 1
 done
 ```
