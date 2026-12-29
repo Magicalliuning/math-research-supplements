@@ -403,3 +403,37 @@ OK split/West1x36
 6b1a6df38166f1ae7cb4257ded82f4649698cf787b268cbc72e42a6041088020  West9x36.lean
 'DelacorteRadialBound.Pack.West9x36.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK split/West9x36
+4f17db32c9cb802c572dd0fdb5253d469770eb7caefb0db0a32228a667150f01  West1x30.lean
+'DelacorteRadialBound.Pack.West1x30.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/West1x30
+8e1da89c17733404bfccf657b433b12046df3982005a7fb3d0884a213a018e09  West1x40.lean
+'DelacorteRadialBound.Pack.West1x40.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/West1x40
+8f5d744553907f9ebcf6e6f525975803119283464d798dd828a8d844349796c1  West1x48.lean
+'DelacorteRadialBound.Pack.West1x48.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/West1x48
+d515cf22950cca60a3cccb928bff0473d549c3d2615afe23e34f9d9c42ad2617  West1x24.lean
+'DelacorteRadialBound.Pack.West1x24.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/West1x24
+a9cd52c87dd7a39f54462efde24f396fc90c4c8c4732586c9f091bcfc597a338  West9x30.lean
+'DelacorteRadialBound.Pack.West9x30.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/West9x30
+edee3dc70fd0e5fdb1e179c3749f9f50da8778f05067576cc798c3390447ac9b  West9x40.lean
+'DelacorteRadialBound.Pack.West9x40.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/West9x40
+4947cd8cd8bc6a4596397c55cc4f8648bbd5dd3b45e71030b23016e745cd2267  West9x48.lean
+'DelacorteRadialBound.Pack.West9x48.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/West9x48
+6935f543d208c153c8ae6bffa37c900bba545ffa7996ebf608ecb0c8c88ea860  West9x24.lean
+'DelacorteRadialBound.Pack.West9x24.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/West9x24
+c070e56baf4fac14a03b541161706bf8ad97b281f771de9cfb035fd80a1cb0a8  Out1x79x80x71.lean
+'DelacorteRadialBound.Pack.Out1x79x80x71.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Out1x79x80x71
+c89d6abfb1e873266cf5156b756f9cec0b16244f0a4734137ac48e5963152d4a  Out9x79x80x71.lean
+'DelacorteRadialBound.Pack.Out9x79x80x71.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Out9x79x80x71
+b5a700a43c8557ef787bc5a4109e263fd00a833fb3f50cb7a36b9847259097ac  West.lean
+'DelacorteRadialBound.Nine.west' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteRadialBound.Nine.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/West

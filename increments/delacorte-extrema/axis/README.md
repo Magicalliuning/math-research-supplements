@@ -125,3 +125,7 @@ For just the order-eight result and the direct check against the H4 declaration,
 ## Additional restrictions in the two near-west frames at order nine
 
 Normalize 60 at (0,0) and 72 at (0,8). Suppose 80 is at (0,1) or (1,0). A board scoring at least 298,864 must put 36 at (8,0). If it does not, the respective bounds are [298,851](West1x36.lean) and [298,837](West9x36.lean). Each bound uses all completions, including ties with no prescribed radius for another label.
+
+[West.lean](West.lean) forces additional placements for both of these near-corner frames. Number the cells by rows from zero. Label 36 occupies 72 and 24 occupies either 18 or 54. The triple of positions of (30,40,48) must be (71,79,80), (71,80,79) or (79,71,80). The estimates apply at equality as well as above the record. The tightest of these exclusion certificates bounds the score by 298,863, one below the record.
+
+The theorem `Nine.smaller` is an equivalence for the original upper bound at 298,864. It leaves twelve near-corner frames of eight fixed labels and three all-corner placements of the original three landmarks. The remaining labels are unrestricted. No universal bound on these surviving families is asserted.
