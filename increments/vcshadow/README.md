@@ -1,8 +1,20 @@
 # Actual shadows of antichains of bounded VC dimension
 
-Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization with OpenAI Codex.
+Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
+
+## Ruling out nine-point dimension-three failures, seven-point gap-one completeness, and six-point classification
+
+Eleven new modules extend the dimension-two gap-one theory and raise the dimension-three support lower bound from nine to ten:
+
+* [**Sections.seven_complete**](SevenGap.lean) proves pair-shadow completeness on at most seven used points: any antichain of VC dimension at most two, minimum size at least three, and $|H_2(F)|\le |F|+1$ on $|\bigcup F|\le 7$ has complete pair shadow on $\bigcup F$. It builds on `five_shattered_sharp`, `five_shadow_ge`, `large_two_five_gap`, and `seven_link_le`.
+* [**Sections.six_gap_one_classify**](SixClassify.lean) proves `three_uniform_six_le_13` (every 3-uniform VC-2 family on six points has at most 13 members) and classifies every nonempty gap-one VC-2 antichain with minimum size at least three on at most six used points as either `Layer 2 F` or a single-omission complete layer `Q.powersetCard r \ {X}` with $3\le r$ and $|Q|=r+2$.
+* [**Sections.nine_no_failure**](NineNoFailure.lean) and [**Sections.dimension_three_iff_windows_ten**](TenFiniteThree.lean) rule out every dimension-three failure on at most nine used points (`Failure3.support_ge_ten : 10 ≤ (usedPoints F).card`), combining `FanNine.five_petals`, `SixClassify.six_gap_one_classify`, and `SevenGap.seven_complete` (using that `{x, t, z}` is also a hole to rule out `z` from `twins x y F`). This raises the finite-window lower bound in `FiniteThree` from `9 ≤ n` to `10 ≤ n`.
+* [**Sections.one_hole_no_full_rest**](OneHoleFullU.lean) and [**Sections.one_hole_no_minus_one**](OneHoleMinusOne.lean) rule out single-omission layers `U.powersetCard r \ {X}` (`r ≥ 3`, `|U| = r + 2`, `U ⊆ (rest x y F).erase z`) as `twins x y F` at any 1-hole pair `missingLink F x y = {z}` of a `Failure3` family (and full layers on the entire `U = (rest x y F).erase z` when `|U| ≥ 6`).
+* [**Sections.near_link_degree_le_omit**](NearDegreeLaw.lean), [**Sections.graph_shattered_deficit_le**](GraphDeficit.lean), [**Sections.nonedge_shattered_deficit**](LinkBudget.lean), [**Sections.nonedge_graph_endpoint_bound**](GraphEndpoint.lean), and [**Sections.nondeletable_of_layer_minus_one_classify**](NoAttach.lean) prove sharp gap-one local laws, graph shattered-pair deficit bounds (`|Q|-3` even, `|Q|-4` odd), endpoint degree bounds (`|N(v)|+4 ≤ |∪F|`, `+5` for odd `|N(u)|`), and non-attachability into `Layer 2` or single-omission layers (`no_deletable_into_layer_minus_one_any`).
+
+These eleven modules passed Lean 4.33.1 checks (zero `sorry`, zero warnings, axioms `[propext, Classical.choice, Quot.sound]`). No claim is made here regarding the full conjecture (the dimension-three residual window is now `10 ≤ n ≤ limit3 t`, and the seven-point gap-one classification is still in progress).
 
 ## Gap-one pair shadow completeness on six points and five-point shattered pairs
 
