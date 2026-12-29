@@ -77,3 +77,14 @@ Theorem `erase` cancels **every full turn** in $A(2U_k+w)-2A(U_k)$. Theorems `up
 * If $w\le B_p(w)$ there, then $J(k)\ge B_p(w)(s)$.
 
 The two corrections may differ. The comparison is uniform in the support size and requires no lower bound on the entries of the correction. It leaves open the construction of witnesses with uniformly bounded source costs for every actual residue field.
+
+### Necessity of the four-phase test
+
+`Witness.lean` proves that the preceding two certificates characterize the doubling step exactly. At any fixed scale the actual difference $W=U_{2k}-2U_k$ has finite support, equals $-1$ at the source and vanishes on and below the axis. The off-source inequalities hold as equalities and $B_p(W)(s)=J(k)$. Thus `RotorCycles.certificates` gives both directions for each integer bound, and `RotorCycles.criterion` connects the uniform statement directly to the original counting step. The exact witness alone supplies no uniform estimate.
+
+This extension by Liuning Peng with OpenAI Codex (GPT-6) imports `Residue.lean`. In a Mathlib project, from a fresh directory containing both files, run
+
+```sh
+lake env lean -j1 -o Residue.olean Residue.lean
+lake env bash -c 'LEAN_PATH="$PWD:$LEAN_PATH" lean -j1 Witness.lean'
+```
