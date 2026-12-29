@@ -1,3 +1,4 @@
+import Eight
 import Minimum
 import Long
 open V13
@@ -99,3 +100,13 @@ example : ∃ v : Fin 14 → EuclideanSpace ℝ (Fin 3), Function.Injective v �
 #check V13.depthSix
 #print axioms V13.escape133
 #print axioms V13.depthSix
+#check V13.noSeven
+#check V13.intervalEight
+#print axioms V13.Gram.refute
+#print axioms V13.Gram.impossible
+#print axioms V13.fullPathSeven
+#print axioms V13.noSeven
+#print axioms V13.intervalEight
+example (n : ℕ) (v : Fin n → EuclideanSpace ℝ (Fin 3)) (hv : Shape v)
+    (hm : ∃! x, unstable (hull v) (centroid (hull v)) x) : 8 ≤ n :=
+  V13.intervalEight.1.trans (V13.least.2 (show attainable n from ⟨v,hv,hv.body.inside,hm⟩))

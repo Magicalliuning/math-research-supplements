@@ -6,7 +6,7 @@ For a full-dimensional convex polytope in Euclidean three-space with uniform vol
 
 ## Verified interval and the remaining question
 
-[Minimum.lean](Minimum.lean) proves $7 \le V_U \le 14$ for the least attainable count. The endpoints are known. This is a Lean proof under the original strict boundary-maximum and volume-centroid definitions. It does not certify stronger lower bounds proposed elsewhere.
+[Eight.lean](Eight.lean) proves $8 \le V_U \le 14$ for the least attainable count defined in [Minimum.lean](Minimum.lean). Both numerical bounds were known. This is a Lean proof under the original strict boundary-maximum and volume-centroid definitions. It does not certify stronger lower bounds proposed elsewhere.
 
 * [Six.lean](Six.lean) gives a short proof of the lower bound of Bozóki, Domokos, Papp and Regős.
 * [Mattioni.lean](Mattioni.lean) verifies [Claudio Mattioni's 14-vertex example](https://doi.org/10.5281/zenodo.24286668), using the vertex array from V14_integer.json under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The data are translated by $(242,454,-13)$ so that vertex 6 becomes the cone apex. The vertex order is unchanged. The decomposition, arithmetic certificates and Lean verification are separate work.
@@ -102,6 +102,16 @@ The first three-step bound requires a chain of four strict radius drops from som
 
 [Long.lean](Long.lean) proves V13.depthSix. In a mono-unstable solid with at most seven vertices, at least one vertex cannot be reached from the root within five weak steps. If all vertices were reachable in five steps, take a shortest five-step path and apply the three-mark test to its first three vertices. Only one extra vertex is available. A predecessor that would reach it within five steps must give one of the forbidden walks. This leaves the six-step chain to examine and by itself does not raise the numerical lower bound.
 
+## An integer certificate for the seven-vertex chain
+
+[Eight.lean](Eight.lean) proves V13.noSeven and V13.intervalEight. This finishes the last case remaining from V13.depthSix. A shortest six-step walk exhausts seven vertices in strictly decreasing order of radius. Number the corresponding centroid-relative vertices $X_0,\ldots,X_6$.
+
+For $u=X_0+X_2$, some $j$ satisfies $u\cdot(X_0+3X_j)\le0$. For $w=X_2+X_4-X_5$, some $k$ satisfies $w\cdot(X_2+3X_k)\le0$. These follow from the one-point centroid inequality. The six steps give $X_i\cdot(X_i-X_{i-1})\le0$ for $1\le i\le6$.
+
+[GramSeven.lean](GramSeven.lean) handles $j=0,1,2,3,4$ using only the first direction. For $j=5,6$ it uses the second direction as well and handles all seven choices of $k$. Each of the 19 cases gives a nonnegative integer combination of the required nonpositive forms equal to a sum of squared norms with a strictly positive coefficient on $\|X_0\|^2$. [Gram.lean](Gram.lean) checks the full symmetric matrix identity and derives the contradiction. The factor of two in the symmetric matrix convention occurs on both sides.
+
+The search used Clarabel and rational completion of squares. Only the integer certificates enter the theorem. This gives a formal proof of a known interval. For other routes to the same or stronger numerical bounds see [PR 288843](https://github.com/lefttosolve2/open-math-agents/pull/288843), [PR 323083](https://github.com/lefttosolve2/open-math-agents/pull/323083) and [PR 298458](https://github.com/lefttosolve2/open-math-agents/pull/298458).
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -112,6 +122,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all twenty-seven local modules in order into an empty output directory. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all thirty local modules in order into an empty output directory. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.

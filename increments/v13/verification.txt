@@ -27,7 +27,10 @@ c663a85129f97a436e45ed1ad0cbccfeee7212efcf3283c8f65a2fc1af1dd5ae  Escape.lean
 13835c0df2bbe331f5ec6947b4b22adda3e9a65d3fd63f10a077cd8a19ecd552  Deep.lean
 d469fe5aadc857a264ef5fde6de3df214ed1a157fcf6efece984a2956a087b69  Fork.lean
 71b3115ba47c2d69fe7efd1a54d16aeafe69421f0b116131b03da37887a19d4c  Long.lean
-06f82f52e101b685155617769221a21884b8b2579fef7cc28ef912d7e9ed2427  Audit.lean
+3d8d892bd5abcad66e2c143737e8a04bb801c916b45197c7c1ef676b60689d25  Gram.lean
+d0809c29ba2a0ac62709fefe09d832e35b3c2dd65e3f152b7c3945d70e38eb3e  GramSeven.lean
+385551d94f4d72baa8066c6b7e21a059ed83191d971e20a6c6cf5254c840aa0d  Eight.lean
+590000287106329169cb118dcd067c2bb16f710cdcbf6fb257422c37c9064436  Audit.lean
 structure V13.Shape {ι : Type} (v : ι → E) : Prop
 number of parameters: 2
 fields:
@@ -166,4 +169,11 @@ V13.depthSix {ι : Type} {v : ι → E} {r : ι} [Fintype ι] (h : Shape v) (siz
   (m : monoAt (hull v) (v r)) : ∃ i, ¬within v r i 5
 'V13.escape133' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.depthSix' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed Boundary Tiles Cover Moment Blocking Simultaneous Main Cuts Support Chain Reach Coefficients Section Short Six Reference Fan Facet FanCheck Exact Mattioni Minimum Escape Deep Fork Long Audit
+V13.noSeven : ¬attainable 7
+V13.intervalEight : 8 ≤ minimum ∧ minimum ≤ 14
+'V13.Gram.refute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Gram.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.fullPathSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.noSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.intervalEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Boundary Tiles Cover Moment Blocking Simultaneous Main Cuts Support Chain Reach Coefficients Section Short Six Reference Fan Facet FanCheck Exact Mattioni Minimum Escape Deep Fork Long Gram GramSeven Eight Audit
