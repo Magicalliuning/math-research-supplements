@@ -1551,3 +1551,9 @@ ba3520c8afa0272429249fc1d42cf076a22eeb128cd4c4237c111933b9f45915  Orbit3.lean
 9769bd17e5a6c7f95fbe700d52537e1371fa27058f6d51fe79359ff251fa75f4  Orbit4.lean
 'V13.Tube.reject4' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed RadiusTest Branches Orbit3 Orbit2 Orbit4
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+ec656269bfed0b8bf158b1ed4250dd6eddf608752427fe6529707526d005d7d7  Orbit1.lean
+'V13.Tube.reject1' depends on axioms: [propext, Classical.choice, Quot.sound]
+52b188200f6de367a7ec6e8c473b7e84229f8f324be0181285b8e09b3dfae6b7  Orbit5.lean
+'V13.Tube.reject5' depends on axioms: [propext, Classical.choice, Quot.sound]
