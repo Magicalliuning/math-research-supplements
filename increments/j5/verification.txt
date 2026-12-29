@@ -661,6 +661,11 @@ Building EffectSpectra
 'Qutrit.U126.all_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.U126.three_values' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Qutrit.U126.curve126' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building TailSix
+'Qutrit.TailSix.triple_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.third_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.completion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.range_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Qutrit
 replaying Qutrit
 Replaying Faces
@@ -799,4 +804,6 @@ Replaying AllEffects
 replaying AllEffects
 Replaying EffectSpectra
 replaying EffectSpectra
+Replaying TailSix
+replaying TailSix
 clean replay passed

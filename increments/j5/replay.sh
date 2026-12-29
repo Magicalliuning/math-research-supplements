@@ -14,7 +14,7 @@ elif [[ ${1:-} != --core ]]; then
   base="${BASE_Z2:-../../two-qutrits/lean/BaseZ2.lean}"
   echo 'e919510a3d38978144f6b734f5501dba8d3d9ead6101bdfe1350a8cba686781d  '"$base" | sha256sum -c -
   cp "$base" "$out/BaseZ2.lean"
-  modules+=(BaseZ2 RankTwo PairExclusion Assemble Prepare FullArc EffectBlocks AllEffects EffectSpectra)
+  modules+=(BaseZ2 RankTwo PairExclusion Assemble Prepare FullArc EffectBlocks AllEffects EffectSpectra TailSix)
 fi
 for name in "${modules[@]}"; do
   if [[ "$name" = BaseZ2 ]]; then

@@ -12,6 +12,10 @@ All intervening entries are allowed subject to the feasibility and ordering assu
 
 This formalizes the result of Pei Li and Bang-Hai Wang in [their 21 December 2026 analytic archive](https://zenodo.org/records/25471971), U126-all-effect, entry 37, notes 10839d90, d8246cec and 29b5fea3. For the earlier extreme-point classification see [Nalan Wang, Lin Chen and Zhiwei Song, Table I](https://arxiv.org/pdf/2603.20717#page=10), [Physica Scripta 101 (2026), 315210](https://doi.org/10.1088/1402-4896/ae9148). The classification, the mathematical separability claim and the Lean reconstruction have distinct scopes.
 
+**Prior Lean record.** The same public analytical archive refers to a previous Lean theorem APPT.Arc126Proof.all_effect126_certified in notes 8fbcfe23 and 816a67c0. The former records source digest 4d14d3fae31c7baaba5c6df8575cc37f672374751c94ea6915d266c394d57e6e and an earlier standard-axiom audit. The 14 modules distributed in the companion 04-lean.zip do not include this module. We have not independently replayed that earlier proof. The present construction is an independent Lean reconstruction of their mathematics, with no claim of first formalization.
+
+[TailSix.lean](TailSix.lean) proves the uniform completion criterion. For a ≥ b ≥ 0, fix the largest, second and smallest entries to 1+a, 1+b and 1, respectively. Every ordered completion is feasible and absolutely separable if and only if a+b² ≤ 2. Necessity uses one particular completion with the second increment repeated. No fixed trace is imposed before completing and rescaling the spectrum. The input and conclusion follow Li–Wang's note 10839d90.
+
 ## Unequal positive two-column branch
 
 [FullArc.lean](FullArc.lean) proves **Qutrit.U117.last_seven**. Every feasible spectrum satisfying λ₃ = λ₉ is absolutely separable. In particular the two elevated eigenvalues may be unequal. With bottom value one and increments a ≥ b ≥ 0, [arc_feasible](Arc.lean) gives precisely a² + b² ≤ 4. The theorem **two_column_sep** proves directly for arbitrary complex x,y that I + xx† + yy† is separable if ‖xx† + yy†‖²_F ≤ 4. No normalization or orthogonality is imposed on the columns.
@@ -214,6 +218,10 @@ This is a simultaneous feasibility result for the residual two rows. The final s
 * [EffectSpectra.lean](EffectSpectra.lean) selects the negative spectral flag off the least eigenline. For a trace-one block-positive witness with increasing roots w this yields (2−β²)(−w₁) + β Σᵢ₌₂⁹ max(0,−wᵢ) ≤ 1. The full orbit criterion follows by the spectral reduction.
 
 Another [computer-assisted full-spectrum claim from 22 December](https://github.com/a22886/low-dim-ASEP-APPT/tree/8bce4aa18923421a66d54f15960fe44b25f22a13) uses different contact conditions and fourth moments. Its verification log is an author record. Its numerical proof has not been reconstructed here. The two subfamilies above do not settle the full question.
+
+## A remaining three-increment face
+
+For a ≥ b ≥ d ≥ 0 and the spectrum (1+a,1+b,1+d,1,…,1), triple_test gives the exact test a²+b²+d²+abd ≤ 4. Theorem range_failure forces 0 < d < b, 2 < a+b² and a²+b² < 4 in a counterexample, together with a normalized block-positive witness whose third smallest eigenvalue is strictly negative. These are necessary conditions. The joint exclusion of such data would be a stronger result. See the A1116 discussion in the same archive, note 8fbcfe23.
 
 ## Reproduction
 
