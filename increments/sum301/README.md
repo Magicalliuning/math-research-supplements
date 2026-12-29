@@ -145,3 +145,15 @@ occurs as a whole term. These include every possible string of up to k digits ap
 In particular R2.H1 would give arbitrarily distant complete intervals of consecutive attained values of length 10ᵏ. It would not locate an interval containing any prescribed small integer.
 
 The proof uses [Dilution.lean](Dilution.lean) to compare growth bounds at different bases. In a prefix-closed dictionary, a node missing any descendant at a fixed depth loses at least one of the possible words there. [Branches.lean](Branches.lean) shows that if the complete nodes have smaller growth, the entire dictionary has smaller growth as well. [Intervals.lean](Intervals.lean) takes one extra digit of depth and uses the digit 1 to obtain a guarded cut after each prescribed extension. This recovers actual terms, even when the prescribed extension ends in zero. See [AuditIntervals.lean](AuditIntervals.lean).
+
+## One growth test for every intermediate family
+
+Choose any family P containing 0 and all attained terms and contained in the set of their ordinary decimal prefixes. No closure property is required. Write L(P) for its members whose leading-digit deletion, with leading zeroes normalized, falls outside P. Write G(P) when for every b > 1 some power bᵏ has more than (b−1)ᵏ members of P below it.
+
+[Dichotomy.lean](Dichotomy.lean) proves the exact equivalence
+
+    A301743 is a permutation  ⇔  G(P) and not G(L(P)).
+
+This works separately with the term set plus 0, with all prefixes, and with every choice between them. In particular, under growth a single permanent omission forces full growth of the failed shifts as well. Neither side of the equivalence has been established unconditionally.
+
+If m is omitted, appending a 1 and enough zeroes gives a leading block absent from every term, including the initial seed. At any sufficiently large decimal base b the bound in Window therefore loses at least one leading block, with a fixed multiple of the failed shifts as the error. If these failures lacked full growth, [Propagate.lean](Propagate.lean) would bound P at bʲ by (1+Cj)(b−1)ʲ. Full growth beats every such bound by regrouping powers. The converse follows because surjectivity makes P the entire set of natural numbers. See [AuditDichotomy.lean](AuditDichotomy.lean).
