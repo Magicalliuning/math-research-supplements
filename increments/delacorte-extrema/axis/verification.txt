@@ -172,3 +172,16 @@ OK split/Frame47LeftTop
 a923ed0a7fd72b26b29be68c3a67da5e8cc2b80448eeae4708fd5ce2129d3301  LeftTop.lean
 'DelacorteRadialBound.Eight.noEight' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK split/LeftTop
+f5ba85968b9f83ec3310299c080bdc04b4baab775e7276effa89577dab4442ff  Frame47LeftBottomCert0.lean
+OK split/Frame47LeftBottomCert0
+d26b834f7a7f654624f3c4f6602b22ae8e39172ae8e9a98649b6cc6256df0f1c  Frame47LeftBottomCert1.lean
+OK split/Frame47LeftBottomCert1
+35a67dbbe29d09efa65e6a4eadc24ccbae0b70b2243f42fe6616e081720f50fb  Frame47LeftBottomCert2.lean
+OK split/Frame47LeftBottomCert2
+ef9037fc05479341e5e5fdf63becda42829d4a326ad4ae7daca96b92895c0507  Frame47LeftBottomCert3.lean
+OK split/Frame47LeftBottomCert3
+47e2533db51be52ee78b9899b325e24957fa5f7b0c8f2bdaffe4bf0cfbddd59f  Frame47LeftBottomCert4.lean
+OK split/Frame47LeftBottomCert4
+213983440ad90d4b73e4354671453777a05cb0516db192db1576295b539c66a8  Frame47LeftBottom.lean
+'DelacorteRadialBound.Eight.Frame47LeftBottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Frame47LeftBottom
