@@ -143,7 +143,7 @@ The proof uses R = [P₀,V₁] and S = [P₁,V₀], so Y = RS† and ‖R‖²�
 
 [BasisChange.lean](BasisChange.lean) chooses an orthonormal eigenbasis for each mark independently. It identifies the first, second and joint weighted sums with the two one-sided vector energies and the squared marked matrix element. [MatrixCross.lean](MatrixCross.lean) then proves mixed_cross for the real part of the actual trace pairing, using GramMark and the finite-array estimates. The real part is the quantity occurring in the simultaneous primal and transposed calculation.
 
-The outstanding hypothesis hlow is the lower bound 3c²/4 ≤ H for the mixed test, with c determined by its two marks. The upper bound H ≤ 1 and the marked entry estimate are discharged. A derivation of hlow from the two domination conditions, and a full proof that the resulting costs can be met simultaneously, are still needed.
+The hypothesis hlow in this intermediate lemma is the lower bound 3c²/4 ≤ H for the mixed test. The next steps derive this bound from the two domination conditions.
 
 ## Lifting a dominated complex vector
 
@@ -151,6 +151,12 @@ The outstanding hypothesis hlow is the lower bound 3c²/4 ≤ H for the mixed te
 
 [Projections.lean](Projections.lean) uses the lift with the residual estimate for the other row to prove both inequalities (14) and their combination (15) from Li–Wang's U117 note b98fc8ab for complex marks. The ordering hypothesis specifies which row has the larger mark.
 
+## Mixed angle and simultaneous cross term
+
+[Contraction.lean](Contraction.lean) uses a Hermitian square root D of I−uu† and proves the operator bound for DP before combining it with the Frobenius bound. [LowerAngle.lean](LowerAngle.lean) proves the mixed angle inequality 3c²/4 ≤ H, including unequal norms and singular cases. Theorem dominated_cross now needs only the two Gram domination hypotheses, trace normalizations and the displayed scalar parameter range. In joint_payment this is combined with the bounds for the two row matrices.
+
+The joint trace inequality is an intermediate estimate in the U117 proof. Deriving all input inequalities directly from a perturbation, proving joint primal feasibility and producing the separable decomposition are separate obligations. No implication for arbitrary ranks follows just from this inequality.
+
 ## Reproduction
 
-Use Lean 4.33.1 and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies on LEAN_PATH. Run `bash replay.sh` in this directory in the full repository. The script checks the SHA-256 digest of BaseZ2.lean. Run `bash replay.sh --core` to build the 43 standalone modules through Projections using only Mathlib and this directory. For just the twelve angle and cross-term modules use `bash replay.sh --angles`. The script builds each selected module in a fresh output tree and runs leanchecker on each one. [Verification output](verification.txt) records the type and axiom reports from the successful author runs. This is neither an upstream verdict nor an external review.
+Use Lean 4.33.1 and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) with its dependencies on LEAN_PATH. Run `bash replay.sh` in this directory in the full repository. The script checks the SHA-256 digest of BaseZ2.lean. Run `bash replay.sh --core` to build the 45 standalone modules through LowerAngle using only Mathlib and this directory. For just the fourteen angle and cross-term modules use `bash replay.sh --angles`. The script builds each selected module in a fresh output tree and runs leanchecker on each one. [Verification output](verification.txt) records the type and axiom reports from the successful author runs. This is neither an upstream verdict nor an external review.

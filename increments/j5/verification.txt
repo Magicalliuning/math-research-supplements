@@ -670,6 +670,12 @@ Building DomLift
 'Qutrit.U117.Dom.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
 Building Projections
 'Qutrit.U117.projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Contraction
+'Qutrit.U117.Dom.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building LowerAngle
+'Qutrit.U117.mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.dominated_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.joint_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Angle
 replaying Angle
 Replaying Weights
@@ -694,4 +700,8 @@ Replaying DomLift
 replaying DomLift
 Replaying Projections
 replaying Projections
+Replaying Contraction
+replaying Contraction
+Replaying LowerAngle
+replaying LowerAngle
 clean replay passed
