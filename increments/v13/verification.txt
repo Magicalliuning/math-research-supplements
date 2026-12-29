@@ -224,6 +224,7 @@ V13.Cut.cutsOffExample : ¬Cut.pairLimits Relax.Counter.pts Relax.Counter.refPoi
 'V13.Cut.cutsOffExample' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed Boundary Tiles Cover Moment Blocking Simultaneous Main Cuts Support Chain Reach Coefficients Section Short Six Reference Fan Facet FanCheck Exact Mattioni Minimum Escape Deep Fork Long Gram GramSeven Eight RelaxCore ProjectionOnly Mirrors Counter CutGeometry CutMoment Shear Second Audit
 
+Checked prefix before the first aggregation attempt
 Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 0793bfd88c4fef1f858081654396c603a0e2a421d30c1e20e3d9af3ef8388b9f  Positions.lean
 ce6a88cf820da21b758e7e73e1a80b7b47629bd56f2af26e47e3206d1e5e5dc9  FinalAudit.lean
@@ -251,4 +252,93 @@ fun v r =>
 'V13.TwoStep.withPredecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Chart.sevenShapes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Chart.three' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed Positions FinalAudit
+4767bfe43f44c11b174c62a501ad71e0c1e2dfd15307ef8610875cc30545b66d  Axes.lean
+3376a0836b4762e1697760ddfaf058dc49cdc7fea8106f3f22bad68a8105df45  Rows5.lean
+8f7bba35cfd7f4d19e9c062973ace4840c8e83d4ba2b675490ba01bb40f5e1db  Rows5L00.lean
+8829f8e30a826a4de7f7c67aa930edaf2bd3078f2b5d23e4400f48e189d2bd50  Rows5L01.lean
+3a90f764a560656a09f1d262371f8e4e28abbc8814050ba1636fc6bb492587d7  Rows5L02.lean
+09af21cdfddd8f291d07ffc72f48b2529362de6fc26105a4c680526706a73191  Rows5L03.lean
+d654377006db1df53ecc077b20fb4ecab1c92f6bb66618cc6afcaecd4becfab1  Rows5L04.lean
+0421c2d84bcfc72d47aa4fb514225c1b130563c6ea3b05bc8edb43cdf00fde5c  Rows5L05.lean
+510859d6157666cef6e1ccee177290b4d550bfb43f116d863db902e69649e4d5  Rows5L06.lean
+d73e6ff6b5b51e62b4ac90adb0bf5c410632e2d04b9d7913983ccf869982bd64  Rows5L07.lean
+a1becc6c1190d81ffa4b8b7c81ee61edb364fd59a9ad926fa6ff8c3ff80c6a43  Rows5L08.lean
+c89087abda2ea08f8b0d365d14d65b186714ba87a9b421527de568288b03db5e  Rows5L09.lean
+
+Corrected aggregation and remaining checks
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+7a88b5b8f2115a6adc19d390c6562b14a2253b9db183eaf0bb6ab18d12e89bd9  OrderedPairs.lean
+f7138e2a9aab85d4686c1bd1e3a1563a04d993d7be584c0fa1597bab15e024c6  Sum5.lean
+fa1c4e61e0b3e83443a391feb07ae9977656e7ca68bf3af9b03238de7d164778  Rows6.lean
+357086628ab10c2e099014d8b5c3a59405c634cd7071287347d3fb1c9d9d1d23  Rows6L00.lean
+534b77a06b681230b8964f27de131867d30f27fa916cd35000a2145146942119  Rows6L01.lean
+1c6e5f58fe6980bf2dd83bad6f4e4e3b88e4d490dc79f0113cb62e9256737246  Rows6L02.lean
+5009e7f1ed81ad420fc52ec68e83d622e0c879216e149838be67c957f625773f  Rows6L03.lean
+ea9b202f18daa4bf1d41798851ee2055a2641ef46d06787f7d981eddcc146e86  Rows6L04.lean
+899bd8ac2161fcc8748a9a8d914d70093bee2d06a29ccd5bec254a0367291dbc  Rows6L05.lean
+2c65c87316b3d80052d4159d24516ebe3a93ce0f9d8df570ddb65e29a892a2d3  Rows6L06.lean
+51ddcacb3feff6bac18d3aeeedbab9ed61a75afe429d0e6aff38b80c70ac3992  Rows6L07.lean
+d21db0981394b12edd4ff6dd365778050eac5a92e60d1160711476cfa03c964e  Rows6L08.lean
+2a02f693b8fe3305fd37ac8c6dd246491e0938367bc91af48e1a3492615dc396  Rows6L09.lean
+8fcb8a177c6adeb54744918b565483013e000b03bc8e47c2cbc2106045440cb7  Sum6.lean
+4c23a0db4c9f2d0546fe3c1bdbba2024e2eb845ccf3c32eb9eb5dc6b5787221c  Rows0.lean
+db85796223acaf257768ccd5c228e371a75d53b506b2b398c881bc018ae6a432  Rows0L00.lean
+28045f2350ca2a1bfb769d2cde5526f2b023efe351bbf6751d5674ba0029d97d  Rows0L01.lean
+21c1096d36dceb46afa068ba528874128148921fcadeb69e20ba912b5eb4756b  Rows0L02.lean
+d12e03ad6b8374aa633536f384a111f910aa068925cc8dfe3158a6512ecdbe9e  Rows0L03.lean
+f34b6fdfc25d6fc6ad6659abb0cd4ba981ec6cadb587863730bf4617ac1c7f3f  Rows0L04.lean
+56d2eb12460fea5edadd1d462fa49547f3dca392fc950a6b2e4ac9fc8bfd25e0  Rows0L05.lean
+4747591471164afe2f5a5f5e726f3fe9be0286e9a9c10947125fc631b2c878df  Rows0L06.lean
+57b497310ab1815e656579c56fec4742c4be55fb9a5ed9bd529cb873416bc4d0  Rows0L07.lean
+4ef759b499bbdbbdf4ceb7edfbc0eed35e72fb4e4a4644745553ce5e54787c84  Rows0L08.lean
+a1ca971a3f637b954e672844fc5306eba0e02105184b581f0a9c54f3e72ba48b  Rows0L09.lean
+7ee7ac59b2486ba76b70b2138c449503dfe3d18f14d23bbdc06d3c71dc531050  Rows0L10.lean
+f3d5c0e5c6e2128654bab474707b9caba74122b99a35e79879e8cfdc7459fa2d  Rows0L11.lean
+b0be9c34764c4d58d88372c6f7d7eccf7fa1ee43fd17990a5156a246a7cb10a9  Rows0L12.lean
+0f3d257ebed8e479e91c726671e798cfdbff98ed5a09fa6478a288d0c4399d6c  Rows0L13.lean
+b13416e6dbd47e000bb5bf6a6a676b148a839e32ab197f102d15ef3db4570264  Rows0L14.lean
+e034da07fd7c820be56448a0d7c281e031fad354eaac106dc51767b3b011975d  Rows0L15.lean
+9700ac455d7353142bfb0040700f77f410bde9d5488ad159d3cf9fa71b4aa294  Rows0L16.lean
+fe2c8a9734822a6945289244dc0404abb262673f281efb156ac6d21559581190  Rows0L17.lean
+05a205df5076b187a61b147cae3e3a733f7dc5886b0cb0d0279294b76ed2a670  Rows0L18.lean
+11522cc4cc53c62b469d82f123cd0f1f90a83d6a15056e926177d6ed55eec88f  Rows0L19.lean
+8edd0bc20a717048f6f77d2c5b52660932de29f05f5b495cee386bcc7b23a7f1  Rows0L20.lean
+d7d7de96945ef8a2b588270fdbf30bc939f7b1d60b9e7c6cff98308158dd786b  Rows0L21.lean
+ee46c1fa165f96f92d800e3bbad7d9cb1bce6e7558b1227bf51c0e5ea8ac6e87  Rows0L22.lean
+22ad53751e3f4759168b6de8230a4faa73c2040de0191a59fac61006072e028e  Rows0L23.lean
+ba4f893d44bfd3761c87b5c83af729e867616760fe529b154c12eb5dfe202889  Rows0L24.lean
+b1480652001dbda40b68f109c6317c0aa1b990ee7b9c1a7d2bd85bab83870836  Rows0L25.lean
+35fd03e5878c72ecba3f62f9772ac16406ea191320a9ae617d80c3ed5973b421  Rows0L26.lean
+9506d8464e74d17fa602c27257199f720fe84e6f491222aa7ae9bbb5e6137384  Rows0L27.lean
+75dba6b5b6a5b6f5efd2fda78672be42104b5a5575a9fb11d5aadeac8d7d0f0e  Rows0L28.lean
+537b3a2b59649857041348fc8bdf4ca53e9d4abf25e80ab45002ebf1c7685798  Rows0L29.lean
+ac0084006d591d840e1576e4dbb609129d7d68fe1d55f17330c928ae15c2dd5e  Rows0L30.lean
+26d890f28fdbe5af6cacfa85a4d12c5b1c0dcb56eab4197de6e4f02816764a7c  Rows0L31.lean
+27fb95ae1a152bf6092876f4a91f77f86fe863d13715a3715823d2a0c0e11da5  Rows0L32.lean
+3ef4026a30fc71fc949c2cfa4a910293ed7b787ccf539916641a0f2b816cff2a  Rows0L33.lean
+e043ac9cccba8b72bc467075bb4e26c3d246a27dcfac677ed10c0d88e03c41d6  Rows0L34.lean
+39a5590f49e2f7fe1a2e38015290c274dd501325bdd16646cc1a655faddaaa32  Rows0L35.lean
+63269d9645fce6189b93807d4d25342aac27851367cb38a748694245b07cf568  Rows0L36.lean
+0cece719d21dddee867ce60bfdb276c46a13fe789764f723c2198c32e9d90378  Rows0L37.lean
+c0efe3f81c74334e4e5787e38c28e605933ac0ffea0a3c4f29091acb8c51704c  Rows0L38.lean
+1feca9f27603d5a17d50e70de0e9a1f6ce5bb62848d4babfc255d2911858f45d  Rows0L39.lean
+a1de5b48cb2446ac8f3b0a1c6a468b4f36400db5bc5bb638efdc2c723cb8745c  Sum0.lean
+52dba492c288a0ff6f596d5e4a1e6528d7580a092af3fa97146ee44e5a57be22  Nine.lean
+88daf06b19343ece17bea3437ef8d2236c2c2236d7b6dcccf88c504efda58c93  NineAudit.lean
+V13.Cases.fromHull {v : V13.Cases.I → V13.E} (h : V13.Shape v) {l : V13.Cases.I → V13.Cases.I}
+  (onto : Function.Surjective l) : V13.Cases.available (V13.V v ∘ l)
+V13.Cases.reduce (h0 : V13.Cases.ban (V13.Cases.chain 0)) (h5 : V13.Cases.ban (V13.Cases.chain 5))
+  (h6 : V13.Cases.ban (V13.Cases.chain 6)) : ¬V13.attainable 8
+V13.noEight : ¬V13.attainable 8
+V13.intervalNine : 9 ≤ V13.minimum ∧ V13.minimum ≤ 14
+V13.nineOfSolid {n : ℕ} {v : Fin n → EuclideanSpace ℝ (Fin 3)} (h : V13.Shape v)
+  (m : ∃! x, V13.unstable (V13.hull v) (V13.centroid (V13.hull v)) x) : 9 ≤ n
+'V13.Cases.fromHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Cases.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Cases.p0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Cases.p5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Cases.p6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.noEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.intervalNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.nineOfSolid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed OrderedPairs Sum5 Rows6 Rows6L00 Rows6L01 Rows6L02 Rows6L03 Rows6L04 Rows6L05 Rows6L06 Rows6L07 Rows6L08 Rows6L09 Sum6 Rows0 Rows0L00 Rows0L01 Rows0L02 Rows0L03 Rows0L04 Rows0L05 Rows0L06 Rows0L07 Rows0L08 Rows0L09 Rows0L10 Rows0L11 Rows0L12 Rows0L13 Rows0L14 Rows0L15 Rows0L16 Rows0L17 Rows0L18 Rows0L19 Rows0L20 Rows0L21 Rows0L22 Rows0L23 Rows0L24 Rows0L25 Rows0L26 Rows0L27 Rows0L28 Rows0L29 Rows0L30 Rows0L31 Rows0L32 Rows0L33 Rows0L34 Rows0L35 Rows0L36 Rows0L37 Rows0L38 Rows0L39 Sum0 Nine NineAudit

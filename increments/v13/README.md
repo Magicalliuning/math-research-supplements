@@ -6,7 +6,7 @@ For a full-dimensional convex polytope in Euclidean three-space with uniform vol
 
 ## Verified interval and the remaining question
 
-[Eight.lean](Eight.lean) proves $8 \le V_U \le 14$ for the least attainable count defined in [Minimum.lean](Minimum.lean). Both numerical bounds were known. This is a Lean proof under the original strict boundary-maximum and volume-centroid definitions. It does not certify stronger lower bounds proposed elsewhere.
+[Nine.lean](Nine.lean) proves $9 \le V_U \le 14$ for the least attainable count defined in [Minimum.lean](Minimum.lean). Both numerical bounds were known. This is a Lean proof under the original strict boundary-maximum and volume-centroid definitions. It does not certify stronger lower bounds proposed elsewhere.
 
 * [Six.lean](Six.lean) gives a short proof of the lower bound of Bozóki, Domokos, Papp and Regős.
 * [Mattioni.lean](Mattioni.lean) verifies [Claudio Mattioni's 14-vertex example](https://doi.org/10.5281/zenodo.24286668), using the vertex array from V14_integer.json under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The data are translated by $(242,454,-13)$ so that vertex 6 becomes the cone apex. The vertex order is unchanged. The decomposition, arithmetic certificates and Lean verification are separate work.
@@ -161,6 +161,26 @@ The proof first extracts a shortest five-step path. The three-mark test requires
 
 This is a step toward formalizing stronger known lower bounds. It does not yet rule out eight vertices or narrow the verified interval above.
 
+## Excluding the last three eight-vertex patterns
+
+[Nine.lean](Nine.lean) proves V13.noEight, V13.intervalNine and V13.nineOfSolid. The lower bound now uses more than the all-direction one-point relaxation. The statement of [Positions](Positions.lean) permits one of three types, with the extra vertex a child of 0, 5 or 6. All three are impossible for the volume centroid.
+
+Given an integer combination $u$ of the centered vertex vectors and a vertex $X_r$, choose the two lowest levels, say at $j$ and $k$. Order the indices by label so $j<k$. The following two quantities are simultaneously nonpositive by V13.Cut.pairNecessary.
+
+$$
+u\\cdot(X_r+X_j+2X_k),\\qquad u\\cdot(X_r+2X_j+X_k).
+$$
+
+This gives a finite case split independent of the actual position of the supporting plane. [OrderedPairs](OrderedPairs.lean) checks coverage of all 28 pairs. [Axes](Axes.lean) explains the two new constraints and connects the three types to the original problem. Starting with $r=0$ and $u=X_0+X_2$, repeat with a different direction wherever the current constraints do not give an immediate contradiction.
+
+| Parent of vertex 7 | Split nodes | Leaves | Main file |
+| --- | --- | --- | --- |
+| 0 | 15 | 406 | [Sum0](Sum0.lean) |
+| 5 | 4 | 109 | [Sum5](Sum5.lean) |
+| 6 | 4 | 109 | [Sum6](Sum6.lean) |
+
+Each leaf in the Rows files checks a nonnegative integer combination of the current forms against a sum of squared norms with a positive multiple of the squared root radius. The check uses the same Gram identity as in the seven-vertex argument. The SDP search only supplied candidate directions and multipliers. The 624 exact identities and 23 splits require no external program at replay time. This is a formal verification of a known numerical interval. For prior numerical bounds see also [PR 243436](https://github.com/lefttosolve2/open-math-agents/pull/243436).
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -171,6 +191,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled the first 38 local modules in order into an empty output directory, then compiled Positions and FinalAudit into a fresh output directory against that clean build after checking all 38 source hashes. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 110 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.
