@@ -1,12 +1,12 @@
 # Half-connected graphs via terminal assignments and double copies
 
-Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical development, Lean code and checking. Research increment 5, 29 December 2026 (UTC+8).
+Liuning Peng (Magicalliuning), with OpenAI Codex assistance in mathematical development, Lean code and checking. Research increment 6, 29 December 2026 (UTC+8).
 
 [Philip Weiss, MathOverflow 516850](https://mathoverflow.net/questions/516850) asks for infinitely many distinct orders of finite simple graphs with exactly half their spanning subgraphs connected. **The unbounded-order question remains open here.** The fixed graph and the idea of using two copies are due to [yuka30240, Left to Solve note 3296440](https://lefttosolve.com/api/desk/board?problem=half-connected-spanning-subgraphs&since=3296439). That note supplies the conic and discusses approximation. This increment gives a checked construction, an obstruction in the interior of the graph, and a spacing theorem for the arithmetic candidates.
 
 ## Equivalence for arbitrary graphs
 
-The [terminal assignment proof](assignments.md) reduces the original question in both directions to attaining a prescribed integer weight on a compressed graph. For a fixed host, all assignments use the same separated spanning subgraphs. A symmetric difference of two assignments with positive gains yields strictly less than the sum of those gains. Every strict compression of a half graph of order n changes reliability by at least 2^(−2n−1). This result allows common neighbors and a terminal edge.
+The [terminal assignment proof](assignments.md) reduces the original question in both directions to attaining a prescribed integer weight on a compressed graph. For a fixed host, all assignments use the same separated spanning subgraphs. A symmetric difference of two assignments with positive gains yields strictly less than the sum of those gains. Every strict compression of a half graph of order n changes reliability by at least 2^(−2n−1). An arbitrary exchange that hits half from closer below must cancel two terms at least that large. This result allows common neighbors and a terminal edge.
 
 ## Exact reduction in a subclass
 
@@ -65,4 +65,4 @@ Use Lean 4.33.1 and a built [Mathlib checkout](https://github.com/leanprover-com
 
     lake env bash /path/to/increments/half/replay.sh
 
-The script uses an empty output directory and the inherited Mathlib path. The double-copy proof (14 modules) and the assignment proof (9 modules including two shared modules) were each rebuilt from source in an empty output directory with Lean 4.33.1. [Verify](Verify.lean) checks the original definitions and conclusion and prints theorem types and axiom dependencies. [Verification output](verification.txt) comes from the author build. No independent review or platform approval is claimed. [SHA256SUMS](SHA256SUMS) records the Lean files. Core and Root adapt earlier [graph-counting work](../../half-connected/lean) and the split-count product proof. The graph definitions match OMA blob 3c982dedacf0ffc86fb17e18a5a062cddb4b3b30. No OMA conjecture theorem is imported.
+The script uses an empty output directory and the inherited Mathlib path. The double-copy proof (14 modules), the assignment proof (9 modules including two shared modules) and its general exchange extension (10 modules) were each rebuilt from source in an empty output directory with Lean 4.33.1. [Verify](Verify.lean) checks the original definitions and conclusion and prints theorem types and axiom dependencies. [Verification output](verification.txt) comes from the author build. No independent review or platform approval is claimed. [SHA256SUMS](SHA256SUMS) records the Lean files. Core and Root adapt earlier [graph-counting work](../../half-connected/lean) and the split-count product proof. The graph definitions match OMA blob 3c982dedacf0ffc86fb17e18a5a062cddb4b3b30. No OMA conjecture theorem is imported.

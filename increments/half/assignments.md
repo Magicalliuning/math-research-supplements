@@ -43,3 +43,19 @@ Whenever W(X) is positive, such a path exists and may be chosen simple. Since d 
     C(H(X)) ≤ 2^(2n) · (C(H(X)) − C(H)).
 
 In particular, if H(X) is a half graph and H is not, then the change in reliability is at least 2^(−2n−1). The bound is for a move from the compressed host. It places no lower bound on the absolute difference between two arbitrary nonzero gains.
+
+## Comparing arbitrary reassignments
+
+The starting graph G need not be compressed. Write G′ for the result of exchanging terminal incidences on X. On each graph separately count its separated states with two marks in one internal component on opposite sides of X, using the same definition of a mark as above. Call these counts P on G and Q on G′. The following identity is [exchange_identity](Directed.lean).
+
+    C(G′) + Q = C(G) + P.
+
+The consistent states on the two graphs correspond by the same involution as before, with each marked component moved as a whole. This proves the signed identity even when private contacts exist on both sides at the start. For a compressed host H and two assignments X,Z, the size of the set difference between the states counted by W(X) and W(Z) is exactly the directed count on H(Z) for X. The theorem directed_identity checks this independently of any ordering of their cardinalities.
+
+When every vertex of G can reach a terminal, P is positive precisely when two private neighbors of the same terminal have opposite X labels and are joined by an interior path. This test is on the host graph alone. For a compressed H in which every vertex can reach a terminal, [conflict_iff](Cancellation.lean) likewise characterizes the nonempty directed difference. Two private neighbors must be connected in the interior, have opposite X labels, and have the same Z label.
+
+Every nonzero directed count is at least Y/2^(2n) by the forced-path argument, also on an uncompressed graph. This gives an obstruction to the final correction from a near miss. Let T = 2^m. If C(G′) = T/2 and
+
+    0 < 1/2 − C(G)/T < 2^(−2n−1),
+
+then **both** P and Q are at least T/2^(2n+1). This is [half_cancellation](Cancellation.lean). Thus any such hit requires cancellation of two individually large terms. The result gives no positive lower bound of this size on their difference. See [author build output](directed-verification.txt) for the Lean axiom checks.
