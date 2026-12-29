@@ -1,0 +1,9 @@
+import OMAReductions.R_oeis_a286297_R1_H2_R1_H2_R5
+
+#print axioms OMA.R_oeis_a286297_R1_H2_R1_H2_R5.two_omissions_residue_rigidity
+#print axioms OMA.R_oeis_a286297_R1_H2_R1_H2_R5.two_omissions_pending_bound
+#print axioms OMA.R_oeis_a286297_R1_H2_R1_H2_R5.two_omissions_l2_lower
+#print axioms OMA.R_oeis_a286297_R1_H2_R1_H2_R5.two_omissions_l1_log_lower
+#print axioms OMA.R_oeis_a286297_R1_H2_R1_H2_R5.two_omissions_refuted_by_linear_dev
+#print axioms OMA.R_oeis_a286297_R1_H2_R1_H2_R5.single_omission_pos_strip
+#print axioms OMA.R_oeis_a286297_R1_H2_R1_H2_R5.main

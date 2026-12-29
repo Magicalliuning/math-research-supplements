@@ -4,6 +4,17 @@ Liuning Peng (@Magicalliuning), with OpenAI Codex (GPT-6) for mathematical devel
 
 [OEIS A286297](https://oeis.org/A286297) asks whether every column and both diagonal families are permutations of the nonnegative integers. The full conjecture remains open in this work.
 
+## Unconditional triangle-slack bootstrap and `L¹ √(log₂ T)` secant lower bound (`R1.H2.R1.H2.R5`)
+
+[TwoOmissionsTriangle.lean](TwoOmissionsTriangle.lean) (modular sources: [TriangleSlack.lean](TriangleSlack.lean), [TriangleSlackL1.lean](TriangleSlackL1.lean); guard: [TwoOmissionsTriangleGuard.lean](TwoOmissionsTriangleGuard.lean); standalone Lean 4.33.1 check against full `Mathlib` and the merged upstream parent `OMAReductions.R_oeis_a286297_R1_H2_R1`, zero `set_option`, default 200,000 heartbeats) strengthens `oeis-a286297.R1.H2.R1.H2.R4` for the higher-value step `v ≥ 2` by proving the entire triangle-slack bootstrap and quantitative macroscopic `L²` and `L¹ √(log₂ T)` lower bounds unconditionally (with zero finite search and zero measure theory):
+
+* **Residue rigidity & triangle-slack bootstrap (`two_omissions_residue_rigidity`, `two_omissions_bootstrap`)**: for any value `v` with two omitted columns `c < e`, proves `CA(t), CB(t) = O(t)`, `O(√(t+1))` discrepancy on all three projections `U, M, Y`, and the master triangle-slack identity `|CA(t) + CA((√2 - 1) t) + 2 CB(t) - CB((2 - √2) t) - √2 (q - 1/2) t| ≤ C_S √(t + 1)` with `q ≥ 1`.
+* **Uniform pending bound & macroscopic `L²` lower bound (`two_omissions_pending_bound`, `two_omissions_l2_lower`)**: at most `q - 1` future marks `i > T` have `j(i) ≤ ε T`, forcing `∑_{i < T, U i} (j i - i / √2)² ≥ c₀ T²` for all sufficiently large `T`.
+* **Macroscopic `L¹ √(log₂ T)` secant lower bound (`two_omissions_l1_log_lower`, `two_omissions_refuted_by_linear_dev`)**: via dyadic secant comparison against right-slopes in `ℤ[√2]`, `norm_sqrt2_half_int`, and discrete Cauchy-Schwarz, proves `c₁ · log₂ T ≤ (1 + (∑_{i < 10 T, U i} |j i - i / √2|) / T)²` for all sufficiently large `T`. Consequently, any sub-`√(log₂ T)` `L¹` deviation along infinitely many scales (in particular any `O(T)` linear `L¹` deviation) refutes two omitted columns (`H1`).
+* **Single omission (`H2`, `single_omission_pos_strip`)**: retains the strictly positive integer-slope strip test (`q ≥ 1`) for a unique omitted column `c`.
+
+All seven exported declarations (`two_omissions_residue_rigidity`, `two_omissions_pending_bound`, `two_omissions_l2_lower`, `two_omissions_l1_log_lower`, `two_omissions_refuted_by_linear_dev`, `single_omission_pos_strip`, `main`) pass upstream `tools/lint.py` (`ok: true`), compile cleanly in 224.0s under `-DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true` with default heartbeats, and depend only on `[propext, Classical.choice, Quot.sound]`. Both `H1` and `H2` remain open.
+
 ## Unified least-omission reduction for all column coverings (`R1.H2.R2`)
 
 [UnifiedLeastOmission.lean](UnifiedLeastOmission.lean) (checked with [UnifiedLeastOmissionGuard.lean](UnifiedLeastOmissionGuard.lean), CI-faithful standalone Lean 4.33.1 check against full `Mathlib` and the merged upstream parent `OMAReductions.R_oeis_a286297_R1`) unifies both the `v = 1` and `v ≥ 2` column-covering branches of `OMA.R_oeis_a286297_R1.H2` under a single least-omission and zero-cut flux non-integrality framework, directly incorporating the proved diagonals and unconditional column exclusions:
