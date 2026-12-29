@@ -4,6 +4,22 @@ Liuning Peng (@Magicalliuning), with OpenAI Codex (GPT-6) for mathematical devel
 
 [OEIS A286297](https://oeis.org/A286297) asks whether every column and both diagonal families are permutations of the nonnegative integers. The full conjecture remains open in this work.
 
+## Parity balance and the gap-six obstruction
+
+Let U(t) and Y(t) be the two indicators that t is respectively the input or opposite label of a mark in a strictly negative column. For p in {0,1} define
+
+    Zₚ(n) = Σ_{t<n, t≡p (mod 2)} (U(t)+Y(t)−1).
+
+* Even one omitted column forces Zₚ(n) = o(n) separately for both parities. A linear upper bound for F alone suffices.
+* Two omitted columns force Zₚ(n)² ≤ A n for all n, for some constant A.
+* For any even distance d between two omitted columns, the eventual pairing constants of [vavo’s observation](https://lefttosolve.com/api/desk/board?problem=oeis-a286297&since=3141497) have mean one separately on the even and odd residues. At distance six every constant must equal one.
+
+[Transport.lean](Transport.lean) compares weighted counts at the endpoints of intervals of length 2D with distinct D. Moving the near cutoff by a signed weight bounded by h costs at most h²+h at its boundary. [Exchange.lean](Exchange.lean) applies this with opposite weights on the two orientations of the actual marks. The diagonal labels have the same parity, so each weight agrees at both ends.
+
+[GapControl.lean](GapControl.lean) and [Sharp.lean](Sharp.lean) bound twice the input moment minus twice the opposite moment by (√2 − 1 + ε)n² + O(n) whenever T(n) ≤ ε n + O(1) and F is bounded above linearly. [ParityBias.lean](ParityBias.lean) optimizes over the signed weights and iterates at a smaller cutoff near (√2 − 1)n. [BiasLimits.lean](BiasLimits.lean) gives the two discrepancy estimates.
+
+[ParityPeriod.lean](ParityPeriod.lean) transfers these estimates to the cut at the smaller omitted column. A nonunit pairing constant for d = 6 would force classes a and b of the same parity carrying 2 and 0. For sufficiently late opposite labels z ≡ a, the midpoint z−D cannot be in either class and the input z−2D cannot be in class b. If a−b ≡ 2, only distances 3 and 5 modulo 6 remain. If a−b ≡ 4, only 1 and 3 remain. Both contradict triangular lower bounds for the sums of the inputs and compressed distances. [SixGaps.lean](SixGaps.lean) proves this and extends the positive-pair test through distance six. The test still needs recurrence at arbitrarily late indices.
+
 ## Integer slope forced by even one omission
 
 Fix a value v and let r(i) be its row on ray i = row + column. Within i < n use only marks in strictly negative columns, so i < r(i). Put y(i) = 2r(i)−i. Write u₊ = max(u,0), and set

@@ -39,6 +39,14 @@ import PeriodMean
 import ResidueCost
 import FiveGaps
 import UniformReturn
+import Transport
+import Exchange
+import GapControl
+import Sharp
+import ParityBias
+import BiasLimits
+import ParityPeriod
+import SixGaps
 
 #print axioms OMA.solution
 #print axioms Tri286.term
@@ -357,3 +365,42 @@ import UniformReturn
 #print axioms Tri286.Pairing.persistent_pair
 #print axioms Tri286.Pairing.no_short_pair
 #print axioms Tri286.Pairing.sign_test
+#print axioms Tri286.Transport.tally
+#print axioms Tri286.Transport.small_strip
+#print axioms Tri286.Transport.shift_cost
+#print axioms Tri286.Transport.on_support
+#print axioms Tri286.Transport.transport
+#print axioms Tri286.Transport.comp
+#print axioms Tri286.Transport.full_cone
+#print axioms Tri286.Transport.comp_cone
+#print axioms Tri286.Transport.comp_tally
+#print axioms Tri286.Transport.gap
+#print axioms Tri286.Transport.bias
+#print axioms Tri286.Transport.exchange
+#print axioms Tri286.Transport.middle_bound
+#print axioms Tri286.Transport.integrated
+#print axioms Tri286.Transport.half_step
+#print axioms Tri286.Transport.sharp
+#print axioms Tri286.Transport.square_round
+#print axioms Tri286.Transport.scale
+#print axioms Tri286.Transport.optimize
+#print axioms Tri286.Transport.jump
+#print axioms Tri286.Transport.contract
+#print axioms Tri286.Transport.bias_control
+#print axioms Tri286.Transport.bias_sublinear
+#print axioms Tri286.Transport.bias_square
+#print axioms Tri286.Transport.selectPhase
+#print axioms Tri286.Transport.retainPhase
+#print axioms Tri286.Transport.testPhase
+#print axioms Tri286.Transport.select_le
+#print axioms Tri286.Transport.select_tally
+#print axioms Tri286.Transport.split_phase
+#print axioms Tri286.Transport.compare_phase
+#print axioms Tri286.Transport.phase_period
+#print axioms Tri286.Transport.six_thin
+#print axioms Tri286.Transport.six_classes
+#print axioms Tri286.Transport.stable_six
+#print axioms Tri286.Transport.no_six_extremes
+#print axioms Tri286.Transport.six_pair
+#print axioms Tri286.Transport.no_pair_through_six
+#print axioms Tri286.Transport.sign_test_six
