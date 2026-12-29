@@ -111,3 +111,8 @@
 'Wang.explicit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Wang.planar_54' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Wang.spatial_768' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.union_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.union_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.plane_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.space_399' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.dimension_four' depends on axioms: [propext, Classical.choice, Quot.sound]

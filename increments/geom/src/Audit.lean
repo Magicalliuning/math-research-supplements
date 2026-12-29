@@ -1,6 +1,6 @@
 import Curved
 import AtomLimit
-import GeometricBound
+import CentralUnion
 
 #print axioms Wang.fiber_lift
 #print axioms Wang.joint_fibers
@@ -115,4 +115,9 @@ import GeometricBound
 #print axioms Wang.explicit_count
 #print axioms Wang.planar_54
 #print axioms Wang.spatial_768
+#print axioms Wang.union_fraction
+#print axioms Wang.union_count
+#print axioms Wang.plane_34
+#print axioms Wang.space_399
+#print axioms Wang.dimension_four
 
