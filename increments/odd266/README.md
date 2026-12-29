@@ -178,6 +178,14 @@ This is an arithmetic estimate for the entire set of eligible arguments. Frequen
 
 The reproduction script obtains the hash-pinned [OpenAI source under Apache 2.0](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/LICENSE) and uses its definitions from the noncomputable section onward. It adapts the imports and closes the section for Lean 4.33.1. The upstream file is not redistributed here.
 
+## One opportunity for the current minimum
+
+[Minimal.lean](Minimal.lean) proves an exact formulation of the original permutation conjecture. At every prefix let $x$ be the least unused positive integer. It suffices, and is necessary, that at some stage at or after this prefix **the odd part of $x$ is compatible with the actual last pair**. The condition makes no assertion about the identity of that stage's winner. Since no smaller number remains unused, a single such opportunity suffices. Inductively this covers each finite initial segment.
+
+For a general target $x$, let $R_m(x)$ be the number of smaller unused positive integers $y$ such that some positive integer $p$ makes both $xp$ and $yp$ fibbinary. The incidence condition uses no future sequence terms. [Rank.lean](Rank.lean) excludes all the forbidden common-multiplier families above, including independently scaled powers of two. If $x$ is absent at the end of stage $n$, then for any set $A$ of compatible stages $i$ with $m\le i<n$ one has
+$$|A|+R_n(x)\le R_m(x).$$
+Each unsuccessful opportunity spends a distinct member of the initial competitor set. The final competitors are disjoint from all of those winners. Thus a strict violation certifies an occurrence. The argument applies to any set of stages independently certified to be compatible. It refines the greedy fairness and counting arguments of #344571 and #392646. The open issue is still the supply of opportunities on the actual orbit.
+
 ## Verification
 
 Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches four hash-pinned Open Math Agents sources and the OpenAI protocol definitions, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1, R2 and a local copy of Sparse.lean called SparseLiteral.lean. It builds in a fresh temporary directory. [Audit.lean](Audit.lean), [CheckComparison.lean](CheckComparison.lean), [CheckSwitch.lean](CheckSwitch.lean), [CheckRatio.lean](CheckRatio.lean), [CheckCount.lean](CheckCount.lean), [CheckTails.lean](CheckTails.lean), [CheckTrace.lean](CheckTrace.lean), [CheckReflect.lean](CheckReflect.lean), [CheckJoin.lean](CheckJoin.lean) and [CheckSparse.lean](CheckSparse.lean) print the axiom dependencies. The expected set is propext, Classical.choice and Quot.sound.
