@@ -20,6 +20,23 @@ The second test charges only losses beyond tenfold attrition. It allows a poor i
 
 Indeed, the earlier 34-lift lower bound and 340-fold comparison give $g_j\le 10g_{j+1}+C_{\rm old}8^{d-j}$ before full truncation, where $g$ counts from depth zero. After full truncation the count stays fixed. For any interval of $m$ steps reaching depth at least $d$, total weighted losses from the start of that interval are bounded by $4C_{\rm old}(10^m-8^m)$. This follows by an exact geometric sum. For the supply proof the first $k$ charges are bounded by the full first $d$ charges. This preserves unbounded normalized mass at depth $k$.
 
+## An exact test after excluding copies
+
+Write $R(i,u)$ for $a(i)=2^e u$ for some $e\ge0$. At the choice of $a(m+4)$ the two preceding terms have indices $m+2,m+3$. Call $m$ a cross-ray test for an odd $u$ when
+
+* $u a(m+2)a(m+3)$ has no adjacent set bits, and
+* $R(m+1,u)$ fails.
+
+**The original permutation conjecture holds if and only if every odd positive integer has arbitrarily late cross-ray tests.** [Switch.lean](Switch.lean) proves this statement with the literal quantifiers of the upstream conjecture. [Bridges.lean](Bridges.lean) also proves the equivalence with R2.H3 if we restrict the test to previously seen odd values. These are equivalences. We have no proof that all the required tests occur.
+
+The necessity uses a stronger unconditional statement. If two distinct odd parts recur infinitely often, each must enter infinitely often from a different odd part three positions earlier. In fact, suppose $u$ recurs but has only finitely many such entries. From a fixed cutoff $B$ onward every visit must copy a visit three steps earlier. Greedy order along a ray forces at least a doubling at every copy, hence $2^i\le a(i)^3 2^B$ at every such visit. The backwards chains from arbitrarily late visits meet every late interval of length three.
+
+[Growth.lean](Growth.lean) gives the opposing estimate. Whenever the odd parts at positions $n,n+1$ are both at most $(n+4)^3$, the R2 subset-sum bound propagates to all of the following three positions. If $m=\lfloor\log_4(n+4)\rfloor$ and $n$ is sufficiently large, then for $n+2\le i\le n+4$,
+$$a(i)\le 4^{4000^7(6m)^8},\qquad a(i)^3 2^B < 2^i.$$
+This contradicts the compulsory visit to $u$ in that interval. Consequently all late adjacent pairs must have a core exceeding $(n+4)^3$. A late visit to any second fixed odd part would be adjacent to $u$ and would violate this condition.
+
+A genuine entry into $u$ gives a cross-ray test by stripping the incoming power of two. Conversely, arbitrarily late such tests force the whole ray by R2 fairness. This proof uses no equidistribution, density or byte-extension hypothesis. The backward argument is essential because an ordinary matching pair can come from the outgoing term itself.
+
 ## Verification
 
-Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches four hash-pinned upstream sources, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1 and R2. It builds in a fresh temporary directory. [Audit.lean](Audit.lean) and [CheckComparison.lean](CheckComparison.lean) print the axiom dependencies. The expected set is propext, Classical.choice and Quot.sound.
+Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches four hash-pinned upstream sources, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1 and R2. It builds in a fresh temporary directory. [Audit.lean](Audit.lean), [CheckComparison.lean](CheckComparison.lean) and [CheckSwitch.lean](CheckSwitch.lean) print the axiom dependencies. The expected set is propext, Classical.choice and Quot.sound.
