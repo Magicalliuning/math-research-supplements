@@ -235,3 +235,23 @@ for some positive integer $j$. This concerns exact equality of the directions at
 The proof extends the absolutely summable dipole identity to signed balance tables by reindexing finite currents. The dipole discrepancy at any fixed site is uniformly approximable from finitely many residues, since the tail of the absolute majorant tends to zero. An integer-valued combination of these discrepancies is exactly determined once the uncertainty is less than one. Apply this to the parity and odd Chebyshev stencils above. Finally $T$ has increments in $\{1,3,5\}$ and $T(n)-8n/\pi$ equals twice the difference of the errors at 1 and 0. Neither H4 nor a bound on the two-site score is assumed.
 
 `Trace.lean`, `Locality.lean` and `ReturnLaw.lean` are by Liuning Peng with OpenAI Codex (GPT-6). The previously credited dipole calculation is used as an input and checked in the full build. After the previous four assembly scripts, run `python3 build_returns.py` and `lake env lean -j1 Returns.lean`. See `returns-check.txt` for the signature, axiom reports and inherited linter messages.
+
+## What the two endpoint phases forget
+
+**Finite example on the original walk.** Label the two monitored sites $s=(0,1)$ and $e=(1,1)$. Observe each seven-walker block immediately after the preceding landing and after the final landing. The two sites both point east at all three observation times. Count net current outward through the other edges of this pair, excluding the absorbing edges and excluding restarts. Internal horizontal currents cancel. The current plus the two exit counts is the block length.
+
+| Walkers | Source turns | Landings at 0 | Landings at 1 | Other net outward current | Score change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 14 through 20 | 3 | 3 | 1 | 3 | 1 |
+| 21 through 27 | 2 | 2 | 1 | 4 | −1 |
+
+`Tape.lean` checks the actual positions from the all-south state by kernel reduction, then links that computation to the official stopping times. `Current.lean` proves the conservation law for every finite subset of row one and checks the example. Thus no function of these two sites' initial and final directions and the duration always recovers the current. This example is specific to that monitor. A larger one can distinguish the blocks.
+
+**Information test.** Inspired by the SevenProbe check, `ProtocolProbe.lean` uses the actual [OpenAI Protocol.charge definitions](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Protocol.lean) at the pinned public commit. A binary label selects one block. Two observation codes both report the duration and four directions, followed by either the net current or the number of source turns. Each code recovers the label. Their last entries add to six on both samples. The equality partitions, and hence all six charges, coincide for every input distribution. The labelled numerical outputs differ on the second block. The comparison only concerns what these data determine. It does not apply or refute a synthetic arithmetic cohomology theorem.
+
+Proofs by Liuning Peng with OpenAI Codex (GPT-6). Protocol definitions by OpenAI under the Apache License 2.0 included here. The original body is retained, the module and import header are adapted for Lean 4.33.1, and the noncomputable section is closed. No endorsement is implied. The earlier walk credits apply. In a fresh copy inside the Mathlib project run
+
+```sh
+lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"
+for m in Readout Tape Current ProtocolProbe; do lean -j1 -o "$m.olean" "$m.lean"; done'
+```
