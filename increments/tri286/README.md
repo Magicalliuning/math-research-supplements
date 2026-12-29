@@ -4,6 +4,19 @@ Liuning Peng (@Magicalliuning), with OpenAI Codex (GPT-6) for mathematical devel
 
 [OEIS A286297](https://oeis.org/A286297) asks whether every column and both diagonal families are permutations of the nonnegative integers. The full conjecture remains open in this work.
 
+## Unconditional `two_one` theorem: at most ONE column can omit `v = 1` (`R1.H2.R1.H1.R4`)
+
+[NoTwoOnesR4.lean](NoTwoOnesR4.lean) (modular sources: [NoTwoOnesKernel.lean](NoTwoOnesKernel.lean), [NoTwoOnesAlg.lean](NoTwoOnesAlg.lean), [NoTwoOnes.lean](NoTwoOnes.lean); guard: [NoTwoOnesR4Guard.lean](NoTwoOnesR4Guard.lean); standalone Lean 4.33.1 check against full `Mathlib` and the merged upstream parent `OMAReductions.R_oeis_a286297_R1_H2_R1`, zero `set_option`, default 200,000 heartbeats) proves **unconditionally** that **at most one column in OEIS A286297 can omit `v = 1`**:
+
+* **Theorem `two_one`**: `∀ c e : ℤ, c < e → (∃ n : ℕ, |c| ≤ n ∧ V n c = 1) ∨ (∃ n : ℕ, |e| ≤ n ∧ V n e = 1)`.
+* **Proof architecture**:
+  1. **Kernel-verified 108-offset lost-slot certificate (`Sec_Kernel108`, `stepN_72_empty`)**: a 72-step BFS frontier (`max_width = 19`, `556` nodes, empty at `t = 72`, verified in Lean's kernel via `List.isEmpty_iff.mp (by decide)` with zero `set_option`) proves unconditionally that every nonpositive column `-m` satisfies the `M`-sum bound `∑_{i < i_b, U i} (i_b - i) ≤ 216`.
+  2. **Quadratic identity & discrete cubic absorption (`Sec_QuadIdentity`, `Sec_DiscreteCubic`)**: combines `two_omissions_residue_rigidity` (`e₁ = 2 e₀ + O(1)`) and `two_omissions_bootstrap` with the nonpositive `M`-sum bound to absorb the `W₁` energy and force linear `L¹` deviation `O(T)` on `[0, 10 T]`.
+  3. **Contradiction via macroscopic `L¹ √(log₂ T)` secant lower bound (`two_omissions_refuted_by_linear_dev`)**: immediately rules out any two omitted columns `c < e` for `v = 1`, leaving at most ONE omitted positive column `c > 0` (`single_omission_pos_strip`)!
+* **Resulting single-omission reduction for `v = 1` (`H1`: `q = 1` strip test, `H2`: `q ≥ 2` strip test)**: both hypotheses assume a **unique** omitted column `c > 0` (`∀ t ≠ c, ∃ n, |t| ≤ n ∧ V n t = 1`).
+
+Both exported declarations (`two_one`, `main`) pass live upstream `tools/lint.py` (`ok: true`), compile cleanly in `272.68s` (`9.27 GiB` peak RSS) under `-DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true` with default heartbeats, and depend only on `[propext, Classical.choice, Quot.sound]`. Both `H1` and `H2` remain open.
+
 ## Shift-free one-sided logarithmic energy reduction for all values `v ≥ 1` (`R1.H2.R4`)
 
 [UnifiedShiftFree.lean](UnifiedShiftFree.lean) (modular source: [ShiftFreeLogCost.lean](ShiftFreeLogCost.lean); guard: [UnifiedShiftFreeGuard.lean](UnifiedShiftFreeGuard.lean); standalone Lean 4.33.1 check against full `Mathlib` and the merged upstream parent `OMAReductions.R_oeis_a286297_R1`, zero `set_option`, default 200,000 heartbeats) eliminates **all** dependence on the unknown omitted column `c`, the inverse map `invH`, the active window `Active(N)`, and the entropy kernel `Φ` from `R1.H2.R3`, reducing `OMA.R_oeis_a286297_R1.H2` to two completely shift-free, one-sided open hypotheses expressed solely in terms of the concrete negative-column positions `x(g) = n - g` where `V n (-g) = v`:
