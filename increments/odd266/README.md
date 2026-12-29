@@ -110,6 +110,16 @@ then **every** $2^j u$ with $0\le j\le e+n+1$ has already been selected. Each is
 
 The obstruction works at both ends of a pair. If some $2^j u$ is missing, then from a fixed stage onward, simultaneously for all $n$, having either $a(m+1)$ or $a(m+4)$ on the ray of $(2^{n+1}+1)u$ forces $2uP>B(B-1)$. The earlier endpoint uses the preceding valid triple. We have no proof of arbitrarily large successful scales for every odd $u$.
 
+## Beyond the sharp threshold, only a short window matters
+
+[Join.lean](Join.lean) proves the following exact recovery rule. Suppose $B=2^{n+1}$, $T=2^{r+1}$, $z\le TB^2$ and $F((B+1)z)$. Then
+
+$$F(z)\quad\Longleftrightarrow\quad F\left(\left\lfloor z/2^n\right\rfloor\bmod 2^{r+4}\right).$$
+
+Only bits $n$ through $n+r+3$ are tested, counting from zero. At fixed $r$ their number is independent of the shift $n$. [TestWindow.lean](TestWindow.lean) applies this to the preceding pair of a shifted winner, with $z=uP$. Passing the test again forces all $2^j u$ through the indicated exponent.
+
+Write $z=b+Bs$ with $0\le b<B$. The product certifies the bottom block $b$ and also $s+c$, where $c=\lfloor(b+s)/B\rfloor\le T$. Adding $c$ to $s$ changes the quotient on division by $T$ by at most one. If $q+1$ is fibbinary, the only way for $q$ to fail is to end in 11. This is detected by the first two bits of the quotient. Hence it suffices to check $s$ modulo $4T$ and its boundary with the top bit of $b$. This is exactly the window displayed above.
+
 ## Verification
 
-Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches four hash-pinned upstream sources, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1 and R2. It builds in a fresh temporary directory. [Audit.lean](Audit.lean), [CheckComparison.lean](CheckComparison.lean), [CheckSwitch.lean](CheckSwitch.lean), [CheckRatio.lean](CheckRatio.lean), [CheckCount.lean](CheckCount.lean), [CheckTails.lean](CheckTails.lean), [CheckTrace.lean](CheckTrace.lean) and [CheckReflect.lean](CheckReflect.lean) print the axiom dependencies. The expected set is propext, Classical.choice and Quot.sound.
+Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches four hash-pinned upstream sources, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1 and R2. It builds in a fresh temporary directory. [Audit.lean](Audit.lean), [CheckComparison.lean](CheckComparison.lean), [CheckSwitch.lean](CheckSwitch.lean), [CheckRatio.lean](CheckRatio.lean), [CheckCount.lean](CheckCount.lean), [CheckTails.lean](CheckTails.lean), [CheckTrace.lean](CheckTrace.lean), [CheckReflect.lean](CheckReflect.lean) and [CheckJoin.lean](CheckJoin.lean) print the axiom dependencies. The expected set is propext, Classical.choice and Quot.sound.

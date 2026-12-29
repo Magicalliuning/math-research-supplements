@@ -40,7 +40,7 @@ def files():
                 'Growth', 'Switch', 'Bridges', 'CheckSwitch', 'Ratios', 'Forbidden', 'CheckRatio',
                 'Count', 'Supply', 'CheckCount', 'Tails', 'CheckTails',
                 'Trace', 'Occupancy', 'OddSupply', 'Lengths', 'CheckTrace',
-                'Reflect', 'Proxy', 'CheckReflect']:
+                'Reflect', 'Proxy', 'CheckReflect', 'Join', 'TestWindow', 'CheckJoin']:
         yield mod, (root / (mod + '.lean')).read_text(encoding='utf-8')
 
 
