@@ -96,6 +96,20 @@ $$\#\{i:c_i\ge M\}\le W(n,M),\qquad \#\{i:e_i\ge C(M)+2\}\le 2W(n,M).$$
 $$3145728(d+1)^2 B_d\le11^d$$
 for arbitrarily large $d$. Indeed each exceptional odd term then has at most $11^d$ bits. Its weight is at most $262144(d+1)^2$ times its binary length. The constant is a sufficient bound. Establishing a small enough odd tail is open, as is the separate problem of extending low-bit matches for a specified multiplier.
 
+## Sharp reflection under multiplication by a shifted copy
+
+[Reflect.lean](Reflect.lean) proves a statement about all natural numbers $z$. Put $B=2^{n+1}$ and write $F$ for absence of adjacent ones in binary. Then
+$$F((B+1)z)\ \land\ 2z\le B(B-1)\quad\Longrightarrow\quad F(z).$$
+This includes overlapping copies of $z$. The upper endpoint is sharp for every $B\ge8$. At $z=B(B-1)/2+1$, the input fails the test but the product equals $2^{3n+2}+2^n+1$ and passes.
+
+To see the mechanism, write $z=aB+b$ with $0\le b<B$. The product has formal blocks $a,a+b,b$. If $a+b\ge B$, the top block becomes $a+1$. The size bound and the carry imply $a+1<B/2$. For any fibbinary $x<2^t$ one has $3x<2^{t+1}$. Applying this to $a+1$ and $b$ gives $a+1+b<B$, a contradiction. Without a carry, $a,b$ are fibbinary and the boundary between $a$ and $a+b$ ensures the boundary between $a$ and $b$ is safe.
+
+[Proxy.lean](Proxy.lean) applies this fact to the greedy sequence. Let $u>0$. At the choice of $a(m+4)$ let $P$ be the odd part of $a(m+2)a(m+3)$. If
+$$a(m+4)=2^e(B+1)u,\qquad 2uP\le B(B-1),$$
+then **every** $2^j u$ with $0\le j\le e+n+1$ has already been selected. Each is compatible by reflection and is strictly cheaper than the actual choice. One such event certifies the first occurrence and a finite initial segment of the ray.
+
+The obstruction works at both ends of a pair. If some $2^j u$ is missing, then from a fixed stage onward, simultaneously for all $n$, having either $a(m+1)$ or $a(m+4)$ on the ray of $(2^{n+1}+1)u$ forces $2uP>B(B-1)$. The earlier endpoint uses the preceding valid triple. We have no proof of arbitrarily large successful scales for every odd $u$.
+
 ## Verification
 
-Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches four hash-pinned upstream sources, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1 and R2. It builds in a fresh temporary directory. [Audit.lean](Audit.lean), [CheckComparison.lean](CheckComparison.lean), [CheckSwitch.lean](CheckSwitch.lean), [CheckRatio.lean](CheckRatio.lean), [CheckCount.lean](CheckCount.lean), [CheckTails.lean](CheckTails.lean) and [CheckTrace.lean](CheckTrace.lean) print the axiom dependencies. The expected set is propext, Classical.choice and Quot.sound.
+Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches four hash-pinned upstream sources, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1 and R2. It builds in a fresh temporary directory. [Audit.lean](Audit.lean), [CheckComparison.lean](CheckComparison.lean), [CheckSwitch.lean](CheckSwitch.lean), [CheckRatio.lean](CheckRatio.lean), [CheckCount.lean](CheckCount.lean), [CheckTails.lean](CheckTails.lean), [CheckTrace.lean](CheckTrace.lean) and [CheckReflect.lean](CheckReflect.lean) print the axiom dependencies. The expected set is propext, Classical.choice and Quot.sound.

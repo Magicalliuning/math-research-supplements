@@ -39,7 +39,8 @@ def files():
     for mod in ['Midpoint', 'Audit', 'Compare', 'CheckComparison',
                 'Growth', 'Switch', 'Bridges', 'CheckSwitch', 'Ratios', 'Forbidden', 'CheckRatio',
                 'Count', 'Supply', 'CheckCount', 'Tails', 'CheckTails',
-                'Trace', 'Occupancy', 'OddSupply', 'Lengths', 'CheckTrace']:
+                'Trace', 'Occupancy', 'OddSupply', 'Lengths', 'CheckTrace',
+                'Reflect', 'Proxy', 'CheckReflect']:
         yield mod, (root / (mod + '.lean')).read_text(encoding='utf-8')
 
 
