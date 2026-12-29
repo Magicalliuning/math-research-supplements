@@ -10,6 +10,7 @@ Liuning Peng (@Magicalliuning), 29 December 2026. Developed and formalized with 
 | Removing all trailing zeroes leaves an unbounded set of values | [unbounded_parts](Significant.lean) | Every valid stream |
 | No eventually constant nonzero residue modulo any power of ten | [greedy_residue](EndActual.lean) | Unconditional |
 | No permanent Fibonacci continuation | [actual_no_tail](ResultTail.lean) | Actual sequence and queue law |
+| Guarded-window inventory across A301743 and A303462 | [coincide](comparison/CommonWindow.lean) | Exact intersection and finite bounds |
 | Single-width finite certificates characterize the conjecture | [permutation_iff](Finite.lean) | Equivalence |
 | Ordinary prefixes and attained values have equivalent power-scale growth | [queue_growth_iff](Actual.lean) | Equivalence |
 | Raw disjunctivity is equivalent to arbitrarily late terms in every terminal residue class | [words_iff_endings](WordsResidues.lean) | Exact equivalence |
@@ -237,3 +238,9 @@ Run `python3 table_probe.py b301743.txt b303462.txt` with the [A301743](https://
 For A301743 the possible proper cuts within the six visible digits are 40, 407, 4075 and 40751. The first is used at both records. The second is used only at the later record. A cut after 4 would leave a leading zero. The A303462 comparison independently reproduces the pair in [TraceCheck](https://github.com/Magicalliuning/math-research-supplements/blob/95302d4/increments/erase303/TraceCheck.lean).
 
 [ProtocolProbe.lean](ProtocolProbe.lean) takes the two A301743 rows as data. It proves that the shared summary cannot determine the next choice, that the occupancy bit resolves this pair, and that complementing the reported bit preserves OpenAI's [Protocol.charge](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Protocol.lean) for arbitrary input masses while reversing the decision under the unchanged decoder. This is an information diagnostic. No number-field or entropy inequality is applied. The finite table replay is separate from the Lean proof about the supplied rows.
+
+## A common exclusion theorem with A303462
+
+[Ordered.lean](Ordered.lean) proves that at a literal guarded opportunity an unused target is chosen exactly when its inventory of unused blockers is empty. Successive misses strictly increase along the chain of guarded proper prefixes. The [cross-sequence application](comparison) imports the two actual erasure profiles and identifies their intersection with the sum-stream blockers for every target. This gives a single bound at full windows of both sequences. A one-phase erasure slot requires its own larger set.
+
+The optional cross-sequence check is separate from the main replay. See [comparison/replay.py](comparison/replay.py) for the pinned dependency hashes and build order.
