@@ -105,3 +105,11 @@ By `exact_residual`, the upper bound over the original branch is equivalent to t
 [Chain58.lean](Chain58.lean) treats the other family, with (20,32,64) at (58,2,61). Printed **27, 15, 25, 50, 10** must also occupy **54, 14, 22, 40, 4** in any hypothetical strict improvement in this family. The definitions of both frames specify only seat equalities. There are no extra ordering or price constraints on their free positions.
 
 [Chains.lean](Chains.lean) verifies both directions of the reduction of the original 24-at-57 upper bound to the conjunction of the upper bounds over the 23-pin and 25-pin frames. By [Finish61.lean](Finish61.lean), only the first of these two upper bounds remains to be checked.
+
+## Closing the 24-at-57 upper bound
+
+[CompleteStep.lean](CompleteStep.lean) bounds every completion in this order-eight subproblem by **137,617**. The hypotheses fix printed 60, 30, 48, 36, 24 to zero-based row-major seats 0, 63, 7, 56, 57. Label 12 occupies seat 23 or 47. There are no further assumptions. [CompareEight.lean](CompareEight.lean) has exactly the H4 type of [the upstream reduction](https://github.com/lefttosolve2/open-math-agents/blob/5f73127882de7fa99ba0ef8b43f070bfea2f1195/reductions/oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.lean#L39).
+
+To check the last case, [Frame58Upper.lean](Frame58Upper.lean) partitions all remaining possibilities by equality tests on actual seats. Its 29 leaves use separate exact integer tables. [Finish58.lean](Finish58.lean) connects the split to the frame containing the record, and [Chains.lean](Chains.lean) transfers the two final frame bounds back to the whole inherited branch. No assumption on the soundness of the numerical search is used. This proof alone does not settle other order-eight families, other orders, or the full OEIS assertion.
+
+The frame and objective follow the upstream chain, including work by @damred and @thehalvo. See also [Pavlovsky's 2015 report](https://dxdy.ru/post1052195.html#p1052195). This is a Lean verification of a conditional upper bound. It makes no priority claim for the competition value.

@@ -356,3 +356,35 @@ OK split/Chain58
 28bc1983bec9ebed8f2ce8607e067ce5580d5bf64b2c1a3e883596eb14693204  Chains.lean
 'DelacorteRadialBound.Eight.both_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK split/Chains
+bb533af142f6aa89457478247309de1593873889f1b6d543e239dcd8c31154bd  Frame58UpperCert0.lean
+OK split/Frame58UpperCert0
+0d7ba93d63172171c69127942759c308dae9b150d54abd94e2afa3b9477d414b  Frame58UpperCert1.lean
+OK split/Frame58UpperCert1
+1c245d121814ee6401d1554f22ec661887956ebeae736c33b82412e8531a20b8  Frame58UpperCert2.lean
+OK split/Frame58UpperCert2
+7d184631f4a0632f354a7c112823e40a5a9f7280b90541b79a361965d4cb3d27  Frame58UpperCert3.lean
+OK split/Frame58UpperCert3
+fd52a5b3fc31d061d4848fb917d65cc6f5f7bcb3e86d605b4cb43facbfff2db6  Frame58UpperCert4.lean
+OK split/Frame58UpperCert4
+711f91e303eeccbdb9d43de94f5192ebdbf0748811befc39b65966bb3acca8e6  Frame58UpperCert5.lean
+OK split/Frame58UpperCert5
+dbd71244e4cdc0a6f34077bf84c2bf956b0eaa12059405014bb64486370c9077  Frame58UpperCert6.lean
+OK split/Frame58UpperCert6
+d524ca8b779ca17099b9cf2cc078d0eecfe677e18cbc24fbc4cbca06ebe86919  Frame58UpperCert7.lean
+OK split/Frame58UpperCert7
+2bb5c7de88d6041230f11072c63657a6477a9a74c3f0197eb61baf51f5bde14e  Frame58UpperCert8.lean
+OK split/Frame58UpperCert8
+9031cb370e10aa94a54c427ed45575f615320a67a7ff3cacd56e323dd151516d  Frame58UpperCert9.lean
+OK split/Frame58UpperCert9
+fb4a6a79442d63f53e3b9caaafdb795b2d3a6e39bca7694192ed4aba92123675  Frame58Upper.lean
+'DelacorteRadialBound.Eight.Frame58Upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Frame58Upper
+8e48395caef09b8d533d3be4bbd3b5dd7eb6e9f074c97dee7b53bfef4667aa05  Finish58.lean
+'DelacorteRadialBound.Eight.finish58' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Finish58
+1c1a7617d91514ae7fdf8eeb278ef5eb6aaf8b5f6461882dbe8705a678c2a923  CompleteStep.lean
+'DelacorteRadialBound.Eight.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/CompleteStep
+1a037d8df14e88afc6148756a69252e7e27d7448cb51b324991a3558f9bebcc6  CompareEight.lean
+'DelacorteRadialBound.Eight.upstream' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/CompareEight
