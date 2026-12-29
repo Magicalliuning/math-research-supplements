@@ -206,3 +206,8 @@ OK split/LeftBottom
 c32c4b341a0c7f060d9d1d4cc72b38831fb72b6c1bd4424c31b779bb97da161f  LeftDone.lean
 'DelacorteRadialBound.Eight.left' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK split/LeftDone
+ec45e9f441094ab9c77124be4a7a988790784537b9f1a8beca489a688569275a  Profiles.lean
+'Paired.profile_iff' depends on axioms: [propext, Quot.sound]
+'DelacorteRadialBound.profile_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteRadialBound.replace_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Profiles

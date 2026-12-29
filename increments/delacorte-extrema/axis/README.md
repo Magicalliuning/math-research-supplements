@@ -71,3 +71,9 @@ The following branches all use the fixed printed labels 60,30,48,36,24 at seats 
 [LeftTop.lean](LeftTop.lean) joins the two rows for 42 at seat 8. Every completion in this subcase, for either of the allowed seats of 12, scores at most 137,617.
 
 [LeftBottom.lean](LeftBottom.lean) closes seat 48. The theorem [Eight.left](LeftDone.lean) therefore verifies the whole left-edge step for both seats of 42 and either seat of 12. There are 58 leaf certificates across the four cases. The score threshold applies to all completions of this frame.
+
+## Exact divisor profiles on all orders
+
+[Profiles.lean](Profiles.lean) replaces the two-label gcd test by a test on each individual label. For N printed labels the profile is the set of positive divisors at most ⌊N/2⌋. A permutation preserves every off-diagonal gcd if and only if it keeps each label in its profile class. Indeed, every divisor d in this range has at least two multiples, so a common divisor with another label detects membership. Conversely every off-diagonal gcd lies in this range.
+
+For every square of side at least three, [the simultaneous symmetry theorem](../../qa/Grid.lean) thus permits exactly arbitrary permutations within these classes together with distance-preserving cell maps. This includes the large-prime and 1 class. For earlier related results see [JinkaiLiu's 49-label classification](https://github.com/JinkaiLiu/delacorte-seven/blob/69f1e7cbd4bbdd5922c586fd0e4bb29e8cc0dc95/research/LabelSymmetry.lean), the [earlier board theorem](https://github.com/Magicalliuning/math-research-supplements/tree/8b02b5647b2a51313c7397333c8f1f2d97b34891/delacorte) and the identical-profile sorting in the [separate H4.R1](https://github.com/lefttosolve2/open-math-agents/blob/5f73127882de7fa99ba0ef8b43f070bfea2f1195/reductions/oeis-a261177.R1.H1.R1.H4.R1.lean).
