@@ -7,6 +7,6 @@ lean --version
 echo "Fresh object directory $out"
 export LEAN_PATH="$out:${LEAN_PATH:-}"
 cd "$dir"
-for m in Gram Fidelity Array Support Hubs Audit; do
+for m in Gram Fidelity Array Balance Support Hubs Critical Audit; do
   lean -j1 -R "$dir" -o "$out/$m.olean" "$m.lean"
 done

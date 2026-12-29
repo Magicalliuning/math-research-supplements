@@ -1,4 +1,4 @@
-import Hubs
+import Critical
 #print axioms Clone2.right_unitary
 #print axioms Clone2.overlap_bound
 #print axioms Clone2.upper_list
@@ -12,3 +12,9 @@ import Hubs
 #print axioms Clone2.extract_hubs
 #print axioms Clone2.realize_hubs
 #print axioms Clone2.hub_criterion
+#print axioms Clone2.max_list
+#print axioms Clone2.equilibrium
+#print axioms Clone2.projected_equilibrium
+#print axioms Clone2.payoff_eq
+#print axioms Clone2.critical_witness
+#print axioms Clone2.critical_criterion

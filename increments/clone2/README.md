@@ -42,6 +42,21 @@ The first occurrence of $L$ uses one cell at a time. All 64 square-root terms ha
 
 For the forward direction, the canonical positive factor of a projected sum has range inside that projection. The same construction applies to a single cell. This supplies the three orthogonal lists. In the reverse direction, [Support.lean](Support.lean) projects onto their ranges and assigns the unused orthogonal complement to one label in each list. A right rotation in a one-cell term preserves its projected norm. The other nine sums use the simultaneous realization above. This proves both implications even when some labels have zero mass. It leaves the displayed inequality open at $4w=\tau/4$.
 
+## Restriction to 25 simultaneous matrix equations
+
+[Critical.lean](Critical.lean) proves `Clone2.critical_criterion`. For each of the 25 operators $A$ from the four lists $E,B,C,D$ write $I(A)$ for the corresponding singleton, whole array, row or column, respectively. The labels index these sets even when two matrices happen to coincide. In the preceding test one may impose all the equations
+$$
+\sum_{x\in I(A)}\sqrt{A R_x A}=A^2 .
+$$
+On this smaller set the whole left side reduces to
+$$
+Q=\sum_x\operatorname{Tr}E_x^2+\tfrac1{16}\operatorname{Tr} B^2
+  +\tfrac14\sum_i\operatorname{Tr} C_i^2+\tfrac14\sum_j\operatorname{Tr} D_j^2.
+$$
+In particular an improvement exists if and only if the equations, the original normalization and zero products allow $Q>\tau/4$ in some finite dimension.
+
+The equations are the familiar fixed point form of the Bures–Wasserstein barycenter equation with a rescaling. The implication needed here includes singular matrices. [Balance.lean](Balance.lean) proves it directly. For one projected list $X_i$, maximize the squared norm of $S=\sum_i X_i U_i$ over independent right unitaries. This compact optimization takes place at fixed dimension. Take $A=\sqrt{SS^*}$ and realign each $X_i$ by a unitary $V_i$ so $A^*X_iV_i$ is positive. For $Y=\sum_i X_iV_i$, the overlap estimate gives $\operatorname{Re}\operatorname{Tr}(A^*Y)\ge\|A\|_F^2$ while maximality gives $\|Y\|_F\le\|A\|_F$. Hence $Y=A$, giving the matrix equation after multiplication by $A^*$. The support stays in the prescribed range, so the 25 choices respect all three orthogonality constraints. Taking traces gives the reverse comparison through the previous criterion. No attainment across dimensions is assumed.
+
 ## Verification
 
 Use Lean 4.33.1 and Mathlib [v4.33.1](https://github.com/leanprover-community/mathlib4/tree/v4.33.1). From a built Mathlib workspace run `lake env bash /absolute/path/to/reproduce.sh`. The script builds the modules in order with fresh output and prints the axiom dependencies. The checked results use only `propext`, `Classical.choice`, and `Quot.sound`.
