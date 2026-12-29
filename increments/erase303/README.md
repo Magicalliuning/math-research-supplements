@@ -155,3 +155,13 @@ Compile `Siblings` after `Ten`. Theorem `timing_obstruction` separates two possi
 Indeed, if some guarded extension is absent after u, keep its odd relative digits and put a nonzero guard after it. Any longer occurrence with the wrong alignment would force those digits. Truncating and completing its free positions would recover the absent extension, contradicting greed. These constraints can be imposed on the free part of the stable seed construction. At an even endpoint the final digit is free and decreasing it preserves the guard. This proves the order assertion for actual indices. Neither alternative has been excluded.
 
 Compile `Rank` after `Siblings`. In the aligned alternative the ordering extends to **all nonempty nodes**. If one has smaller numerical value than another, its term index is smaller, even for different parents or different depths. At the cut of the larger node, all forced offsets match. For a shorter node the next forced digit is the nonzero first digit of the next block. For equal lengths both candidates share the same guard. The ordering is among the nodes only. Other terms may intervene.
+
+## Information retained at actual cuts
+
+Compile `TraceCheck` after `Prior`. The first 78 [OEIS table entries](https://oeis.org/A303462/b303462.txt) are candidate data. Lean checks every greedy choice from the empty list, including the first four, by kernel reduction of explicit decidable predicates and proves equality with `terms 78`. No table entry is an assumption.
+
+* After 35 and 43 terms the least unused value is 14 and the projected window starts with 112. The start parities are odd and even. The value 14 fails the first window and fits the second. The next terms are 41 and 14.
+* After 63 and 77 terms the start is odd, the window starts with 31416 and the least unused value is 25. The value 73 is unused and fits both times, but the next terms are 43 and 73. Retaining the parity and the least unused value still loses the smaller eligible inventory.
+* After five terms, 2 fits at an even start but it already occurred at an odd start. The sixth term is 210.
+
+The diagnostic was motivated by the information-recovery requirement in the [OpenAI protocol definitions](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Protocol.lean). We test whether identical summaries force identical decisions. No entropy inequality or arithmetic cohomology theorem is used or imported.
