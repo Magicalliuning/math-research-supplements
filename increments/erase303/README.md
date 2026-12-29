@@ -297,3 +297,36 @@ The finite argument applies to any set containing zero and closed under guarded 
     8 · A(n+k) < 10^(2k) · F(n,k).
 
 These failures are all in the indicated band. No assertion about permanent failures is inferred from a finite sample.
+
+## The timing of first attempts at descent
+
+Compile `Arrival` after `Thick`. Also compile `ArrivalTrace` with `TraceCheck` and `Arrival` available. Here an **arrival record** is a term with d+1 digits and a nonzero remainder modulo 10^d that has no smaller representative of the same remainder among **earlier** terms. A record may be repaired by a smaller term later. At a given cutoff an unresolved value is a record with no repair yet.
+
+### What one omission would require
+
+For every H and every lower bound M there would be a positive x > M such that **every** value obtained by appending any string of at most H digits to x, including zeros and the empty string, occurs and remains stuck forever. A long interval from `thick_stuck` supplies the deepest level after an extra nonzero guard. Earlier levels are forced by removing an appended 1. The nonzero initial guard propagates failure even for later zero digits.
+
+Two sufficient tests follow. Neither is established in general.
+
+* Fix just one digit d between 1 and 9. It suffices to rule out arbitrarily late pairs of records x, 10x+d in that order. In particular it suffices if records ending in d eventually stop.
+* It suffices that at arbitrarily late cutoffs at least one units digit is absent from the unresolved set. The missing digit can change with the cutoff. Failure of the conjecture would instead leave a fixed arbitrarily long interval unresolved at every sufficiently late cutoff.
+
+### Finite diagnostic
+
+The Lean kernel verifies the first 96 terms and the record classification. The two records in that interval are 210 at index 6 and 125 at index 77. The smaller representatives 10 and 25 appear at indices 7 and 90. The first repair can be immediate, while the second takes 13 steps.
+
+A **separate Python computation** through five million terms found 6,721 arrival records. The only nonzero units digit among them was the 5 of 125. The unresolved counts at several cutoffs were as follows.
+
+| Terms | Records so far | Unresolved |
+|---:|---:|---:|
+| 1,000 | 4 | 0 |
+| 10,000 | 7 | 0 |
+| 100,000 | 476 | 71 |
+| 500,000 | 646 | 0 |
+| 1,000,000 | 917 | 0 |
+| 2,000,000 | 1,606 | 58 |
+| 3,000,000 | 2,660 | 215 |
+| 4,000,000 | 5,760 | 654 |
+| 5,000,000 | 6,721 | 281 |
+
+All 281 unresolved values at the last cutoff ended in zero. The longest observed completed repair took 1,540,586 steps, and the oldest unresolved case had already waited 1,743,707 steps. No permanence can be inferred. To repeat, save the [OEIS table](https://oeis.org/A303462/b303462.txt) as `bfile` and run `python3 temporal.py` with assertions enabled. The reference file SHA-256 is `470d8ffe5189af031f8b1322c1000c06fd8ad89e71a952ed0b8c1dc8d4b6d9a1`. All 1,000 table entries, the digit identity, total digit length 34,489,243 and first missing value 1,999,959 agree with the available references, including the earlier five-million-term calculation by @Ho2ru in [note 2662958](https://lefttosolve.com/api/desk/board?problem=oeis-a303462&since=2662957). Only the first 96 terms of this record experiment have the Lean check.
