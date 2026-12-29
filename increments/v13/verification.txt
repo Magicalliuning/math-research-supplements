@@ -1304,3 +1304,21 @@ fun {ι V} [AddCommGroup V] [Module ℝ V] s f x => ∀ i ∈ s, (f i) x ≤ 0
 'V13.Halfspace.price' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Halfspace.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed RealDual DualAudit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+753ac66e7c7c7e4a5de3c7ae664ecc05470a21fb9add80211d3389cfdfdd72f2  MetricStep.lean
+bb43a79b81b69a6cfc4a5a9e713d8a43f9f9cd1182cc1bd081b90458d350957c  Tangent.lean
+4bf9aef784db1c18ef99417de4a5684db298f5ba4d656a445acee059b7288e52  MetricAudit.lean
+V13.Orbit.stationarity {ι : Type} [Fintype ι] {v : ι → V13.E} {p : ι → ι} {r : ι} (h : V13.Shape v)
+  (w : V13.works v r p) (m : V13.Orbit.maximal v r p) {H : V13.Orbit.Sq} (sym : Matrix.IsHermitian H)
+  (steps : ∀ i ∈ V13.Orbit.tight v r p, V13.Orbit.arrowPair v p i H ≤ 0) :
+  Matrix.trace H * ‖V13.Orbit.spoke v r‖ ^ 2 - 3 * V13.Orbit.pair H (V13.Orbit.spoke v r) (V13.Orbit.spoke v r) ≤ 0
+def V13.Orbit.arrowPair : {ι : Type} → (ι → V13.E) → (ι → ι) → ι → V13.Orbit.Sq → ℝ :=
+fun {ι} v p i H => V13.Orbit.pair H (V13.Orbit.spoke v i) (v i - v (p i))
+def V13.Orbit.pair : V13.Orbit.Sq → V13.E → V13.E → ℝ :=
+fun H x y => inner ℝ x ((V13.Orbit.action H) y)
+'V13.Orbit.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.soonPSD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.stationarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed MetricStep Tangent MetricAudit

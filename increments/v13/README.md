@@ -373,6 +373,16 @@ This tests information lost by ignoring the common labelling across projections.
 
 This is a standard theorem, formalized here for use with the real coordinates of a volume-maximizing solid. The interest in sparse certificates was motivated by [OpenAI Math, group 380](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/380.md). This proof uses neither a rational-input assumption nor an external LP implementation. The statement alone has no sparsity bound.
 
+## A necessary inequality for all symmetric matrix perturbations
+
+[MetricStep](MetricStep.lean) and [Tangent](Tangent.lean) extend the signed rank-one test. For a determinant-maximizing representative and **every** symmetric real matrix $H$ satisfying $x_i^T H d_i\le0$ on every tight step,
+
+$$
+\operatorname{tr}(H)\|R\|^2-3 R^T H R\le0.
+$$
+
+Subtract $(R^T H R/\|R\|^2)I$ from $H$. This keeps all tight tests unchanged and makes the root variation zero. For sufficiently small $t>0$ the metric $I+tH$ for the adjusted matrix is positive semidefinite. A real matrix factor realizes it exactly, so a zero first variation on a tight step cannot cause a second-order failure. All strict constraints persist by continuity. A positive adjusted trace would make the squared determinant of this factor larger than one by the cubic determinant identity. [MetricAudit](MetricAudit.lean) prints the types and dependencies.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -383,6 +393,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 504 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 507 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.
