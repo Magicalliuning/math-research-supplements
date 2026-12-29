@@ -42,3 +42,9 @@ OMA guard: ok
 OMA.solution : OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H4_R1_H3_R1.H4
 'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
 elapsed=183.32 peakAnonKiB=1824516 HWM_KiB=7967864
+
+b1643d424652b3994a7a59534a299e811197ca7fbed0ba027011c900a441c1d8  oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3.lean
+OMA guard: ok
+OMA.solution : OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H4_R1.H3
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=650.46 peakAnonKiB=4830500 HWM_KiB=10157468

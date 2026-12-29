@@ -18,3 +18,6 @@ The following are the separate hypotheses of [LeftStep](../axis/LeftStep.lean). 
 - [12 at 47 and 42 at 8](oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3.R1.H2.lean)
 - [12 at 23 and 42 at 48](oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3.R1.H3.lean)
 - [12 at 47 and 42 at 48](oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3.R1.H4.lean)
+- [Side eight, the whole left edge of 42 in one checked file](oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3.lean)
+
+The [aggregate proof](oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3.lean) uses [Reduction8](../axis/Reduction8.lean) as its sole import, with no intermediate LeftStep assumption. It checks all 58 leaf certificates in one file against H3. The local one-thread run took about 650 seconds, with about 4.61 GiB sampled peak anonymous memory. Resident file mappings are additional. Upstream validation remains separate.
