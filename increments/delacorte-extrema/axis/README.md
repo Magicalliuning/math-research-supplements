@@ -17,3 +17,4 @@ Coordinates start at zero. Printed label 60 is fixed at (0,0). All remaining lab
 | Position of 72 | Position of 80 | Ceiling |
 |---|---|---:|
 |(8,8)|(0,1)|[298,766](Frame9_80_1.lean)|
+|(0,8)|(8,7)|[298,862](Frame9_8_79.lean)|
