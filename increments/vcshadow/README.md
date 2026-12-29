@@ -15,7 +15,9 @@ For the statement in this directory, a **larger member** has size strictly great
 * A nonempty face of size below $d$ has a nonzero signed inclusion moment while all its strict supersets up to size $d$ have zero moments. The bound on the largest member below holds for the same family.
 * The two-rank and end-rank cases split into an invertible incidence matrix or the indicated support obstructions in the code. Singularity is never required as a premise of the original question.
 
-The files here reduce the minimum $d$ in this formal residual problem to two. [Zhao and Ge, Theorem 4.4](https://arxiv.org/pdf/2611.24505#page=8) also treats $d=2$ on paper. That additional theorem is not assumed in this Lean equivalence.
+[**VCShadow.conjecture_iff_three**](DimensionTwo.lean) now gives the equivalent problem with $d\ge3$ entirely in Lean. This uses an independent formalization of the known $d=2$ proof in [Zhao and Ge, Theorem 4.4 and Appendix A](https://arxiv.org/pdf/2611.24505#page=10). The mathematical low-dimensional result is theirs.
+
+[SectionTools](SectionTools.lean) uses Mathlib's sections and Pajor inequality. [MarkedPairs](MarkedPairs.lean) proves the marked estimate of Lemma A.2, using the unmarked points as the budget. For any shadow edge $xy$, let $K$ be its common neighborhood, and $D$ the sets $A$ avoiding $x,y$ with both $A+x$ and $A+y$ present. [PairCut](PairCut.lean) proves $|F|+|K|\le |H_2(F)|+|D|$. [PairEquality](PairEquality.lean) shows that at equality $D$ is the full codimension-one layer on $K$. A maximal clique then gives a complete layer on its own support, with no ambient-support assumption. The exact statement is [Sections.dimension_two_shadow](DimensionTwo.lean).
 
 ## Two sizes with points outside the upper support
 
