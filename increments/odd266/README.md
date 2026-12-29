@@ -6,6 +6,7 @@ Liuning Peng (@Magicalliuning) · 29 December 2026 · OpenAI Codex (GPT-6) contr
 
 | Question | Lean entry point |
 | --- | --- |
+| When do odd numbers four apart share a multiplier? | [the complete classification](FourApps.lean) and [the repaired carry map](Four.lean) |
 | Which pairs can be reached by legal choices? | [connected](PairGraph.lean) and [forced_finish](PairLift.lean) |
 | What remains after allowing one alternative choice? | [door_iff](Door.lean), [seen_criterion and seed_criterion](Propagation.lean) |
 | Which static conditions are equivalent to odd coverage? | [main and necessary](OddSet.lean) |
@@ -290,6 +291,22 @@ $$|V|+R_{m+3}(x)\le 1 + A + D + R_0(x).$$
 The extra 1 accounts for the initial term. For every other observed $v$, the occurrence identifies a unique stage. If a cheaper winner does not prevent the intermediate choice, the greedy winner itself opens $u$ and therefore $x$. Each such stage must consume a different smaller competitor until $x$ is taken. In the last possible case $i=m+1$, the observed value is $a(m+3)$, the intermediate choice is $a(m+5)$ and the target is tested at $a(m+6)$.
 
 With $L=HN$ the same inequality holds with the number of fibbinary words below $N$ on the left, for a constant $H$ depending only on $t$. Thus a permanent omission requires a quantitative supply of absences or strictly cheaper winners. The existence of legal intermediate choices alone gives no control on $D$.
+
+## The complete four-apart classification
+
+For every positive odd $m$, the following equivalence holds.
+
+$$\exists t>0,\quad F(mt)\ \land\ F((m+4)t)\qquad\Longleftrightarrow\qquad m\notin\{9,11\}.$$
+
+[Four.lean](Four.lean) proves the positive direction. [FourApps.lean](FourApps.lean) uses the leading-bit gap from [#163224](https://github.com/lefttosolve2/open-math-agents/pull/163224) to exclude $(9,13)$ and $(11,15)$. In each excluded pair, $4m\le3(m+4)$ and $2(m+4)\le3m$. The bounds for the two top powers of two cannot both hold for fibbinary products in this ratio gap.
+
+The carry method of @IvanTrendafilov ([#324556](https://github.com/lefttosolve2/open-math-agents/pull/324556), desk note [2902378](https://lefttosolve.com/api/desk/board?problem=oeis-a269361.R1.H1&since=2902377)) and @drdedge ([#373742](https://github.com/lefttosolve2/open-math-agents/pull/373742)) gives the direct common multiplier for $m>200$ when $n=m+4$ is not 5 modulo 6. In the exceptional class those arguments use a path through other vertices. Here we obtain a **direct** common multiplier also in that class.
+
+Write $P(c)$ for solvability of $na+c=mb$ in fibbinary $a,b$. The earlier map on $-m\le3c\le n$ sends even $c$ to $c/2$ and odd $c$ to whichever of $(c-m)/4$ and $(c+n)/4$ is integral. If $n=6k+5$, then $m=6k+1$ and the interval is $[-2k,2k+1]$. Both endpoints go to $-k$. We delete $2k+1$ and redirect its old predecessor $2k-1$ to the missing value $k+1$. Solvability pulls back through the new branch by
+$$(a,b)\longmapsto(8a+2,8b+1).$$
+Appending 010 and 001 preserves fibbinary words. The identity $2n+(2k-1)=8(k+1)+m$ verifies the carry. The resulting map is a permutation in all odd cases. This permits the same small-carry descent to $P(1)$, which supplies the common multiplier $b-a$. For $m\le200$ a finite table gives witnesses, each checked by the Lean kernel.
+
+**A266191 application.** At any real prefix let $m$ be the odd part of the older of the last two entries. One fresh legal choice at the lowest unused level of its ray can make $m+4$ compatible at the following step exactly when $m\notin\{9,11\}$. If 1 and 3 recur but full coverage fails, let $y$ be the first nonrecurrent odd target. Its recurrent predecessor can be taken to be $y-4$ except at 13 and 15, where 1 and 3 work respectively. Every sufficiently late occurrence of that predecessor offers a legal route, yet the actual greedy rule would have to strictly undercut every intermediate choice opening $y$. The recurrence of the two seeds and the exclusion of such behavior remain open.
 
 ## Verification
 
