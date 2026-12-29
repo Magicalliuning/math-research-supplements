@@ -102,3 +102,7 @@ This proves existence of gapless sums, without asserting that all sums are equal
 ## Prescribed sums, endpoint comparison
 
 [Prefix characterization and simultaneous monotonicity](response.md) for two sorted displacement lists, towards the one-layer theorem.
+
+## Prescribed sums, finite closure
+
+[Fixed-set argument](PrescribedSums.md) bounds the virtual labels and proves that a matching closes without exceeding the available real labels.
