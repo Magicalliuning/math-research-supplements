@@ -1,0 +1,14 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2a2098f5b2c909929492e7cc4aeb9ae1e4144f87609259c8512d9725b1a75a1b  Fill.lean
+09809ae11f7c6493d8cd8e830766ba79f891a15c158b766d6d4eb737b595d13d  Positive.lean
+68aebab049f0b8e75d9de7e517dd216643050f25f5c03750b1373af8f9949724  Padding.lean
+a3762bbdc17378e8219ec9888dd892e0a32ce9f99c7c3022be81388c97c026bd  SmallOdd.lean
+3f3abc82ffe723337b77900635d24c76b93db49d74a949c3caacb2450176b01b  OddCore.lean
+6aedd344f87351ccf02131ac9e8e5c5026053f5b8f093d0243072f1796d87a9a  OddCheck.lean
+'PositiveBlocks.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveBlocks.even_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveBlocks.core_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveBlocks.powers_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveBlocks.long_iff_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveBlocks.dyadic_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

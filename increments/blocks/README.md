@@ -70,3 +70,7 @@ This reduces the unknown grouping to fewer labels. The three- and four-condition
 [Short.lean](Short.lean) packages the sufficient direction of the exact criterion with the sparse construction. Its theorem `OMA.R_finance_monotone_count_vector_blocks_R3_H1_R1.main` targets [R3.H1](https://lefttosolve.com/p/finance-monotone-count-vector-blocks.R3.H1), the branch K+1<m of [PR 394521](https://github.com/lefttosolve2/open-math-agents/pull/394521) by @dataventurex. It discharges K=1 and all cases with at most m large entries. For the rest write K=k+2. Three steps remain, grouping only entries ≥3. The required constraints on the m groups are the first two above for c≤n, the first three for n<c≤2n, and all four for c>2n. None of the three steps is asserted here.
 
 This standalone edition includes the statement definitions and the exact R3.H1 target without importing an unproved theorem. Compile Short then ShortCheck separately from the other editions, using the same commands as for UnitRepair and Check. See the [verification](short-verification.txt).
+
+## Positive groups and odd target sums
+
+[The odd-target reduction](odd.md) is equivalent to the universal c ≤ n subproblem. It includes an unconditional proof for targets of odd part 1, 3 or 5 when c ≤ n or c+y₁ ≤ 2n, with monotonicity needed only for positive labels.
