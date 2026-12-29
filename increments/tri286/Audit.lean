@@ -9,6 +9,10 @@ import LeftCounts
 import ShiftRank
 import Drift
 import RankAll
+import SortCost
+import Price
+import Short
+import FinitePrice
 
 #print axioms OMA.solution
 #print axioms Tri286.term
@@ -161,3 +165,24 @@ import RankAll
 #print axioms Tri286.Parity.prefix_margin
 #print axioms Tri286.Parity.cover_ranked
 #print axioms Tri286.Parity.permutation_of_ranks
+#print axioms Tri286.SortCost.layers
+#print axioms Tri286.SortCost.boundary
+#print axioms Tri286.SortCost.sort_cost
+#print axioms Tri286.SortCost.ordered
+#print axioms Tri286.SortCost.gaps
+#print axioms Tri286.SortCost.offset
+#print axioms Tri286.SortCost.monotone_split
+#print axioms Tri286.SortCost.balance
+#print axioms Tri286.SortCost.advance_controls
+#print axioms Tri286.SortCost.positive_price
+#print axioms Tri286.Short.rows
+#print axioms Tri286.Short.sum_excess
+#print axioms Tri286.Short.spare
+#print axioms Tri286.Short.deadline
+#print axioms Tri286.Short.row_deadline
+#print axioms Tri286.Short.short_prefix
+#print axioms Tri286.SortCost.advances
+#print axioms Tri286.SortCost.earlier_count
+#print axioms Tri286.SortCost.finite_price
+#print axioms Tri286.SortCost.opposite_inj
+#print axioms Tri286.SortCost.enough_right

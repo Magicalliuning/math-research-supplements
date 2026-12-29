@@ -16,6 +16,16 @@ Fix a positive value v. Read its unique marks on successive rays x = row + colum
 
 Related [root notes 2809114 and 2809278](https://lefttosolve.com/api/desk/board?problem=oeis-a286297&since=2809113) discuss other sufficient rank estimates, including less restrictive average bounds. The contribution here is the direct row-count proof and Lean assembly under uniform bounds, without an assumption that every column is eventually reached.
 
+## A finite bound using only positive advances
+
+[Price.lean](Price.lean) proves the following inequality for any finite list of right marks, and [FinitePrice.lean](FinitePrice.lean) specializes it to the actual triangle. Order the positive-column marks on the first N rays by x = row + column. Put y = row − column, let p be the column, and use zero-based indices j. For every n there is a split 0 ≤ b ≤ n such that
+
+    Σ (b−yⱼ)₊ + Σ (n−b−2(j+1))₊ ≤ Σ (n−xⱼ)₊ + 4 Σ (pⱼ−j−1)₊.
+
+The sum on the far right charges only advances. To handle nonmonotone y, first sort the original rows to w. Compare them with the monotone target xⱼ−j−1, using one-sided rearrangement at each level ([SortCost.lean](SortCost.lean)). The sequence wⱼ−j−1 is monotone by row injectivity and admits an exact split. The actual opposite labels and input labels cost at most four times the total advance when returned to this calculation.
+
+[Short.lean](Short.lean) gives an explicit opposite-label deadline. At value v every mark satisfies row < 1024(3y+v+1). Thus the first 2048(3n+v+1) rays contain every mark with y < n. This uses an adaptation of the blank-row packing argument to finitely many exceptional rows. See also [notes 2809088, 2809161 and 2809278](https://lefttosolve.com/api/desk/board?problem=oeis-a286297&since=2809087) on deadlines and right advance estimates. The finite inequality assumes no rank bound and by itself does not prove coverage.
+
 ## Value 2 in nonpositive columns
 
 **At most one nonpositive column can omit 2.** For all integers c < e ≤ 0, either column c contains 2 or column e does. The theorem [two_nonpositive](Two.lean) includes column zero and has no asymptotic assumptions. It leaves a possible single nonpositive omission and does not settle the positive columns.
