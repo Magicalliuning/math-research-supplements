@@ -4,6 +4,14 @@ Liuning Peng · 29 December 2026 · Lean 4
 
 We prove results for several families of asymmetric convex bodies and give an equivalent formulation of [Wang's Open Problem 5](https://arxiv.org/pdf/1411.6190#page=16). **The general case remains open in this development.** The [formal statement](https://github.com/lefttosolve2/open-math-agents/blob/cf4f644a8c586c1be922c73d55e6c4e995d32dd1/statements/finance-convex-body-complete-mixability.lean) asks for every dimension $d\ge2$ and every $n\ge d+1$. All results below use a single joint probability law. The uniform marginal is normalized ambient Lebesgue measure.
 
+## One coupling with simultaneous bounds in every coordinate
+
+[Wang.Radial.capacity_coupling](src/SpareRows.lean) applies to different compact convex bodies $K_i\subseteq\mathbb R_+^d$, each containing the solid coordinate simplex $\{x\ge 0:\sum_j x_j\le1\}$. Let $d\ge1$, $T>0$, $0\le w_i\le T$ and $\sum_iw_i=(d+1)T$. There is a joint law of $Y_i\sim U(K_i)$ and scalar reserves $S_i\sim\mathrm{Beta}(1,d)$ satisfying, almost surely,
+
+$$ \sum_i w_iY_{ij}\ge T \ \text{for every }j,\qquad \sum_i w_iS_i=T,\qquad Y_i\in(1-S_i)K_i,\qquad Y_i+S_iK_i\subseteq K_i. $$
+
+All these inequalities hold on the same sample. The coordinate slices of $K_i$ may start above zero. For equal weights at the critical count $d+1$, every coordinate sum is at least one. The remaining problem is to attain prescribed vector sums. [Proof and limits](Orthant.md).
+
 ## All counts for planar bodies with monotone half-width
 
 [Wang.Strip.monotone_plane](src/MonotonePlane.lean) treats every invertible affine image of
@@ -115,7 +123,7 @@ The project was developed with OpenAI Codex, which contributed mathematical argu
 
 The first twelve modules in [build order](modules.txt) reproduce dependencies from [Peng's simplex-cone development](https://github.com/Magicalliuning/convex-body-complete-mixability-bounds/tree/c78a11b3a7e0f7b791958259a5fac28674249b93/formalization/src/simplex-cone). The [statement definitions](src/Original.lean) and [ConeBase](src/ConeBase.lean) retain the three definitions from the statement credited to @nlhoahiep, blob `fb61d0ccf836f8178ab660908eee1d3d68f49f6c`. The expectation argument is from Peng's earlier Quadrature development. No unfinished upstream theorem is imported.
 
-All 71 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 184 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
+All 83 modules were rebuilt in an empty output directory with Lean 4.33.1 on Linux x86-64 and [Mathlib at 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). The 211 [axiom checks](src/Audit.lean) reported only `propext`, `Classical.choice` and `Quot.sound`. This is a local build and transitive axiom audit. There is no assertion of external acceptance.
 
 With that Lean version and a prepared checkout of the pinned Mathlib and its compiled dependencies, run the following from this directory. Use absolute library paths.
 

@@ -2,6 +2,7 @@ import Curved
 import AtomLimit
 import ReserveChoice
 import MonotonePlane
+import SpareRows
 
 #print axioms Wang.fiber_lift
 #print axioms Wang.joint_fibers
@@ -183,6 +184,33 @@ import MonotonePlane
 #print axioms Wang.Strip.arc_concave
 #print axioms Wang.Strip.halfDisk_eq
 #print axioms Wang.Strip.half_disk
+#print axioms Wang.joint_rows
+#print axioms Wang.Radial.radius_scale
+#print axioms Wang.Radial.diff_limit
+#print axioms Wang.Radial.edge_limit
+#print axioms Wang.Radial.Polar.limit
+#print axioms Wang.Radial.realize
+#print axioms Wang.Radial.polar_exists
+#print axioms Wang.Radial.roof_bound
+#print axioms Wang.Radial.slice_bounds
+#print axioms Wang.Radial.endpoint_identity
+#print axioms Wang.Radial.endpoint_bounds
+#print axioms Wang.Radial.flux
+#print axioms Wang.Radial.roof_sum
+#print axioms Wang.Radial.base_law
+#print axioms Wang.Radial.base_polar
+#print axioms Wang.Radial.walk_decreases
+#print axioms Wang.Radial.walk_increases
+#print axioms Wang.Radial.ratio_mem
+#print axioms Wang.Radial.walk_contracts
+#print axioms Wang.Radial.angular_order
+#print axioms Wang.Radial.order_separator
+#print axioms Wang.Radial.ordered_coupling
+#print axioms Wang.Radial.angular_coupling
+#print axioms Wang.Radial.simplex_domination
+#print axioms Wang.Radial.spare_rows
+#print axioms Wang.Radial.rows_capacity
+#print axioms Wang.Radial.capacity_coupling
 #print axioms SimplexCone.interval_mix
 #print axioms SimplexCone.choose_lengths
 #print axioms SimplexCone.contacts

@@ -68,4 +68,16 @@ WidthTest
 WidthLaw
 StripGeometry
 MonotonePlane
+RadialAverage
+RadialLaw
+CoordinateRoof
+EndpointFlux
+RadialFlux
+OrthantBase
+VertexAveraging
+AngularOrder
+OrderTransport
+SimplexDomination
+RowGluing
+SpareRows
 Audit
