@@ -428,3 +428,36 @@ V13.NineModel.gap :
 'V13.NineModel.triSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.NineModel.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed RelaxPositions ModelLower ModelData ModelNine ModelAudit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+7821b1434394ceaa994141b6a33c933d49946ccff39509c166c795018762b02f  RelaxPositions.lean
+75d44b4472734c662c9fb4b4538548150a06a2a47b4e49532efcc05db7564a19  ModelLower.lean
+a7d7d0c515ae06398b4e954e12bbe9196f721b087309d9b0a52f8e615820b3c3  ModelData.lean
+8d335c1dc9cc5f932dbd46e50b92165d374ff26d1d6b47124535158558aaeef0  ModelNine.lean
+0e4659f1ef6492b0bfaf43ed349fce4f62343fb01cee20040dd5174e5a3bc371  WeightedSpace.lean
+46a92e59395ebf4a3b1e38f798a76d8b4223b0e6bdf688be3d07bf8a5a94ebb1  Mixed.lean
+e2faa0dfef3422fa9817dd0744dcf57c8d0f0be3dce0cd0a48fc2b9f12460428  MixedGap.lean
+81695a5a1b24b46c2689acca3a25dca80430e3ea068c2b8abce6eb9ab908204d  MixedAudit.lean
+def V13.Weight.compatible : Set V13.E → V13.E → Prop :=
+fun S g =>
+  ∀ (p q : V13.Weight.Test) (b : ℝ) (u : V13.E),
+    p.Valid S →
+      q.Valid S →
+        (∀ (y : V13.E), p.F y * p.G y + q.F y * q.G y = V13.aff b u y) → p.cost g + q.cost g ≤ 20 * V13.aff b u g
+V13.Weight.momentNecessary {S : Set V13.E} (h : V13.Body ((convexHull ℝ) S)) :
+  V13.Weight.compatible S (V13.centroid ((convexHull ℝ) S))
+V13.NineModel.excess :
+  V13.NineModel.testOne.cost V13.NineModel.g.vec + V13.NineModel.testTwo.cost V13.NineModel.g.vec -
+      20 * V13.aff (-3051) V13.NineModel.axis V13.NineModel.g.vec =
+    16386
+V13.NineModel.stronger :
+  ∃ v o,
+    V13.Shape v ∧
+      o ∈ interior (V13.hull v) ∧
+        V13.Weight.triLimits v o ∧ (∃! x, V13.unstable (V13.hull v) o x) ∧ ¬V13.Weight.compatible (Set.range v) o
+'V13.Weight.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Weight.Test.validLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Weight.momentNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.NineModel.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.NineModel.stronger' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed RelaxPositions ModelLower ModelData ModelNine WeightedSpace Mixed MixedGap MixedAudit

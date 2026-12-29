@@ -46,6 +46,27 @@ For every label $r$, the negative of its vector is a convex combination of at mo
 
 **All nine vertices are strict boundary maxima at the actual volume centroid** (V13.NineModel.allActual). The example therefore separates both relaxations from the original problem. It also explains why ruling out nine vertices needs information beyond these one-dimensional inequalities. [PR 271385](https://github.com/lefttosolve2/open-math-agents/pull/271385) and [Peng's ten-vertex calculation](https://gist.github.com/Magicalliuning/6d54f71fb8e9b816896f052b8c7ccf47) use additional relations among volume partitions. No claim of priority is made.
 
+## A mixed moment test excludes the nine-point example
+
+[Mixed.lean](Mixed.lean) imposes a joint constraint on directions. It uses the actual volume law through [an affine moment identity](WeightedSpace.lean). The final test only involves values of affine functions. The use of a common second moment is related to [PR 271385](https://github.com/lefttosolve2/open-math-agents/pull/271385) and [Peng's split moments](https://hexagonmath.org/2612.01593v1). Here one can cancel the unknown mixed moment without listing tetrahedra.
+
+Use a test consisting of affine $F,G$ and generators $R,A,B$. Require $G$ nonnegative on the generators, $F(A),F(B)\le0$ and $F$ nonnegative on all generators outside $A,B$. Define
+
+$$
+C(F,G;o)=\sum_{x\in(R,A,B)} F(x)\big(G(x)+4G(o)\big).
+$$
+
+The sum uses the three indicated entries, counting multiplicity. For uniform volume expectation $E_K$ and true centroid $o$, the maximal barycentric weight described below satisfies $20E_K[w_x G]=G(x)+4G(o)$. This follows by integrating $t^3((1-t)G(x)+tG(o))$ from zero to one. Concavity gives $F\ge F(R)w_R+F(A)w_A+F(B)w_B$. Multiply by $G$ and integrate to obtain $C(F,G;o)\le20 E_K[FG]$.
+
+Use two tests for which $F_1G_1+F_2G_2=L$ is affine. Their costs sum to at most $20L(o)$. [MixedGap](MixedGap.lean) verifies the following choice in the translated coordinates of ModelData, with $o=(28,6,-1)$.
+
+| Test | $F$ | $G$ | $(R,A,B)$ by index |
+| --- | --- | --- | --- |
+| 1 | $3x-y$ | $2x+3y$ | $(0,4,5)$ |
+| 2 | $2x+3y-9$ | $339-3x+y$ | $(1,6,7)$ |
+
+Here $L=705x+1008y-3051$. The costs exceed $20L(o)$ by **16,386**. This proves that even checking the three-level inequalities in every direction misses a necessary constraint. The test excludes this reference, with no assertion yet about the full nine-vertex class.
+
 ## The exact limit of the one-point support inequality
 
 [Counter.lean](Counter.lean) proves a **sharp minimum of eight for a relaxation**. Use the same full-dimensional hull, all of its actual vertices, and the same strict boundary maximum criterion. Allow a reference point $g$ in the interior if every vertex $x$ and every vector $u$ admit a vertex $y$ satisfying
@@ -231,6 +252,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 122 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 126 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.
