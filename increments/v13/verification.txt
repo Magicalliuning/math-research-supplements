@@ -461,3 +461,36 @@ V13.NineModel.stronger :
 'V13.NineModel.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.NineModel.stronger' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed RelaxPositions ModelLower ModelData ModelNine WeightedSpace Mixed MixedGap MixedAudit
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+ac1659225e4159776b5967f3dd90532b0853b5d73765ccbbc5ba974f530a3ffd  LexWeights.lean
+0495d81fcda92b12ad8725b4905efe9d3552fb418e9a9a856dc2417c30f66ecd  LexCells.lean
+5a9414b449a9b914b2df6521f5f479d2ebf2431120ff0b4f9c94aa7f5244fc60  Pull.lean
+0df0dbc724ddb289eeb4bb0f09594e54ec5121652c6efd77c9ae8b1434aa0bb8  PullInt.lean
+f1a2a3f77db78bf7b076e2c8ea2a54a4d6af77ededda309219cb47e1a2defa05  PullAudit.lean
+def V13.Partition.region : {ι : Type} → (ι → V13.E) → Finset ι → Set V13.E :=
+fun {ι} v s => (convexHull ℝ) (v '' ↑s)
+def V13.Partition.triangulation : {ι : Type} → [Fintype ι] → (ι → V13.E) → ι → Finset ι → Prop :=
+fun {ι} [Fintype ι] v r s => r ∈ s ∧ active v (r :: Finset.univ.toList) s ∧ s.card = 4
+V13.Partition.apexDecomposition {ι : Type} [Fintype ι] {v : ι → V13.E} [DecidableEq ι] (h : V13.Body (V13.hull v))
+  (r : ι) :
+  ∃ T,
+    (∀ s ∈ T, r ∈ s ∧ s.card = 4 ∧ (AffineIndependent ℝ fun i => v ↑i) ∧ 0 < V13.mass (region v s)) ∧
+      ⋃ s ∈ T, region v s = V13.hull v ∧
+        (∀ s ∈ T, ∀ t ∈ T, region v s ∩ region v t = region v (s ∩ t)) ∧
+          (∀ s ∈ T, ∀ t ∈ T, s ≠ t → MeasureTheory.volume (region v s ∩ region v t) = 0) ∧
+            ∀ (f : V13.E → ℝ),
+              MeasureTheory.IntegrableOn f (V13.hull v) MeasureTheory.volume →
+                ∫ (x : V13.E) in V13.hull v, f x = ∑ s ∈ T, ∫ (x : V13.E) in region v s, f x
+V13.Partition.integralSplit {ι : Type} [Fintype ι] {v : ι → V13.E} {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  (h : V13.Body (V13.hull v)) (r : ι) (f : V13.E → F)
+  (hf : MeasureTheory.IntegrableOn f (V13.hull v) MeasureTheory.volume) :
+  ∫ (x : V13.E) in V13.hull v, f x = ∑' (s : Cells v r), ∫ (x : V13.E) in region v ↑s, f x
+'V13.Partition.bestExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Partition.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Partition.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Partition.cell_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Partition.null_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Partition.integralSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Partition.apexDecomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed LexWeights LexCells Pull PullInt PullAudit
