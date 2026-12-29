@@ -4,6 +4,22 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization 
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## A necessary size restriction for every candidate counterexample
+
+Write $k$ for the number of members larger than $d+1$. If $|H_d(F)|\le |F|$, **every** larger member $B$ satisfies
+
+$$\binom{q}{d+1}\le (q-d+1)k \qquad(d+1\le q\le |B|).$$
+
+Thus a violation of this numerical condition proves strictness outright. Taking $q=d+3$, if $4k<\binom{d+3}2$, the only sizes that can occur in a counterexample are $d+1$ and $d+2$. Both must occur since the uniform case is known. See [bad_rank_window, bad_forces_adjacent and rank_window_strict](RankWindow.lean).
+
+For the underlying local bound take any $Q$ containing no bottom member, where the bottom family $L$ consists of the $(d+1)$-members. Put $M_Q=(H_d(F)\setminus H_d(L))\cap\binom Qd$. Then
+
+$$|L|+|H_{d+1}(F)\cap\binom Q{d+1}|\le |H_d(F)|+|M_Q|(|Q|-d)$$
+
+for $|Q|\ge d$. Discard rows containing a face in $M_Q$. For distinct surviving rows $X,Y$, delete from $Y$ one point outside $X$. The remaining $d$-face is covered by a member of $L$ with its extra point outside $Q$. Hence the trace on $X$ is realized in $F$. Every surviving row is therefore independent of the other surviving rows together with $L$, by the vanishing-moment argument. Each discarded face in $M_Q$ costs at most $|Q|-d$ rows. See [WitnessedRows](WitnessedRows.lean).
+
+If $|H_d(F)|\le |F|$, then $|M_Q|\le k$ since $|H_d(L)|\ge |L|$. Any $q$ points of a larger member give an admissible $Q$ with every $(d+1)$-row present. Substitution gives the first display.
+
 ## Arbitrarily many larger members with private omissions
 
 [**VCShadow.private_omissions_shadow**](OmissionClassification.lean) proves both conclusions when every larger member misses a point present in every other larger member. No condition of this kind is imposed on the $(d+1)$-members. In the same file, **fixed_differences_shadow** gives both conclusions under the weaker assumption that whenever $B,C$ are larger members and $|B\setminus C|\ge2$, every larger member other than $C$ contains $B\setminus C$. The latter case reduces to private omissions or a star.
