@@ -327,3 +327,7 @@ OK split/Frame61Upper
 6e714153077c208b3cb9389f71f52a62df13403894c63e3574fe13f5243f5979  Finish61.lean
 'DelacorteRadialBound.Eight.finish61' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK split/Finish61
+16e5bd5805600a8c53b291a4b9b0e7d3130a5c6bbfc43994c38cb1dc13343788  Eliminate61.lean
+'DelacorteRadialBound.Eight.eliminate61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteRadialBound.Eight.only58' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Eliminate61
