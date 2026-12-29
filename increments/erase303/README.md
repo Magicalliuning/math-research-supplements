@@ -54,3 +54,15 @@ For every positive t and every string of t decimal digits, zeros allowed, the fo
 * `short_suffix` finds it as a suffix with at most 20⌈t/2⌉² + 1 digits before it. This bounds the length of a witness, with no bound on when it first occurs.
 
 Compile `Marker` after `Growth`, then `Near`. The key device is a periodic digit string fixed by doubling and containing a prescribed word. Let A be the first power of two strictly above t, say A = 2^b, and use period P = 2A² − 1. The t residues starting at A belong to distinct orbits of multiplication by two modulo P. Indeed the order divides 2b+1, so a collision of distinct residues would give one going to the other in at most b positive steps. In those steps the representative is at least 2A and still strictly below P. Assign the desired digits to these orbits, then apply the family theorem to all shifts. Lifting the marked interval gives the corresponding bounds within single terms. The start parity is uncontrolled and the offset need not vanish.
+
+## Counting previous completions by actual start parity
+
+Compile `Rows` after `Growth`. At the cut before term k+1 choose any shorter length r with a legal next boundary. Use the longer term's digit at offset r as the guard when that offset is forced. Let R consist of the earlier terms with exactly r digits that began at the same absolute parity and agree on the forced digits. Count each at the parity where it actually occurred.
+
+If a positive d-digit m is missing, then for **every** such truncation with r ≥ d+1 the following inequality holds.
+
+    |R| ≥ 10^floor((r-d-1)/2).
+
+Indeed prescribe the missing word on all free offsets up to d−1 and a nonzero guard at offset d if it is free. Every completion is smaller than the current term and had to occur earlier. An occurrence with the opposite parity would make m itself fit at that earlier cut, contradicting greed. The remaining free digits give the lower bound. The proof includes the guard case where the tested length equals the length of the preceding tape.
+
+Consequently `sparse_suffices` proves the original bijection if for every b there exists just one legal truncation with r ≥ 2b and |R|·10^b < 10^floor(r/2). This is a sufficient condition. Its validity for all b is unknown here.
