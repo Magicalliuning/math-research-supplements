@@ -1883,3 +1883,33 @@ V13.BranchTen.lower1 : 11 ≤ V13.minimum ↔ ∀ (i : Fin 123), ¬V13.BranchTen
 'V13.BranchTen.reduce1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.BranchTen.lower1' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed After1
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+f1b0a5f80dffb8752f0088d8e417d9aed2c58c5d31c1bc18ccff5d1d5f41ff0d  Single84.lean
+'V13.BranchTen.T84.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+23b142dcb77c88e19c5d9e5ea84b850c51d3253e6e6350b2313291390e15a036  Single102.lean
+'V13.BranchTen.T102.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+a7c0a430037414ab7e025d502db3fb964a2145d44c2ba746fed9f1955194f526  Single109.lean
+'V13.BranchTen.T109.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+96300e240b8ffbd4de9301c0e030555ff71569f94745b58154a3001ce0adc926  Single141.lean
+'V13.BranchTen.T141.doneCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed Single84 Single102 Single109 Single141
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+aadfa0ba48dfa73a5f0b59c33f2853080466e61906683d09550bc91d83983de4  After5.lean
+V13.BranchTen.lower5 : 11 ≤ V13.minimum ↔ ∀ (i : Fin 119), ¬V13.BranchTen.realizations (V13.BranchTen.after5 i)
+'V13.BranchTen.reduce5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.BranchTen.lower5' depends on axioms: [propext, Classical.choice, Quot.sound]
+00ac884d327e488a886442c91c88658b3463c27abf061b9bbd79e18dc854a405  ManyCertified.lean
+V13.Gram.manyCertificates {n : ℕ} {I J : Type} [Fintype I] [Fintype J] (r : Fin n) (apex : J → Fin n)
+  (ts : List (V13.Gram.Term n)) (u : V13.Gram.ConeData n) (v : J → V13.Gram.ConeData n) (e : I → V13.Gram.Extra n)
+  (balance : u.t + ∑ j, (v j).t = 0) (global : V13.Gram.positiveGiven r ts (V13.Gram.allForms u v e))
+  (corners : ∀ (i : I), V13.Gram.Extra.cornerChecks ts r (e i))
+  (head : ∀ (s : Finset (Fin n)), s.card = 4 → r ∈ s → V13.Gram.positiveGiven r ts (V13.Gram.headForm u e s))
+  (more :
+    ∀ (j : J) (s : Finset (Fin n)),
+      s.card = 4 → apex j ∈ s → V13.Gram.positiveGiven r ts (V13.Gram.baseTest (v j).d (v j).t (v j).H s)) :
+  V13.Gram.rejected r ts
+'V13.Gram.Extra.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Gram.manyCertificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed After5 ManyCertified
