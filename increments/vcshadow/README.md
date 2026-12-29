@@ -4,7 +4,17 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization 
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
-## One more larger member
+## Bound and equality when at most $d+2$ members are larger than $d+1$
+
+[**VCShadow.few_large_two_shadow**](FewLarge.lean) proves both parts of the conjecture in this range on arbitrary support. The number of $(d+1)$-members is unrestricted. The new proof finishes the boundary case left by the clique reduction below.
+
+In a minimal tight family with exactly $d+2$ larger members, each ordered pair of distinct larger members has difference of size one. If there are no bottom members this is a uniform family. Otherwise some bottom member $A$ and larger member $B$ intersect in a $d$-set $P$, by the cut property of a minimal tight family. No other larger member $C$ can contain $P$. Indeed choose $z\in C\setminus B$ and a private $(d+2)$-face $U$ in $B$. The row $P+z$ projects onto $U$ just as $A$ does. It would give an extra row in addition to all the facets of $U$.
+
+Each of the $d+1$ larger members other than $B$ therefore misses a point of $P$. Two miss the same point. Adjacency forces every larger member to contain the common core left by deleting that point from $B$. See [StarReduction](StarReduction.lean).
+
+[**VCShadow.star_strict**](ExtensionRows.lean) excludes this configuration even with arbitrarily many larger members, provided there are at least two. If these are $S+i$ for distinct $i$ outside $S$, take $W\subset S$ of size $d$ and $x\in S\setminus W$. Adjoin the rows $W+i$ for every such $i$ and also $W+x$ to the bottom rows. On $W+i$ all other new rows have trace $W$, witnessed by a different larger member. The full trace is witnessed by $S+i$. Thus a dependence using $W+i$ would shatter it in the original family. Removing these rows from consideration leaves only $W+x$ and the bottom rows, which are again independent. This proves strictness by counting the extra row. The more general `extension_bound` only requires suitable witnesses for the extensions of one $d$-face.
+
+## Intermediate clique reduction
 
 [**VCShadow.few_failure_clique**](UpperClique.lean) shows that if the full conclusion fails with at most $d+2$ larger members, there are exactly $d+2$ of them and every two distinct larger members differ by exactly one point in each direction. In particular the full conclusion holds in this range if their sizes vary, or two of them are at exchange distance greater than one. This is a necessary condition only.
 
