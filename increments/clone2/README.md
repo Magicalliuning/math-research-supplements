@@ -4,6 +4,8 @@ Liuning Peng · [ORCID](https://orcid.org/0009-0004-2819-1782) · 29 December 20
 
 **[The improved strict upper bound is 0.57488965756](gram)** for arbitrary finite strategies and the commuting relaxation. The additional Gram squares and 3,641 identities are checked by exact arithmetic. Lean verifies the comparison under the stated inputs.
 
+[A common polynomial in every fixed degree](duality) exists exactly when adaptive majorants on occupied spectral points suffice. Matching quadrature gives an equivalent test.
+
 [A single pair of parameters](minimax) suffices whenever the two-parameter sixth-degree test works separately on all instances. The proof combines a compact parameter bound, Helly and minimax.
 
 [The optimized sixth-degree test](sextic) has an exact three-point remainder and two polynomial comparisons through moment seven. It is exact on all spectral lists with at most two active points besides the contacts.
