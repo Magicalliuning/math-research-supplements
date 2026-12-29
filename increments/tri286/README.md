@@ -4,6 +4,15 @@ Liuning Peng (@Magicalliuning), with OpenAI Codex (GPT-6) for mathematical devel
 
 [OEIS A286297](https://oeis.org/A286297) asks whether every column and both diagonal families are permutations of the nonnegative integers. The full conjecture remains open in this work.
 
+## Relaxed zero-floor and first-moment ones reduction (`R1.H2.R1.H1.R3`)
+
+[WideOnes.lean](WideOnes.lean) (checked with [WideOnesGuard.lean](WideOnesGuard.lean), CI-faithful standalone Lean 4.33.1 check against full `Mathlib` and the merged upstream parent `OMAReductions.R_oeis_a286297_R1_H2_R1`) weakens **both** hypotheses of `oeis-a286297.R1.H2.R1.H1.R1` simultaneously for the positive-column ones step `oeis-a286297.R1.H2.R1.H1`:
+
+* **`H1` (`ZeroFloor 2`)**: doubles the admissible zero-label logarithmic margin from `(1/4) ⌊log₄ j⌋` to `(1/2) ⌊log₄ j⌋`, requiring `√2 · j ≤ s + C + (1 - 1/2) ⌊log₄ j⌋` whenever `V(s + j, -j) = 0`.
+* **`H2` (first-moment variation + one-sided linear-excess test)**: replaces the L2 mean-square deviation of nonpositive-column ones by total variation `O(n log₄ n)` together with `(∑_{i < n} max(0, x_i - √2 i - ⌊log₄ n⌋/8))² ≤ (K + ε ⌊log₄ n⌋) n²`.
+
+More generally, `wide_ones M` proves the implication for every integer `M ≥ 2`, trading the zero-label coefficient `1 - 1/M` against the moving-window scale `4^(2k/M)`. All three declarations (`wide_ones`, `twice_zero`, `main`) compile in 29.7s with zero warnings under full `Mathlib` + default 200k heartbeats (zero `set_option`) and depend only on `propext`, `Classical.choice`, and `Quot.sound`. Both `H1` and `H2` remain open.
+
 ## Decoupled window-and-hole reduction for the zero-label step (`R1.H2.R1.H1.R1.H1.R4`)
 
 [WindowGap.lean](WindowGap.lean) (checked with [WindowGapGuard.lean](WindowGapGuard.lean), CI-faithful standalone Lean 4.33.1 check against full `Mathlib` and the merged upstream parent `OMAReductions.R_oeis_a286297_R1_H2_R1_H1_R1`) decouples the zero-label step `oeis-a286297.R1.H2.R1.H1.R1.H1` into two pure-`ℕ` open hypotheses that mention neither `L`, `R`, `L_Y`, `√2`, record columns, nor blocker types:
