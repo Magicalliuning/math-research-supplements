@@ -145,3 +145,14 @@ OMA.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H4_R1_H4_R1.main
  Quot.sound]
 Elapsed=0:04.63 RSS_KiB=6629044
 OK eight/r4/Checked
+27a5c0dbedac7d38a4760fedeb5b24deb914c83453ff0f3651d9178025a10cf5  Frame23LeftTopCert0.lean
+OK split/Frame23LeftTopCert0
+d2e5902afb8f8f7b2342c24ebd957ac5b6d4c6ec8d96171dd3821a5a344ede6c  Frame23LeftTopCert1.lean
+OK split/Frame23LeftTopCert1
+2ed12bf927a9770afa82315e605207d59f95da12582147216e4dd33425a8d385  Frame23LeftTopCert2.lean
+OK split/Frame23LeftTopCert2
+6dfc4d6b308ef80192acbc895623b8c215bee2115f54e4449c15f6273e4c1f11  Frame23LeftTopCert3.lean
+OK split/Frame23LeftTopCert3
+13acf1a216f18020b1d50d55f64bfbd4b1470c4709c97309a0028cb69983f6ff  Frame23LeftTop.lean
+'DelacorteRadialBound.Eight.Frame23LeftTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK split/Frame23LeftTop

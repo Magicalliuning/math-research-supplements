@@ -56,3 +56,11 @@ If 80 is at (1,8), then depending on the position of printed label 48 the bounds
 [Right47.lean](Right47.lean) proves the parent fourfold upper bound 550,468, or 137,617 in the original units, whenever printed labels (60,30,48,36,24,12,42) occupy row-major seats (0,63,7,56,57,47,62). If 54 is off seat 1 we get at most 137,607. When 54 is at 1, the three cases for 32 are seats 58, 61 and all others. Each has an exact upper certificate at 137,617. These are bounds, not assertions of attainment.
 
 The [complete right-edge restriction](Right23.lean) for 42 at 62 leaves only 12 at 23, 54 at 1, 18 at 47, 63 at 6, and 20 at either 58 or 61 in a hypothetical strict improvement. [The child reduction](RightStep.lean) expresses the two remaining cases in the original fourfold units. Compile it with the pending parent [Reduction8](Reduction8.lean) under its OMAReductions module name. The restriction is necessary. Neither surviving case is settled by these certificates.
+
+## Branching directly on seats of the eight-square frame
+
+The following branches all use the fixed printed labels 60,30,48,36,24 at seats 0,63,7,56,57 respectively, in row-major order starting at zero. Each branch also fixes the named seats of 12 and 42. There is no assumption on the choices of other labels. The proof splits on actual equality of seats and certifies a strict ceiling of 137,618 in the original units by integer prefix potentials. This addresses the conditional maximum, with prior numerical precedent as above. Checks are local and do not report any external merge.
+
+| Label 12 | Label 42 | Price tables | Checked bound |
+|---:|---:|---:|---:|
+|23|8|10|[137,617](Frame23LeftTop.lean)|
