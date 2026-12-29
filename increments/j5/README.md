@@ -13,6 +13,24 @@ Liuning Peng (Magicalliuning), 28–29 December 2026 UTC. AI disclosure: OpenAI 
 
 For comparison, [Open Quantum Problem 15 in formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/41f94edbb756c2e95d2d0f6dd96ad4288c98ea31/FormalConjectures/OpenQuantumProblems/15.lean) uses products of local density matrices and partial transposition on the second factor. It includes a general proof of absolute separability implying absolute PPT. Our code uses pure local factors and first partial transposition throughout. It does not import that file.
 
+## Common local row and ordered allocation for the two-deficit branch
+
+These two independent inputs concern the 7,1,1 branch, with two orthogonal unit columns x,y and state I−(1−b²)xx†−2byy†, 0 < b ≤ √2−1. They formalize parts of [Pei Li and Bang-Hai Wang, U711](https://zenodo.org/records/25471971), notes 571f2938 and 040318c4. The full branch is not proved by the two inputs alone. For the equal-deficit endpoint see [SuEgg1207](https://isitsolved.com/journal/2612.01697/a-sharp-separability-bound-for-rank-two-subtractions-on-two). We did not replay that separate formalization.
+
+**One common row.** [BalancedRow.lean](BalancedRow.lean) proves **Qutrit.Neutral.balance**. For two Hilbert–Schmidt orthonormal complex matrices X,Y with three columns and any finite number of rows, there is one unit vector v such that Xv and Yv are orthogonal and have the same squared norm a ∈ [0,1]. Both outputs can be zero. Apply this to the two reshaped columns before weighting them.
+
+The underlying common-zero theorem is [Damm and Faßbender, Proposition 13(a)](https://arxiv.org/pdf/1910.08813#page=11) in dimension three. [Google DeepMind PaperLib](https://github.com/google-deepmind/formal-papers/blob/7f25530861ff70bbdf0eaaf1e2710275dd63c378/PaperLib/Analysis/Matrix/JointNumericalRange.lean) contains the more general joint numerical range convexity theorem. Our proof here is independent. [NeutralPencil.lean](NeutralPencil.lean) takes a singular nontrivial combination of two traceless forms by the intermediate value theorem for the real determinant. Its diagonal form is (d,−d,0). [NeutralComplex.lean](NeutralComplex.lean) maps the real three-space unitarily to coordinates with the first two conjugate, making the singular form vanish. The remaining two real forms are handled by [NeutralReal.lean](NeutralReal.lean), again using a singular combination and then two line segments. This argument also works if the selected combination vanishes identically.
+
+**A single ordered allocation.** [BudgetPhysical.lean](BudgetPhysical.lean) proves **Qutrit.U711.physical**. Write A = 1−b², B = 2b, 0 < a < 1, 1/2 ≤ g ≤ 1. Let two nonnegative costs satisfy r₀ ≤ A² and r₀+r₁ ≤ A²+B²g. There exist
+
+    0 < k₀ ≤ k₁ ≤ 1−(1−a)A,   d₀,d₁ ≥ 0,   d₀+d₁ = 1−aA,
+    kᵢdᵢ ≥ a(1−a)rᵢ,
+    (1−(1−a)A−k₀)(1−k₁) ≥ (1−a)²B²g(1−g).
+
+The ordering k₀ ≤ k₁ allows transfer from the artificial pair A²,B²g to the actual costs using only the first and total inequalities. Neither r₁ ≤ B²g nor a probability-dependent change of allocations is needed. [BudgetSplit.lean](BudgetSplit.lean) proves the abstract costs lemma. [BudgetParameters.lean](BudgetParameters.lean) and [BudgetInterior.lean](BudgetInterior.lean) verify the two branches, with the latter proving **costs_all**. [BudgetBoxes.lean](BudgetBoxes.lean) expands fourteen polynomial identities in nonnegative bases and [BudgetDomains.lean](BudgetDomains.lean) checks their coverage and interpolation. All identities, signs, changes of variables and positive denominators are checked in Lean without imported numerical results.
+
+Run `bash replay.sh --budget` with Mathlib on LEAN_PATH for these ten modules and their two local prerequisites. The last section of verification.txt records this standalone clean build and replay. The earlier 142-module replay is unchanged.
+
 ## A necessary second-moment inequality on exposed faces
 
 Let W be a Hermitian block-positive operator, S its first partial transpose, L and R its partial traces over the second and first subsystems. In arbitrary finite bipartite dimensions, [ExposedBound.lean](ExposedBound.lean) proves **Qutrit.ZeroTest.face_inequality**. For every finite nonnegative sum A of product projectors with Tr(WA) = 0,

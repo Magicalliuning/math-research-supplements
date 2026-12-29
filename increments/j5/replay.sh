@@ -8,7 +8,9 @@ export LEAN_PATH="$out:${LEAN_PATH:?Set LEAN_PATH to Mathlib and its dependencie
 export LEAN_NUM_THREADS=1
 lean --version
 modules=(Qutrit Faces Pencil Directions Rank Eight Design Singular Hull Dual Witness Spectral Slices Purity Contact Tangent Interval Normals Prefix Mesh Interpolate Grid PhasePairs Orthogonal PositiveRay Inner Gershgorin Clipped Relaxed Examples Arc Angle Weights MixedAngle Cross Payment Geometry GramMark BasisChange MatrixCross Control DomLift Projections Contraction LowerAngle TwoRows RankMark Unscaled ConeImage OperatorDual Feasibility Multipliers Primal WeakSplit StrongPair ThreeEdges EffectBudget EffectCore EffectEdge RowDirections WickThree WickFunctional WickBlocks WickTraces WickSums WickSwitch WickInequality)
-if [[ ${1:-} = --wick ]]; then
+if [[ ${1:-} = --budget ]]; then
+  modules=(Angle GramMark NeutralPencil NeutralReal NeutralComplex BalancedRow BudgetBoxes BudgetDomains BudgetSplit BudgetParameters BudgetInterior BudgetPhysical)
+elif [[ ${1:-} = --wick ]]; then
   modules=(WickThree WickFunctional WickBlocks WickTraces WickSums WickSwitch WickInequality)
 elif [[ ${1:-} = --angles ]]; then
   modules=(Angle Weights MixedAngle Cross Payment Geometry GramMark BasisChange MatrixCross Control DomLift Projections Contraction LowerAngle TwoRows RankMark Unscaled ConeImage OperatorDual Feasibility Multipliers Primal WeakSplit StrongPair ThreeEdges)
@@ -16,7 +18,7 @@ elif [[ ${1:-} != --core ]]; then
   base="${BASE_Z2:-../../two-qutrits/lean/BaseZ2.lean}"
   echo 'e919510a3d38978144f6b734f5501dba8d3d9ead6101bdfe1350a8cba686781d  '"$base" | sha256sum -c -
   cp "$base" "$out/BaseZ2.lean"
-  modules+=(BaseZ2 RankTwo PairExclusion Assemble Prepare FullArc EffectBlocks AllEffects EffectSpectra TailSix NegativeTriple ScalarLimit CubicScalar CubicObstruction WickEnergy WickRow WickDiagonal WickRotate Marginal CubicWitness MomentLimit Schmidt PartialRay SchmidtBound JointLimit Hildebrand Physical Mixture TopPencil PositiveTest CubeTail PartnerExclusion Completions FlagChoice TailGate EffectPairing UniformEffects TailSplit SignProbe PolynomialFrame OpenPencil OpenFailure RationalTrial GaussFrame RationalTests RationalMesh RationalCross RationalChecker ReadyFrame RationalFilter RationalState Shrink JointCompact RayOrder MatrixCut LocalLift Vanishing Relative JointContact SandwichCone SandwichDual SandwichEquality Spanning Exposure Hessian ZeroCross ZeroSum ExposedBound SegreChain SegreSection ProductKernel NegativeIndex FiveTail FivePencil FourthGap)
+  modules+=(BaseZ2 RankTwo PairExclusion Assemble Prepare FullArc EffectBlocks AllEffects EffectSpectra TailSix NegativeTriple ScalarLimit CubicScalar CubicObstruction WickEnergy WickRow WickDiagonal WickRotate Marginal CubicWitness MomentLimit Schmidt PartialRay SchmidtBound JointLimit Hildebrand Physical Mixture TopPencil PositiveTest CubeTail PartnerExclusion Completions FlagChoice TailGate EffectPairing UniformEffects TailSplit SignProbe PolynomialFrame OpenPencil OpenFailure RationalTrial GaussFrame RationalTests RationalMesh RationalCross RationalChecker ReadyFrame RationalFilter RationalState Shrink JointCompact RayOrder MatrixCut LocalLift Vanishing Relative JointContact SandwichCone SandwichDual SandwichEquality Spanning Exposure Hessian ZeroCross ZeroSum ExposedBound SegreChain SegreSection ProductKernel NegativeIndex FiveTail FivePencil FourthGap NeutralPencil NeutralReal NeutralComplex BalancedRow BudgetBoxes BudgetDomains BudgetSplit BudgetParameters BudgetInterior BudgetPhysical)
 fi
 for name in "${modules[@]}"; do
   if [[ "$name" = BaseZ2 ]]; then
