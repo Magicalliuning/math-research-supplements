@@ -1727,3 +1727,40 @@ Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c
 'V13.Shell.checked1' depends on axioms: [propext, Quot.sound]
 'V13.Shell.forbidden1' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed Planes ShellC0 ShellC1
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+642359352eb3c07071012427734a9a6c3f4a471bf624281d312057d48b905cd2  ChartFrame.lean
+e063465bbaebaf484c6a3e02000c390dffc25d440930fddcd15fe01435c9ad0f  SupportRegion.lean
+1af29ab6dc72780aebb9b2b839a7179aa326964cbcd3c9ff4a94eb88dae6443b  TailBounds.lean
+521d0bf4a35c8e9eff41c0823a6dcd7aab8d5a142959a9d6b18d6b4f50dc5a3b  FixedFaces.lean
+'V13.Shell.validAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+0b370b442d5ffcb2b7b113aada306c2d1b924b6c141b402f5c6c8df488b3c709  FirstBend.lean
+7d91e6bb7960ffb21e5c3c2f5524856eaa1ef2857a55d0dff579c402e371619e  FirstMark.lean
+3008d5b4126f24ab17ed91bc08809abfbbb3c565e5d81883bf3b864daec9efaa  NoFour.lean
+V13.Shell.escapeFour {ι : Type} [Fintype ι] {v : ι → V13.E} {r : ι} (h : V13.Body (V13.hull v))
+  (nz : v r ≠ V13.centroid (V13.hull v)) : ∃ i, ¬V13.Walk (V13.hull v) (V13.centroid (V13.hull v)) 4 (v r) (v i)
+V13.Shell.arbitraryHeight {ι : Type} [Fintype ι] {v : ι → V13.E} {r : ι} (h : V13.Shape v)
+  (m : V13.monoAt (V13.hull v) (v r)) : ∃ i, ¬V13.Walk (V13.hull v) (V13.centroid (V13.hull v)) 4 (v r) (v i)
+V13.Shell.tall {ι : Type} [Fintype ι] {v : ι → V13.E} {r : ι} (h : V13.Shape v) {p : ι → ι} (w : V13.works v r p) :
+  ∃ i,
+    ∃ k < Fintype.card ι,
+      5 ≤ k ∧
+        V13.Walk (V13.hull v) (V13.centroid (V13.hull v)) k (v r) (v i) ∧
+          ¬V13.Walk (V13.hull v) (V13.centroid (V13.hull v)) 4 (v r) (v i)
+inductive V13.Walk : Set V13.E → V13.E → ℕ → V13.E → V13.E → Prop
+number of parameters: 2
+constructors:
+V13.Walk.nil : ∀ {K : Set V13.E} {g X : V13.E}, X ∈ K → V13.Walk K g 0 X X
+V13.Walk.cons : ∀ {K : Set V13.E} {g : V13.E} {k : ℕ} {X Y Z : V13.E},
+  X ∈ K → V13.canStep (X - g) (Y - g) → V13.Walk K g k Y Z → V13.Walk K g (k + 1) X Z
+def V13.canStep : V13.E → V13.E → Prop :=
+fun A B => ‖B‖ ^ 2 ≤ inner ℝ A B
+def V13.centroid : Set V13.E → V13.E :=
+fun K => (V13.mass K)⁻¹ • ∫ (x : V13.E) in K, x
+'V13.Shell.bend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Shell.bendPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Shell.supportAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Shell.escapeFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Shell.arbitraryHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Shell.tall' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed ChartFrame SupportRegion TailBounds FixedFaces FirstBend FirstMark NoFour

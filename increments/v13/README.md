@@ -568,6 +568,22 @@ Suppose the same centered coordinates take the pair $(1,0)$ somewhere on the bod
 
 The two integer certificates were proposed using degree-six moment relaxations, Clarabel and rounding. The proof depends only on the checked integers. The application to a putative four-step cover still requires a proof of the outer halfplanes and the presence of at least one of the forbidden pairs.
 
+## No four-step cover at any vertex count
+
+[NoFour](NoFour.lean) proves V13.Shell.escapeFour. Let $K$ be the full-dimensional convex hull of any finite list in three-space, with uniform centroid $G$. From any listed point $R\ne G$, some listed point cannot be reached within four weak steps. A step from $A$ to $B$ requires
+
+$$
+(A-G)\cdot(B-G)\ge\|B-G\|^2.
+$$
+
+Even intermediate points anywhere in $K$ are allowed. Shorter walks can be padded by repeating a point. In particular every blocking tree for a mono-unstable solid has height at least five, with no upper bound on its number of vertices.
+
+Here is the application of the two certificates. Center at $G$ and measure lengths in units of the root radius. Select a generator at axial coordinate at most $-1/3$ by the centroid support bound. If all generators were reachable in four steps, write the first intermediate point on that walk as $(b,w,0)$ with $w\ge0$. The first step implies $b^2+w^2\le b$. Four rational three-step bounds on the tail in [TailBounds](TailBounds.lean) imply $0.46\le b\le0.84$. [FirstBend](FirstBend.lean) checks that for $b\le0.56$ the triangle with vertices $(0,0),(1,0),(b,w)$ contains $(0.520,0.440)$. For $b\ge0.56$ it contains $(0.712,0.309)$. Both cases force $w>0$.
+
+[ChartFrame](ChartFrame.lean) and [FirstMark](FirstMark.lean) choose the transverse coordinate, prove the integral normalization and realize the forced point by convexity. [SupportRegion](SupportRegion.lean) and [FixedFaces](FixedFaces.lean) deduce all fourteen halfplanes from the four-step hypothesis using rational quadratic estimates. Convexity extends each estimate to the solid. Either forced point now contradicts one of the two integral certificates.
+
+For the earlier height result and its different section-area argument see [Peng's height-four notes](../../thirteen-vertices/HEIGHT4.md). See also the geometric exclusions in [0thomas's PR 351492](https://github.com/lefttosolve2/open-math-agents/pull/351492). The Lean proof above does not use the earlier interval tables. There is no numerical interval change here.
+
 ## Reproduction and attribution
 
 Use Lean 4.33.1 with Mathlib revision recorded in [lakefile.toml](lakefile.toml). From this directory with elan installed, run
@@ -578,6 +594,6 @@ lake exe cache get
 lake env bash check.sh
 ~~~
 
-The author-side check used the pinned prebuilt Mathlib dependency and compiled all 567 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
+The author-side check used the pinned prebuilt Mathlib dependency and compiled all 574 local modules in stages, using empty output directories and checking the source hashes against the clean dependency build. [Audit.lean](Audit.lean) checks the specialization at 13 and prints definitions, types and transitive axioms. [Build output](verification.txt) records only propext, Classical.choice and Quot.sound for the audited results. The first attempt at assembling the eight-vertex branches failed to discharge the invalid index pairs. The final pass uses the explicit finite proof in OrderedPairs. The recorded prefix stops before the failed aggregation and the second pass includes the corrected assembly. No independent review is claimed.
 
 This AI-assisted research and formalization used OpenAI Codex. [Boundary.lean](Boundary.lean) adapts contact lemmas from Peng's [earlier pyramid work](https://hexagonmath.org/abs/2612.02302). See also [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) on the blocking method, [the earlier tree filter](../../thirteen-vertices) and 0thomas's proposed bounds [351492](https://github.com/lefttosolve2/open-math-agents/pull/351492) and [375363](https://github.com/lefttosolve2/open-math-agents/pull/375363). None of those tree exclusions is an input to the Lean result. No priority claim is made.
