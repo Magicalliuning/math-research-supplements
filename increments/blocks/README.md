@@ -1,6 +1,8 @@
-# Repairing a two-column pairing by one unit
+# Equal-size equal-sum integer blocks
 
-**Update.** [Complete Lean proof for c ≤ n](long-rows.md), including the single-set prescribed-sums theorem. This discharges the premise used by the earlier layer scan below. The full Denewade conjecture remains open.
+**Latest range.** [Lean proof of the entire c ≤ 2n branch](twice.md), with arbitrary block count, support size and nonincreasing inventory subject to the original hypotheses. The proof follows the hand arguments of @Alex-Bouchet. The unrestricted c > 2n range remains open here.
+
+**Earlier step.** [Complete Lean proof for c ≤ n](long-rows.md), including the single-set prescribed-sums theorem. This discharges the premise used by the earlier layer scan below. The full Denewade conjecture remains open.
 
 Liuning Peng (@Magicalliuning), 2026-12-29. Developed and formalized with OpenAI Codex.
 
