@@ -14,6 +14,12 @@ The second test charges only losses beyond tenfold attrition. It allows a poor i
 
 [Midpoint.lean](Midpoint.lean) imports R2. R2 credits @JensFred ([#138224](https://github.com/lefttosolve2/open-math-agents/pull/138224)) and @AtTheGallows ([#240814](https://github.com/lefttosolve2/open-math-agents/pull/240814)). The new proof uses the product windows of #392646 and replaces its comparisons among 256 multipliers by a single weighted sum for the given multiplier.
 
+## What the earlier hypotheses imply
+
+[Compare.lean](Compare.lean) proves that the two hypotheses of #392646 imply both hypotheses of [#400074](https://github.com/lefttosolve2/open-math-agents/pull/400074). The implication holds at every odd multiplier, including those yet to appear. The supply proof works with any starting depth $k(d)\le d$. The loss estimate works for every suffix. A sufficient uniform constant in the second test is $8C_{\rm old}10^L$. No converse for this sequence is asserted.
+
+Indeed, the earlier 34-lift lower bound and 340-fold comparison give $g_j\le 10g_{j+1}+C_{\rm old}8^{d-j}$ before full truncation, where $g$ counts from depth zero. After full truncation the count stays fixed. For any interval of $m$ steps reaching depth at least $d$, total weighted losses from the start of that interval are bounded by $4C_{\rm old}(10^m-8^m)$. This follows by an exact geometric sum. For the supply proof the first $k$ charges are bounded by the full first $d$ charges. This preserves unbounded normalized mass at depth $k$.
+
 ## Verification
 
-Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches two hash-pinned upstream sources, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R2. It builds in a fresh temporary directory. [Audit.lean](Audit.lean) prints the axiom dependencies. The expected set is propext, Classical.choice and Quot.sound.
+Use Lean 4.33.1 with Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 and its dependencies on an absolute LEAN_PATH. Run `python3 replay.py`. The script fetches four hash-pinned upstream sources, keeps the original definitions, removes the conjecture declaration and substitutes its literal type into R1 and R2. It builds in a fresh temporary directory. [Audit.lean](Audit.lean) and [CheckComparison.lean](CheckComparison.lean) print the axiom dependencies. The expected set is propext, Classical.choice and Quot.sound.

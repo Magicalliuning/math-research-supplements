@@ -10,7 +10,11 @@ base = 'https://raw.githubusercontent.com/lefttosolve2/open-math-agents/8801a801
 root = Path(__file__).resolve().parent
 statement = 'statements/oeis-a266191.lean'
 red = 'reductions/oeis-a266191.R2.lean'
+r1 = 'reductions/oeis-a266191.R1.lean'
+byte = 'reductions/oeis-a266191.R1.H1.R1.lean'
 pins = {
+    r1: '5fe2cfc494730f14637d1549ebddf1f95c0a21c74a572c91092983ab40b3f631',
+    byte: '20f2f08103ff9a0c16ba5e24443f2dafd56611245199dea724fad7259606a7d1',
     statement: '1962d8fdd0c922df4b669575868f6916e381dd8fd749fa9eebf784ce8655e6e2',
     red: '5a60382a715628211cfa6b692581129655e1f4c67e320d30906e6d0dca149db5',
 }
@@ -30,7 +34,9 @@ def files():
     target = src.split('theorem main :', 1)[1].split(':= by', 1)[0]
     yield 'OMAStatements/S_oeis_a266191', src.split('/-- Conjecture:', 1)[0] + 'end OMA.S_oeis_a266191\n'
     yield 'OMAReductions/R_oeis_a266191_R2', get(red).replace('type_of% @OMA.S_oeis_a266191.main', ' '.join(target.split()))
-    for mod in ['Midpoint', 'Audit']:
+    yield 'OMAReductions/R_oeis_a266191_R1', get(r1).replace('type_of% @OMA.S_oeis_a266191.main', ' '.join(target.split()))
+    yield 'OMAReductions/R_oeis_a266191_R1_H1_R1', get(byte)
+    for mod in ['Midpoint', 'Audit', 'Compare', 'CheckComparison']:
         yield mod, (root / (mod + '.lean')).read_text(encoding='utf-8')
 
 
