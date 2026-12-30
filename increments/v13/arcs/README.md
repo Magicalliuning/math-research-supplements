@@ -28,7 +28,11 @@ This extends the [short-walk tests](../shortfan/README.md). Background on the ho
 
 ## Six steps on one arm, one on the other
 
-The D3Shell modules check the integral part of a proposed cover for an observed path with arm lengths six and one. The terminal mark is at depth three on the longer side. The [first file](D3Shell0.lean) illustrates the data format and the [last file](D3Shell22.lean) ends at case 136. All 137 implications have been checked with the Lean kernel. There are 427 marked polynomial groups and 1,420 squared terms. These implications assume the listed support bounds and marked points. They do not by themselves rule out the path. Clarabel was used to propose the inequalities.
+The D3Shell modules check the integral part of the cover for an observed path with arm lengths six and one. The terminal mark is at depth three on the longer side. The [first file](D3Shell0.lean) illustrates the data format and the [last file](D3Shell22.lean) ends at case 136. All 137 implications have been checked with the Lean kernel. There are 427 marked polynomial groups and 1,420 squared terms. These implications assume the listed support bounds and marked points. They do not by themselves rule out the path. Clarabel was used to propose the inequalities.
+
+[ArcChecks](ArcChecks.lean) and [ArcGeometry](ArcGeometry.lean) discharge the geometric assumptions. The mark is reached by three steps. Every observed position must be within one step of the root, be the actual depth-two point, or be within three steps of the mark. Its normalized coordinates range over the whole half square. [D3Complete.full](D3Complete.lean) verifies a closed cover of 180 rectangles, with 31 rejected by reachability, 12 by support, and the 137 remaining ones by the integral inequalities. [ArcFour](ArcFour.lean) also supplies a four-step variant for other placements.
+
+Combining this with the earlier [two possible positions](../shortfan/ShortPath.lean), [OnlyEndpoint.observedEndpoint](OnlyEndpoint.lean) leaves just **one root position** in a passing nonzero linear image with exactly eight true corners. Its weak tree on the corners must have a full seven-edge path starting at the root. The observation uses the original spatial volume centroid. The result permits additional labels hidden in projection. This is a restriction on observations and does not rule out a thirteen-vertex solid.
 
 ## Replay
 
