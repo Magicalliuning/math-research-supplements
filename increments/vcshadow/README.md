@@ -4,6 +4,19 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## A five-vertex graph lemma for the petal analysis
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+Let $E$ be a simple graph on five vertices $W$ with at least five edges and no isolated vertices. For $A,B\subseteq W$ assume $\deg_E(i)+1_A(i)+1_B(i)\le 4$ everywhere. Write $e(S)$ for the number of edges within $S$, and $t$ for the number of triangles in $E$.
+
+* If $|A|\ge 4$ and $e(A)\ge |A|+1$, then $|E|\le7$, $t\le2$ and $|B|\le3$.
+* Suppose both sets have size at least three, and $e(S)+|A\cap B|\ge |S|+2$ for each of $S=A,B$. Then $|E|\le6$. Put $c(S)=1$ if $e(S)<|S|$ and $S$ induces no triangle, and zero otherwise. Then $t\le c(A)+c(B)$. Every nonempty $X\subseteq S$ satisfies $e(X)+c(S)\le |X|$.
+
+The two bounds are [Admissible.free and Admissible.joint](GraphMap.lean), with the final subset estimate in [GraphBound](GraphBound.lean). They are intended for the five ordinary points in a ten-point fan. This finite check concerns graphs with two specified vertex sets, not the full ten-point antichain problem.
+
+[TruthColumns](TruthColumns.lean) gives every assignment a position in a natural number. The ten edge bits and ten membership bits give $2^{20}$ positions. The [threshold and comparison lemmas](ColumnCounts.lean) and [interpretation of positions](GraphRead.lean) connect the operations to ordinary cardinalities. The Lean kernel reduces [two closed columns of violations](FiveGraph.lean) to zero. [GraphProof](GraphProof.lean) converts those equalities to the graph theorems on five labels. No external search results are used as proof.
+
 ## Every exceptional point must meet the three-point core
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
