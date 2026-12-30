@@ -1,0 +1,23 @@
+Lean 4.33.1 • individual module results. Each listed module compiled to a fresh output directory.
+86cadd26bc785ba28183df9eded5111da6563180ea4edd51fc566fb9e98740db  ExplicitLog.lean
+Lean exit 0. Linter warnings 0.
+'RotorMode.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.explicit_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+581a90ce370552d32c46ea3d41c6ea1115c0476182e695a2f38a67ccda03b30a  DeltaLog.lean
+Lean exit 0. Linter warnings 0.
+'RotorMode.spatial' depends on axioms: [propext, Classical.choice, Quot.sound]
+00c80905f8d23999bb80d2513eb2e761c8b9edc428ef7a7b51ad132710c4fccc  TimeWindow.lean
+Lean exit 0. Linter warnings 0.
+'RotorMode.probability_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.block_aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.uniform_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+3bb575f1c3c7bef119240bfd64d26bbfc6f2bfc71833028151b8067cc6b06e57  CauchyPatch.lean
+Lean exit 0. Linter warnings 2.
+'RotorMode.complex_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.prim_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.jump_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+cc53648093873a7e72f191089ce107482751e7da26a61870c0abb9c26b6527eb  Truncated.lean
+Lean exit 0. Linter warnings 0.
+'RotorWindow.general_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorWindow.oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorWindow.site_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
