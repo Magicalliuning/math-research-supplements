@@ -4,6 +4,20 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Alternating paths forced by the two sides of a point cut
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+Consider the [matching reduction](WidthMatch.lean) of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7) at $x$ in dimension $d=k+1$. Write $L$ for the positive tails and $N$ for the negative members. Match $U\in R\subseteq L$ to distinct $f(U)\in N$ containing $U$. Say that a row is represented by a family if its trace on every test of at most $d$ points occurs in that family. The witness may vary with the test.
+
+[**Least.path**](MatchPath.lean) proves that every used point of a least failure has an oversized matching with the following obstruction. Start at a tail not represented by $N$. After visiting $U$, a legal next step is any matched tail $V\subseteq f(U)$. One can reach a tail whose target is not represented by $L$. The path can have length zero. The same conclusion holds for every matching still over budget after deleting any of its pairs, assuming the lower-dimensional theorem.
+
+Indeed an antichain of representatives available on both sides [has VC dimension at most $k$](TwoSidedTrace.lean) and its $k$-shadow lies in the point budget. Select the negative targets at a collection of matching indices and the positive tails elsewhere. [Matching.ac_iff](MatchChoice.lean) proves that the selection is an antichain exactly when the selected indices are closed under the indicated steps. In the absence of the path, the indices reachable from all possible starts would give such an antichain over budget.
+
+[MatchEnds](MatchEnds.lean) bounds both ends explicitly. At the start, a set of at most $d$ points hits the gains of every negative extension. At the terminal target, a set of at most $d$ points hits every loss to a contained positive tail. In particular there are at most $d$ ordinary single-element exchange options at each of those ends. These restrictions are on the two indicated ends, which need not be one matched pair.
+
+**Related source for the earlier block argument.** The implication from shattering among the outside labels of fibers shattering a fixed test to shattering their union, used in [BlockShatter](BlockShatter.lean), is also the slice observation in [Bai, §2](https://zenodo.org/records/25558364). The proof here is formalized for the charged families of the block criterion.
+
 ## Every point forces an excess with distinct negative extensions
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
