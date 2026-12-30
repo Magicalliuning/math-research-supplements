@@ -117,3 +117,9 @@ Compile `F387/Reduction.lean` after `Marked` with the optional F387 environment 
 `F387/Curve.lean` uses the original Weierstrass equation via `Cubic.ec`. The comparison of Lie bases and the real dimension of the period basis prove the rank of any F387 marking is twice the dimension of its abelian variety. In particular the rank for this curve is two. The Sato–Tate specification supplies a marking. The local arithmetic hypotheses in `of_image_and_trace` require full integral image at some prime for each non-CM marked curve, and agreement of the arithmetic Frobenius trace with the affine point count at all but finitely many places for each auxiliary prime.
 
 For the optional check, build `OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Cubic.Basic` and `OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Abelian.Lie` as well, then compile `F387/Curve.lean` after `Reduction` and run `AuditCurve.lean`.
+
+## Thirteen integral singular values
+
+`F387/CMTable.lean` combines the two elliptic fixed points with the eleven signed Fourier-parameter bounds from D01. The conclusion for a primitive form uses an already listed absolute order discriminant and an integer value of the modular function. These hypotheses are important. The table does not classify all rational values on the upper half-plane.
+
+Use the [numerical compatibility patch](Port434/README.md) to reproduce the D01 dependencies. This file only needs the Mathlib project and the D01 modules on the search path. Compile `F387/CMTable.lean` and check `AuditTable.lean` in that environment.
