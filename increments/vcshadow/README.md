@@ -4,6 +4,18 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Equality for every common residue other than d
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**FieldProof.congruent_shadow**](TradeRigidity.lean) proves both parts of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7) when the sizes have a common residue $r\ne d$ modulo a prime $p>d$. There can be arbitrarily many occupied ranks. Equality means the complete layer of some rank $k>d$ on a support of size $k+d$, allowing unused ground points. The result below already supplies the inequality for $r=d$. That residue and arbitrary mixtures still need separate equality arguments.
+
+Here is the argument for $r<d$. Assume equality and suppose a $(d+1)$-face $E$ misses a nonempty trace $B$. Pick $i\in B$ and $j\in E\setminus B$. Set $T=E\setminus\{j\}$. Pair $i$ with $j$ and another $r$ points of $T$ with $r$ points outside $E$ in a single member containing it. Such a member has at least $d+r+1$ points. Take the alternating sum over all choices of one endpoint per pair, keeping the other points of $T$ fixed. Its starting coefficient at $T$ is one. Its $r$-moments vanish, since an $r$-set misses at least one pair. See [TradeRule](TradeRule.lean), [TradeCube](TradeCube.lean) and [TradeFacet](TradeFacet.lean).
+
+Let $P$ be the union of $B$ with the $r+1$ starting endpoints. Use the split map below to [lift the sum](TradeLift.lean) to a weighting of the family with zero $r$-moments. The moment at $T$ is one. Every member containing $E$ has weight zero by the empty trace on its complement, since at most $r$ points of the construction are outside $E$. Among subsets of $E$ containing $B$, a nonzero moment must contain $P$ and avoid $j$. Moreover, every moment through order $d$ containing $P$ and going outside $T$ vanishes.
+
+[TraceMovement](TraceMovement.lean) now transfers the zero trace sum at $B$ on $E$ to the zero trace sum at $P$ on $T$. The normalized link equation at $P$ must therefore sum to one on $T\setminus P$. With constant weights $1/(r-|P|)$ this says $d=r$ in the field, impossible since $r<|P|\le d<p$. Thus every $(d+1)$-face misses only the empty trace. The earlier [difference criterion](../../partial-results-20261228/shadows/ShadowReduction.lean) finishes the proof.
+
 ## The shadow inequality for every common residue
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
