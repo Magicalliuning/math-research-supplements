@@ -1,0 +1,13 @@
+Lean 4.33.1 • individual module results. Each listed module compiled to a fresh output directory.
+03a73436ad78e93661aca852e41298d1b30f66561c35e72265185788a52da039  RefinedGradient.lean
+Lean exit 0. Linter warnings 0.
+'RotorLog.refineR_vdiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorLog.refineR_hdiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorLog.Ginf_refine_val_err' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorLog.Ginf_vgrad_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorLog.Ginf_hgrad_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+fca6ef84fb2fc76ef169ac92433b216e5f9c96c70ba1e207e4c4474042e70f10  EdgeCut.lean
+Lean exit 0. Linter warnings 2.
+'RotorLog.cutChi_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorLog.edge_inner_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorLog.edge_outer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
