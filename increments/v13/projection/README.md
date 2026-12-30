@@ -25,13 +25,21 @@ where $k,l$ are the other two indices for each summand. Multiplication by the ab
 
 [ScreenLayer.sumGaps](ScreenLayer.lean) gives a general comparison for a finite list of pairs of nonzero real numbers $p,q$ and slopes $a,b$. Count pairs of opposite signs. If for almost all thresholds $t$ outside the finite list of endpoints the count after replacing each pair by $(p(a-t),q(b-t))$ never exceeds the original count, the signed sum of $|a-b|$ is nonnegative. The sign is positive for original opposite pairs and negative for original same-side pairs. The proof integrates the differences of counts. The Lean hypothesis checks every threshold away from the listed endpoints.
 
-The local formula alone does not justify a global sign after summing over cells. A geometric proof of the crossing comparison and its relation to the actual tetrahedral decomposition is needed.
+The local formula alone does not justify a global sign after summing over cells. The relation between the layer integral and the actual volume weights is a separate step.
 
 ## The incident sectors
 
 [ScreenStar](ScreenStar.lean) works in the [lexicographic tetrahedral decomposition](../extreme/LexCenter.lean) of the actual solid. If a pair is present in one cell then every cell containing its midpoint contains both indices. [ScreenCone.directionCover](ScreenCone.lean) shows that the sectors of the incident tetrahedra cover the directions from the midpoint towards every point of the solid, modulo the shared edge. This follows by taking a small initial segment and using finiteness and closedness of the cells.
 
 [ScreenRay](ScreenRay.lean) gives the uniqueness statement. If a direction with nonzero coordinates on both off-edge generators is prescribed in the quotient by two independent linear forms, at most one incident tetrahedron can realize it with strictly positive coefficients. The proof uses the lexicographic comparison in both directions. No assumption that the shared edge lies on the outer boundary is needed.
+
+## Comparing two planes at an edge
+
+For a transverse plane through an edge, count incident cells whose two off-edge generators have strictly opposite signs. [ScreenSlot](ScreenSlot.lean) proves the count is at most two for a plane missing the other generators. It associates each crossing with one of the two rays in the plane, modulo the edge. [ScreenCross](ScreenCross.lean) uses convex combinations in the actual solid to transfer a ray from one plane to another.
+
+[ScreenCount.countLe](ScreenCount.lean) proves that if the first plane has labels strictly on both sides, its count is at least that of every independent second plane missing all off-edge generators. Both planes must miss those generators. The argument also handles edges in interior subdivisions and coplanar faces. This is the geometric comparison needed for the layer integral.
+
+[ScreenMeasure](ScreenMeasure.lean) identifies the determinant in shared-edge coordinates with the original volume weight by translating the cell. [ScreenTurn](ScreenTurn.lean) gives a transverse functional and the scalar triple product identity used to compare slopes.
 
 ## Prior work and replay
 
