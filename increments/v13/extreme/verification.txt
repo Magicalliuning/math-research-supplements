@@ -8,3 +8,24 @@ aaef8a97cf17f4e453911074c5c85584fefba4d719aaf16f31ff694ce4ff8da6  ExtremeMetric.
 d196b536a67704a24d3676f857f395dc92c80ecfef5ff8830aa805347b064c91  SelectRows.lean
 'V13.Orbit.Extreme.squareRows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.Extreme.fiveTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+1088571e56a17096f7fb79d2b233e7eea5ef2bf8de7d7030cc592a891890445a  TwoAxes.lean
+'V13.Orbit.Extreme.planeFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Extreme.noSingle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Extreme.twoAxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+9ef9ab35b7a896747ba41bcc4e93dbd0dc1acf7bb2f9b61d03b942c0acbbcff6  FlatPivot.lean
+'V13.Orbit.Extreme.smallPlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Extreme.twoTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+b0e30d783a772a31edfc14cce7f25fc360117b3f065386a24ba1de935e8fdfd6  TwoBranches.lean
+'V13.Orbit.Extreme.byTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Extreme.returnToSolid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Extreme.atMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Extreme.exactly13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Extreme.exactly14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Extreme.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Extreme.pathSolid' depends on axioms: [propext, Classical.choice, Quot.sound]
+73f96d14ef9005db076c49a2ad2971c890cba4f50345461c205c69cec5ec6478  ExtremeAudit.lean
+'V13.Orbit.Extreme.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+cb0368c621af54e0b077fb747e2233dbc6039d9b60e9fcdf5594f0570b52f41f  PairException.lean
+'V13.Orbit.Extreme.pairSolves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Extreme.pairSolid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Extreme.thirdIfExcluded' depends on axioms: [propext, Classical.choice, Quot.sound]
