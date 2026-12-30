@@ -63,3 +63,20 @@ The exact remaining test is **B + 16 max F(i,j) ≤ 597,728** on all placements 
 Fix only the composite labels at the [order-nine contest positions](https://github.com/lefttosolve2/open-math-agents/blob/6e465b48d2cfc7ffe9b22b0a9505328df9a7a2c2/reductions/oeis-a261177.R1.lean). The maximum of this family equals **298,864**. At equality, every prime through 40 is at its recorded location. The label 1 and the primes greater than 40 can be permuted freely on their recorded set of seats. [Record9.lean](Record9.lean) proves the exact equivalence. [Moments.lean](Moments.lean) evaluates every entry of the assignment problem by a row of four integer moments.
 
 [BlockPrices.lean](BlockPrices.lean) supplies an additional way of eliminating an entire composite placement. Take integer prices bounding all completions and one candidate completion. If the gain from a prime-family exchange makes that candidate exceed the **full price bound**, the new board strictly beats every completion of the original placement. Neither the cover nor the candidate needs to be optimal. The all-order theorem gives the precise closure condition, and the order-nine theorem specializes to the three surviving corner frames.
+
+## Order ten, with every composite fixed
+
+[Record10.lean](Record10.lean) proves that the maximum for these fixed composite positions is 593,378. The other optimal positions are determined exactly. Among primes at most 50, all labels must remain in place except that 17 and 41 may exchange their two positions. The label 1 and primes above 50 may be permuted within their own set of locations. Both of the alternatives for 17 and 41 occur, and [TenTie.lean](TenTie.lean) separates them under every simultaneous score symmetry.
+
+## A sharp warning about sorting after freezing a placement
+
+In the order-nine witness the pairs (29,58) and (31,62) both have squared length 25. The sorting rule for these two blocks compares their squared lengths and breaks ties by the seat of their prime. [NineObstruction.lean](NineObstruction.lean) proves the following exact scores in the original units.
+
+| Action | Score |
+|---|---:|
+| Original record | 298,864 |
+| Exchange both blocks, including 58 and 62 | 298,864 |
+| Exchange only 29 and 31 | 298,160 |
+| Best completion of the original composites satisfying the two-block sorting rule | 298,854 |
+
+The last entry is an exact family maximum. Swapping 11 and 31 attains it. Two columns of return costs show that a better completion would have equal squared lengths and the wrong seat order. This explains why sorting a whole board before choosing its composite placement is valid, while imposing the same tie-break within a prescribed placement can reduce its maximum.

@@ -86,3 +86,14 @@ PrimeExchange.overtake  [propext, Classical.choice, Quot.sound]
 PrimeExchange.price_or_exchange  [propext, Classical.choice, Quot.sound]
 PrimeExchange.exact_nine  [propext, Classical.choice, Quot.sound]
 leanchecker replayed BlockPrices
+
+e194241c3bfcfb51bfd2d710a88ee7d8fed7fc7da873f31999dc8977493fcb64  Record10.lean
+Record10.value  [propext, Classical.choice, Quot.sound]
+Record10.w_check  [propext, Classical.choice, Quot.sound]
+Record10.classify  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Record10
+092c6c50bd23ef6197192ab3e2eb855f17f5c11fcedc0f8f48c01a20df75a3d3  NineObstruction.lean
+Record9.two_seats  [propext, Classical.choice, Quot.sound]
+Record9.best_sorted  [propext, Classical.choice, Quot.sound]
+Record9.price_obstruction  [propext, Classical.choice, Quot.sound]
+leanchecker replayed NineObstruction
