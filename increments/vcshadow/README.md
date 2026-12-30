@@ -4,6 +4,18 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Correcting the order-two shadow bound by high shattered sets
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+Let $s=0,1,2$. For an antichain $G$ of minimum size at least $s+1$ put $D_s(G)=\{T:G\text{ shatters }T,\ |T|>s\}$. [**High.avoid_point**](HighPairs.lean) gives, for any used point $i$,
+
+$$|G|\le |H_s(G)|+|\{T\in D_s(G):i\notin T\}|.$$
+
+There is **no VC hypothesis**. The simpler bound using all of $D_s(G)$ is strict when this family is nonempty. We extend the low-dimensional section proof in [Zhao–Ge, Appendix A](https://arxiv.org/pdf/2611.24505#page=9). [The high terms split](HighSets.lean) between projection and the double section. [The marked pair argument](HighMarked.lean) keeps these terms at each recursion. Projecting first at $i$ preserves the number of antichain members and discards all shattered sets through $i$.
+
+For a family in the original problem with $d=3$, let $L_x$ be the link of $x$ and $N_x$ the family of members avoiding $x$. [**High.collision_budget**](HighLink.lean) bounds the increase of the excess $|F|-|H_3(F)|$ from $N_x$ to $F$ by the number of triples avoiding a prescribed point $i$ that are shattered by $L_x$ and contained in a member of $N_x$. In a minimal tight family every used $x$ therefore has such a triple for **each** $i$. The opposite section $N_x$ cannot shatter that triple, since adjoining $x$ would violate the original VC bound.
+
 ## Hitting only the differences below d-1, in every dimension
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
