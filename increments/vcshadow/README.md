@@ -4,6 +4,24 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## A single matching bound is equivalent to the full conjecture
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+At a used point $x$ form the bipartite graph from members containing $x$ to those avoiding $x$. Join $A$ to $B$ exactly when $A\setminus B=\{x\}$. Let $b_x$ count the actual $d$-faces containing $x$.
+
+[**Descent.conjecture_iff_matching**](WidthMatch.lean) proves that [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7), with the full equality case, is equivalent to finding **one used point** where the maximum matching size is at most $b_x$ in every minimal tight admissible family of dimension parameter $d\ge3$. In a complete layer the bound holds at every point by complementation. Proving existence in general remains open here.
+
+### Why a least failure needs more than the budget at every point
+
+Delete $x$ from every member, obtaining the family $P$ of distinct projections. By incomparability its cardinality has not changed. The [equivalent width test](WidthSharp.lean) asks for a single point where $P$ contains an antichain of size at least $|H_d(P)|$. In a least failure **every** such antichain at **every** used point is strictly smaller.
+
+To prove this, let $C$ be an antichain meeting the threshold. Remove its members of size exactly $d$. They use disjoint shadow faces, so a nonempty remainder must be a layer by [the smaller total size](WidthSupport.lean). That layer would force the original support to be too small for two interior ranks. Thus [the whole projected shadow occurs in $P$](WidthFloor.lean). All these $d$-sets must be positive tails. Every $d$-set shattered by the negative side would now also be shattered by the positive side, violating the VC bound. The negative side therefore [drops one dimension](WidthLift.lean) and is itself forced to be a layer, again contradicting the two interior ranks.
+
+Given any selection $S$ of positive tails, take those tails and all negative rows that are not their neighbors. They form an antichain in $P$. The strict width bound gives [the strict Hall inequalities](WidthCut.lean)
+$$|S|+b_x<|L_x|+|N(S)|,$$
+where $L_x$ is the full positive link. Adding $|L_x|-b_x-1$ dummy targets to the graph and applying [Mathlib's finite Hall theorem](WidthHall.lean) produces at least $b_x+1$ disjoint pairs. The matchings for different points need not be disjoint from one another.
+
 ## Simultaneous shortening and all singleton differences at a least failure
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
