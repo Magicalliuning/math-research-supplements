@@ -15,7 +15,7 @@ export LEAN_PATH="$tmp:${LEAN_PATH:-}"
 for src in OMAStatements/*.lean; do
   lean -j2 -o "${src%.lean}.olean" "$src"
 done
-for name in F03 Pair Reach Original; do
+for name in F03 Pair Reach Drift Barrier Original; do
   cp "$here/$name.lean" .
   lean -j2 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o "$name.olean" "$name.lean" | tee "$name.log"
 done
@@ -23,7 +23,7 @@ python3 - <<'PY'
 from pathlib import Path
 import re
 matches = re.findall(r"'(F03\.[^']+)' depends on axioms: \[(.*?)\]", '\n'.join(f.read_text() for f in Path('.').glob('*.log')))
-assert len(matches) == 16, matches
+assert len(matches) == 30, matches
 for name, axioms in matches:
     assert set(axioms.split(', ')) <= {'propext','Classical.choice','Quot.sound'}, (name, axioms)
 PY

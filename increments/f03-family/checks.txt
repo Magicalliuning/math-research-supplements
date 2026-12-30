@@ -9,6 +9,24 @@ checking Reach
 64d8319d9bb6a2001468ebbf995c84f234b874b0c296715c7ea720c76ffcf9d4  Reach.lean
 'F03.bad_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F03.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Drift
+770eb697f602d2020f1ca87ab0aef99a01ed950290322c70d1b30b0cb0f38133  Drift.lean
+'F03.a_lt_clock' depends on axioms: [propext, Quot.sound]
+'F03.drift_step' depends on axioms: [propext, Quot.sound]
+'F03.consecutive_jumps_coprime' depends on axioms: [propext, Quot.sound]
+'F03.first_jump_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F03.first_jump_no_large_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F03.m1_first_jump_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F03.m1_gcd_eq_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F03.drift_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F03.bad_zero_jump_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F03.a261308_H2_first_two_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Barrier
+cf1b96f8979c219a1783d0f6a942a5226701223e784442d210add5d71e5194f9  Barrier.lean
+'F03.barrier_prime_reset_m1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F03.barrier_prime_reset_m5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F03.barrier_a261308_H2_z29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F03.barrier_a261308_H2_z962' depends on axioms: [propext, Classical.choice, Quot.sound]
 checking Original
 b5177bc5e696dd7c35c469bd979408c5a58f9735aeaf27541718d5e12f380fc0  Original.lean
 'F03.a261301' depends on axioms: [propext, Classical.choice, Quot.sound]
