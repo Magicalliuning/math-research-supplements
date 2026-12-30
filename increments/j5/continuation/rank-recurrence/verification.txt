@@ -1,0 +1,67 @@
+Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Author checks. Build, replay and axiom lines extracted from successful module runs.
+
+Building BernsteinCore
+4dd073bd41e2a794cb5f455d326c4c72c661d0608b257e98c016e00df7a346fc  BernsteinCore.lean
+'Qutrit.BernsteinCore.sectionOK_small' depends on axioms: [propext]
+'Qutrit.BernsteinCore.sectionOK_single_large' depends on axioms: [propext, Quot.sound]
+'Qutrit.BernsteinCore.sectionOK_six_one' depends on axioms: [propext, Quot.sound]
+'Qutrit.BernsteinCore.getElem?_eq_of_eq_map' depends on axioms: [propext, Quot.sound]
+Replaying BernsteinCore
+replaying BernsteinCore
+verified BernsteinCore
+Building BernsteinCoreExt
+e58e49f5886189bed77197496e6e01a810c4fb65cc6758f603b2fd7f366c4be6  BernsteinCoreExt.lean
+'Qutrit.BernsteinCore.Ext.sectionOK_multi' depends on axioms: [propext, Quot.sound]
+Replaying BernsteinCoreExt
+replaying BernsteinCoreExt
+verified BernsteinCoreExt
+Building PrefixesSixK1Entries
+bc506d386c5a7b798e89472f7b0816e444ee49fb4f9ee2e354c2b71b094b09a3  PrefixesSixK1Entries.lean
+Replaying PrefixesSixK1Entries
+replaying PrefixesSixK1Entries
+verified PrefixesSixK1Entries
+Building PrefixesSixK2Entries
+06f6a1dd8310e9b476b0af0d94c775d570b323235deed893d27ac7213e572487  PrefixesSixK2Entries.lean
+Replaying PrefixesSixK2Entries
+replaying PrefixesSixK2Entries
+verified PrefixesSixK2Entries
+Building PrefixesSixK3Entries
+8cf44bdb34f9526d22a90b50e2f243843cc705831ff332d5e00e69af6c403185  PrefixesSixK3Entries.lean
+Replaying PrefixesSixK3Entries
+replaying PrefixesSixK3Entries
+verified PrefixesSixK3Entries
+Building PrefixesSixK4Entries
+e69cf9bee6cd03c75b85698f2bad0e08426957159be72ed47ae23bf7ed696998  PrefixesSixK4Entries.lean
+Replaying PrefixesSixK4Entries
+replaying PrefixesSixK4Entries
+verified PrefixesSixK4Entries
+Building PrefixesSixK5Entries
+386f375a51be108b343ce2daaf47a03c2bca9468f189d68d26dd4fb460bedba3  PrefixesSixK5Entries.lean
+Replaying PrefixesSixK5Entries
+replaying PrefixesSixK5Entries
+verified PrefixesSixK5Entries
+Building PrefixesSixK6Entries
+7532b4e16cc4e15fb43577df2c9d8be0014a552af82adcad2bdca4f96e783914  PrefixesSixK6Entries.lean
+Replaying PrefixesSixK6Entries
+replaying PrefixesSixK6Entries
+verified PrefixesSixK6Entries
+Building StoredSix
+eec6cb0d38ae328478fad41b71e14c970d8ed933d998519fae80716fa2251fd7  StoredSix.lean
+'Qutrit.StoredSix.first_shared' depends on axioms: [propext, Quot.sound]
+'Qutrit.StoredSix.key_rank' depends on axioms: [propext, Quot.sound]
+'Qutrit.StoredSix.rank_unique' depends on axioms: [propext, Quot.sound]
+'Qutrit.StoredSix.all_shapes' depends on axioms: [propext, Quot.sound]
+Replaying StoredSix
+replaying StoredSix
+verified StoredSix
+Building RankDifferences
+15fa6524b50b1568ac0769a6f1d4da35544ba3b7530b4ec110daec1bdef27135  RankDifferences.lean
+'Qutrit.RankDifferences.joint_cons' depends on axioms: [propext]
+'Qutrit.RankDifferences.coeff_info' depends on axioms: [propext, Quot.sound]
+'Qutrit.RankDifferences.ranks1234' depends on axioms: [propext]
+'Qutrit.RankDifferences.ranks2345' depends on axioms: [propext]
+'Qutrit.RankDifferences.ranks3456' depends on axioms: [propext]
+Replaying RankDifferences
+replaying RankDifferences
+verified RankDifferences
