@@ -4,6 +4,18 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## A sharp pair-shadow bound with at most two shattered pairs
+
+Liuning Peng · 30 December 2026 · AI-assisted work using Antigravity and OpenAI Codex.
+
+Let $C$ be an antichain whose members have size at least three. If at most two pairs are shattered, then
+
+$$2|C|\le |H_2(C)|+2.$$
+
+[**Sections.at_most_two_shattered**](FewShattered.lean) needs no separate VC hypothesis, since a shattered triple would shatter its three pairs. With exactly two shattered pairs this improves the earlier additive constant of three. The bound is attained by the four triples on $\{0,1,2,3\}$ together with $\{0,1,4\}$ and $\{0,2,5\}$. The Lean kernel verifies six members, ten shadow edges and two shattered pairs.
+
+The proof in [PhiShadowSharp](PhiShadowSharp.lean) splits at a vertex in exactly one shattered pair. The two sections then have at most one shattered pair each. At the previous extremal value with exactly one shattered pair, a complete triple layer on four points is necessary. Its traces supply an extra constraint on the other section. These are bounds for actual shadows of arbitrary finite families satisfying the stated antichain and size conditions.
+
 ## Degree restrictions at the quadratic bound
 
 Liuning Peng · 30 December 2026 · AI-assisted work using Antigravity and OpenAI Codex.
