@@ -1,0 +1,270 @@
+Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Author checks. Build, replay and axiom lines extracted from successful module runs.
+
+Building Qutrit
+926edefc5d79c1b24c14787bf8897fa3ff96edfc7b10a96563af497315b49cc5  Qutrit.lean
+'Qutrit.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Qutrit
+replaying Qutrit
+verified Qutrit
+Building Faces
+62c5c3f83ca818d3721db9d202d554a60f6a21a133cc11d989fef6cbe2548021  Faces.lean
+'Qutrit.three_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Faces
+replaying Faces
+verified Faces
+Building Pencil
+240742fe4243236f1d5c50f3cefdd1f6f819796997fdf0dfeb928a9518d813c5  Pencil.lean
+'Qutrit.psd_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Pencil
+replaying Pencil
+verified Pencil
+Building Directions
+6f6afb54c91ce9c9b2e371574470a8dc1944b6c8803edc11e28c9d8ad6727e5f  Directions.lean
+'Qutrit.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.rigid_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Directions
+replaying Directions
+verified Directions
+Building Rank
+62e059a041e8ab62847ac3c32806e0f62788a8d2c2160d6dc29ead8a38ba2be6  Rank.lean
+'Qutrit.rank_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Rank
+replaying Rank
+verified Rank
+Building CommonList
+1977bd47de1ae8bb8a43f2c15fc0441f5046a585fcb9c02fd1fb565650c18723  CommonList.lean
+'Qutrit.CommonList.pure_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.edge_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.region_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.fits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.edge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.separate_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying CommonList
+replaying CommonList
+verified CommonList
+Building ListPencils
+383b62022c942b69083ec85276c13a34bf23645df5e6d4b2e639180b42389a8d  ListPencils.lean
+'Qutrit.CommonList.halfForm_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.gaps_fromGaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.halfForm_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.score_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.envelope_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ListPencils
+replaying ListPencils
+verified ListPencils
+Building ListCollapse
+cd94e0a29e84eff2ccaf3b0493f47dd781a9859d75246f993c462c9a0c891d13  ListCollapse.lean
+'Qutrit.CommonList.charge_rms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.envelope_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.one_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.positive_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ListCollapse
+replaying ListCollapse
+verified ListCollapse
+Building ListDual
+73b33e7197fb3077835fdeba74d924cd9e79e344482fc7807fc7e17b7d6b1491  ListDual.lean
+'Qutrit.CommonList.envelope_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.gap_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.return_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.exact_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.all_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.absent_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ListDual
+replaying ListDual
+verified ListDual
+Building ListWidth
+2aff490f2498404847be944bc9c4b3ca3a0c1326e6b668300a8d57062a607ca3  ListWidth.lean
+'Qutrit.CommonList.descend_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.sparse_of_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.sparse_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.sparse_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.width_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.width_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ListWidth
+replaying ListWidth
+verified ListWidth
+Building ListSigns
+3c6b777e6baa72d415d2a022f1e619caba771cf2b49f96cd88145fa4fbfd9351  ListSigns.lean
+'Qutrit.CommonList.slopeA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.slopeB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.choose_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.choose_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.sign_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ListSigns
+replaying ListSigns
+verified ListSigns
+Building TwoWeights
+827a96b8e25d8e589270a256bdeb096f450751a8d7bc7ffd7a6dfc99ffbec837  TwoWeights.lean
+'Qutrit.CommonList.weights_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying TwoWeights
+replaying TwoWeights
+verified TwoWeights
+Building ListOrdered
+e6c50f40ffe16047b480b26a453bd9619c76bf00d80b8dc8ecd7e2f0dcb82869  ListOrdered.lean
+'Qutrit.CommonList.sorted_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.best_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.ordered_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.ordered_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ListOrdered
+replaying ListOrdered
+verified ListOrdered
+Building ListBalance
+6ed6087f2769dc048ac58e24f64e027430e66beff3ab06bfa06279aa649bff11  ListBalance.lean
+'Qutrit.CommonList.ordered_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.top_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.turn_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.top_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.balanced_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ListBalance
+replaying ListBalance
+verified ListBalance
+Building ListChart
+9368093ca968baaee24666c094b0ea56f8bd94bd7966a7d6b20d82922790eec0  ListChart.lean
+'Qutrit.CommonList.choose_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.reciprocal_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.factor_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ListChart
+replaying ListChart
+verified ListChart
+Building ListEliminate
+8f6d7a1dd0e3b35a44469d380581f77a9f26bd79d04fbbb52160d7f9cc2ca356  ListEliminate.lean
+'Qutrit.CommonList.weights_of_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.accept_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.three_variable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.chart_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.fail_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ListEliminate
+replaying ListEliminate
+verified ListEliminate
+Building OrientedPairs
+4b25cc478ed836c3c14e23bb14cf4474d039d46cd68a570d4d035eaa42bec3af  OrientedPairs.lean
+'Qutrit.CommonList.oriented_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying OrientedPairs
+replaying OrientedPairs
+verified OrientedPairs
+Building QuadraticProbe
+dd58a74fc508d7dbf60868f6cda58abd5885400de3ecab7580da6c9600d46f83  QuadraticProbe.lean
+'Qutrit.QuadraticProbe.zero_or_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.QuadraticProbe.first_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.QuadraticProbe.finite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying QuadraticProbe
+replaying QuadraticProbe
+verified QuadraticProbe
+Building ListSlice
+b2bd4b996c18176c7cd318f662ff2e9de4b66b58268511fc7af1b395cc9241cf  ListSlice.lean
+'Qutrit.CommonList.right_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.point_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.index_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.slice_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.two_variable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ListSlice
+replaying ListSlice
+verified ListSlice
+Building ListBoxes
+541169273b7b6e9b007eeef5615a7321ccc0cdbbaf4b37409e083beae2e2b514  ListBoxes.lean
+'Qutrit.CommonList.box_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.box_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.selected_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.omitted_option' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.selected_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.selected_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ListBoxes
+replaying ListBoxes
+verified ListBoxes
+Building ListStrict
+83963429490f70ddde12ad664f0d04d5947432c39c7790e1d38ea53c30f2ac1a  ListStrict.lean
+'Qutrit.CommonList.positive_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.positive_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.exact_support_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ListStrict
+replaying ListStrict
+verified ListStrict
+Building Design
+1856e811bd07423ecb7ab090d6adddb01679bc645cf703657e01365bf8472812  Design.lean
+'Qutrit.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.pack_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.pure_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Design
+replaying Design
+verified Design
+Building Hull
+60a3a478954bebc2f7b98bb8f34b815a6dd8a04ac623783a7fe53c37dc2406ee  Hull.lean
+'Qutrit.compact_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.tr_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.sep_iff_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Hull
+replaying Hull
+verified Hull
+Building Eight
+7b47814a0aabe5b734d2178b39edbc2a139cd2b05879967a7ea1f9d4a1287bdd  Eight.lean
+'Qutrit.original_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.eight_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.normalize_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Eight
+replaying Eight
+verified Eight
+Building Singular
+403c28b800a992ff1af5f3f2adabca7bacb11e669e3b45e85ca7150a2a74d072  Singular.lean
+'Qutrit.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.residual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Singular
+replaying Singular
+verified Singular
+Building Dual
+190159647170862e3af979a9ee82fee42fa794d5451fdde8d49368ae9ec2ac32  Dual.lean
+'Qutrit.dual_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.price_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Dual
+replaying Dual
+verified Dual
+Building Witness
+003030f839e7ab89f35c090dc019bbe93c63114c468ee17b0371f8a671b4d984  Witness.lean
+'Qutrit.herm_repr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.doubly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Witness
+replaying Witness
+verified Witness
+Building Spectral
+0a255eed716136fe4d28396ebd0f02bdf996398e789aa2e8240dad093caad80f  Spectral.lean
+'Qutrit.spectral_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.spectral_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.returns_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.spectral_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.spectral_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Spectral
+replaying Spectral
+verified Spectral
+Building ListSpectral
+89bddf2b0a65850e2f55a5e0d620e3afeeef1f2557c9fce99eb11b1faf53c9e0  ListSpectral.lean
+'Qutrit.CommonList.prefix_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.mask_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.tied_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.return_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ListSpectral
+replaying ListSpectral
+verified ListSpectral
+Building ListMargin
+6e25167adcac31c78313067495a2e35eccf01faf7e79461ad7c829da3c4b923d  ListMargin.lean
+'Qutrit.CommonList.adjust_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.reserve_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.actual_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ListMargin
+replaying ListMargin
+verified ListMargin
+Building ListPhysical
+8f8168f9c8d8bfc62ad41da2eb87a84c77462d59f3236ed70ef442bb2b7e2cfa  ListPhysical.lean
+'Qutrit.CommonList.hit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.orbit_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.hit_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.bad_mask_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ListPhysical
+replaying ListPhysical
+verified ListPhysical
