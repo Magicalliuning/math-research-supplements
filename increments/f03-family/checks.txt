@@ -1,0 +1,26 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checking F03
+4bf57c69cb44c0a136f9195bd0d32bacaf6b51cb5208160f0133b6e7a986b054  F03.lean
+'F03.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Pair
+76d544bc9d12ac3a7237fdb4fdea3bbd931e88f976e5ee0b2142b0a9d9e8c636  Pair.lean
+'F03.predecessor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Reach
+64d8319d9bb6a2001468ebbf995c84f234b874b0c296715c7ea720c76ffcf9d4  Reach.lean
+'F03.bad_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F03.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Original
+b5177bc5e696dd7c35c469bd979408c5a58f9735aeaf27541718d5e12f380fc0  Original.lean
+'F03.a261301' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F03.a261302' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F03.a261303' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F03.a261304' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F03.a261305' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F03.a261306' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F03.a261308' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F03.a261309' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F03.a261310' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F03.alias1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F03.alias2' depends on axioms: [propext, Quot.sound]
+'F03.alias3' depends on axioms: [propext, Quot.sound]
+REPLAY_OK
