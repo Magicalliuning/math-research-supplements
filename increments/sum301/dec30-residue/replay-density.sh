@@ -16,7 +16,7 @@ while read -r f; do
       ;;
     CesaroDensityBridge|HarmonicLogDensity|SigPartClosure|AuditCesaroDensityBridge|AuditHarmonicLogDensity|AuditSigPartClosure)
       cp "$here/../../2026-12-30/a301743/$f.lean" "$build/src/$f.lean" ;;
-    LowerDensitySlices|AuditSlices)
+    LowerDensitySlices|ValueSlices|AuditSlices|AuditValueSlices)
       cp "$here/$f.lean" "$build/src/$f.lean" ;;
     *) cp "$here/../$f.lean" "$build/src/$f.lean" ;;
   esac

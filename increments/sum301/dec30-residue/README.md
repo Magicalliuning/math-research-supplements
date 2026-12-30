@@ -64,3 +64,15 @@ The theorem `bridge` accepts any one of three inputs for the density part. Each 
 Each input still requires the thin progression hypothesis. No bound on the actual infinite sequence is certified by the finite experiments.
 
 To replay the dependencies from source, run `lake env bash /path/to/dec30-residue/replay-density.sh` with Lean 4.33.1 and matching Mathlib. This compiles the earlier [Window.lean](../Window.lean) under its local name. The replay creates a copy of ResidueEscape with only that import renamed, avoiding duplicate declarations of the same parent. The [audit](AuditSlices.lean) checks the five application theorems.
+
+## Counting minima among attained values
+
+[ValueSlices.lean](ValueSlices.lean) uses only the set of attained values with 0 adjoined when testing for a smaller representative. Let T(X,q,r) count its positive minima below an arbitrary integer X in class r modulo q. This set differs from the post-seed prefix dictionary used above. In particular, removing a digit need not preserve membership among values.
+
+If the density condition holds and one positive integer is omitted, then
+
+    ∃ C > 0, ∀ q > 0, ∃ N, ∀ X ≥ N, ∀ r < q,  X < C q T(X,q,r).
+
+Thus under the density condition, surjectivity is equivalent to the test with arbitrarily late integer cutoffs X and L q T(X,q,r) ≤ X for every requested saving L, with one q chosen before those cutoffs. The modulus cannot be chosen anew at each cutoff.
+
+The proof temporarily includes prefixes from all terms. A minimum in this larger dictionary that is attained stays minimal in the set of values. If it is absent, either it lies within the finite seed bound or it is charged to a missing right extension. The [prefix-tree estimate](../PrefixTreeKraft.lean) makes that loss negligible for each fixed modulus. Interpolation between powers of ten gives the statement for all large integer cutoffs. The [audit](AuditValueSlices.lean) checks nine theorems.

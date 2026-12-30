@@ -67,3 +67,5 @@ AuditSigPartClosure
 LocalResidue
 LowerDensitySlices
 AuditSlices
+ValueSlices
+AuditValueSlices
