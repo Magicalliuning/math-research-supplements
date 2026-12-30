@@ -4,6 +4,18 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## The shadow inequality for every common residue
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**FieldProof.congruent_bound**](ResonantBound.lean) proves the cardinality inequality of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7) if all member sizes have one common residue modulo some prime $p>d$. There is no restriction on the residue, the number of occupied ranks or the ambient size. The new cases here have residue $0<r<d$. For example, at $d=3$ this includes every choice of ranks among $6,11,16,21,\ldots$.
+
+For $r<d$, write $M_j$ for the map from member weights to inclusion moments of order $j$ on the actual $j$-shadow. Work over the prime field. Let $D$ send weights on $H_d$ to their moments on $H_r$. Summing over one-point extensions of an $s$-face multiplies its moment by $r-s$ on the family and by $d-s$ on the upper shadow. Hence $DM_d=0$. Knowing $M_d$ determines all moments above order $r$ through $d$, and knowing $M_r$ determines all lower moments. See [ResonantStep](ResonantStep.lean).
+
+[FaceDown](FaceDown.lean) proves $D$ surjective whenever each member has size at least $d+r$, which holds here. On the $r$-faces, lift the indicator of $P\subseteq R\subseteq X$ for any $X$ in a member with $d+|P|\le |X|\le d+r$. For empty $P$ the normalizing divisor is $\binom{|X|-r}{d-r}$, nonzero in this field. A difference of two such interval indicators adds one condition to $P$. Taking $|P|=r$ gives every unit vector.
+
+Choose a right inverse $J$ to $D$. Then $M_d+JM_r$ is injective by the VC bound since applying $D$ recovers $M_r$. [SplitMap](SplitMap.lean) also proves that at equality every vector in the kernel of $D$ comes from a member weighting with zero $r$-moments. The injectivity assertion is for the modified map. The calculation here does not settle equality in all residue classes or handle arbitrary mixtures of ranks.
+
 ## The constant can replace any one shadow coordinate
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
