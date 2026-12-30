@@ -30,3 +30,23 @@ Remove the first twelve values and the values below 100. Mark each left endpoint
 In a block of one hundred, at most one remaining value has nonzero units. Otherwise the two distinct parents would be attained, unmarked and at distance at most nine. The remaining multiples of ten occupy at most five positions by separation. If the hundred-prefix is absent as a value, the tens digit must be zero, leaving at most one survivor in the entire block. This gives one label per prefix and five more per attained prefix.
 
 The [audit](AuditTenPairs.lean) checks the finite estimates and their application to the actual sequence. The optional script [near_checks.py](near_checks.py) accepts the original [table by Lars Blomberg](https://oeis.org/A301743/b301743.txt). It replays the queue and checks the bounds at 56 finite scales. The sparse family in the script only tests the guarded-cut hypothesis.
+
+## Unconditional stability under small moves
+
+[Displacement.lean](Displacement.lean) gives a uniform translation estimate. For every K there is C such that if S consists of attained values below X and an injective map on S moves each member by at most h to a missing value, then
+
+    K |S| ≤ X + C (h+1).
+
+The map can depend on X. A move out of an interval from the finite approximation charges one of at most h positions at either end. Moves staying inside charge distinct errors of the approximation. In particular a shift of size o(X) sends only o(X) values below X out of the attained set. The estimate is absolute and allows density zero.
+
+## Excluding exceptionally sparse counts at one cutoff
+
+[TenGrowth.lean](TenGrowth.lean) uses only a single observed bound on the pair count for the infinite range. If n > 0 and
+
+    10ⁿ J(n) ≤ 11 H(n)²,
+
+then H(n) ≥ 10ⁿ / 10¹²¹. The constant is deliberately loose. Neither a positive density hypothesis nor bounds at adjacent scales are required.
+
+Choose m with 10ᵐ ≤ J(n) < 10ᵐ⁺¹. The seed supplies the pair (1,8). When m ≤ n, combine the two-level estimate above with A(j+1) ≤ A(j) + 9(H(j)+1). They give H(n) ≤ 30 · (31/10)ⁿ⁻ᵐ · 10ᵐ. Squaring and using the displayed bound would give 1000ʳ ≤ 9900 · 961ʳ for r = n−m. Thus r < 240. When J(n) is already larger than the cutoff the conclusion follows directly.
+
+The [displacement audit](AuditDisplacement.lean) and [growth audit](AuditTenGrowth.lean) check three and five more results respectively. The proof of the near-pair inequality alone does not establish that the required cutoffs occur.

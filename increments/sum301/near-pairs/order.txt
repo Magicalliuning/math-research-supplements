@@ -61,5 +61,9 @@ TermDensityDichotomy
 LocalResidue
 BlockApproximation
 AuditBlockApproximation
+Displacement
+AuditDisplacement
 TenPairs
+TenGrowth
+AuditTenGrowth
 AuditTenPairs
