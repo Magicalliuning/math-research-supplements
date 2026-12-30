@@ -4,6 +4,23 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Degree restrictions at the quadratic bound
+
+Liuning Peng · 30 December 2026 · AI-assisted work using Antigravity and OpenAI Codex.
+
+For an antichain $A$ of VC dimension at most two, take the graph on the coordinates that vary in $A$, with the shattered pairs as its edges. Let $e$ be the number of members minus the number of varying coordinates. [TightShatDegree](TightShatDegree.lean) proves the following necessary conditions on arbitrary finite ground sets. The graph may have isolated vertices.
+
+| Minimum $e$ | Number of edges | Consequence |
+|---:|---:|---|
+| 4 | 9 | At least five vertices have degree at least three. |
+| 5 | 10 | The edges form a complete graph on five vertices. |
+| 6 | 12 | There is a five-clique or at least six vertices have degree at least three. |
+| 7 | 13 | At least six vertices have degree at least three. |
+| 8 | 14 | At least six vertices have degree at least four. |
+| 9 | 15 | The edges form a complete graph on six vertices. |
+
+When $e>0$ and $|A|\ge 2$, passing to the larger section of any coordinate occurring or missing just once does not decrease $e$. This produces a family whose varying coordinates split it into parts of size at least two, with the graph contained in the original one. The proof then applies the [quadratic deficit bound](QuadraticDeficit.lean) to the two sections and counts the degrees. The graph here records shattered pairs, which can be a proper subset of the pair shadow.
+
 ## Gap-one classification for all finite supports and the single-hole case in dimension three
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
