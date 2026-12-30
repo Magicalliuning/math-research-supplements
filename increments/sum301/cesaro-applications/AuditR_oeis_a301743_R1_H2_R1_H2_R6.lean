@@ -1,0 +1,3 @@
+import R_oeis_a301743_R1_H2_R1_H2_R6
+#print axioms OMA.R_oeis_a301743_R1_H2_R1_H2_R6.guarded_cut
+#print axioms OMA.R_oeis_a301743_R1_H2_R1_H2_R6.main

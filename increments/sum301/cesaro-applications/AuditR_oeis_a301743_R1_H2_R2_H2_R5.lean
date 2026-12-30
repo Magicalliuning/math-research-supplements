@@ -1,0 +1,2 @@
+import R_oeis_a301743_R1_H2_R2_H2_R5
+#print axioms OMA.R_oeis_a301743_R1_H2_R2_H2_R5.main

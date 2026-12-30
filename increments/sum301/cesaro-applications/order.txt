@@ -1,0 +1,8 @@
+OMAStatements/S_oeis_a301743
+OMAReductions/R_oeis_a301743_R1
+OMAReductions/R_oeis_a301743_R1_H2_R1
+R_oeis_a301743_R1_H2_R1_H2_R6
+AuditR_oeis_a301743_R1_H2_R1_H2_R6
+OMAReductions/R_oeis_a301743_R1_H2_R2
+R_oeis_a301743_R1_H2_R2_H2_R5
+AuditR_oeis_a301743_R1_H2_R2_H2_R5
