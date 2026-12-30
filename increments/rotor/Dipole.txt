@@ -1,0 +1,10 @@
+Lean 4.33.1 • individual module results. Each listed module compiled to a fresh output directory.
+32e5ddc010c2a7e1594aaad86d901c727c3708e87e36a0f9e8d3d47548d884d4  DipoleProfile.lean
+Lean exit 0. Linter warnings 0.
+Lean 4.33.1 • individual module results. Each listed module compiled to a fresh output directory.
+0357f1f94e6e88f8d110e1ad738cf5dd9c4197587a1cb50ecc26df6a49b2fe78  DipoleField.lean
+Lean exit 0. Linter warnings 0.
+'RotorLog.Ginf_dipole_err' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dependency 961f11928b64a8a9e1cf1bc8b0d3d0449aaff7ac1dc26950b068c36bc5d4afe2  GreenBase.lean
+Dependency 82d5e4aef2400badcc204a858ff9a4b553993e1bcea16e8464b0bcc1b6c4eb64  GreenBounds.lean
+Dependency 31182bccbd0b6bed9581acb93dca5f04744d9eceac7b82df1cd6b29c29bfc4ac  GreenInf.lean
