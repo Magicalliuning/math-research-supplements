@@ -4,6 +4,22 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## A mixed adjacent-rank theorem and a projection estimate for arbitrary ranks
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**FieldProof.adjacent_shadow**](AnchorRanks.lean) proves both conclusions of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7) for ranks $m,m+1$ if all members of size $m+1$ share a point $x$. The $m$-members may contain $x$ or avoid it freely. If both ranks occur the inequality is strict. [**edited_prime_power_shadow**](AnchorRanks.lean) also allows arbitrary ranks when each member either has size congruent to $d$ modulo a fixed prime power greater than $d$, or can attain that congruence by deleting $x$.
+
+For the adjacent ranks delete $x$ from the larger members. The auxiliary family is uniform, has the same projection off $x$, includes every unchanged member avoiding $x$, and has shadow contained in the original shadow. These properties and coherent face weights suffice by [AnchorTransfer](AnchorTransfer.lean). The auxiliary family needs no VC or antichain hypothesis. At equality, each exchange with $x$ inherits the smaller-order weight equations from the lift avoiding $x$. The one-point rigidity theorem below applies.
+
+For arbitrary ranks write $F|_Q$ for the distinct intersections with $Q$. Suppose $d\le m\le\min_{A\in F}|A|$ and $|Q\cap A|\le m$ for every $A$. Then for every $R\subseteq Q$,
+
+$$0\le \#(H_d(F)|_R)-\#(F|_R)\le \#(H_d(F)|_Q)-\#(F|_Q).$$
+
+The deficit is the number of shadow traces minus the number of member traces. [FittedTrace](FittedTrace.lean) lifts the traces to $m$-sets. [FittedDouble](FittedDouble.lean) does the same for both sides of a coordinate using $(m-1)$-sets. These estimates require only the VC bound and the size conditions.
+
+Without an upper bound on the traces, [FittedCut](FittedCut.lean) bounds the excess of the projected family by the number of its traces larger than $m$. For adjacent ranks and two deleted coordinates only the upper members avoiding both can contribute. For a minimal tight family and a two-coordinate projection meeting the size condition, the two trace counts agree on every further projection if the conjecture holds in the preceding dimension.
+
 ## Both conclusions for every common residue, and a prime-power extension
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
