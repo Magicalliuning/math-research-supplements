@@ -21,7 +21,95 @@
 
 typedef __int128 i128;
 static const i128 S = ((i128)1) << 60;
+static const i128 PI_HI_I = (i128)3622009729038561422LL;
+static const i128 HALF_HI_I = (i128)1811004864519280711LL;
+static const double INV_S = 1.0 / ((double)(1LL << 30) * (double)(1LL << 30));
 static double g_margin = 0.0005;
+
+static void fprint_i128(FILE *f, i128 v) {
+    if (v == 0) { fputc('0', f); return; }
+    char buf[64]; int n = 0;
+    unsigned __int128 u;
+    if (v < 0) { fputc('-', f); u = (unsigned __int128)(-(v + 1)) + 1; }
+    else u = (unsigned __int128)v;
+    while (u > 0) { buf[n++] = (char)('0' + (int)(u % 10)); u /= 10; }
+    while (n > 0) fputc(buf[--n], f);
+}
+
+typedef struct {
+    int is_leaf; /* 1=leaf (0), 0=split [ax, mid, hi_child, lo_child] */
+    int ax;
+    i128 mid;
+    int ch_hi, ch_lo;
+} RNode;
+
+typedef struct {
+    char tag; /* 'T', 'B', 'P', 'S' */
+    int a, b, c; /* B:(ti,ji,0), P:(kind,m_num,t_pct), S:(ax,0,0) */
+    i128 mid;    /* S: exact integer split midpoint */
+    int ch0, ch1; /* S:(L,R), P:(rnode_root,-1) */
+} BNode;
+
+static RNode *g_rnodes = NULL;
+static int g_nrnodes = 0, g_cap_rnodes = 0;
+static BNode *g_bnodes = NULL;
+static int g_nbnodes = 0, g_cap_bnodes = 0;
+static int g_want_cert = 0;
+
+static int alloc_rnode(int is_leaf, int ax, i128 mid, int ch_hi, int ch_lo) {
+    if (g_nrnodes >= g_cap_rnodes) {
+        g_cap_rnodes = g_cap_rnodes ? g_cap_rnodes * 2 : 65536;
+        g_rnodes = (RNode *)realloc(g_rnodes, (size_t)g_cap_rnodes * sizeof(RNode));
+        if (!g_rnodes) { fprintf(stderr, "OOM rnodes\n"); exit(3); }
+    }
+    int idx = g_nrnodes++;
+    g_rnodes[idx] = (RNode){is_leaf, ax, mid, ch_hi, ch_lo};
+    return idx;
+}
+
+static int alloc_bnode(char tag, int a, int b, int c, i128 mid, int ch0, int ch1) {
+    if (g_nbnodes >= g_cap_bnodes) {
+        g_cap_bnodes = g_cap_bnodes ? g_cap_bnodes * 2 : 65536;
+        g_bnodes = (BNode *)realloc(g_bnodes, (size_t)g_cap_bnodes * sizeof(BNode));
+        if (!g_bnodes) { fprintf(stderr, "OOM bnodes\n"); exit(3); }
+    }
+    int idx = g_nbnodes++;
+    g_bnodes[idx] = (BNode){tag, a, b, c, mid, ch0, ch1};
+    return idx;
+}
+
+static void write_rect_json(FILE *f, int idx) {
+    const RNode *rn = &g_rnodes[idx];
+    if (rn->is_leaf) { fputc('0', f); return; }
+    fprintf(f, "[%d,", rn->ax);
+    fprint_i128(f, rn->mid);
+    fputc(',', f);
+    write_rect_json(f, rn->ch_hi);
+    fputc(',', f);
+    write_rect_json(f, rn->ch_lo);
+    fputc(']', f);
+}
+
+static void write_box_json(FILE *f, int idx) {
+    const BNode *bn = &g_bnodes[idx];
+    if (bn->tag == 'T') {
+        fputs("[\"T\"]", f);
+    } else if (bn->tag == 'B') {
+        fprintf(f, "[\"B\",%d,%d]", bn->a, bn->b);
+    } else if (bn->tag == 'P') {
+        fprintf(f, "[\"P\",%d,%d,%d,", bn->a, bn->b, bn->c);
+        write_rect_json(f, bn->ch0);
+        fputc(']', f);
+    } else if (bn->tag == 'S') {
+        fprintf(f, "[\"S\",%d,", bn->a);
+        fprint_i128(f, bn->mid);
+        fputc(',', f);
+        write_box_json(f, bn->ch0);
+        fputc(',', f);
+        write_box_json(f, bn->ch1);
+        fputc(']', f);
+    }
+}
 
 static const int JJ[11] = {7, 11, 17, 23, 31, 42, 54, 73, 96, 128, 173};
 #define NJ 11
@@ -642,18 +730,32 @@ typedef struct {
 } Policy;
 
 static const Policy POLICIES6[] = {
-    {1, 32, 38}, {0, 44, 0}, {-1, -64, 0}, {1, 0, 21}, {0, 32, 0},
+    /* Fast core + 0thomas (6,5) policies */
+    {1, 32, 38}, {0, 44, 0}, {-1, -16, 0}, {1, -16, 15},
+    {-1, 0, 0}, {-1, -64, 0}, {1, 0, 21}, {0, 32, 0},
     {1, 20, 38}, {1, 44, 38}, {-1, -32, 0}, {1, 32, 31},
-    {0, 90, 0}, {1, 75, 38}, {1, 48, 38}, {0, 128, 0}, {1, 100, 38}, {-1, 32, 0},
-    {1, 64, 38}, {0, 72, 0}, {0, 0, 0}, {1, -32, 28}, {0, 16, 0}
+    {-1, 32, 0}, {0, 64, 0}, {0, 80, 0}, {0, 90, 0},
+    /* Symmetric & fine (6,6) / aF~0 / low-v policies */
+    {1, -4, 21}, {1, 4, 21}, {-1, -4, 0}, {0, -4, 0},
+    {1, -8, 21}, {-1, -8, 0}, {1, 8, 21},
+    {1, -16, 5}, {1, -32, 15}, {1, -32, 38}, {0, -32, 0},
+    {0, -44, 0}, {1, -44, 38}, {1, 16, 15}, {1, 16, 38},
+    {1, 48, 38}, {1, 75, 38}, {0, 128, 0}, {1, 100, 38},
+    {1, 64, 38}, {0, 0, 0}, {0, -64, 0}, {-1, 64, 0}
 };
 static const Policy POLICIES7[] = {
-    {0, 90, 0}, {1, 75, 38}, {1, 48, 38}, {0, 128, 0}, {1, 100, 38}, {-1, 32, 0},
-    {1, 32, 38}, {0, 44, 0}, {-1, -64, 0}, {1, 0, 21}, {0, 32, 0},
-    {1, 20, 38}, {1, 44, 38}, {-1, -32, 0}, {1, 32, 31},
-    {1, 64, 38}, {0, 72, 0}, {0, 0, 0}, {1, -32, 28}, {0, 16, 0}
+    {0, 90, 0}, {1, 75, 38}, {1, 48, 38}, {0, 128, 0},
+    {1, 100, 38}, {-1, 32, 0}, {1, 32, 38}, {0, 44, 0},
+    {-1, -16, 0}, {-1, 0, 0}, {-1, -64, 0}, {1, 0, 21},
+    {0, 32, 0}, {1, 20, 38}, {1, 44, 38}, {-1, -32, 0},
+    {1, 32, 31}, {1, -4, 21}, {1, 4, 21}, {-1, -4, 0}, {0, -4, 0},
+    {1, -8, 21}, {-1, -8, 0}, {1, 8, 21},
+    {1, -16, 15}, {1, -16, 5}, {1, -32, 15},
+    {0, 64, 0}, {0, 80, 0}, {1, 64, 38}, {1, 16, 15},
+    {0, -32, 0}, {0, -44, 0}, {1, -32, 38}, {1, -44, 38},
+    {0, 0, 0}, {0, 16, 0}, {0, -64, 0}, {-1, 64, 0}
 };
-#define NPOL 20
+#define NPOL 39
 
 typedef struct {
     Pt ME[2], MF[2];
@@ -739,8 +841,11 @@ static int cmp_desc(const void *a, const void *b) {
 }
 
 static int rec_rect(const TwoArmCfg *cfg, const PairData *pd,
-                    double lE, double hE, double lF, double hF, int dep, int max_rcnt, int *rcnt, double *best_sum) {
+                    i128 lE_i, i128 hE_i, i128 lF_i, i128 hF_i, int dep, int max_rcnt, int *rcnt,
+                    double *best_sum, int *hit_cap, int *rnode_out) {
     (*rcnt)++;
+    double lE = (double)lE_i * INV_S, hE = (double)hE_i * INV_S;
+    double lF = (double)lF_i * INV_S, hF = (double)hF_i * INV_S;
     /* Arm E slots & rays */
     double eE = pd->rE[1], aE = pd->rE[2];
     if (lE > -2.5) {
@@ -816,23 +921,35 @@ static int rec_rect(const TwoArmCfg *cfg, const PairData *pd,
     }
 
     double ls = 1e9;
-    if (test_twoarm_leaf(pd->ME, pd->MF, d_max, e_max, a_slot, U, V, &ls)) return 1;
-    if (dep >= 14 || *rcnt >= max_rcnt) { if (ls > *best_sum) *best_sum = ls; return 0; }
-    double wE = fmin(0.5 * (hE - lE), 1.0 / 24.0);
-    double wF = fmin(0.5 * (hF - lF), 1.0 / 20.0);
-    if (fmax(wE, wF) < 0.002) { if (ls > *best_sum) *best_sum = ls; return 0; }
-    if (4.0 * wE >= 3.0 * wF) {
-        double mid = hE - wE;
-        return rec_rect(cfg, pd, mid, hE, lF, hF, dep + 1, max_rcnt, rcnt, best_sum) &&
-               rec_rect(cfg, pd, lE, mid, lF, hF, dep + 1, max_rcnt, rcnt, best_sum);
+    if (test_twoarm_leaf(pd->ME, pd->MF, d_max, e_max, a_slot, U, V, &ls)) {
+        if (g_want_cert && rnode_out) *rnode_out = alloc_rnode(1, 0, 0, -1, -1);
+        return 1;
+    }
+    if (*rcnt >= max_rcnt) { *hit_cap = 1; if (ls > *best_sum) *best_sum = ls; return 0; }
+    if (dep >= 14) { if (ls > *best_sum) *best_sum = ls; return 0; }
+    i128 capE = S / 24, capF = S / 20;
+    i128 wE = (hE_i - lE_i) >> 1; if (wE > capE) wE = capE;
+    i128 wF = (hF_i - lF_i) >> 1; if (wF > capF) wF = capF;
+    if (wE < (S / 500) && wF < (S / 500)) { if (ls > *best_sum) *best_sum = ls; return 0; }
+    int ch_hi = -1, ch_lo = -1;
+    if (4 * wE >= 3 * wF) {
+        i128 mid = hE_i - wE;
+        if (mid <= lE_i || mid >= hE_i) { if (ls > *best_sum) *best_sum = ls; return 0; }
+        if (!rec_rect(cfg, pd, mid, hE_i, lF_i, hF_i, dep + 1, max_rcnt, rcnt, best_sum, hit_cap, &ch_hi)) return 0;
+        if (!rec_rect(cfg, pd, lE_i, mid, lF_i, hF_i, dep + 1, max_rcnt, rcnt, best_sum, hit_cap, &ch_lo)) return 0;
+        if (g_want_cert && rnode_out) *rnode_out = alloc_rnode(0, 0, mid, ch_hi, ch_lo);
+        return 1;
     } else {
-        double mid = hF - wF;
-        return rec_rect(cfg, pd, lE, hE, mid, hF, dep + 1, max_rcnt, rcnt, best_sum) &&
-               rec_rect(cfg, pd, lE, hE, lF, mid, dep + 1, max_rcnt, rcnt, best_sum);
+        i128 mid = hF_i - wF;
+        if (mid <= lF_i || mid >= hF_i) { if (ls > *best_sum) *best_sum = ls; return 0; }
+        if (!rec_rect(cfg, pd, lE_i, hE_i, mid, hF_i, dep + 1, max_rcnt, rcnt, best_sum, hit_cap, &ch_hi)) return 0;
+        if (!rec_rect(cfg, pd, lE_i, hE_i, lF_i, mid, dep + 1, max_rcnt, rcnt, best_sum, hit_cap, &ch_lo)) return 0;
+        if (g_want_cert && rnode_out) *rnode_out = alloc_rnode(0, 1, mid, ch_hi, ch_lo);
+        return 1;
     }
 }
 
-static int basic_prune(const TwoArmCfg *cfg, const double l[5], const double r[5]) {
+static int basic_prune(const TwoArmCfg *cfg, const double l[5], const double r[5], int *ti_out, int *ji_out) {
     static const double JS[5] = {0.0, 0.15, 0.35, 0.60, -0.20};
     static const double TS[4] = {0.0, 0.23, 0.50, 0.75};
     for (int ti = 0; ti < 4; ti++) {
@@ -850,73 +967,149 @@ static int basic_prune(const TwoArmCfg *cfg, const double l[5], const double r[5
                 sl[ns++] = reach_law(cfg->ex_dep, -1.0, L);
             }
             qsort(sl, ns, sizeof(double), cmp_desc);
-            if (sl[0] + sl[1] + sl[2] < 1.0 - g_margin) return 1;
+            if (sl[0] + sl[1] + sl[2] < 1.0 - g_margin) {
+                if (ti_out) *ti_out = ti;
+                if (ji_out) *ji_out = ji;
+                return 1;
+            }
         }
     }
     return 0;
 }
 
-static double g_aE_min = 0.0, g_aE_max = 2.201;
-static double g_rE_min = 0.253;
+static double g_aE_min = 0.0, g_aE_max = -1.0, g_aF_min = 0.0;
+static double g_rE_min = 0.0;
 static int g_x2cap = 0;
 
-static int trim_box(const TwoArmCfg *cfg, double l[5], double r[5]) {
+static int trim_box_i128(const TwoArmCfg *cfg, i128 l_i[5], i128 r_i[5], double l[5], double r[5]) {
     for (int i = 0; i <= 2; i += 2) {
-        if (l[i] < l[i+1]) l[i] = l[i+1];
-        if (r[i] > M_PI - l[i+1]) r[i] = M_PI - l[i+1];
-        double cap = fmin(r[i], M_PI - l[i]);
-        if (r[i+1] > cap) r[i+1] = cap;
+        if (l_i[i] < l_i[i+1]) l_i[i] = l_i[i+1];
+        if (r_i[i] > PI_HI_I - l_i[i+1]) r_i[i] = PI_HI_I - l_i[i+1];
+        i128 cap = (r_i[i] < PI_HI_I - l_i[i]) ? r_i[i] : (PI_HI_I - l_i[i]);
+        if (r_i[i+1] > cap) r_i[i+1] = cap;
     }
-    for (int i = 0; i < 5; i++) if (r[i] < l[i] - 1e-12) return 0;
+    for (int i = 0; i < 5; i++) {
+        if (r_i[i] < l_i[i]) return 0;
+        l[i] = (double)l_i[i] * INV_S;
+        r[i] = (double)r_i[i] * INV_S;
+    }
     double qE = fmax(0.0, 0.5 * (cos(l[0]) + cos(l[1])));
     double rE = qE * reach_law(cfg->kE, -cos(r[0]), 1.0);
     if (cfg->sym) {
-        if (rE < 1.0/3.0 - 1e-5) return 0;
+        if (rE < 1.0/3.0 - 1e-4) return 0;
     } else if (g_rE_min > 0.0) {
-        if (rE < g_rE_min - 1e-5) return 0;
+        if (rE < g_rE_min - 1e-4) return 0;
     } else {
         double qF = fmax(0.0, 0.5 * (cos(l[2]) + cos(l[3])));
         double rF = qF * reach_law(cfg->kF, -cos(r[2]), 1.0);
-        if (fmax(rE, rF) < 1.0/3.0 - 1e-5) return 0;
+        if (fmax(rE, rF) < 1.0/3.0 - 1e-4) return 0;
     }
     if (g_x2cap) {
-        /* 0thomas fit(): 2 * c * (c + h) < 3 (x(P_2) < 3/4, complementary region handled by Near/narrow!) */
         double c = fmax(0.0, cos(r[0]));
         double h = fmax(0.0, cos(r[1]));
-        if (2.0 * c * (c + h) >= 3.0 + 1e-5) return 0;
+        if (2.0 * c * (c + h) >= 3.0 + 1e-4) return 0;
     }
     return 1;
 }
 
-static int g_leaves = 0, g_open = 0, g_max_leaves = 300000, g_max_depth = 30;
+static int g_leaves = 0, g_open = 0, g_max_leaves = 300000, g_max_depth = 30, g_failfast = 0;
 static double g_worst_sum = -1e9, g_worst_box[10];
 
-static int rec_box(const TwoArmCfg *cfg, const double l_in[5], const double r_in[5], int dep) {
+static inline i128 ceil_s_from_d(double x) {
+    /* Tiny +5e-6 headroom (exact verifier uses exact rE[0] and handles rmid>=hE cleanly) */
+    double y = (x + 5e-6) * (double)(1LL << 30) * (double)(1LL << 30);
+    return (i128)y + 1;
+}
+
+static int rec_box(const TwoArmCfg *cfg, const i128 l_in[5], const i128 r_in[5], int dep, int hint_pi, int *bnode_out) {
+    if (g_failfast > 0 && g_open >= g_failfast) return 0;
     if (g_leaves + g_open >= g_max_leaves) { g_open++; return 0; }
+    i128 l_i[5], r_i[5];
     double l[5], r[5];
-    memcpy(l, l_in, sizeof(l)); memcpy(r, r_in, sizeof(r));
-    if (!trim_box(cfg, l, r)) { g_leaves++; return 1; }
-    if (dep >= 3 && basic_prune(cfg, l, r)) { g_leaves++; return 1; }
+    memcpy(l_i, l_in, sizeof(l_i)); memcpy(r_i, r_in, sizeof(r_i));
+    if (!trim_box_i128(cfg, l_i, r_i, l, r)) {
+        g_leaves++;
+        if (g_want_cert && bnode_out) *bnode_out = alloc_bnode('T', 0, 0, 0, 0, -1, -1);
+        return 1;
+    }
+    int bti = 0, bji = 0;
+    if (dep >= 3 && basic_prune(cfg, l, r, &bti, &bji)) {
+        g_leaves++;
+        if (g_want_cert && bnode_out) *bnode_out = alloc_bnode('B', bti, bji, 0, 0, -1, -1);
+        return 1;
+    }
     double best_ls = 1e9;
-    if (dep >= 8) {
+    int best_pi = hint_pi;
+    if (dep >= 7) {
         const Policy *pols = (cfg->kE >= 5) ? POLICIES7 : POLICIES6;
-        int np_try = (dep < 13) ? 3 : (dep < 17) ? 9 : NPOL;
-        int max_r  = (dep < 13) ? 4 : (dep < 17) ? 20 : 80;
-        for (int pi = 0; pi < np_try; pi++) {
+        int np_try = (dep < 15) ? 4 : (dep < 23) ? 12 : NPOL;
+        int max_r  = (dep < 15) ? 2 : (dep < 23) ? 10 : 40;
+        int order[NPOL], no = 0;
+        int pol_hitcap[NPOL];
+        for (int i = 0; i < NPOL; i++) pol_hitcap[i] = 0;
+        if (hint_pi >= 0 && hint_pi < NPOL) order[no++] = hint_pi;
+        for (int i = 0; i < np_try; i++) {
+            if (i != hint_pi) order[no++] = i;
+        }
+        int n_hitcap = 0;
+        for (int oi = 0; oi < no; oi++) {
+            int pi = order[oi];
             PairData pd;
             compute_pair_data(cfg, l, r, &pols[pi], &pd);
-            double ls = -1e9; int rcnt = 0;
-            if (rec_rect(cfg, &pd, -3.0, pd.rE[0], -3.0, pd.rF[0], 0, max_r, &rcnt, &ls)) {
+            int mr = (oi == 0 && dep >= 23) ? 80 : max_r;
+            double ls = -1e9; int rcnt = 0, hc = 0, rn = -1;
+            int saved_rn = g_nrnodes;
+            i128 hE0 = ceil_s_from_d(pd.rE[0]), hF0 = ceil_s_from_d(pd.rF[0]);
+            if (rec_rect(cfg, &pd, -3 * S, hE0, -3 * S, hF0, 0, mr, &rcnt, &ls, &hc, &rn)) {
                 g_leaves++;
-                if (g_leaves % 2000 == 0) {
+                if (g_want_cert && bnode_out)
+                    *bnode_out = alloc_bnode('P', pols[pi].kind, pols[pi].m_num, pols[pi].t_pct, 0, rn, -1);
+                if (g_leaves % 2000 == 0)
                     fprintf(stderr, "  progress: leaves=%d open=%d dep=%d\n", g_leaves, g_open, dep);
-                }
                 return 1;
             }
-            if (ls < best_ls) best_ls = ls;
+            g_nrnodes = saved_rn;
+            pol_hitcap[pi] = hc;
+            if (hc) n_hitcap++;
+            if (!hc && ls < best_ls) { best_ls = ls; best_pi = pi; }
+        }
+        if (n_hitcap > 0 && dep >= 20) {
+            int mr_hi = (dep >= g_max_depth) ? 450 : (dep >= 26 ? 220 : 120);
+            int max_esc = (dep >= g_max_depth) ? NPOL : 4;
+            int done_esc = 0;
+            for (int oi = 0; oi < no && done_esc < max_esc; oi++) {
+                int pi = order[oi];
+                if (!pol_hitcap[pi]) continue;
+                done_esc++;
+                PairData pd;
+                compute_pair_data(cfg, l, r, &pols[pi], &pd);
+                double ls = -1e9; int rcnt = 0, hc = 0, rn = -1;
+                int saved_rn = g_nrnodes;
+                i128 hE0 = ceil_s_from_d(pd.rE[0]), hF0 = ceil_s_from_d(pd.rF[0]);
+                if (rec_rect(cfg, &pd, -3 * S, hE0, -3 * S, hF0, 0, mr_hi, &rcnt, &ls, &hc, &rn)) {
+                    g_leaves++;
+                    if (g_want_cert && bnode_out)
+                        *bnode_out = alloc_bnode('P', pols[pi].kind, pols[pi].m_num, pols[pi].t_pct, 0, rn, -1);
+                    if (g_leaves % 2000 == 0)
+                        fprintf(stderr, "  progress: leaves=%d open=%d dep=%d\n", g_leaves, g_open, dep);
+                    return 1;
+                }
+                g_nrnodes = saved_rn;
+                if (hc) best_pi = pi;
+                else if (ls < best_ls) { best_ls = ls; best_pi = pi; }
+            }
         }
         if (dep >= g_max_depth) {
             g_open++;
+            if (g_open <= 8) {
+                fprintf(stderr, "  OPEN #%d dep=%d pi=%d(%d,%d,%d) hc=%d ws=%+.5f box=[aE=%.2f..%.2f gE=%.2f..%.2f aF=%.2f..%.2f gF=%.2f..%.2f v=%.4f..%.4f]\n",
+                        g_open, dep, best_pi,
+                        best_pi>=0?pols[best_pi].kind:0, best_pi>=0?pols[best_pi].m_num:0, best_pi>=0?pols[best_pi].t_pct:0,
+                        n_hitcap, best_ls,
+                        l[0]*180/M_PI, r[0]*180/M_PI, l[1]*180/M_PI, r[1]*180/M_PI,
+                        l[2]*180/M_PI, r[2]*180/M_PI, l[3]*180/M_PI, r[3]*180/M_PI,
+                        l[4], r[4]);
+            }
             if (best_ls < 100.0 && best_ls > g_worst_sum) {
                 g_worst_sum = best_ls;
                 for (int i = 0; i < 5; i++) { g_worst_box[2*i] = l[i]; g_worst_box[2*i+1] = r[i]; }
@@ -930,24 +1123,33 @@ static int rec_box(const TwoArmCfg *cfg, const double l_in[5], const double r_in
         double sc = W[i] * (r[i] - l[i]);
         if (sc > best_sc) { best_sc = sc; ax = i; }
     }
-    double mid = 0.5 * (l[ax] + r[ax]);
-    double rL[5], lR[5];
-    memcpy(rL, r, sizeof(rL)); memcpy(lR, l, sizeof(lR));
+    i128 mid = l_i[ax] + ((r_i[ax] - l_i[ax]) >> 1);
+    if (mid <= l_i[ax] || mid >= r_i[ax]) { g_open++; return 0; }
+    i128 rL[5], lR[5];
+    memcpy(rL, r_i, sizeof(rL)); memcpy(lR, l_i, sizeof(lR));
     rL[ax] = mid; lR[ax] = mid;
-    int ok1 = rec_box(cfg, l, rL, dep + 1);
-    int ok2 = rec_box(cfg, lR, r, dep + 1);
-    return ok1 && ok2;
+    int ch0 = -1, ch1 = -1;
+    int ok1 = rec_box(cfg, l_i, rL, dep + 1, best_pi, &ch0);
+    int ok2 = rec_box(cfg, lR, r_i, dep + 1, best_pi, &ch1);
+    if (ok1 && ok2) {
+        if (g_want_cert && bnode_out) *bnode_out = alloc_bnode('S', ax, 0, 0, mid, ch0, ch1);
+        return 1;
+    }
+    return 0;
 }
 
 int main(int argc, char **argv) {
     if (argc < 4) {
-        fprintf(stderr, "Usage: %s <label> <kE> <kF> [sym=0|1] [ex=arm:dep] [maxd=30] [maxl=300000] [margin=500]\n", argv[0]);
+        fprintf(stderr, "Usage: %s <label> <kE> <kF> [sym=0|1] [ex=arm:dep] [x2cap=0|1] [maxd=46] [maxl=500000] [margin=60] [tid=N] [word=W] [cert=path.json]\n", argv[0]);
         return 1;
     }
     init_tables();
     const char *label = argv[1];
     TwoArmCfg cfg = {atoi(argv[2]), atoi(argv[3]), 0, 0, 0};
     if (cfg.kE == cfg.kF) cfg.sym = 1;
+    int tid_val = -1;
+    const char *word_str = "";
+    const char *cert_path = NULL;
     for (int i = 4; i < argc; i++) {
         if (strncmp(argv[i], "sym=", 4) == 0) cfg.sym = atoi(argv[i] + 4);
         else if (strncmp(argv[i], "ex=", 3) == 0) sscanf(argv[i] + 3, "%d:%d", &cfg.ex_arm, &cfg.ex_dep);
@@ -956,17 +1158,33 @@ int main(int argc, char **argv) {
         else if (strncmp(argv[i], "margin=", 7) == 0) g_margin = atoi(argv[i] + 7) * 1e-6;
         else if (strncmp(argv[i], "aEmin=", 6) == 0) g_aE_min = atof(argv[i] + 6);
         else if (strncmp(argv[i], "aEmax=", 6) == 0) g_aE_max = atof(argv[i] + 6);
+        else if (strncmp(argv[i], "aFmin=", 6) == 0) g_aF_min = atof(argv[i] + 6);
         else if (strncmp(argv[i], "rEmin=", 6) == 0) g_rE_min = atof(argv[i] + 6);
         else if (strncmp(argv[i], "x2cap=", 6) == 0) g_x2cap = atoi(argv[i] + 6);
+        else if (strncmp(argv[i], "failfast=", 9) == 0) g_failfast = atoi(argv[i] + 9);
+        else if (strncmp(argv[i], "tid=", 4) == 0) tid_val = atoi(argv[i] + 4);
+        else if (strncmp(argv[i], "word=", 5) == 0) word_str = argv[i] + 5;
+        else if (strncmp(argv[i], "cert=", 5) == 0) { cert_path = argv[i] + 5; g_want_cert = 1; }
     }
-    double l0[5] = {g_aE_min, 0.0, 0.0, 0.0, 0.0};
-    double r0[5] = {g_aE_max, M_PI * 0.5, M_PI, M_PI * 0.5, 1.0};
+    setvbuf(stdout, NULL, _IOLBF, 0);
+    setvbuf(stderr, NULL, _IOLBF, 0);
+    i128 l0[5] = {
+        (i128)(g_aE_min * (double)(1LL << 30) * (double)(1LL << 30)),
+        0,
+        (i128)(g_aF_min * (double)(1LL << 30) * (double)(1LL << 30)),
+        0, 0
+    };
+    i128 r0[5] = {
+        (g_aE_max > 0.0) ? (i128)(g_aE_max * (double)(1LL << 30) * (double)(1LL << 30)) : PI_HI_I,
+        HALF_HI_I, PI_HI_I, HALF_HI_I, S
+    };
     double t0 = (double)clock() / CLOCKS_PER_SEC;
-    int ok = rec_box(&cfg, l0, r0, 0);
+    int root_bn = -1;
+    int ok = rec_box(&cfg, l0, r0, 0, 0, &root_bn);
     double dt = (double)clock() / CLOCKS_PER_SEC - t0;
-    printf("=== %s (kE=%d kF=%d sym=%d ex=%d:%d maxd=%d) === leaves=%d open=%d dt=%.2fs %s",
-           label, cfg.kE, cfg.kF, cfg.sym, cfg.ex_arm, cfg.ex_dep, g_max_depth,
-           g_leaves, g_open, dt, ok ? "CLOSED!!" : "OPEN");
+    printf("=== %s (kE=%d kF=%d sym=%d ex=%d:%d x2cap=%d maxd=%d) === leaves=%d open=%d rnodes=%d dt=%.2fs %s",
+           label, cfg.kE, cfg.kF, cfg.sym, cfg.ex_arm, cfg.ex_dep, g_x2cap, g_max_depth,
+           g_leaves, g_open, g_nrnodes, dt, ok ? "CLOSED!!" : "OPEN");
     if (!ok) {
         printf(" ws=%+.4f box=[aE=%.1f..%.1f gE=%.1f..%.1f aF=%.1f..%.1f gF=%.1f..%.1f v=%.2f..%.2f]",
                g_worst_sum,
@@ -977,5 +1195,22 @@ int main(int argc, char **argv) {
                g_worst_box[8], g_worst_box[9]);
     }
     printf("\n");
+    if (ok && cert_path && root_bn >= 0) {
+        FILE *f = fopen(cert_path, "w");
+        if (!f) { fprintf(stderr, "Failed to open cert %s\n", cert_path); return 4; }
+        fprintf(f, "{\"format\":\"topic23_twoarm_cert_v1\",\"scale_bits\":60,\"label\":\"%s\",\"tid\":%d,\"word\":\"%s\","
+                   "\"kE\":%d,\"kF\":%d,\"sym\":%d,\"ex_arm\":%d,\"ex_dep\":%d,\"x2cap\":%d,\"rEmin_10k\":%d,",
+                label, tid_val, word_str, cfg.kE, cfg.kF, cfg.sym, cfg.ex_arm, cfg.ex_dep, g_x2cap,
+                (int)llround(g_rE_min * 10000.0));
+        fputs("\"root_l\":[", f);
+        for (int i = 0; i < 5; i++) { if (i) fputc(',', f); fprint_i128(f, l0[i]); }
+        fputs("],\"root_r\":[", f);
+        for (int i = 0; i < 5; i++) { if (i) fputc(',', f); fprint_i128(f, r0[i]); }
+        fputs("],\"tree\":", f);
+        write_box_json(f, root_bn);
+        fputs("}\n", f);
+        fclose(f);
+        printf("WROTE CERT %s (bnodes=%d rnodes=%d)\n", cert_path, g_nbnodes, g_nrnodes);
+    }
     return ok ? 0 : 2;
 }

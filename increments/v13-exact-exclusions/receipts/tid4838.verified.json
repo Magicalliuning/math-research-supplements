@@ -7,47 +7,54 @@
   "shifted": 0,
   "al": 8,
   "ash": 2,
-  "total_leaves": 594,
-  "total_tau_leaves": 1331,
+  "total_leaves": 419,
+  "total_tau_leaves": 1320,
   "stages": [
     {
-      "n_pos": 3,
-      "thr": "32/100",
+      "n_pos": 2,
+      "thr": "14/100",
       "t_req": "3332/10000",
-      "bands": 5,
-      "leaves": 241
+      "bands": 1,
+      "leaves": 47
+    },
+    {
+      "n_pos": 3,
+      "thr": "28/100",
+      "t_req": "3332/10000",
+      "bands": 1,
+      "leaves": 149
     },
     {
       "n_pos": 4,
-      "thr": "42/100",
+      "thr": "40/100",
       "t_req": "3332/10000",
-      "bands": 9,
-      "leaves": 226
+      "bands": 1,
+      "leaves": 146
     },
     {
       "n_pos": 5,
+      "thr": "55/100",
+      "t_req": "3332/10000",
+      "bands": 1,
+      "leaves": 58
+    },
+    {
+      "n_pos": 6,
       "thr": "101/100",
       "t_req": "3332/10000",
-      "bands": 9,
-      "leaves": 127
+      "bands": 1,
+      "leaves": 19
     }
   ],
-  "elapsed_s": 42.352,
+  "elapsed_s": 36.209,
   "file": "tid4838.json",
-  "sha256": "28e74e44172ffcee0b6d4c7a998c16c30c2177554c00e3c4659ded9f1fa48364",
+  "sha256": "b8c2e649ed01752c22af323981f8b8a1e1cd2c3795ad2b81cd3bd2935e2a268e",
   "tamper_rejected": [
     "tamper_word",
     "tamper_drop_band",
     "tamper_treq",
     "tamper_final_thr",
-    "tamper_midpoint"
-  ],
-  "d": 10,
-  "margin_u": 2500,
-  "sched": [
-    "3:32:3332",
-    "4:42:3332",
-    "5:101:3332"
-  ],
-  "cert_bytes": 64547
+    "tamper_midpoint",
+    "tamper_om_hi"
+  ]
 }

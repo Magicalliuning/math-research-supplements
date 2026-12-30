@@ -1806,6 +1806,8 @@ def verify_before_cert_exact(cert):
     _, c13 = cos_iv(fl_div(13 * S, 10), ce_div(13 * S, 10))
     assert c13 < fl_div(S, 3), "cos(1.3) < 1/3 check failed"
     assert g_hi_cert >= g_req, f"g_hi {g_hi_cert} < 1.3*S"
+    if use_before:
+        assert shifted == 1, "use_before requires shifted == 1"
     if use_near:
         assert ash >= 1, "use_near requires ash >= 1"
         om_hi_cert = int(cert["om_hi"])
@@ -1919,6 +1921,7 @@ def verify_before_cert_exact(cert):
                 def verify_box_with_M(M_sub):
                     nonlocal total_tau_leaves
                     arcs_use = arcs
+                    marks_use = marks_xy
                     if M_sub >= 64 and n_pos > 1:
                         arcs_use = {}
                         for i in range(1, n_pos):
@@ -1926,6 +1929,8 @@ def verify_before_cert_exact(cert):
                             if enc_f is None:
                                 return True
                             arcs_use[i] = enc_f
+                        if tag == "M":
+                            marks_use = pack_guaranteed_marks_v2_exact(n_pos, pl, ph, gl, gh, x_lo, x_hi, y_lo, arcs_use)
                     benv = make_box_env_exact(n_pos, pl, ph, gl, gh, M=M_sub)
                     nenv = make_near_env_exact(wl, wr, vl, vh, M=M_sub) if use_near else None
                     pred = None
@@ -2129,7 +2134,7 @@ def verify_before_cert_exact(cert):
                                     else:
                                         sp_m_list.append((jk, 64, s_val))
 
-                            return try_tau_leaf_exact(marks_xy, m_num, d_max, e_max, a_slot, sp_p_list, sp_m_list,
+                            return try_tau_leaf_exact(marks_use, m_num, d_max, e_max, a_slot, sp_p_list, sp_m_list,
                                                       has_W, W_ext, wtag, has_W2=has_W2, W_ext2=W_ext2)
 
                         if run_leaf_tier(0):
@@ -2143,6 +2148,7 @@ def verify_before_cert_exact(cert):
                         total_tau_leaves += local_tau[0]
                     return ok_box
 
+                marks_xy = None
                 if tag == "P":
                     if not verify_box_with_M(4):
                         assert verify_box_with_M(64), f"P leaf failed at M=64 n={n_pos} band={bnd['bi']}"

@@ -1590,7 +1590,8 @@ static int solve_box(const StepCfg *cfg, i128 pl_i, i128 ph_i, i128 gl_i, i128 g
     }
 
     double min_ls = 1e9; int min_m = 0; double min_tl = 0, min_th = 0;
-    int max_tier = (cfg->use_ej && box_dep >= 14) ? 2 : 1;
+    int is_twin = (cfg->extra1_pos == cfg->al - 1 && cfg->extra1_len == 1) || (cfg->extra2_pos == cfg->al - 1);
+    int max_tier = (cfg->use_ej && box_dep >= (is_twin ? 4 : 10)) ? 2 : 1;
     static PreM pm_cache[40];
     int pm_built[40];
     double tier0_ls[40];
@@ -1599,7 +1600,7 @@ static int solve_box(const StepCfg *cfg, i128 pl_i, i128 ph_i, i128 gl_i, i128 g
         int do_ej = (tier == 1);
         int order[40], ntry = nmoves;
         for (int mi = 0; mi < nmoves; mi++) order[mi] = mi;
-        if (do_ej && box_dep < 22 && nmoves > 6) {
+        if (do_ej && box_dep < (is_twin ? 16 : 22) && nmoves > 6) {
             /* Sort moves by tier-0 residual and try only the top 6 closest moves! */
             for (int a = 0; a < nmoves; a++) {
                 for (int b = a + 1; b < nmoves; b++) {
