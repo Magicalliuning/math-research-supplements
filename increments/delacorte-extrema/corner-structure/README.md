@@ -278,3 +278,5 @@ Each bound is for the original maximum, with no fixed labels or cells. All check
 | [13](Ceiling13.lean) | 3,216,080 | 3,218,170 | 3,217,540 | 1,460 |
 
 The two-coordinate price arrays agree after mirroring. Each divisor is billed once at the verified prefix of a doubling chain. Fewer restrictions and more flexible prices are used here than in the geometric tests. These caps remain above the records. In particular, the first two rows are not claimed as improvements over the [external enumeration through side eleven](https://github.com/Cameron-Lyons/open-math-agents/tree/3c94c1b0f60a63faa4ebe3cb82d5c340f7d9f430/supplements/delacorte-max-a261177).
+
+[FormalThirteen.lean](FormalThirteen.lean) converts the two-marker certificate into the precise [second hypothesis of the merged order-thirteen reduction](https://github.com/lefttosolve2/open-math-agents/blob/60a6470a9459ff921093d40a94cc944ffa1e2ad9/reductions/oeis-a261177.R1.H1.R1.H4.R2.H3.R1.H2.R1.lean). It uses the author's Hall bridge from that reduction. This is a modular verification of the step. Replaying it requires the parent source and the modules above.

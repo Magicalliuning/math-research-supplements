@@ -856,3 +856,8 @@ DelacorteRadialBound.Pack.Ceiling13.estimate  [propext, Classical.choice, Quot.s
 DelacorteRadialBound.Pack.Ceiling13.upper  [propext, Classical.choice, Quot.sound]
 DelacorteRadialBound.Pack.Ceiling13.original  [propext, Classical.choice, Quot.sound]
 leanchecker replayed Ceiling13
+
+7776539241392581c83f33d00519334a913192d8357ebd587775ae87b860b45e  FormalThirteen.lean
+FormalThirteen.outside  [propext, Classical.choice, Quot.sound]
+FormalThirteen.solved  [propext, Classical.choice, Quot.sound]
+leanchecker replayed FormalThirteen
