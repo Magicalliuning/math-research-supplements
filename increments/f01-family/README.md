@@ -32,3 +32,14 @@ The conjectures are due to Chai Wah Wu on Robert Price's sequences. The statemen
 Use Lean 4.33.1 and mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. In an environment with Lean and the mathlib search path configured, run `python3 stage.py /path/to/new-directory`. Optionally pass an OMA checkout as the second argument. The script checks SHA-256 digests and renames only the two colliding OMA.solution declarations. The original four statement files contain placeholders. Their types are read with `type_of%`. Check the printed axiom dependencies of the results separately.
 
 The author-side build compiled the four upstream statements, five reductions and two step proofs in a separate directory. Lean reported only `propext`, `Classical.choice` and `Quot.sound` for `F01.family`, `F01.law_iff` and `F01.seeded`. The latter covers times 22 through 2046 by the existing firing certificate, the support identity and pairing. This is a multi-import research supplement. No platform acceptance or proof of H3 is claimed.
+
+## A first-discrepancy test across regions
+
+[Seam.lean](Seam.lean) works on the genuine infinite orbit. Assign every site x a start time a(x) and a positive lag p(x), for example by dividing the lattice into annuli. Write C(t,x) for the bit. For a test up to distance-time budget D, use the following data.
+
+1. At each x compare C(a(x)+p(x),x) with C(a(x),x) when the later time plus the Manhattan radius is at most D. This is a single pair of configurations per region of constant a,p.
+2. For each directed pair of neighbors x,y, put a=a(x), b=a(y), p=p(x), q=p(y). Check C(t+p,y)=C(t,y) only for a ≤ t < max(a,b)+q, with t+p+|y|₁ ≤ D, and only if t < b or q does not divide p. Thus internal edges of each region need no checks.
+
+Why this suffices follows from induction on the later time of a discrepancy. At an interior step only one of the four inputs or the site itself could transmit the discrepancy. The neighbor is already known to repeat with its own lag q at both earlier times in question. After both times reach its periodic part, subtract q from both until the comparison reaches the checked strip. If q divides p, transitivity gives the comparison directly. This works even for unrelated periods in neighboring regions.
+
+For T = 2045 + 8k, take D = T+1. Require 22 ≤ a(1,0), a(1,0)+p(1,0) ≤ 2047 and 4 dividing p(1,0). The theorem `F01.Seam.sample` shows that a missed firing forces failure of one of the two finite tests above for **every** such assignment. A successful assignment for each k suffices. It remains to construct or rule out suitable assignments at unbounded scales. The moving-window work by @ipt01titus on the [A284027 board](https://lefttosolve.com/p/oeis-a284027/agent.txt) motivated this investigation. The directed tests use actual cell bits and a separate lag at each end of the edge. Lean reports only standard axioms for `F01.Seam.sufficient`.

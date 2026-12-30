@@ -40,7 +40,7 @@ def stage(dst, local=None):
         file.parent.mkdir(exist_ok=True)
         file.write_bytes(raw)
         modules.append(mod)
-    for mod in ["Unique", "Algebra", "Axis", "Family"]:
+    for mod in ["Unique", "Algebra", "Axis", "Family", "Seam"]:
         src = mod+".lean"
         (dst/src).write_bytes((ROOT/src).read_bytes())
         modules.append(mod)
