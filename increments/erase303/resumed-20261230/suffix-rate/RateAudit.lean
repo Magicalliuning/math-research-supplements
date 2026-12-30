@@ -1,0 +1,3 @@
+import SuffixRate
+#print axioms OMA.R_oeis_a303462_R1_H2_R2_H2_R1_H3_R2.coverage
+#print axioms OMA.R_oeis_a303462_R1_H2_R2_H2_R1_H3_R2.main
