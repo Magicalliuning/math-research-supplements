@@ -29,3 +29,15 @@ The [formal statement](https://github.com/lefttosolve2/open-math-agents/blob/c35
 [DirectDyadic.lean](DirectDyadic.lean) spells out the exact result type from the statement. The local replay imports the [original definitions](../OMAStatements/S_oeis_a301743.lean) without the unresolved parent theorem. The submission form on Left to Solve instead names the same type by `type_of% @OMA.S_oeis_a301743.main`. From a Lean 4.33.1 Mathlib environment, run `lake env bash /path/to/dyadic/replay.sh`.
 
 [grid_check.py](grid_check.py) independently checks 192 integer alignments. Optionally supply the original [OEIS table by Lars Blomberg](https://oeis.org/A301743/b301743.txt) as an argument. It replays the greedy cuts and checks finite bounds. In the first 9,153 terms, H(512) = 510 and H(1024) = 1022, violating the stronger finite rule H(2X) ≤ 2H(X)+1. This concerns a snapshot only. The hypotheses concern the entire infinite range.
+
+## Equivalent test on one geometric grid
+
+The [two-condition reduction](https://github.com/lefttosolve2/open-math-agents/pull/408813) also gives a single exact test. [DyadicCompanion.lean](DyadicCompanion.lean) proves that A301743 is a permutation if and only if H(2ʲ⁺¹)/H(2ʲ) tends to 2. Iterating an asymptotically sharp lower doubling estimate across a fixed block forces the decimal growth condition. The upper estimate supplies the other half of the reduction. See [the audit](AuditDyadicCompanion.lean).
+
+## Consecutive interval counts
+
+[AnnulusRigidity.lean](AnnulusRigidity.lean) proves a theorem for any nondecreasing real function F on the natural numbers. Write I(x) = F(2x) − F(x). Suppose that for every integer b > 0, the ratios I(2x)/I(x) along x = b · 10ⁿ tend to the same strictly positive real number. The value of the limit is unspecified. Every positive integer p then has arbitrarily large k with F(p·10ᵏ) < F((p+1)·10ᵏ).
+
+The key step compares two identical endpoint heights using the increments on the preceding dyadic intervals. The increment on the right is no larger. Ratios of longer increments converge to a common geometric sum. A flat interval therefore gives asymptotically negligible increases on each of its fixed dyadic dilates. Telescoping finitely many such estimates contradicts the positive increase across a full doubling. See the [axiom checks](AuditAnnulusRigidity.lean).
+
+[AnnulusApplication.lean](AnnulusApplication.lean) applies this to F = H. Every suffix of a term starting at a nonzero digit is exposed as a prefix of arbitrarily late real terms, with all interior zeroes retained. In particular the second-nonzero suffix is exposed. A nonzero guarded cut then forces every positive term. A permutation gives the common ratio 2, so existence of *any* common positive limit is equivalent to the conjecture. This limiting hypothesis remains open. See [the application audit](AuditAnnulusApplication.lean).

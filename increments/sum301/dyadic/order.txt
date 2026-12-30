@@ -1,3 +1,10 @@
 OMAStatements/S_oeis_a301743
 DirectDyadic
+AnnulusRigidity
+OMAReductions/R_oeis_a301743_R1
+DyadicCompanion
+AnnulusApplication
+AuditAnnulusApplication
+AuditAnnulusRigidity
 AuditDirectDyadic
+AuditDyadicCompanion
