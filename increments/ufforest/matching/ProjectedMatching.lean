@@ -439,6 +439,7 @@ lemma impossible_mass (P B : Set (Sym2 V)) (h : ¬ (fromEdgeSet P).IsAcyclic) :
   unfold mass
   rw [emp,Set.ncard_empty,Nat.cast_zero]
 
+omit [Fintype V] in
 lemma mass_empty (P : Set (Sym2 V)) :
     mass P ∅ = if (fromEdgeSet P).IsAcyclic then 1 else 0 := by
   split
