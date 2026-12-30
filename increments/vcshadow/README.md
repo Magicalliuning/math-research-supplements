@@ -4,6 +4,14 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Point and pair sections in a minimal tight family
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+For an antichain of sets of size at least two, [**link_pairs_bound**](LocalPairLoad.lean) gives $|F|\le |H_2(F)|$ if every edge of the actual pair shadow has an endpoint of degree at most four. This holds without any VC assumption. First set aside the two-element members, which are private edges. For the rest, the union of extension points at every edge has size at most three, so local Lubell weights suffice.
+
+In a minimal tight antichain at shadow order three, with all sets of size at least four, every point $x$ present in some but not all members has a section strictly larger than its pair shadow. Applying the preceding estimate contrapositively gives a triple $xij$ for which both $xi$ and $xj$ each have at least five third points. If $x$ has at most six neighbors, it has exactly six, and each is present in some and missing from some member containing $x$. Each pair occurring in some but not all members has at least four third points. See [NarrowSections](NarrowSections.lean). Again these necessary conditions do not use VC dimension.
+
 ## A nine-point structure theorem for VC dimension one
 
 Liuning Peng · 30 December 2026 · AI-assisted work using Antigravity and OpenAI Codex.
