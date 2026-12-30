@@ -43,11 +43,17 @@ Write $x_i$ for the coordinate of the $i$th point in the root direction, in unit
 
 Here $b$ denotes the normalized cut. The code takes its integer numerator. The earlier mark has radius at least one third of the root radius by one-third support. It cannot be axial on the second branch, including when the last step comparison is an equality. The [conditional nine-corner theorem](ArcCorner.lean) requires both full rectangle exclusions at a common cut. It is independent of any asserted census of thirteen-vertex trees.
 
-[LateComplete](LateComplete.lean) verifies the fourth-position rectangle at $b=-1/8$. It uses 54 closed cells, with 10 rejected by the path constraints, 27 by support and 17 by integrals. This rules out every eight-corner path for which the fourth position has normalized axial coordinate at least $-1/8$. The other side requires a separate cover for the third position.
+[LateComplete](LateComplete.lean) verifies the fourth-position rectangle at $b=-1/8$. It uses 54 closed cells, with 10 rejected by the path constraints, 27 by support and 17 by integrals. This rules out every eight-corner path for which the fourth position has normalized axial coordinate at least $-1/8$. The other side uses a separate cover for the third position.
 
-The earlier-mark side uses 132 further integral tests in [EarlyShell0](EarlyShell0.lean) through [EarlyShell21](EarlyShell21.lean). The required inequalities for 410 marked groups and 1,353 squared terms have been checked as implications. A separate proof must still provide all support and point hypotheses across the rectangle.
+The earlier-mark side uses 132 further integral tests in [EarlyShell0](EarlyShell0.lean) through [EarlyShell21](EarlyShell21.lean). The required inequalities for 410 marked groups and 1,353 squared terms have been checked as implications. The 187 cells on this side comprise 37 reachability exclusions, 18 support exclusions and 132 applications of these integral tests.
 
 [ArcSource](ArcSource.lean) recovers one-third support and the nonzero root from a nonzero linear map on any full-dimensional convex body with the given observed hull. It does not require the list of source vertices to be normalized.
+
+## A joint integer check and a nine-corner bound
+
+[ArcSheets](ArcSheets.lean) separates the local implications from the global covering test. Each split point is strictly inside the parent interval. Both child rectangles include that split point. At each leaf the checker compares all four integer endpoints with the actual domain of the local proof. [ArcJoint](ArcJoint.lean) runs one check for all 241 rectangles and uses the same signed integer cut $-4096$ in both coordinate systems. In particular the equality $x_4=-1/8$ belongs to the fourth-position test. Separating the local statements from the complete partition was inspired by [marcusbuffett's proof of A316317](https://github.com/lefttosolve2/open-math-agents/blob/4f7d5755813b779f86a5a792b94d9739b3017b08/proofs/oeis-a316317.lean). The geometric and integer tests here are specific to the volume-centroid problem.
+
+[**NineView.anyImage**](NineView.lean) concludes that if a nonzero linear observation of a centered full-dimensional convex body has a finite generating family satisfying a weak parent tree with one root, its convex hull has **at least nine true corners**. Centering uses the original three-dimensional volume integral, even when the image is planar. The number of source vertices is unrestricted. The proof first retrieves a weak tree on true corners and then excludes every placement on an eight-corner path. In particular a passing planar observation at thirteen labels leaves room for at most four labels after choosing one representative per corner. The statement applies to singular observations as well as invertible ones. It does not exclude images with nine or more corners. The minimum for actual three-dimensional solids remains open.
 
 ## Replay
 
