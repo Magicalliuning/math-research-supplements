@@ -4,6 +4,24 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## A two-hole pair forces exact gap two in the exchange family
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+Let $F$ be a minimal tight failure in dimension three. Suppose exactly two support points outside a pair $xy$ fail to extend it to a shadow triple. Write $W$ for the third points that do extend it. Let $D$ be the exchange family at $xy$, consisting of $R$ avoiding both endpoints with $R+x,R+y\in F$. Define $K$ by the same exchange operation on $H_3(F)$.
+
+[**TwoHole.exact_gap**](NoShortExchange.lean) proves on arbitrary supports that
+
+$$D\ne\varnothing,\qquad H_2(D)=K,\qquad |K|=|D|+2.$$
+
+The two-point projection of $F$ therefore has exactly two more rows than that of its actual shadow. The strict projection allowance gives the upper bound. The [gap-one classification](AllGapOne.lean) reduces the opposite bound to excluding two types of exchange layers.
+
+* If $D$ is a layer on $U$ with one omission, the pair shadow is still complete on $U$. Only one edge of $K$ can lie outside that clique. Any $v\in W\setminus U$ would already require two distinct such edges, since the triple $xyv$ must be covered at least twice. See [TriplePool](TriplePool.lean).
+* For a full layer, at most two edges can lie outside the clique. If $v\in W\setminus U$, these edges are both incident to $v$ and $W\setminus\{v\}\subseteq U$. One gets an actual member $A=\{x,y,v,i\}$ with $i\in U$. Another member $B$ covers $xvi$ without $y$. See [OutsideVertex](OutsideVertex.lean). The [crossed trace bound](TwoGapLayer.lean) forces $A\cup B$ to cover at least $|U|-2$ points of $U$, all of them in $B$. Hence $B$ contains an exchange lift properly, violating incomparability.
+* In both cases $W\subseteq U$ would give a complete triple shadow on $W\cup\{x,y\}$. Each pair there has to miss both outside points. A member using one of those points could have size at most three, a contradiction. See [MissingCross](MissingCross.lean).
+
+The crossed trace bound works in every dimension $k+1$. If $D$ contains a complete $r$-layer on $r+k$ points $U$, $r>k$, any two members of $F$ on opposite sides of endpoint $y$ must cover at least $r$ points of $U$ between them. Otherwise a missed $(k+1)$-set in $U$ has all nonempty traces on both sides from the layer and the empty trace on both sides from the two members. Together with $y$ that set would be shattered.
+
 ## A sharp pair-shadow bound with at most two shattered pairs
 
 Liuning Peng · 30 December 2026 · AI-assisted work using Antigravity and OpenAI Codex.
