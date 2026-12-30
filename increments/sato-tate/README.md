@@ -70,3 +70,9 @@ lean -j1 -R "$ST" "$ST/AuditFrame.lean"
 ```
 
 The local verification used the pinned Lean binary, existing dependency artifacts, and direct compilation of the missing interface modules. It did not replay the large proof modules implementing the two upstream goals.
+
+## Application to an F387 marking
+
+`F387/RankTwo.lean` works with the original `Sato.ClassAt`, `Envelope` and `HasLaw` declarations. It identifies the multiplier from the alternating form, descends real half trace to conjugacy classes and removes the auxiliary residue characteristic. It uses `Law.Goal canonical` as a hypothesis.
+
+To check this module, also build `OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sato.Sato` and `OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Law.Law` in the pinned upstream checkout. In the environment used for `RationalFrame`, compile `RankTwo` and check `AuditRank.lean`. This module uses the upstream specifications. No axiom for either goal has been added.
