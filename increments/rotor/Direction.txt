@@ -1,0 +1,42 @@
+Lean 4.33.1 • individual module results. Each listed module compiled to a fresh output directory.
+c4e215ef40b5fa1007d8ba84e6b6dad2b81d869b399800cc7c853719ec51d537  RotorIdentity.lean
+Lean exit 0. Linter warnings 0.
+'RotorMode.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+f4151e157d2bbaf388718f62287d890d8746ea44bf40d355493d7098296904aa  Shell.lean
+Lean exit 0. Linter warnings 0.
+'RotorMode.shell_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+5ebe79997965d0422fcc3b3fb86e263a1c9376bc05599d28300ca6a5bfd06881  RowVariation.lean
+Lean exit 0. Linter warnings 0.
+'RotorMode.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+985f92d69057bfb26ff6f10c71a6747ae95ad329844b24bbeb728522ab14b33c  Angular.lean
+Lean exit 0. Linter warnings 0.
+'RotorMode.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+06c9e32e564b4b17bc87299308ac957ec486d1120b9baf19cbbf584b040e537d  Extraction.lean
+Lean exit 0. Linter warnings 0.
+'RotorMode.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.all_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+ea31eae4ae950e6f64676005a05746590e31180447add090cc077dd56f2c0ec1  RationalMode.lean
+Lean exit 0. Linter warnings 0.
+'RotorMode.arrow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+fa4a274c9df0ba106145b2eaf89d355b66830675b3e138093f20cf1243133d4e  Transfer.lean
+Lean exit 0. Linter warnings 0.
+'RotorMode.adjacent_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.origin_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+9a2282a0d7dac71a029d2a885c4875ba7ea537c3e58e266cfad5904ad66793c7  ArrayBridge.lean
+Lean exit 0. Linter warnings 0.
+'RotorMode.array_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.certificate_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.digit_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+ebd48665f7ce98e0440938b1ba615fe187b275b04934fb1472fda3001bff4657  NeighborMass.lean
+Lean exit 0. Linter warnings 1.
+'RotorTwoSites.pair_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+015b8786968b0196f46b7a9f3c44df9474c3e89b9e7bb3c157771eb976a2bea4  ArrayMode.lean
+Lean exit 0. Linter warnings 0.
+'RotorMode.pair_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.array_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
