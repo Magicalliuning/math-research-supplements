@@ -14,3 +14,18 @@ Schoenfeld's bound for psi is equivalent to the Riemann hypothesis (Lean 4)
 Copyright 2026 Andrew V. Sutherland
 https://github.com/AndrewVSutherland/schoenfeld-rh-lean
 0e52d7b1a83fb548f6395546828a923a2e3d9627, Apache License 2.0
+
+Defs.lean puts the following statements into the GRHLeastPrimeAP namespace.
+
+DirichletLZerosOnLine from grh-compact/src/Statements.lean
+Copyright 2026 Anthropic, PBC
+The source credits Levent Alpöge and Claude.
+https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact
+Apache License 2.0
+
+leastPrimeIn, maxLeastPrime and Erdos456.p (renamed erdos456P)
+Copyright 2026 The Formal Conjectures Authors
+https://github.com/google-deepmind/formal-conjectures
+FormalConjectures/Arxiv/2404.02329/LeastPrimeInAP.lean
+FormalConjectures/ErdosProblems/456.lean
+Apache License 2.0

@@ -39,3 +39,19 @@ The Mellin integral gives a uniform bound on a vertical strip. A Gamma-factor es
 Run `lake build GRHLeastPrimeAP.DirichletHadamard` and `lake env lean GRHLeastPrimeAP/CheckHadamard.lean` for the analytic file and its axiom checks. The development check used existing compiled dependencies and Lean's command line. It did not rebuild the entire dependency tree.
 
 The analytic argument builds on the Hadamard factorization and zeta-function work of [PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/a4fb6989b07e9c76b511807ae93e33e25b820e9b) via [Andrew V. Sutherland's project](https://github.com/AndrewVSutherland/schoenfeld-rh-lean/tree/0e52d7b1a83fb548f6395546828a923a2e3d9627). Both are Apache-2.0. The D05 draft was developed with AI assistance and revised and checked with OpenAI Codex.
+
+## Specialization to the three-scale weight
+
+[TentReduction.lean](GRHLeastPrimeAP/TentReduction.lean) proves the exact shape
+of the weight defined in [Defs.lean](GRHLeastPrimeAP/Defs.lean). For m ≥ 1 put
+r = √(n/m). The weight is max(0, min(r−1, 2−r/2)), so it vanishes for
+n ≤ m and n ≥ 16m, lies in [0,1], and equals 1 at 4m. The theorem
+`exists_prime_modEq_of_tent_estimate` uses the primitive estimate stated
+above for this particular weight. The missing implication is
+`DirichletLZerosOnLine → PrimitiveTentEstimate`. No proof of RH or GRH
+is imported here.
+
+Run `lake build GRHLeastPrimeAP.TentReduction` for this step. The development
+check reused the compiled definitions and compiled the weight proof against
+the new primitive transfer theorem. The three axiom reports in the file
+contain only propext, Classical.choice and Quot.sound.
