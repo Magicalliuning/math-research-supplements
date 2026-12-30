@@ -1,0 +1,5 @@
+94181d9f2849b3db911b82baf211d4f422433abe75a90814593d6913b3f6a2bf  ../wide-residual/WideResidual.lean
+225a2564f39d414fc27f3fcf536e2eb0c536e47f104d079320d866fa57761f42  ../wide-scalar/WideScalar.lean
+043e2b4f96c001ae4d2a56088727b69e85a82e8e9d9426bb3119ae0d88ed85fb  ../fourth-peak/FourthPeak.lean
+2be34fb04e075f216afd2d93fb4f95f6cb732d0d3b88314575682ae66b5dd5fe  ../quartic-bootstrap/QuarticBootstrap.lean
+b95e198b1aa95a75e9bd99e65856181c1bc16896592339b8e081924b507fdf12  SmallResidual.lean

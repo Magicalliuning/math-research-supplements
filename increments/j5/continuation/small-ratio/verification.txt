@@ -1,0 +1,48 @@
+Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Author checks. Build, replay and axiom lines extracted from successful module runs.
+
+Building WideResidual
+94181d9f2849b3db911b82baf211d4f422433abe75a90814593d6913b3f6a2bf  WideResidual.lean
+'Qutrit.WideResidual.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WideResidual.loss_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WideResidual.joint_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WideResidual.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying WideResidual
+replaying WideResidual
+verified WideResidual
+Building WideScalar
+225a2564f39d414fc27f3fcf536e2eb0c536e47f104d079320d866fa57761f42  WideScalar.lean
+'Qutrit.WideResidual.large_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WideResidual.small_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WideResidual.proximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WideResidual.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WideResidual.gap_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying WideScalar
+replaying WideScalar
+verified WideScalar
+Building FourthPeak
+043e2b4f96c001ae4d2a56088727b69e85a82e8e9d9426bb3119ae0d88ed85fb  FourthPeak.lean
+'Qutrit.WideResidual.fourth_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WideResidual.fourth_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WideResidual.force_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WideResidual.force_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying FourthPeak
+replaying FourthPeak
+verified FourthPeak
+Building QuarticBootstrap
+2be34fb04e075f216afd2d93fb4f95f6cb732d0d3b88314575682ae66b5dd5fe  QuarticBootstrap.lean
+'Qutrit.WideResidual.quartic_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WideResidual.quartic_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WideResidual.first_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WideResidual.second_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WideResidual.peak_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying QuarticBootstrap
+replaying QuarticBootstrap
+verified QuarticBootstrap
+Building SmallResidual
+b95e198b1aa95a75e9bd99e65856181c1bc16896592339b8e081924b507fdf12  SmallResidual.lean
+'Qutrit.WideResidual.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WideResidual.force_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying SmallResidual
+replaying SmallResidual
+verified SmallResidual
