@@ -1,5 +1,7 @@
 # Equal-size equal-sum integer blocks
 
+**Two sufficient tests.** [Complete batches and a dense interval](pairs.md) · [Lean theorem](PairReserves.lean).
+
 **Dense rows.** [A truncated multiplicity bound for all m](cyclic.md) · [Lean theorem](CyclicRows.lean).
 
 **Uniform batches.** [An explicit family and an inventory-preserving descent](strips.md) · [Lean proof](UniformBatches.lean).
