@@ -81,6 +81,8 @@ PairError
 AuditPairError
 PairInventory
 AuditPairInventory
+PairLimit
+AuditPairLimit
 TenCriterion
 AuditTenCriterion
 AuditTenGrowth

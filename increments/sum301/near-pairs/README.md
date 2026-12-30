@@ -110,3 +110,9 @@ is nonnegative, and all finite initial sums are at most 600,000,000. The large c
 When H(n) ≤ 13 J(n), the discrepancy is charged directly to the short-pair deficit. Otherwise take the earliest width m at which the prefix count reaches J(n). At that width the prefix count is at most 10 J(n), and either missing neighbours or missing right extensions pay for it. Propagating the two growth bounds from m to n introduces the summable factor (961/1000)ⁿ⁻ᵐ after squaring and normalizing. See [the audit](AuditPairError.lean).
 
 [NineGrowth.lean](NineGrowth.lean) finishes the sharpness test for the guarded class. In the exact-seed example, at most 216 pairs have differences 1 through 9. Across four extra digits the auxiliary sparse dictionary grows by a factor of at least 109. Hence even the normalized short-pair count for these nine distances can be arbitrarily small at arbitrarily late cutoffs while 5 is omitted. The tenth distance cannot be dropped in a theorem using the common seed and the guarded rule alone. See [the growth audit](AuditNineGrowth.lean).
+
+## A limit theorem without growth hypotheses
+
+[PairLimit.lean](PairLimit.lean) proves that a single number δ in [0,1] is simultaneously the limit of A(n)/10ⁿ, H(n)/10ⁿ and 10 H(n)²/(10ⁿ J(n)). The latter two sequences differ by an absolutely summable error. If δ > 0 then the normalized pair count 10ⁿ J(n)/H(n)² tends to 10/δ. If δ = 0 then it tends to positive infinity.
+
+These are limits at decimal cutoffs. No convergence at every integer cutoff is presumed. The proof identifies δ as the infimum of the prefix densities. One has δ = 1 exactly when the original permutation conjecture holds. The [audit](AuditPairLimit.lean) checks these implications. The value of δ for A301743 is still undetermined.
