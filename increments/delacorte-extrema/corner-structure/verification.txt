@@ -1,0 +1,6 @@
+Lean 4.33.1 with Mathlib. Local build and kernel replay of the listed modules.
+
+b37d5663ec624adc2150c3397e2f031b217142e067e294d2761342f6774685e3  ThreeCorners.lean
+DelacorteRadialBound.Nine.near_bound  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Nine.three  [propext, Classical.choice, Quot.sound]
+leanchecker replayed ThreeCorners
