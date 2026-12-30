@@ -64,3 +64,15 @@ dba922c1aae62bc596af7454c7633aa0656574cf6cb6b3f7d6bd262e821d434b  CapBalls.lean
 8ddc6f2c9e4895ac14b2930aadf13fadaffd575a7f096bb0725fbbae0e81893a  ShortAxes.lean
 'V13.ShortFan.wholeRect' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.ShortFan.safeBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+38f3c8a70e2aef4e61b7de789514d3c1cc0d131057a06089ab6135247b96c335  ShortCheck.lean
+'V13.ShortFan.ofRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.ofMark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+564925c7532ca6cb826b11d9d79ffd87bb59497c656af91b63003c55617bc9ed  ShortProof.lean
+'V13.ShortFan.byDistance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.bySupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.byIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.cutX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.cutY' depends on axioms: [propext, Classical.choice, Quot.sound]
+faa1c6c83cfbf0da9a73550ea65bd0ed434757a826f1a9521102d63b29d472b7  ShortCover.lean
+'V13.ShortFan.allClosed' depends on axioms: [propext, Classical.choice, Quot.sound]

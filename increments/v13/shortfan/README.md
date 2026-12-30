@@ -20,7 +20,18 @@ By the [weak-step parametrization](../extreme/BallSteps.lean) a fixed walk can b
 
 The 17 files from [ShortPacket0](ShortPacket0.lean) to [ShortPacket16](ShortPacket16.lean) are conditional contradictions. Each uses a list of supporting planes and two specified points in a centered chart of a full-dimensional body. A polynomial nonnegative on that body has nonnegative integral over the shell left after removing a homothetic copy of ratio $9999/10000$ based at a marked point. Combining two such inequalities and integrating the exact polynomial identity gives a contradiction to zero first moments. The kernel checks all coefficients by [bivariate interpolation](../GridSix.lean) and [the volume argument](../ShellIntegral.lean). [PacketAudit](PacketAudit.lean) imports all 17 and reports the axioms again. Clarabel proposed the multipliers.
 
-The packet checks alone do not show that the planes or the two points are available. This distinction matters when the intermediate mark varies.
+## A closed cover
+
+[ShortProof](ShortProof.lean) states the necessary data as a `State`. The mark has coordinates $(x,y)/32768$ relative to equal-length orthogonal axes, the first of which is the root. There are four requirements.
+
+* The chart of the original solid contains $(1,0)$.
+* Every tested point in the triangle with vertices zero, the root and the mark is available.
+* The mark satisfies the support bounds for two steps from the root.
+* Every plane valid for two steps from the root and three from the mark holds on the solid. If its affine function is $a+bx+cy$ in normalized coordinates, the linear part is at most $3a$ at the root and the mark.
+
+[ShortCheck](ShortCheck.lean) verifies the integer bounds on all the relevant corners. [ShortCover](ShortCover.lean) proves `allClosed`, ruling out a State on the entire rectangle $[-1,1]\times[0,1]$ in normalized coordinates. The proof splits into 57 closed rectangles. In 27 the mark cannot be reached, 13 violate one-third support, and 17 are ruled out by the integral tests above. Every cut retains its common boundary. The proof covers each rectangle continuously.
+
+This is a contradiction for the specified data. An application to a particular weak tree also needs a derivation of the four requirements from the tree and the true centroid.
 
 ## Verification
 
