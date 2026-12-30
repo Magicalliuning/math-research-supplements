@@ -1,0 +1,6 @@
+Copyright 2026 Magicalliuning
+
+This directory contains the project’s Lean real-subfield definitions
+and a new formal deduction. The source license here applies to this
+supplement only. The cited papers, regulator-relations-lean, Mathlib
+and OpenAI's logarithm proof are separate works.
