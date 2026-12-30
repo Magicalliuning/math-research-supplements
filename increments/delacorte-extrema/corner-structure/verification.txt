@@ -4,3 +4,10 @@ b37d5663ec624adc2150c3397e2f031b217142e067e294d2761342f6774685e3  ThreeCorners.l
 DelacorteRadialBound.Nine.near_bound  [propext, Classical.choice, Quot.sound]
 DelacorteRadialBound.Nine.three  [propext, Classical.choice, Quot.sound]
 leanchecker replayed ThreeCorners
+
+a0a74b16dc6d9e4ebc6cb9664f8584b0feef7257a9cb3b7a62e69d9982391ef5  TenTie.lean
+TenTie.score_one  [propext, Classical.choice, Quot.sound]
+TenTie.score_two  [propext, Classical.choice, Quot.sound]
+TenTie.no_global_move  [propext, Classical.choice, Quot.sound]
+TenTie.two_orbits  [propext, Classical.choice, Quot.sound]
+leanchecker replayed TenTie
