@@ -70,3 +70,12 @@ For m ≥ 1 it has value 7m at s = 1. On the critical line
 These estimates are unconditional. Applying them at the nontrivial zeros
 requires control of the zeros. Run `lake build GRHLeastPrimeAP.TentWeight`
 for this step. The source includes six axiom checks.
+
+## From the strip version of GRH to Mathlib RH
+
+[RHBridge.lean](GRHLeastPrimeAP/RHBridge.lean) treats the zeta value at zero
+separately. Reflection and nonvanishing on the closed right half-plane
+force every remaining zero outside the open strip to be a negative even
+integer. Applying the strip hypothesis just to modulus one then yields
+Mathlib's `RiemannHypothesis`. This implication retains the hypothesis
+`DirichletLZerosOnLine` and imports no proof of it.
