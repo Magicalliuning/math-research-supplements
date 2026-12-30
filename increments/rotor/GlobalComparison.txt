@@ -1,0 +1,9 @@
+Lean 4.33.1 • individual module results. Each listed module compiled to a fresh output directory.
+a924db32cace48d4130c97af2ee3fb8639a0545379a2a56dd245b2f84250cf34  InverseSix.lean
+Lean exit 0. Linter warnings 0.
+'RotorLog.tail_inv6_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean 4.33.1 • individual module results. Each listed module compiled to a fresh output directory.
+9a11f70a769feb950f1e5e2ba25776f94d01cff52a6f75d7f6da90b2aa17fe38  GlobalRG.lean
+Lean exit 0. Linter warnings 10.
+'RotorLog.deficit_renorm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
