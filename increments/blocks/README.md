@@ -1,5 +1,7 @@
 # Equal-size equal-sum integer blocks
 
+**Dense rows.** [A truncated multiplicity bound for all m](cyclic.md) · [Lean theorem](CyclicRows.lean).
+
 **Uniform batches.** [An explicit family and an inventory-preserving descent](strips.md) · [Lean proof](UniformBatches.lean).
 
 **Bounded exchange.** [Positive groups can be rearranged to lengths within K−1 of each other](trades.md). A stock of (K−2)(m−1) zeros suffices for padding and is sharp without monotonicity.
