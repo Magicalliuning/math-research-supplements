@@ -4,6 +4,19 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Simultaneous patterns on the earlier double coordinates
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**FieldProof.failure_pattern**](ModeShadow.lean) strengthens the rank-increase obstruction below. In any nonlayer failure, after excluding any one specified point there are disjoint sets $Q,I$ in the remaining support, $Q$ nonempty and $1\le t=|I|<d$. For each $x\in Q$ there is an $X\subseteq Q\setminus\{x\}$, possibly depending on $x$. Write $n=|X|+t$.
+
+* Some original member of size exactly $n$ has trace $X$ on $Q$.
+* For **every** $J\subseteq I$, there is a member of size at least $n$ with traces $X,J$ on $Q,I$, respectively, and a member of size at least $n+1$ with traces $X\cup\{x\},J$.
+
+All $2^{t+1}$ choices are witnessed by actual members for the same $X$. This is necessary, with no restriction on the occupied sizes. A [strict projection excess](ModeExcess.lean) gives the same pattern entirely inside the retained coordinates. In proving the original classification one must also treat exchange families. [ModeLift](ModeLift.lean) puts a restored endpoint into $I$ and avoids the other endpoint.
+
+The [section invariant](ModeState.lean) keeps the smallest guaranteed rank, a witness attaining it, and witnesses of all patterns on the earlier double coordinates at that rank or above. An ordinary projection keeps this information. A double section takes the lower guarantee of its two sides and adjoins the new coordinate to the pattern set. At a point where this fails the lower guarantee on the negative side is already attained with no spare point.
+
 ## A difference condition only between ranks
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
