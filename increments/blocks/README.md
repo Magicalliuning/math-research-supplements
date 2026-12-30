@@ -1,5 +1,7 @@
 # Equal-size equal-sum integer blocks
 
+**Small sums.** [All c ≤ 9 for n ≥ 3](targets.md) · [Lean statement](SmallTargets.lean).
+
 **Two plateaus.** [All admissible multiplicities for triples of sum 3j+1](flat.md) · [Lean theorem](FlatTriples.lean).
 
 **All m and c for n ≥ 7K/4+r.** [Parameter bounds and proof](tail.md) · [Lean theorem](TailMain.lean).
