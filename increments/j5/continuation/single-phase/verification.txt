@@ -1,0 +1,11 @@
+Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Author checks. Build, replay and axiom lines extracted from successful module runs.
+
+Building SinglePhase
+8f3055288d90f16cfa8da91a667e8dd0efa7688c150b67a4e6a3d8d66604589f  SinglePhase.lean
+'Qutrit.SinglePhase.Mode.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.SinglePhase.block_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.SinglePhase.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying SinglePhase
+replaying SinglePhase
+verified SinglePhase
