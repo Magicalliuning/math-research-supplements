@@ -1,0 +1,11 @@
+Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Author checks. Build, replay and axiom lines extracted from successful module runs.
+
+Building QuadraticProbe
+dd58a74fc508d7dbf60868f6cda58abd5885400de3ecab7580da6c9600d46f83  QuadraticProbe.lean
+'Qutrit.QuadraticProbe.zero_or_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.QuadraticProbe.first_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.QuadraticProbe.finite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying QuadraticProbe
+replaying QuadraticProbe
+verified QuadraticProbe
