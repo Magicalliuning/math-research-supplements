@@ -1,0 +1,8 @@
+Lean 4.33.1 • individual module results. Each listed module compiled to a fresh output directory.
+e64da69150fd17300055e5ca18615285d45c2657c197b95ada8d04b2e7913662  GreenDipole.lean
+Lean exit 0. Linter warnings 0.
+'RotorLog.Ginf_dipole_err_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorLog.dipoleH_taylor_err' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorLog.dipoleH_vdiff_err' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorLog.dipoleH_hdiff_err' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorLog.dipole_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
