@@ -113,3 +113,13 @@ The following counts are lower bounds on the number of orbits at a **specified s
 | [13](Orbits13.lean) | 3,216,080 | 12 | 59, 61 and 67, 71, 73 |
 
 In the order-ten example only the two primes move. In every other row, exchange each prime together with its double inside a group of equal squared lengths. The gain formula proves that the score stays unchanged. To separate the resulting layouts we use squared distances between labels with singleton divisor profiles. Those labels must be fixed by every simultaneous symmetry. The theorem `different` verifies all pairs of examples at the given order.
+
+## Charging several divisor classes in one coordinate calculation
+
+[NestedAxis](NestedAxis.lean) and [NestedBundle](NestedBundle.lean) give an integer test for the original maximum problem at any positive side length. Each divisor pays the totient times a squared sum of centered coordinates. When the free multiples of several divisors form nested sets, one can order the free labels so that each of these sums uses a prefix. The proof checks every claimed prefix, including its pinned labels and bias. It charges the sum when its last free label is reached, without resetting the running coordinate sum. Empty prefixes and several charges at the same length are allowed.
+
+The two tables at each prefix give upper bounds before and after the charges. Every one-step inequality and signed shift is checked. Distinct chains may share labels, but a divisor can be charged only once. Nonnegative omitted penalties and nonnegative omitted grants have the correct directions for an upper bound. Summing the assignment prices then bounds the actual score of every permitted bijection. Pricing guesses and rounding play no role in the theorem. A failed certificate is inconclusive.
+
+The starting point is the divisor variance identity used by @thehalvo and the [earlier single-group checks](../axis/PackedAxis.lean). See also [Cameron-Lyons's independent treatment of nested divisor costs](https://github.com/Cameron-Lyons/open-math-agents/tree/3c94c1b0f60a63faa4ebe3cb82d5c340f7d9f430/supplements/delacorte-max-a261177). The contribution here is the checked prefix construction and its composition with the original score.
+
+[FrameTransfer](FrameTransfer.lean) permits the order-nine bound to be transferred from the three corner frames at **any** common threshold at least 298,864. This includes intermediate upper bounds.

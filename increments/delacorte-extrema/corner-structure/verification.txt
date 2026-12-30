@@ -160,3 +160,15 @@ f4ddd084a40a93694022e2a8d29befd790aec76db2c00f86347c0dee88e1ce62  Orbits13.lean
 Orbits13.different  [propext, Classical.choice, Quot.sound]
 Orbits13.attain  [propext, Classical.choice, Quot.sound]
 leanchecker replayed Orbits13
+
+02d9118480dc2c81745a300a3ef31d1129f47021c6dc71245376f5566ee7f21e  NestedAxis.lean
+DelacorteRadialBound.Pack.Nested.axis  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Nested.Cut.price  [propext, Classical.choice, Quot.sound]
+leanchecker replayed NestedAxis
+637d6614602a8b20b809c587efa704249822491456f727875fefe5541568b944  NestedBundle.lean
+DelacorteRadialBound.Pack.Nested.Bundle.payment  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Nested.cap  [propext, Classical.choice, Quot.sound]
+leanchecker replayed NestedBundle
+d5ffdcc01a5ee63eba620b0d4ee114ad0b2eca5521301f0ea8c5ec63a109f286  FrameTransfer.lean
+DelacorteRadialBound.Nine.bound_by_corners  [propext, Classical.choice, Quot.sound]
+leanchecker replayed FrameTransfer
