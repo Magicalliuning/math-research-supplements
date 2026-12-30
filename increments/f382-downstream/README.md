@@ -47,3 +47,13 @@ These equivalences check the statements alone. OpenAI supplied the actual proofs
 For r ≥ 1 the possible algebraic/transcendental patterns of (x,y,zᵣ) are ATT, TAT, TTA and TTT. The four alternatives are disjoint by their stated truth values. The mean-point corollary takes the moment identity as a hypothesis. The integral representation and existence of a mean point are outside this calculation.
 
 [Consequences.lean](GudermannPairs/Consequences.lean) identifies the algebraic scaled values with the real parametrization in Proposition 6.16 and proves at most one index works for a fixed pair. It also covers gd(π). [ExpExample.lean](GudermannPairs/ExpExample.lean) proves transcendence of gd(e) from the three inputs ix, e and 1. [ExponentialInputs.lean](ExponentialInputs.lean) checks the two upstream exponential statement types.
+
+## Independent checks of the two MixedTate proof exports
+
+For each of [ZagierMZV](https://math.mit.edu/~drew/leopoldt/#ZagierMZV) and [RiemannZetaValues](https://math.mit.edu/~drew/leopoldt/#RiemannZetaValues), we downloaded the challenge and solution exports, checked both uncompressed SHA-256 hashes, and ran Nanoda 0.4.17 from Lean 4.36.0 on the **solution** export. Nanoda printed the requested statements and accepted 135,463 and 135,402 declarations respectively, with no errors. The exports overlap. The counts must not be added as distinct declarations. The only permitted axioms were `propext`, `Classical.choice`, and `Quot.sound`.
+
+[export-results.json](export-results.json) records the executable digest, source hashes, target names and exit codes. To reproduce a check, get the two .ndjson.zst files at the linked page, decompress them, compare the SHA-256 of each .ndjson file with the receipt, and run the bundled `nanoda_bin` with a JSON config. Use the solution path for `export_file_path`, the receipt's target array for `pp_declars`, its axiom array for `permitted_axioms`, and enable `nat_extension`, `string_extension`, `unpermitted_axiom_hard_error`, `print_success_message` and `pp_to_stdout`. Set `pp_options.proofs` to false.
+
+This is a separate type check of published proof terms. The challenge-to-solution comparison reports come from Sutherland. We did not run a new build of all OpenAI modules. The other three upstream challenges are covered here by statement checks and inspection of the published reports.
+
+[source-checks.json](source-checks.json) lists the hashes of the downstream files checked with Lean 4.34.1 and the declarations inspected with `#print axioms`. A premise that appears in a theorem type remains a premise even when the only reported axioms are standard.

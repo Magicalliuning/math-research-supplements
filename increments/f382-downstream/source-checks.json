@@ -1,0 +1,162 @@
+{
+  "lean": "4.34.1",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sources": {
+    "B06.lean": {
+      "sha256": "4165dcbce2bda9b0bfea4e730d8c617c4b5a5924baf09c8368cf021a97daf99e",
+      "axiom_reports": [
+        "B06.compare_zagier_conjecture",
+        "B06.compare_irrational_seven",
+        "B06.compare_irrational_nine",
+        "B06.compare_irrational_eleven",
+        "B06.compare_irrational_odd",
+        "B06.compare_transcendental_three"
+      ],
+      "warnings": 0
+    },
+    "ExpCheck.lean": {
+      "sha256": "579fac067626225c7c36a77c1ade5c0bd31c4c368c207cfad4d445c6ff727722",
+      "axiom_reports": [
+        "F382.Mathoverflow503219.mathoverflow_503219_of_four_exponentials",
+        "F382.Mathoverflow516043.not_mathoverflow_516043_of_schanuel",
+        "F382.Hilbert7.hilbert_7th_problem_of_schanuel",
+        "F382.Hilbert7.hilbert_7th_problem_real_of_schanuel"
+      ],
+      "warnings": 0
+    },
+    "ExponentialInputs.lean": {
+      "sha256": "fe327c299969dbcbeaa0a4aedd8690b45559532fa6ec57115325cb9fc34958ef",
+      "axiom_reports": [
+        "Interface.schanuel_matches",
+        "Interface.four_matches"
+      ],
+      "warnings": 0
+    },
+    "F382/AxiomsCheck.lean": {
+      "sha256": "b692eafd0b5b2577a3b276b05d7979e326275624c121580924133bf0b1596f8d",
+      "axiom_reports": [
+        "F382.Hilbert7.hilbert_7th_problem_of_schanuel",
+        "F382.Hilbert7.hilbert_7th_problem_real_of_schanuel",
+        "F382.Mathoverflow503219.mathoverflow_503219_of_four_exponentials",
+        "F382.Mathoverflow516043.not_mathoverflow_516043_of_schanuel",
+        "F382.GammaQuarterMeasure.c7b_le_eight",
+        "F382.GammaQuarterMeasure.c7b_upper_bound_improved_of_curvePeriod",
+        "F382.GammaQuarterMeasure.irrationalityExponent_gamma_one_div_three_le_six",
+        "F382.GammaQuarterMeasure.irrationalityExponent_of_algebraic_of_curvePeriod",
+        "F382.CurvePeriods.pi_mem_curvePeriodField",
+        "F382.CurvePeriods.gamma_one_div_four_pow_four_mem_curvePeriodField",
+        "F382.CurvePeriods.gamma_one_div_three_pow_three_mem_curvePeriodField"
+      ],
+      "warnings": 0
+    },
+    "F382/BetaIntegral.lean": {
+      "sha256": "b85ad8c77e858e6e4f616375ede9e0cffbfded2e408b6fe9444456e4476a7cc5",
+      "axiom_reports": [],
+      "warnings": 0
+    },
+    "F382/CurvePeriodsFermat.lean": {
+      "sha256": "d191877256ef56152e3562a1438a57f4d2c6d2c934d2809ea4441eebc67da12d",
+      "axiom_reports": [],
+      "warnings": 0
+    },
+    "F382/CurvePeriodsPi.lean": {
+      "sha256": "26ecd407e2e8b9a2a38c7c4e91b81f0d84e61af15598aeb2e8ef814ecd4037d2",
+      "axiom_reports": [],
+      "warnings": 0
+    },
+    "F382/Doubling.lean": {
+      "sha256": "3bc2acfffd560c6e118a52b1c9e7d2551b7034eb742ccdab17637a7c167e4c8a",
+      "axiom_reports": [
+        "F382.GammaQuarterMeasure.gamma_ratio",
+        "F382.GammaQuarterMeasure.double_power",
+        "F382.GammaQuarterMeasure.powers_of_two_times",
+        "F382.GammaQuarterMeasure.dyadic_measure"
+      ],
+      "warnings": 0
+    },
+    "F382/GammaQuarterMeasure.lean": {
+      "sha256": "b3cc7a2dfc16b2f7e94deeed08edb8ac020cd6d2531d828ca35ab95ceff9c637",
+      "axiom_reports": [],
+      "warnings": 0
+    },
+    "F382/Hilbert7.lean": {
+      "sha256": "7caa927cd41382e52b2fb8b80f52c61e0a0a99d6dbb845daace8143488224316",
+      "axiom_reports": [],
+      "warnings": 0
+    },
+    "F382/IrrationalityMeasure.lean": {
+      "sha256": "dc81534a1af26f10f3a96b1e54b608d602815942584d1b2c4e2edf410b2876ea",
+      "axiom_reports": [],
+      "warnings": 0
+    },
+    "F382/Mathoverflow503219.lean": {
+      "sha256": "62957f6d9ac8df47461f9984f5a4d8a8f6d9a83c21ea1289baa6d633b3b8eda9",
+      "axiom_reports": [],
+      "warnings": 0
+    },
+    "F382/Mathoverflow516043.lean": {
+      "sha256": "86df7299bb5b515436113d3d99579f03a4ed8fc10e440d28fb2ec0a1f8328b48",
+      "axiom_reports": [],
+      "warnings": 0
+    },
+    "F382/PeriodComparison.lean": {
+      "sha256": "03ebbbfa316dd9a02bb31f189a3975b99c1cf6bca72733f27d996980d3ce2d19",
+      "axiom_reports": [
+        "F382.PeriodComparison.field_eq",
+        "F382.PeriodComparison.compare_period"
+      ],
+      "warnings": 0
+    },
+    "F382/Upstream.lean": {
+      "sha256": "2f3f5dbb5a975f3f1289001e798730aca783e43b844cd5ab37436280b5ef4685",
+      "axiom_reports": [],
+      "warnings": 0
+    },
+    "F382/UpstreamExp.lean": {
+      "sha256": "b0feed0cecb1b11094bfdb9d801d67ba115714863f3a2cc38cb88e88df348c9b",
+      "axiom_reports": [],
+      "warnings": 0
+    },
+    "GudermannPairs/Classification.lean": {
+      "sha256": "87d74d5b4cef10464dfb1dbbc11d870ae69ceef6514c3d67b7b0f8b49a7d00e6",
+      "axiom_reports": [
+        "GudermannPairs.independent_pi_y_exp",
+        "GudermannPairs.not_both_algebraic",
+        "GudermannPairs.x_trans_of_scaled_alg",
+        "GudermannPairs.classification",
+        "GudermannPairs.mean_point"
+      ],
+      "warnings": 2
+    },
+    "GudermannPairs/Consequences.lean": {
+      "sha256": "3ae85577900398955c4b9aeebd58b0944466708c37f8bcb5c9685fdaafd162ff",
+      "axiom_reports": [
+        "GudermannPairs.scaled_iff",
+        "GudermannPairs.at_most_one",
+        "GudermannPairs.gd_pi"
+      ],
+      "warnings": 0
+    },
+    "GudermannPairs/Defs.lean": {
+      "sha256": "3cb83f0b03459bc5056e0759c0ba8c9a638f7700a24c0d7c172827995bfffc6c",
+      "axiom_reports": [],
+      "warnings": 0
+    },
+    "GudermannPairs/ExpExample.lean": {
+      "sha256": "d84bc627bda07f937ccbc538ad3fe10fd1193e24c42db74e99339aeb80358b15",
+      "axiom_reports": [
+        "GudermannPairs.gd_e"
+      ],
+      "warnings": 0
+    },
+    "GudermannPairs/Rank.lean": {
+      "sha256": "3f90a0bc3bf3ed02c86f5a7282a5e1aa9262d5338b6a18499b74d988c7cec998",
+      "axiom_reports": [],
+      "warnings": 0
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "ZagierMZV": {
+    "declarations": 135463,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reference": "https://math.mit.edu/~drew/leopoldt/#ZagierMZV",
+    "checker_sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8",
+    "sha256": {
+      "challenge": "40e91e3d9bb0ca2b714702e9d4b42db979dde5d2bf9be3d2780649c069cc2141",
+      "solution": "f72a1a9a2d426a906a958a230fab558291abaf9fa2caf68413d5e1f113702fe1"
+    },
+    "targets": [
+      "OAI.NumberTheory.Transcendence.MixedTate.ZagierMZV.zagier_conjecture"
+    ],
+    "exit_status": 0
+  },
+  "RiemannZetaValues": {
+    "declarations": 135402,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reference": "https://math.mit.edu/~drew/leopoldt/#RiemannZetaValues",
+    "checker_sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8",
+    "sha256": {
+      "challenge": "514f26840241c0b830feab982535fd8a91a2b05cb978f09c1d153e334a600808",
+      "solution": "3c7acfc0f26563b3f38f74a91f37c0b06d776fdcd45ffb29aa968b4762ec3903"
+    },
+    "targets": [
+      "OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_seven",
+      "OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_nine",
+      "OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_eleven",
+      "OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_odd",
+      "OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.transcendental_three"
+    ],
+    "exit_status": 0
+  }
+}
