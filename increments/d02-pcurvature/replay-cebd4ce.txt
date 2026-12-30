@@ -1,0 +1,242 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+CHECK PCurvatureLinearODE/Blocks.lean 1fc2e0044edab09fb41333b37bc45af8cf75d76a1de9c2d2996f716548a27d1c
+PCurvatureLinearODE/Blocks.lean:30:13: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PCurvatureLinearODE/Blocks.lean:42:13: warning: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+PCurvatureLinearODE/Blocks.lean:44:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+PCurvatureLinearODE/Blocks.lean:46:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PCurvatureLinearODE/Blocks.lean:48:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+PCurvatureLinearODE/Blocks.lean:57:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+PCurvatureLinearODE/Blocks.lean:57:37: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+PCurvatureLinearODE/Blocks.lean:57:61: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PCurvatureLinearODE/Blocks.lean:42:13: warning: This simp argument is unused:
+  finset_sum_coeff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [y, coeff_C_mul, coeff_X_pow, Nat.lt_succ_iff, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PCurvatureLinearODE/Blocks.lean:42:57: warning: This simp argument is unused:
+  Nat.lt_succ_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [y, finset_sum_coeff, coeff_C_mul, coeff_X_pow, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PCurvatureLinearODE/Blocks.lean:42:74: warning: This simp argument is unused:
+  eq_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [y, finset_sum_coeff, coeff_C_mul, coeff_X_pow, Nat.lt_succ_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PCurvatureLinearODE.polynomial_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.wronskian_of_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.two_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK PCurvatureLinearODE/BlockCriterion.lean 4769f635b33b860c3eb5463903ee943dc31cf9ca5c90e62e94a1db1327369c64
+'PCurvatureLinearODE.block_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.block_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.polynomial_block_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK PCurvatureLinearODE/Clearing.lean 3aee21938e157b2729ca51be3a7834b98a9ed640d6230c51724759fc50487052
+'PCurvatureLinearODE.Transfer.clear_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK PCurvatureLinearODE/GaussBlocks.lean b0ac9209f24ad121cf83cb6a35cfb14c073bdaab400a549f2c14c7faba7c6dcb
+'PCurvatureLinearODE.coeff_hypergeomOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.exists_two_hypergeom_sols_mod_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK PCurvatureLinearODE/Residues.lean fc5172592db686fa1b135c89ad6435019553b51b6d5a701bce1aab00ced2240d
+'PCurvatureLinearODE.Residues.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.Residues.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.Residues.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK PCurvatureLinearODE/Interlacing.lean aeb678c8a5baf89f5fae45ceb72dae11c4b27a0f4ddcc65237a4dcea80d168d3
+'PCurvatureLinearODE.interlacing_lifts_mod_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.hypergeom_mod_p_basis_of_interlacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK PCurvatureLinearODE/GaussScalar.lean cfb3f9d3cde30763d8ed2eb62d729088b35f15312e4a9f41bb79efdd95c64e18
+'PCurvatureLinearODE.hypergeometric_algebraic_of_mod_p_truncations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PCurvatureLinearODE.gauss_hypergeometric_interlacing_algebraic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CHECK PCurvatureLinearODE/Higher.lean c3fb81c1413f23bb76453b755f58c17aea1d437e3c1fed08970a65a3a66f9e4a
+'PCurvatureLinearODE.Transfer.higher_solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.Transfer.natDegree_higher_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.Transfer.higher_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK PCurvatureLinearODE/Jets.lean bef9378a374af27e3c9ed2788be08a7c97282a90477fd0c98125a05ee3d01bf7
+'PCurvatureLinearODE.Jets.of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.Jets.Bounded.derivative_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.Jets.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK PCurvatureLinearODE/JetMatrix.lean 079fac76ff09e1dc605d2b8fda7d76096b01de653f68d0e22450c5f9bfc7fb25
+PCurvatureLinearODE/JetMatrix.lean:34:36: warning: This simp argument is unused:
+  padicNorm.one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [padicNorm.zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PCurvatureLinearODE/JetMatrix.lean:44:0: warning: automatically included section variable(s) unused in theorem `PCurvatureLinearODE.Jets.sum_small`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'PCurvatureLinearODE.Jets.right_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.Jets.single_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK PCurvatureLinearODE/JetTransfer.lean 93e15f818d7501ccbe18271cf1e83b8f6f6ada9819ca0bf8e7b55b3d2023430a
+'PCurvatureLinearODE.Transfer.full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.Transfer.one_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK PCurvatureLinearODE/Precision.lean 2ee916e24a0ccc67841be5db76b5b92ccb89445a3a29e73fab7f9bc03f6a7dd5
+'PCurvatureLinearODE.Transfer.eventually_ge_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.Transfer.unit_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK PCurvatureLinearODE/Omega.lean d271228d8ee10a994db8bc6fce4765d59e9897b8d54222eaf9813467656539fb
+PCurvatureLinearODE/Omega.lean:83:42: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_comm, mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PCurvatureLinearODE.Transfer.zero_curvature_of_fundamental_matrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PCurvatureLinearODE.Transfer.singular_curvature_of_one_solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CHECK PCurvatureLinearODE/Companion.lean 8b4d56a29e95096352cada57b08390da7de979aeb5aa8dacaf272155d9adb5d8
+'PCurvatureLinearODE.Transfer.scalar_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.Transfer.scalar_full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.Transfer.order_one_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK PCurvatureLinearODE/Rational.lean b4d32a669e2182b8e901ce20e6222c7d889c1589b4b083919cc5a7e649fec1f3
+'PCurvatureLinearODE.Transfer.clear_operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.Transfer.clear_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.Transfer.rational_linear_ode_algebraic_of_mod_p_solutions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CHECK PCurvatureLinearODE/System.lean ef036da3d4830e874d3d94c8f4347a41aa0bb4c165361a09efd2dd87932aef55
+'PCurvatureLinearODE.Transfer.zeroCurvature_of_omegaIntegral_system' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PCurvatureLinearODE.Transfer.integer_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.Transfer.integer_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK PCurvatureLinearODE/Lowering.lean 6e08da8f675211a63ff622e9edb0ce840899a559d4dab57bf8f30c8013ea6a22
+'PCurvatureLinearODE.Transfer.polynomial_of_lowering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.Transfer.algebraic_of_lowering' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK PCurvatureLinearODE/Linear.lean 3dab579266f7606c8abed2238bb80435635c1527fac3e4ee88f4d8216ca87258
+'PCurvatureLinearODE.Transfer.lowering_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.Transfer.linear_lam_litt_full_rank_scalar_omega' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PCurvatureLinearODE.Transfer.linear_lam_litt_order_one_omega' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PCurvatureLinearODE.Transfer.linear_lam_litt_order_one_integrality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CHECK PCurvatureLinearODE/RHS.lean 910330b0f51b6d6cee554ed127056e5f2d6f3777a46b5047264921e191385ca6
+'PCurvatureLinearODE.Transfer.isSolutionOfLinearODE_of_algebraicODE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PCurvatureLinearODE.Transfer.linear_lam_litt_order_one_algebraic_ode_omega' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PCurvatureLinearODE.Transfer.linear_lam_litt_order_one_algebraic_ode_integrality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CHECK PCurvatureLinearODE/RationalSystem.lean 095921a90dee1206ccda1ede04fab798e8bba40385c788b251eeb59ff955cd60
+'PCurvatureLinearODE.Transfer.linear_lam_litt_full_rank_system_omega' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CHECK PCurvatureLinearODE/FiniteTests.lean 48ee6c4fdcc5cac99cd62b3ab2a8c1fccb397b8bb3f98ffc5610983c4d2c986c
+'PCurvatureLinearODE.finite_test' depends on axioms: [propext, Quot.sound]
+'PCurvatureLinearODE.tetrahedral' depends on axioms: [propext, Quot.sound]
+'PCurvatureLinearODE.octahedral' depends on axioms: [propext, Quot.sound]
+'PCurvatureLinearODE.icosahedral' depends on axioms: [propext, Quot.sound]
+CHECK PCurvatureLinearODE/Schwarz.lean c5cefd439863b3659f96b62dd766f86acd0ce9fa46fd1e172be62292fdc03a7a
+'PCurvatureLinearODE.dihedral_interlaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.schwarz_dihedral_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.schwarz_tetrahedral_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.schwarz_octahedral_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.schwarz_icosahedral_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK PCurvatureLinearODE/Euler.lean 544f5d01bc7708d151cde6bca83b8f061a42d92937cfe274783d053d58e85e22
+'PCurvatureLinearODE.fuchsianEulerCoeff_top_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.evalDiffOp_eulerStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.evalDiffOp_fuchsianEuler_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK PCurvatureLinearODE/EulerBasis.lean 1a2266c888cc0383abdcc0a16a467d1cf8458f7f0fa597f37f79102770712714
+'PCurvatureLinearODE.powers_wronskian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.fuchsian_euler_mod_p_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.fuchsian_euler_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK PCurvatureLinearODE/Obstruction.lean 0466e6790ea6238778f1cc630358b5f5b2c1e637c9c9255260754a8ee1bfd9c4
+PCurvatureLinearODE/Obstruction.lean:21:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PCurvatureLinearODE/Obstruction.lean:34:12: warning: This simp argument is unused:
+  Fund.higher_succ_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [higher, A, Matrix.one_apply, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PCurvatureLinearODE/Obstruction.lean:34:47: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Fund.higher_succ_apply, higher, A, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PCurvatureLinearODE/Obstruction.lean:34:65: warning: This simp argument is unused:
+  Fin.sum_univ_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Fund.higher_succ_apply, higher, A, Matrix.one_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PCurvatureLinearODE.Transfer.Example.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.Transfer.Example.solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.Transfer.Example.singular_not_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK PCurvatureLinearODE/ChallengeAudit.lean 43180a8e08141709b597ae3fc1b0121e950ac360e15b4f5de67fa96d0be7e752
+'D02Audit.PCurvatureLinearODE.zeroCurvature_of_omegaIntegral_system' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D02Audit.PCurvatureLinearODE.hypergeom_mod_p_basis_of_interlacing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D02Audit.PCurvatureLinearODE.fuchsian_euler_mod_p_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D02Audit.PCurvatureLinearODE.linear_lam_litt_full_rank_system_omega' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D02Audit.PCurvatureLinearODE.linear_lam_litt_full_rank_scalar_omega' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D02Audit.PCurvatureLinearODE.linear_lam_litt_order_one_omega' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D02Audit.PCurvatureLinearODE.linear_lam_litt_order_one_integrality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D02Audit.PCurvatureLinearODE.linear_lam_litt_order_one_algebraic_ode_omega' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D02Audit.PCurvatureLinearODE.linear_lam_litt_order_one_algebraic_ode_integrality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D02Audit.PCurvatureLinearODE.rational_linear_ode_algebraic_of_mod_p_solutions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D02Audit.PCurvatureLinearODE.fuchsian_euler_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D02Audit.PCurvatureLinearODE.hypergeometric_algebraic_of_mod_p_truncations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D02Audit.PCurvatureLinearODE.gauss_hypergeometric_interlacing_algebraic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D02Audit.PCurvatureLinearODE.schwarz_dihedral_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D02Audit.PCurvatureLinearODE.schwarz_tetrahedral_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D02Audit.PCurvatureLinearODE.schwarz_octahedral_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D02Audit.PCurvatureLinearODE.schwarz_icosahedral_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK PCurvatureLinearODE/ScalarTransfer.lean 7856f46278966473ca67310c44e15ace539bea3168604365d19a7e29c29252ae
+'PCurvatureLinearODE.Transfer.scalar_modular_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.Transfer.scalar_of_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK PCurvature/Statement/Curvature.lean b1d7e5aa8df465ab055c105b5ddbfae1e9228de02b5d30e594e9fae6116376bc
+CHECK PCurvature/Statement.lean e705c67ddc9d2774d6608f3064a7b4f422720064053aa2b3cd07c9ba198434fc
+CHECK compatibility/Upstream.lean acac917ecb2cf3cc7060186599b636fc2d84b04598c04843ff596344f9754051
+'PCurvatureLinearODE.Transfer.system_iff_upstream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCurvatureLinearODE.Transfer.scalar_of_upstream' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 30 modules, 88 distinct axiom reports, 17 challenge statements
+time=559.62 sec RSS=2751580KB exit=0
