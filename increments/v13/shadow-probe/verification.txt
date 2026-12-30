@@ -1,0 +1,9 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Author checks, selected SHA-256 and transitive axioms from staged builds.
+a744be915be8c5de97c999503180caa7658e02f1630e0d28cdafb45a4d771604  ShadowProbe.lean
+'V13.ShadowProbe.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShadowProbe.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShadowProbe.sameHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShadowProbe.changeAtOrigin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShadowProbe.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
