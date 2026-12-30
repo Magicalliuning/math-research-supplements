@@ -287,3 +287,21 @@ DelacorteFilter.Pin.recover  [propext, Classical.choice, Quot.sound]
 DelacorteFilter.Pin.split  [propext, Classical.choice, Quot.sound]
 DelacorteFilter.Pin.compressed  [propext, Classical.choice, Quot.sound]
 leanchecker replayed PinSparse
+
+ff8af0451a437413eaf2395f0b318639379e165e99320b53b7fa7ff2a65c3ae6  FoldGrid.lean
+DelacorteRadialBound.Pack.FoldGrid.inside  [propext, Quot.sound]
+DelacorteRadialBound.Pack.FoldGrid.radial  [propext, Quot.sound]
+DelacorteRadialBound.Pack.FoldGrid.cover  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.FoldGrid.transfer  [propext, Classical.choice, Quot.sound]
+leanchecker replayed FoldGrid
+a29626970d37b529a6d8e058ce928c268ac2236c243609c49b049f3921772a40  RoundTest.lean
+DelacorteFilter.Residue.swap_delta  [propext, Classical.choice, Quot.sound]
+DelacorteFilter.Residue.characterization  [propext, Classical.choice, Quot.sound]
+DelacorteFilter.Residue.round_iff  [propext, Classical.choice, Quot.sound]
+leanchecker replayed RoundTest
+374b59a448ec72c8bef65691cb65ccde49d0a52e41be46842d9ac4eb516a4ee5  Coarse.lean
+DelacorteRadialBound.Coarse.board  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Coarse.same_cells  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Coarse.tighten  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Coarse.sharp  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Coarse

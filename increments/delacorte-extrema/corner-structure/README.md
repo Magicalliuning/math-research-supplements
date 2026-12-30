@@ -201,3 +201,19 @@ The same file proves the exact [upstream H2](https://github.com/lefttosolve2/ope
 ## Removing fixed rows before the support test
 
 [PinSparse.lean](PinSparse.lean) gives an exact reduction to a smaller certificate. Use any reference bijection realizing the prescribed fixed rows. Subtract their gains and index the remaining cells by their preimages in that reference bijection. A witness in the restricted assignment problem extends to the whole board with every pin intact. Conversely, every allowed witness gives such a free permutation. If m labels remain, support size m + 1 suffices in the group 380 format. This test is for the linearized gain.
+
+## Transferring a triangular price table to the full board
+
+[FoldGrid.lean](FoldGrid.lean) proves a common transfer rule for every positive side length. Reflect each coordinate towards the nearer edge, then put the smaller one first. The resulting indices satisfy x ≤ y and 2y < n. If the coordinate grants, cell prices and eligibility constraints have the stated symmetries, the price inequality only needs to be checked on those indices. The proof keeps the original multiplicities in the sum of prices. No independent folding of an entire layout is required.
+
+## Rounding individual matching thresholds
+
+[RoundTest.lean](RoundTest.lean) tests whether the sum of a signed integer matrix on every assignment has the same residue modulo d. For equal nonempty row and column counts this is equivalent both to divisibility of the alternating sum on every rectangle and to a row-plus-column representation modulo d. When d is positive, add the least nonnegative residue of the reference sum minus the threshold to that threshold. Every matching passes exactly the same tests after this change.
+
+This is the congruence version of the classical constant-value condition for assignment problems. For background, see [Ćustić and Klinz](https://arxiv.org/abs/1405.6096). It concerns the complete matrix. On an arbitrary restricted graph the same condition is sufficient and need not be necessary.
+
+## Rounding from coordinate residues
+
+[Coarse.lean](Coarse.lean) compresses each coordinate modulo 2m. For every layout the score on these positions, with collisions allowed in the compressed table, agrees with the original score modulo 4m. This gives a formula to round an upper bound down to the permitted residue. In particular, the row and column parities of each printed label fix the score modulo four.
+
+The modulus four is sharp even with each label's squared radius supplied as well. The two explicit 3-by-3 boards agree in all these data, but score 144 and 148. No claim is made that the compressed coordinates always determine the actual score.
