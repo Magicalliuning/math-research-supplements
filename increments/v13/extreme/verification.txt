@@ -156,3 +156,8 @@ c92a240f66bc331e769206709128be73967d5833b4961d4ba113daffb0d9601c  FilteredGrid.l
 'V13.Orbit.Motion.fromFiltered' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.Motion.search' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.Motion.fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+e431c9e270cbee2d3d123978aedb73096f2a43ce96bb8c3a11d579ba2bec10d8  RawCount.lean
+'V13.Orbit.Motion.positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.raw_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.rawCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.raw13' depends on axioms: [propext, Classical.choice, Quot.sound]

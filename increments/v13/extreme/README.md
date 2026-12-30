@@ -182,6 +182,16 @@ $$
 
 for every distinct pair of selected indices. Here $a_i$ is the integer lattice point before dividing by $N$. The allowance of six covers a change of one per coordinate at both endpoints. The [spacing result](../separation/SpacingFilter.lean) shows that no actual witness can be hidden in the skipped region. The converse uses the earlier result for all sufficiently fine grids. Thus `V13.Orbit.Motion.fourteen` keeps the same two outer quantifiers, with `filtered 12` as its thirteen-label test. This is an exact filter, and literal enumeration remains far too large for practical use.
 
+## A direct real-coordinate test
+
+[V13.Orbit.Motion.raw13](RawCount.lean) gives an alternative without a free metric or a mesh parameter. Take a list of thirteen real positions with label zero at the origin and let $W$ and $M$ be the sum of absolute determinants and the corresponding weighted corner sum in [the exchange formula](#computing-the-volume-centroid-from-the-labels). Use an earlier parent for each non-root label. The existence of a list and parents satisfying
+
+$$
+W>0,\qquad (4Wv_i-M)\cdot(v_{p(i)}-v_i)\ge0\quad (i\ne0)
+$$
+
+is equivalent to $V_U\le13$. Positivity of $W$ is itself equivalent to nonempty interior on these anchored lists. No separate triangulation, lower bound of thirteen, general position, or extremality assumption on the supplied labels is needed. Repeated or redundant labels disappear when counting actual vertices. On any fixed choice of tetrahedra and determinant signs, the expressions in the comparisons are polynomials of degree at most five.
+
 ## Replay
 
 Prepare the Mathlib cache using [the parent project](../lakefile.toml). From that parent directory run `lake env bash extreme/replay.sh`. This compiles just the transitive source closure in [dependency order](sources.sha256). [Author checks](verification.txt) give the source hashes and transitive axioms of the new results from empty output directories using hash-matched prebuilt dependencies. Only successful module excerpts are included. There is no claim of independent review or platform acceptance.
