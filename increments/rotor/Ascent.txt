@@ -1,0 +1,6 @@
+Lean 4.33.1 • individual module results. Each listed module compiled to a fresh output directory.
+b0048b34951e0bff4c3e414447298d5e1de75c4667071184a6ec6d3d8c290754  Ascent.lean
+Lean exit 0. Linter warnings 0.
+'RotorAscent.staircase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorAscent.cover_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorAscent.slab_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
