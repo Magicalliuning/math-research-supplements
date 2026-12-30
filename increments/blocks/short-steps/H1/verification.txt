@@ -1,0 +1,6 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+9c7510b053258695716d58fdbb81bf106f31c4840499beac7da45dd5a15f72fd  OMAReductions/R_finance_monotone_count_vector_blocks_R3_H1_R1.lean
+7497a630363109eaeb7ebfef2012d35d1ccd7c62d1a0dc8814d83a4e8d406628  LongProof.lean
+04fc20f6ee660fcc789901c2ad72c56859c64527668b61461072d3dab98d3214  LongProofCheck.lean
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
