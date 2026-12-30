@@ -4,6 +4,20 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Any number of occupied ranks in a residue class
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**FieldProof.residue_shadow**](ModularRanks.lean) proves both parts of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7) if every member has size congruent to the same $r$ modulo a prime $p$, with $d<r<p$. This permits arbitrary finite supports and arbitrarily many occupied levels. The layer in the conclusion uses its own rank and support. For example, at $d=3$ all member sizes can be drawn from $4,9,14,19,\ldots$.
+
+More generally assign weights to the points in any field. Suppose the total on every member is $c$ and no subset of a member of size at most $d$, including the empty set, has total $c$. [**separated_shadow**](ModularRanks.lean) proves both conclusions. Equal weights in the prime field give the residue-class theorem.
+
+For the linear argument, [FieldMoments](FieldMoments.lean) adapts the earlier rational calculation in this repository. [FieldLinks](FieldLinks.lean) allows a different equation at each face $S$ of size below $d$. A normalized equation consists of weights summing to one on $A\setminus S$ for every member $A$ containing $S$. These equations, including one at the empty face, imply full row rank on the actual shadow over the chosen field.
+
+The characteristic matters for equality. If $E$ is a $(d+1)$-face and $B$ is a missing nonempty trace on it, [FieldRigidity](FieldRigidity.lean) shows that the number of members containing $E$ vanishes in the field. Also $|B|<d$ and every normalized equation at $B$ must already sum to one on $T\setminus B$ for *each* $d$-face $B\subseteq T\subset E$. This follows by comparing dual rows at facets containing and omitting $B$ using [FieldDual](FieldDual.lean). The separating weights violate this last condition. Thus every $(d+1)$-face misses the empty trace, and the earlier difference criterion applies.
+
+The full rank conjecture in [Bai, §19](https://zenodo.org/records/25558364) is broader than the hypotheses used here. This argument does not assume it.
+
 ## Two outside extensions in every dimension, and overlap across a point in dimension three
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
