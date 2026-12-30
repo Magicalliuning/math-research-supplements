@@ -105,3 +105,13 @@ The proof applies Sutherland’s smoothed zeta formula at the three cutoffs.
 His inverse-square sum bound 1/20 for the zeros on RH controls the nontrivial
 zeros. The bound for the trivial zeros uses the inverse-square kernel
 estimate. This supplies the scalar estimate needed at conductor one.
+
+## The pole term for even characters
+
+[PerronSquare.lean](GRHLeastPrimeAP/PerronSquare.lean) proves the vertical
+line integral for yˢ/s² with c = Re(s) > 0 and y ≥ 1, with value log y
+after normalization. For a positive shift a the difference of two simple
+poles divided by a is 1/(s(s+a)). The integral follows by dominated
+convergence as a tends to zero, using the Perron difference formula and
+integrable bounds from SchoenfeldRH. A second lemma proves integrability
+for every y > 0.
