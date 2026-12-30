@@ -4,6 +4,18 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Two arbitrary ranks separated in either direction, and a field-valued criterion
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**FieldProof.separate_supports**](SeparatedLevels.lean) proves both parts of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7) for two arbitrary member sizes $a,b$ if every $a$-member uses some point outside the union of the $b$-members. Neither order of the two ranks is required. The exterior point need not be common. [**separated_rank**](SeparatedLevels.lean) proves full row rank of the ordinary rational inclusion matrix in this setting, even without the antichain hypothesis when the two sizes are at least $d$. This extends the earlier inequality for $a=d+1<b$.
+
+More generally split the family at a set $Q$ into the rows contained in $Q$ and the rows meeting its complement. Assume each part has its own coherent weights over a common field, as defined in [FaceTransfer](FaceTransfer.lean). The two systems can disagree on their overlap. [**TwoSystems.classify**](TwoSystems.lean) proves the full conclusion. For ordinary uniform parts the low multipliers are $\binom{a-s}{d-s}$ and $\binom{b-s}{d-s}$ at order $s$.
+
+For the linear argument let a dependence give row weights $\mu$. At each low test $S$ the sum of the two inclusion moments, multiplied by their respective nonzero coefficients, vanishes. Outside $Q$ only one group contributes. Inside $Q$ use induction on $|S|$ and freeze the two coefficients at $S$. All low moments of this reweighted family on $S\cup Q^c$ vanish. The VC bound implies vanishing at every order there. The trace sum containing $S$ and avoiding $Q^c$ isolates the interior contribution, so both contributions vanish separately. See [CutMoments](CutMoments.lean).
+
+[SplitTransfer](SplitTransfer.lean) preserves this argument on any projection that keeps all exterior points. Pairs in any interior member therefore satisfy the projection bound. Their exchange families inherit the two systems by fixing an interior endpoint. Induction and [connectivity on that member](ConnectedMember.lean) give equality rigidity.
+
 ## Testing connectivity on one member is equivalent to the full conjecture
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
