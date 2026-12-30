@@ -70,6 +70,28 @@ The same weights work for every finite family of rows $u_j$. If $\sum_j L_i(u_j)
 
 All these tests fix the actual volume centroid throughout. The [five-point example](../shadow-probe/README.md) illustrates why matching horizontal positions and a separate distribution of heights cannot replace this condition.
 
+## Uniform control from uncentered coordinates
+
+[BoxScale](BoxScale.lean), [BoxMotion](BoxMotion.lean) and [RowMotion](RowMotion.lean) work on the normalized lists. Suppose each coordinate of each raw label changes by at most $\delta$, with both lists still in the normalized class. No fixed triangulation, nonsingular shape derivative, or separation between labels is needed. Then
+
+* each volume centroid coordinate changes by at most $35\delta$,
+* each centered coordinate changes by at most $36\delta$,
+* for every direction $u$ and every step, $L_i(u)$ changes by at most $225\delta\|u\|^2$.
+
+The common coordinate tetrahedron contains the cube $[0,1/3]^3$. Contracting the second body about $(1,1,1)/6$ by $t=(1+6\delta)^{-1}$ puts it inside the first. Apply the volume change of variables to the two nonnegative affine functions $1\pm x_j$, comparing the larger mass after contraction with the smaller original body. The one-point centroid bound gives $-1/2\le G_j\le 3/4$. The two costs are bounded by $35\delta$ and $31\delta$, respectively, in the proof of the common bound. Finally expand the change of a product. The diameter and centered radius bounds give the factors 216 and 9.
+
+## Keeping singular limits separate
+
+[StrictPSD](StrictPSD.lean) proves a strict version of the underlying alternative. Failure for **all** positive semidefinite metrics of trace one is equivalent to a nonnegative combination of at most six rows with a common strictly positive lower bound times $\|u\|^2$ on every rank-one test $uu^T$. Compact separation and the spectral theorem handle both directions.
+
+[Conditioned](Conditioned.lean) retains the original positive definite question by testing $I+kZ$ for nonnegative integers $k$ and trace-one positive semidefinite $Z$. Every positive definite solution is represented up to a positive scalar in this way for **all sufficiently large** $k$. For fixed $k$ the new rank-one row is
+
+$$
+kL_i(u)+\|u\|^2 x_i\cdot d_i.
+$$
+
+This gives a strict six-row test at each fixed $k$, without assuming one bound on the condition numbers of all possible witnesses. Excluding only finitely many values of $k$ cannot by itself prove nonexistence. For earlier work on contact conditions and continuous local exclusions see [Peng's note](https://gist.github.com/Magicalliuning/72354fcae2eb0a5ca2c8aecd1af86920/7620b7af23a4d33502eed80f55148e8950d662e4).
+
 ## Replay
 
 Prepare the Mathlib cache using [the parent project](../lakefile.toml). From that parent directory run `lake env bash extreme/replay.sh`. This compiles just the transitive source closure in [dependency order](sources.sha256). [Author checks](verification.txt) give the source hashes and transitive axioms of the new results from empty output directories using hash-matched prebuilt dependencies. Only successful module excerpts are included. There is no claim of independent review or platform acceptance.

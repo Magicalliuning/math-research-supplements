@@ -43,3 +43,21 @@ cb0368c621af54e0b077fb747e2233dbc6039d9b60e9fcdf5594f0570b52f41f  PairException.
 'V13.Orbit.Extreme.forcedOnCone' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.Extreme.forced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.Extreme.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+ef941009e15faea502bc5394fa09910569b5c66bdc758c5a0eee6cf389ddbf95  StrictPSD.lean
+'V13.Orbit.Extreme.sumRankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Extreme.extendRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Extreme.uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+eaec27c21d9d417a7a775f2ad26bf8f3bfabcc1045644c07f535aef19c1b22a0  Conditioned.lean
+'V13.Orbit.Extreme.rowK_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Extreme.representMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Extreme.allLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Extreme.noConditioned' depends on axioms: [propext, Classical.choice, Quot.sound]
+78ee387649660252dda56511470690132ea31b350d1858e9632605c450793845  BoxScale.lean
+'V13.Orbit.Motion.shrunkHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.movedMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+3ba39e12018e3a8d250ad3df1b1cb1b5a3e4f8d87318c76068539b168dbf9645  BoxMotion.lean
+'V13.Orbit.Motion.axisMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.centerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+dc251b9b6fca35f3f829d3da566a795b1637f01fb9864a0cc62b398e0eca47fd  RowMotion.lean
+'V13.Orbit.Motion.lossBound' depends on axioms: [propext, Classical.choice, Quot.sound]
