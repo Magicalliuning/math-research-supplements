@@ -1,4 +1,30 @@
-# Prime extraction from primitive Dirichlet character sums
+# A bound for the least prime in a reduced residue class under GRH
+
+[LeastPrimeAP.lean](GRHLeastPrimeAP/LeastPrimeAP.lean) proves that under
+the Dirichlet critical-strip hypothesis, every natural modulus q ≥ 2
+and every natural a coprime to q admit a prime p with
+
+    p ≡ a (mod q),    φ(q) + 1 < p < 57648 (φ(q) log q)².
+
+The lower bound concerns a witness. The upper bound also holds for the
+least such prime and for its maximum over reduced residues. The file
+includes the original bound with constant 200000, two big-O forms and
+a Linnik-type corollary for the class 1. The result is a formalization
+of a known order of growth. It does not prove the smaller conjectural
+upper bound in arXiv 2404.02329.
+
+The exact input `GRHLeastPrimeAP.DirichletLZerosOnLine` quantifies over all
+positive moduli, all complex Dirichlet characters and all zeros with
+0 < Re(s) < 1. The proof takes this as an explicit parameter. No theorem
+proving GRH is imported. All ten axiom checks in the final module report
+only propext, Classical.choice and Quot.sound.
+
+For the complete chain, run `lake build GRHLeastPrimeAP.LeastPrimeAP`.
+The development check compiled the D05 proof modules with Lean v4.35.0,
+using existing dependency artifacts and compiling the missing formula
+module locally. It did not perform an independent full kernel replay.
+
+## Prime extraction from primitive Dirichlet character sums
 
 The main theorem in [PrimitiveTransfer.lean](GRHLeastPrimeAP/PrimitiveTransfer.lean) is a reduction for the least prime in a reduced residue class. It is conditional on a uniform estimate for a family of smooth sums. The file does not derive the estimate from GRH.
 
@@ -16,7 +42,7 @@ Writing L = φ(q) log q, take m = ⌈3600 L²⌉. The proof uses log q > 2/3 and
 
 This is a step toward formalizing a classical bound. For the analytic context see [Carneiro, Milinovich, Quesada-Herrera and Ramos](https://arxiv.org/abs/2404.08380). The smaller conjectural bound from [arXiv 2404.02329](https://arxiv.org/abs/2404.02329) remains separate.
 
-## Verification
+### Verification of the transfer theorem
 
 Use Lean v4.35.0 and Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679. Inside a matching Mathlib environment run
 
@@ -24,7 +50,7 @@ Use Lean v4.35.0 and Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679. In
 lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false GRHLeastPrimeAP/PrimitiveTransfer.lean
 ```
 
-The source includes axiom checks for all seven results. The proof uses Mathlib and no other project imports.
+The source includes axiom checks for all seven results. PrimitiveTransfer.lean uses Mathlib and no other project imports.
 
 Liuning Peng, with OpenAI Codex assistance. Released under Apache 2.0.
 
@@ -47,9 +73,8 @@ of the weight defined in [Defs.lean](GRHLeastPrimeAP/Defs.lean). For m ≥ 1 put
 r = √(n/m). The weight is max(0, min(r−1, 2−r/2)), so it vanishes for
 n ≤ m and n ≥ 16m, lies in [0,1], and equals 1 at 4m. The theorem
 `exists_prime_modEq_of_tent_estimate` uses the primitive estimate stated
-above for this particular weight. The missing implication is
-`DirichletLZerosOnLine → PrimitiveTentEstimate`. No proof of RH or GRH
-is imported here.
+above for this particular weight. The connecting implication is
+`DirichletLZerosOnLine → PrimitiveTentEstimate`, proved in the final module. No proof of RH or GRH is imported here.
 
 Run `lake build GRHLeastPrimeAP.TentReduction` for this step. The development
 check reused the compiled definitions and compiled the weight proof against
