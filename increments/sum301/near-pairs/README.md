@@ -70,3 +70,17 @@ The single-scale sparse estimate forces H(n) ≥ 10ⁿ / 10¹²¹ at any such cu
 A lost neighbour either crosses a prefix boundary or belongs to a parent with a missing extension. The initial twelve values and the upper endpoint contribute bounded errors. Dividing by 10ⁿ and summing bounds the total normalized deficit by 1920.
 
 The [correlation audit](AuditTenCriterion.lean) and [boundary audit](AuditBoundaryCost.lean) record the theorem checks.
+
+## An explicit bound and a finite certificate
+
+Call a scale n light at precision k when n ≥ k+2 and
+
+    10ᵏ · 10ⁿ · J(n) ≤ (10 · 10ᵏ + 1) H(n)².
+
+If m > 0 is absent and 10m+9 < 10ᵏ, [LimitedWindows.lean](LimitedWindows.lean) bounds the sum of H(n)/10ⁿ over any finite set of light scales by 1920 · 10ᵏ. The bound holds for streams satisfying the guarded rule from index 12. For A301743 the single-scale sparse estimate also bounds the number of such scales by 1920 · 10ᵏ · 10¹²¹.
+
+[PairInventory.lean](PairInventory.lean) passes the weighted inequality to **one finite inventory**. Fix M ≥ 13 and compute both endpoints of every pair using only the first M terms. If a finite set of light scales has total weight strictly greater than 1920 · 10ᵏ, every positive m with 10m+9 < 10ᵏ is already among those M terms. Conversely, existence of these finite certificates for every k is equivalent to the original conjecture.
+
+The extension used in the proof repeats the last observed value. Its range equals the finite inventory, and every legal guarded predecessor is still earlier. The proof never applies the infinite adjacent-sum equation or injectivity to that extension. This certificate is an existence criterion with a large threshold. It has not been obtained at arbitrary widths.
+
+See the [scale audit](AuditLimitedWindows.lean) and [inventory audit](AuditPairInventory.lean).

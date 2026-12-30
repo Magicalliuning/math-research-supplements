@@ -67,6 +67,10 @@ AuditBoundaryCost
 Displacement
 AuditDisplacement
 TenGrowth
+LimitedWindows
+AuditLimitedWindows
+PairInventory
+AuditPairInventory
 TenCriterion
 AuditTenCriterion
 AuditTenGrowth
