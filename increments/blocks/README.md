@@ -1,5 +1,7 @@
 # Equal-size equal-sum integer blocks
 
+**Interior cuts.** [A criterion using y at c−r for every 1≤r<n with 2r≤c](interior.md) · [Lean theorem](InteriorRange.lean).
+
 **Cutting long groups.** [A sufficient bound using the two highest labels](cuts.md) · [Lean statement](CutRange.lean). This includes at most two positive entries per block on average for n ≥ 3.
 
 **Unrestricted target sum for 2K ≤ n+1.** [Proof and more precise stock tests](reserves.md) · [Lean statement](ReserveRange.lean) · [axiom audit](reserves-verification.txt). The general problem remains open here.
