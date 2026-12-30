@@ -1,5 +1,7 @@
 # Equal-size equal-sum integer blocks
 
+**Sparse initial intervals.** [A sufficient criterion with fewer than m copies at each required label](banks.md) · [Lean proof](BankRange.lean).
+
 **Interior cuts.** [A criterion using y at c−r for every 1≤r<n with 2r≤c](interior.md) · [Lean theorem](InteriorRange.lean).
 
 **Cutting long groups.** [A sufficient bound using the two highest labels](cuts.md) · [Lean statement](CutRange.lean). This includes at most two positive entries per block on average for n ≥ 3.

@@ -1,0 +1,20 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2a2098f5b2c909929492e7cc4aeb9ae1e4144f87609259c8512d9725b1a75a1b  Fill.lean
+664aea69e98652a744b4f6b78fd7e7ae1fce9c7bdb6369a949bf68971d38cf3e  PairReserves.lean
+f9f49ad90571c5158438c2c5b2334790db40e5ac67faa5dc131212ebe2bc9dc6  ExchangeBank.lean
+4e8ad259e2d447b43ce85170af7ccbe8cdf9c492c9fc4c2df2f0f8000aa7ad6b  BankPacket.lean
+f4ce2b6215d6f13326f47f9846120cabb2532f7edc4c4f9f1bc02631ca2cd991  BankCount.lean
+ddd0acfdb7c0591630ce18f217a774e3a3917926e26d33ce0bc73195db81a9b7  BankReserve.lean
+b03c945a8891c6b0dfc26bdeecc160bbba458d67adcba56a6ca2b582840148b2  BankWeights.lean
+59f0cb3733c57ac3a9933d3157fb33101a2741feac08d1d5f7ba6e4f1a3eb7a5  BankRange.lean
+86237de6fc562df122bf31d932313b97bad3371a6ecab2b3a76aea7d299f2836  BankCheck.lean
+'ExchangeBank.handoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExchangeBank.equalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExchangeBank.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExchangeBank.intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExchangeBank.strip_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExchangeBank.loads_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExchangeBank.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExchangeBank.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExchangeBank.binary_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExchangeBank.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
