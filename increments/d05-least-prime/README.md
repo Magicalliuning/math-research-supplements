@@ -1,0 +1,29 @@
+# Prime extraction from primitive Dirichlet character sums
+
+The main theorem in [PrimitiveTransfer.lean](GRHLeastPrimeAP/PrimitiveTransfer.lean) is a reduction for the least prime in a reduced residue class. It is conditional on a uniform estimate for a family of smooth sums. The file does not derive the estimate from GRH.
+
+For every positive integer m let wₘ be a real weight bounded in absolute value by 1 on the integers 0 < n < 16m, with wₘ(n) = 0 for n ≤ m. Suppose that for every primitive character χ of positive conductor d, including the principal character of conductor one,
+
+    |Σ_{0<n<16m} χ(n)Λ(n)wₘ(n) − 7m·1_{χ=1}| ≤ (24 log d + 144) √m + 27.
+
+Then for every q ≥ 2 and every a coprime to q there is a prime p congruent to a modulo q with
+
+    φ(q) + 1 < p < 57648 (φ(q) log q)².
+
+The proof restricts the sums to primes before applying character orthogonality. If a prime p divides q, then p − 1 divides φ(q). It follows that every prime retained by the cutoff m ≥ φ(q)+1 is coprime to q. The inducing character agrees with the original character there. The price for the deleted nonprime terms is bounded by ψ(16m) − θ(16m), even for the principal character. Mathlib's Chebyshev bound handles this difference. Thus the reduction does not need separate estimates for imprimitive Euler factors.
+
+Writing L = φ(q) log q, take m = ⌈3600 L²⌉. The proof uses log q > 2/3 and 16m ≤ 57648 L² ≤ q²⁰. Each error including the prime-power contribution is strictly below 420 √m log q. Multiplication by φ(q) gives at most the main term 7m because √m ≥ 60 L.
+
+This is a step toward formalizing a classical bound. For the analytic context see [Carneiro, Milinovich, Quesada-Herrera and Ramos](https://arxiv.org/abs/2404.08380). The smaller conjectural bound from [arXiv 2404.02329](https://arxiv.org/abs/2404.02329) remains separate.
+
+## Verification
+
+Use Lean v4.35.0 and Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679. Inside a matching Mathlib environment run
+
+```sh
+lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false GRHLeastPrimeAP/PrimitiveTransfer.lean
+```
+
+The source includes axiom checks for all seven results. The proof uses Mathlib and no other project imports.
+
+Liuning Peng, with OpenAI Codex assistance. Released under Apache 2.0.
