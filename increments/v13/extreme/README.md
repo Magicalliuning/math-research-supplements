@@ -4,7 +4,7 @@ Liuning Peng · 30 December 2026 · Lean 4.33.1 · AI-assisted with OpenAI Codex
 
 This is a reduction for the [homogeneous mono-unstable vertex problem](https://lefttosolve.com/physics/p/fewest-vertices-homogeneous-mono-unstable-polyhedron). The exact minimum remains open here.
 
-For the exact count criteria see [the Boolean test](#the-original-question-as-an-integer-test), [the two branches](#exact-statement) and [the lattice version](#integer-weights-and-a-raw-lattice). The [previous thirteen-vertex projection example](../CloudView.lean) and the [separate five-vertex example](../shadow-probe/README.md) test different types of lost projection information.
+For the exact count criteria see [the compact parameter space](#a-single-compact-parameter-space-without-a-prescribed-tree), [the Boolean test](#the-original-question-as-an-integer-test), [the two branches](#exact-statement) and [the lattice version](#integer-weights-and-a-raw-lattice). The [previous thirteen-vertex projection example](../CloudView.lean) and the [separate five-vertex example](../shadow-probe/README.md) test different types of lost projection information.
 
 ## The positive definite branch
 
@@ -191,6 +191,41 @@ W>0,\qquad (4Wv_i-M)\cdot(v_{p(i)}-v_i)\ge0\quad (i\ne0)
 $$
 
 is equivalent to $V_U\le13$. Positivity of $W$ is itself equivalent to nonempty interior on these anchored lists. No separate triangulation, lower bound of thirteen, general position, or extremality assumption on the supplied labels is needed. Repeated or redundant labels disappear when counting actual vertices. On any fixed choice of tetrahedra and determinant signs, the expressions in the comparisons are polynomials of degree at most five.
+
+## A single compact parameter space without a prescribed tree
+
+[V13.Orbit.Motion.continuous13](ContinuousTree.lean) gives a primal criterion for $V_U\le13$ on **one product of twelve four-dimensional boxes**. For $n+1$ labels start at $X_0=(1,0,0)$. At each later label $i$ choose $s_i\in[0,1]$ and $z_i\in[-1,1]^3$. Use $t=(n+1)s_i$ and compute
+
+$$
+b_j(t)=\prod_{0\le l<i,\ l\ne j}(t-l)^2,\qquad
+P_i=\frac{\sum_{j<i} b_j(t)X_j}{\sum_{j<i} b_j(t)},\qquad
+u_i=\frac{2 z_i}{1+\|z_i\|^2},\qquad
+X_i=(u_i\cdot P_i)u_i .
+$$
+
+[Blend](Blend.lean) proves the denominator is positive and that each earlier label is selected at its index. [CubeMap](CubeMap.lean) proves the rational map covers the closed unit ball. [BallSteps](BallSteps.lean) proves that this parametrizes all weak steps, including zero and equality. Some earlier vertex has dot product with the child at least as large as the blend does. Thus every generated sequence has an ordinary earlier-parent map, and every such feasible sequence can be generated. [FixedRoot](FixedRoot.lean) uses an isometry after the normalization in [JointBalance](JointBalance.lean). No symmetry of a solution is imposed.
+
+Calculate the integer-formula analogues $W,M$ over the **real** translated labels $v_i=X_i-X_0$ from the exchange formula. It remains to test
+
+$$
+W>0,\qquad M+4W X_0=0.
+$$
+
+The first condition enforces full dimension and the second imposes all three first moments together. There are no equality-edge exceptions. The theorem recovers an actual solid with at most the requested number of vertices, with the exact count criteria above applying as before.
+
+### What remains to maximize
+
+[ControlCompact](ControlCompact.lean) verifies continuity of all generated positions and compactness of the parameter box. [HullContinuity](HullContinuity.lean) proves continuity of integrals of continuous functions over the moving hull, including changes of faces and collapse to lower dimension. Away from the limiting frontier, strict separation proves eventual stability of membership. The frontier is null and dominated convergence applies locally.
+
+Let $V$ be the volume of the generated hull and $F$ its **unnormalized** vector first moment about zero. [VolumeGoal](VolumeGoal.lean) maximizes $V$ on the controls with $F=0$, including zero as a default value. A positive maximum is equivalent to a genuine spatial solution. In particular $V_U=14$ iff the maximum for twelve controls is zero. In every fixed positive-volume band, nonexistence gives a uniform positive lower bound on $\|F\|$. No explicit uniform bound over vanishing volumes is presumed.
+
+[CenterCorrection](CenterCorrection.lean) allows a direct candidate check with $V>0$ even at $F\ne0$. At every child require
+
+$$
+F\cdot(P_i-X_i)\le V(u_i\cdot P_i)^2(1-\|u_i\|^2).
+$$
+
+These inequalities compensate for the actual common centroid shift. Any passing control provides a witness. Conversely a witness can be encoded at $F=0$ and hence passes. Numerical searches and optimizers are not proof inputs.
 
 ## Replay
 

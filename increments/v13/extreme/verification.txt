@@ -161,3 +161,48 @@ e431c9e270cbee2d3d123978aedb73096f2a43ce96bb8c3a11d579ba2bec10d8  RawCount.lean
 'V13.Orbit.Motion.raw_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.Motion.rawCount' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.Motion.raw13' depends on axioms: [propext, Classical.choice, Quot.sound]
+f5b8738d3b21e307e1bd7504c692dfa4532796299ab8ff3664b8c1aaf2d60bc0  BallSteps.lean
+'V13.Orbit.Motion.stepBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.generatesAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.generatedNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+7ae8d2b724463ac13e450866e07956f30167bf6c700da40ddc51d78c86e07d99  CubeMap.lean
+'V13.Orbit.Motion.mapsBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.onRim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.allBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+4e8fc6b901dca36ff1cdcdda2c6808c80a3a8c037597b0e9b964963756e43884  Blend.lean
+'V13.Orbit.Motion.totalPiecePos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.chooseVertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.blendDominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+48fbd233e901cccb7b9a12f4ae55d5c86b120ca036e939537e4861a14441e97a  HullContinuity.lean
+'V13.Orbit.Motion.stableMembership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.hullIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.continuousMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+debdb94b0fd53e76cf99bae064c851ef251dafb14aecbf1bb73e2fe9480e96a6  JointBalance.lean
+'V13.Orbit.Motion.balance_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.normalizeRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.jointBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.joint13' depends on axioms: [propext, Classical.choice, Quot.sound]
+53c4a3d3cb73223cf45d99337c4a608e7a0b7ff439f7b51c8b075dbfa0b652ca  FixedRoot.lean
+'V13.Orbit.Motion.moveBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.rotateToNorth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+941f7c8e307d25ed72e17f52dd1fb9e99315a9ec75f147666162a14d0f4353ed  ContinuousTree.lean
+'V13.Orbit.Motion.outputSteps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.continuousTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.continuous13' depends on axioms: [propext, Classical.choice, Quot.sound]
+5d1f14a2c510644893f3904f0c8ac315416e5ec113361c13d022ab3178e90c78  ControlCompact.lean
+'V13.Orbit.Motion.cubeCompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.outputContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+774943b4cf4228b2c608d5328a492a436306c14a6e2e9a4e00608b1b64bbb027  VolumeGoal.lean
+'V13.Orbit.Motion.positiveBalanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.compactVolumes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.noThirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.massBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+233c9d8d9f25d486ba21f0ff1903e47d542a2d482489ce4ed5fc119de5dccc0a  CenterCorrection.lean
+'V13.Orbit.Motion.slackExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.correctOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.correctedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.corrected_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
