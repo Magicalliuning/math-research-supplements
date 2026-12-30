@@ -1,0 +1,13 @@
+Lean 4.33.1 • individual module results. Each listed module compiled to a fresh output directory.
+0fb253e3841df82c8546be8d5901410943d5380791d5d734dd93685eaf43fe67  EnergyBox.lean
+Lean exit 0. Linter warnings 0.
+'RotorLog.energy_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorLog.green_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorLog.green_energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorLog.green_energy_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+55dd78e86011d5eb733c6b13eaff3fc291711e9ba3f9ffa5c98f1d22ad5c2e38  EnergyDefect.lean
+Lean exit 0. Linter warnings 0.
+'RotorLog.deficit_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorLog.deficit_lower_coarse_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorLog.deficit_upper_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorLog.deficit_upper_finite_box' depends on axioms: [propext, Classical.choice, Quot.sound]
