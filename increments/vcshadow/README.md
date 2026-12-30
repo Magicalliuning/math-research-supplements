@@ -4,6 +4,22 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Dimension three with a hitting condition only on singleton differences
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+For an antichain $F$ write
+$$Z=\{x:\exists A,B\in F,\ |A|<|B|,\ A\setminus B=\{x\}\}.$$
+If every member contains at least two points outside $Z$, [**singleton_hit_three**](LocalLower.lean) proves the actual-shadow inequality and the full equality classification of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7) for $d=3$. One can also take any larger $Z$ with the same two-point condition. Differences of size two need no restriction. There is no bound on the support, the number of layers or the cardinality of $Z$.
+
+### Joining local supports
+
+For the general induction step put $d=k+1$, $k\ge2$. Consider an exchange layer of rank $s>k$ on $s+k$ points with at most one omission. [NearComplete.window](LocalWindow.lean) gives, among any $k+2$ points of that support, a set of $k+1$ points carrying every nonempty trace. If a set is missing, include two of its points and exclude another. This makes its trace replaceable by a single exchange.
+
+Consequently [near_swap_cover](LocalBridge.lean) bounds the number of points of that support missed by a pair of members taking opposite values at the same endpoint by $k+1$. Otherwise those members also give the two empty traces and the VC bound fails. A second near-complete exchange sharing the endpoint has a lift missing two of any three additional points. Thus if the new endpoint lies outside the first exchange support, fewer than $k$ points of the first support can be absent from the second. See [overlap_exchanges](LocalSupport.lean).
+
+Since the first support has at least $k$ ordinary points, one can now rotate through a shared ordinary point. [LocalFrame.global](LocalGlobal.lean) propagates this identification across every shared shadow face, including faces without ordinary points. A member below the predicted rank would differ on its smaller side from a larger exchange lift by a single ordinary point. This gives [LocalFrame.lower](LocalLower.lean), the bound $|\bigcup F|\le |A|+d$ for every member in the local induction step. The earlier one-middle-rank theorem finishes the minimal tight case. The step uses the protected one-unit stability theorem one dimension below, available unconditionally at dimension two.
+
 ## When two exchanges in the shadow force a joint member
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
