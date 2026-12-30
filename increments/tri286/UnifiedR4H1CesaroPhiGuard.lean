@@ -1,0 +1,8 @@
+import OMAReductions.R_oeis_a286297_R1_H2_R1_H2_R4_H1_R1
+
+#check @OMA.R_oeis_a286297_R1_H2_R1_H2_R4_H1_R1.cut_flux_log_cost_cesaro
+#check @OMA.R_oeis_a286297_R1_H2_R1_H2_R4_H1_R1.cut_flux_cesaro_phi_refuted
+#check @OMA.R_oeis_a286297_R1_H2_R1_H2_R4_H1_R1.main
+#print axioms OMA.R_oeis_a286297_R1_H2_R1_H2_R4_H1_R1.cut_flux_log_cost_cesaro
+#print axioms OMA.R_oeis_a286297_R1_H2_R1_H2_R4_H1_R1.cut_flux_cesaro_phi_refuted
+#print axioms OMA.R_oeis_a286297_R1_H2_R1_H2_R4_H1_R1.main

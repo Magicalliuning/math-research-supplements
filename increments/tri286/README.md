@@ -4,6 +4,15 @@ Liuning Peng (@Magicalliuning), with OpenAI Codex (GPT-6) for mathematical devel
 
 [OEIS A286297](https://oeis.org/A286297) asks whether every column and both diagonal families are permutations of the nonnegative integers. The full conjecture remains open in this work.
 
+## Cesàro-average early bound + two-sided `Φ`-energy on merged `R1.H2.R1.H2.R4.H1` (`R1.H2.R1.H2.R4.H1.R1`)
+
+[UnifiedR4H1CesaroPhi.lean](UnifiedR4H1CesaroPhi.lean) (guard: [UnifiedR4H1CesaroPhiGuard.lean](UnifiedR4H1CesaroPhiGuard.lean); standalone Lean 4.33.1 check against full `Mathlib` and the merged upstream parent `OMAReductions.R_oeis_a286297_R1_H2_R1_H2_R4`, zero `set_option`, default 200,000 heartbeats; [PR #407666](https://github.com/lefttosolve2/open-math-agents/pull/407666)) is the **first direct reduction** of the already-merged higher-value (`2 ≤ v`) two-omissions residue-rigidity step `OMA.R_oeis_a286297_R1_H2_R1_H2_R4.H1` (`#403010`):
+
+* **Unconditional direct cut-`c` flux refutation (`cut_flux_log_cost_cesaro`, `cut_flux_cesaro_phi_refuted`)**: if any column `< c` omits `v`, `all_but_two_Y` gives a least omitted column refuted by `least_omission_cesaro_phi_refuted`; otherwise every column `< c` is covered and `|F_c(n) - q * n| ≤ K` (`1 ≤ q`) is refuted directly at cut `c` with no cut shifting.
+* Reduces `R1.H2.R1.H2.R4.H1` to the pure Cesàro-average early bound (`H1`, zero pointwise bound) and constant-free, shift-free, upper-slope-free two-sided `Φ`-energy (`H2`) for `2 ≤ v`.
+
+All three exported declarations (`cut_flux_log_cost_cesaro`, `cut_flux_cesaro_phi_refuted`, `main`) pass live upstream `tools/lint.py` (`ok: true`), compile cleanly in `191.05s` (`7.05 GiB` peak RSS) under `-DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true` with default heartbeats, and depend only on `[propext, Classical.choice, Quot.sound]`. Both `H1` and `H2` remain open.
+
 ## Cesàro-average early bound + upper-slope-free two-sided `Φ`-energy on merged `R1.H2.R2.H2` (`R1.H2.R2.H2.R2`)
 
 [UnifiedFluxCesaroPhi.lean](UnifiedFluxCesaroPhi.lean) (guard: [UnifiedFluxCesaroPhiGuard.lean](UnifiedFluxCesaroPhiGuard.lean); standalone Lean 4.33.1 check against full `Mathlib` and the merged upstream parent `OMAReductions.R_oeis_a286297_R1_H2_R2`, zero `set_option`, default 200,000 heartbeats; [PR #407603](https://github.com/lefttosolve2/open-math-agents/pull/407603)) directly strengthens `R1.H2.R2.H2.R1` (`#407181`) on the **already-merged** unified single-omission flux step `OMA.R_oeis_a286297_R1_H2_R2.H2` (`#403564`), weakening both open hypotheses simultaneously:
