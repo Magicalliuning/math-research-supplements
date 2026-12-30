@@ -245,3 +245,7 @@ The proof starts from the divisor variance identity. The term for divisor 1 is e
 Thus a missing corner gives at most **3,216,072**. Reaching the lower grid at 3,216,080 already forces both corners. The exact maximum question reduces in both directions to just **two ordered frames**, with 120 at seat 0 and 168 at either 12 or 168. Every other label is free. The inequality also supplies a new unconditional bound.
 
 The proof uses the nested integer ledger, one common reward and the verified transfer of price inequalities on a triangular sector. The data, six groups of checks and the final argument are separate modules. Run the replay script on `Marks13` to check all of them. The argument proves the corner assertion independently of the earlier [corner restrictions](../a10-a13-corner-locks). No numerical solver is trusted.
+
+## The three order-nine landmarks in one inequality
+
+[Marks9.lean](Marks9.lean) bounds the score plus 292 times the number of labels among 60, 72, 80 outside the corners by **299,125**. Hence every score above **298,833** forces all three corners. This is an earlier threshold than the 298,864 needed for the record. The stronger unconditional bound of 299,052 in [Upper9.lean](Upper9.lean) still applies.

@@ -402,3 +402,46 @@ DelacorteRadialBound.Pack.Marks13.frames  [propext, Classical.choice, Quot.sound
 DelacorteRadialBound.Pack.Marks13.miss  [propext, Classical.choice, Quot.sound]
 DelacorteRadialBound.Pack.Marks13.force  [propext, Classical.choice, Quot.sound]
 leanchecker replayed Marks13
+
+9f7027ab21cf4d7e1d230d9660a72e5770ee747fdc7c8fc3c10c66973f695d12  Marks9Data.lean
+DelacorteRadialBound.Pack.Marks9.different  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Marks9.unpinned  [Quot.sound]
+DelacorteRadialBound.Pack.Marks9.wcheck  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Marks9Data
+8a6784539ef1a05f98c01f81a15b62b30b263147c5d7f65d49724f09993b316b  Marks9Checks0.lean
+DelacorteRadialBound.Pack.Marks9.pass0  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Marks9.pass1  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Marks9.pass2  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Marks9.pass3  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Marks9.pass4  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Marks9.pass5  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Marks9.pass6  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Marks9Checks0
+9102edabc0b375cd0540d12deae193a143ae512e21beb818dbbdf6e5d18dd875  Marks9Checks1.lean
+DelacorteRadialBound.Pack.Marks9.pass7  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Marks9.pass8  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Marks9.pass9  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Marks9.pass10  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Marks9.pass11  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Marks9.pass12  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Marks9.pass13  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Marks9Checks1
+aa892eb1ccaed0c27c4ee006d7ed806d6c5854dc4c5f6d22681c62ac2032da1c  Marks9Checks2.lean
+DelacorteRadialBound.Pack.Marks9.pass14  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Marks9.pass15  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Marks9.pass16  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Marks9.pass17  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Marks9.pass18  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Marks9.pass19  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Marks9Checks2
+c1ffb41893e7f88f1cb8e8be13d1482e2592ab99ed4564eef799f119b4cd1f3f  Marks9Prices.lean
+DelacorteRadialBound.Pack.Marks9.fit  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Marks9.total  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Marks9Prices
+f43018222da73071deed970f9eb4b31ec2807458b88a1c060523156d435e4fce  Marks9.lean
+DelacorteRadialBound.Pack.Marks9.estimate  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Marks9.upper  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Marks9.original  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Marks9.miss  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Marks9.force  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Marks9
