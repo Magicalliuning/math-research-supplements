@@ -1,0 +1,7 @@
+7a3725745b3a0152c3c247b430b8f070d01e13118f346356442b300738b85be8  ../range-weights/RangeWeights.lean
+926edefc5d79c1b24c14787bf8897fa3ff96edfc7b10a96563af497315b49cc5  ../../Qutrit.lean
+486d84385ff8f8de0e72172c9edd584cf1220389c58eebb01f9e9de12c9d099c  ../eight-ranges/EightRanges.lean
+1977bd47de1ae8bb8a43f2c15fc0441f5046a585fcb9c02fd1fb565650c18723  ../common-list/CommonList.lean
+383b62022c942b69083ec85276c13a34bf23645df5e6d4b2e639180b42389a8d  ../pencil-lists/ListPencils.lean
+acf503866bbe92fdec78fb00ea915198582aca346323697ad8bad744e57c849a  ../spread-four/SharpSpread.lean
+c2b580d51c6c19d39c909c88d60bce8118114d523ab07f2e7ee6fc717eac0012  SpreadOptimal.lean
