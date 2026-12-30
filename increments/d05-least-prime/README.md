@@ -27,3 +27,15 @@ lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false GRHLeastPrime
 The source includes axiom checks for all seven results. The proof uses Mathlib and no other project imports.
 
 Liuning Peng, with OpenAI Codex assistance. Released under Apache 2.0.
+
+## Completed L-functions
+
+[DirichletHadamard.lean](GRHLeastPrimeAP/DirichletHadamard.lean) gives a separate analytic step, without GRH. For each primitive nonprincipal Dirichlet character χ it proves that the completed L-function has order at most one, locates its zeros in the open critical strip and proves summability of the multiplicity-weighted inverse powers of their norms for all real exponents greater than one. For Λχ(s) ≠ 0 the logarithmic derivative identity is
+
+    Λχ′(s)/Λχ(s) − Λχ′(0)/Λχ(0) = Σρ mρ (1/(s−ρ) + 1/ρ).
+
+The Mellin integral gives a uniform bound on a vertical strip. A Gamma-factor estimate handles the right half-plane, and the functional equation handles the left. The difference of logarithmic derivatives eliminates the derivative of the linear polynomial in the Hadamard factorization.
+
+Run `lake build GRHLeastPrimeAP.DirichletHadamard` and `lake env lean GRHLeastPrimeAP/CheckHadamard.lean` for the analytic file and its axiom checks. The development check used existing compiled dependencies and Lean's command line. It did not rebuild the entire dependency tree.
+
+The analytic argument builds on the Hadamard factorization and zeta-function work of [PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/a4fb6989b07e9c76b511807ae93e33e25b820e9b) via [Andrew V. Sutherland's project](https://github.com/AndrewVSutherland/schoenfeld-rh-lean/tree/0e52d7b1a83fb548f6395546828a923a2e3d9627). Both are Apache-2.0. The D05 draft was developed with AI assistance and revised and checked with OpenAI Codex.

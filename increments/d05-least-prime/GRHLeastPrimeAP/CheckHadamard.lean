@@ -1,0 +1,11 @@
+import GRHLeastPrimeAP.DirichletHadamard
+
+open GRHLeastPrimeAP
+
+#print axioms weakFEPair_norm_Λ₀_le_of_re_mem_Icc
+#print axioms completedLFunction_bounded_on_strip
+#print axioms completedLFunction_entireOfOrderAtMost_one
+#print axioms completedLFunction_zero_re_mem
+#print axioms summable_completedLFunction_zeros_rpow
+#print axioms hasSum_logDeriv_completedLFunction
+#check hasSum_logDeriv_completedLFunction

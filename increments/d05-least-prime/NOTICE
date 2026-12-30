@@ -1,0 +1,16 @@
+D05. Prime extraction and Dirichlet L-functions
+Copyright 2026 Magicalliuning
+
+This package imports Mathlib and the PrimeNumberTheoremAnd modules
+distributed with Andrew V. Sutherland's schoenfeld-rh-lean project.
+The proof of the logarithmic derivative formula follows the corresponding
+argument for riemannXi, adapted here for primitive nonprincipal characters.
+
+PrimeNumberTheoremAnd by Alex Kontorovich and contributors
+https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
+a4fb6989b07e9c76b511807ae93e33e25b820e9b, Apache License 2.0
+
+Schoenfeld's bound for psi is equivalent to the Riemann hypothesis (Lean 4)
+Copyright 2026 Andrew V. Sutherland
+https://github.com/AndrewVSutherland/schoenfeld-rh-lean
+0e52d7b1a83fb548f6395546828a923a2e3d9627, Apache License 2.0
