@@ -1,0 +1,10 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Author checks, selected SHA-256 and transitive axioms from staged builds.
+aaef8a97cf17f4e453911074c5c85584fefba4d719aaf16f31ff694ce4ff8da6  ExtremeMetric.lean
+'V13.Orbit.Extreme.maximize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Extreme.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Extreme.rigidPD' depends on axioms: [propext, Classical.choice, Quot.sound]
+d196b536a67704a24d3676f857f395dc92c80ecfef5ff8830aa805347b064c91  SelectRows.lean
+'V13.Orbit.Extreme.squareRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Extreme.fiveTight' depends on axioms: [propext, Classical.choice, Quot.sound]
