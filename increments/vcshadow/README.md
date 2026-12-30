@@ -4,6 +4,20 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Exponentially many larger members under cross-rank separation
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+Suppose all members have size at least $m>d$ and $|A\setminus B|\ge r$ whenever $|A|<|B|$. [**FieldProof.distance_cost**](DistanceCost.lean) proves both conclusions of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7) if the number $u$ of members larger than $m$ satisfies
+
+$$u<2^r+(2^r-1)(m+1-r).$$
+
+For instance, separation two allows $u\le 3m$ for any number of ranks. For $r\ge d$ the earlier difference theorem needs no count hypothesis.
+
+Use a simultaneous pattern $Q,I$ as below and write $t=|I|$. Then $r\le t<d$ and $|Q|+t\ge m+1$. Each of the $2^t$ traces on $I$ occurs among the larger members. If $J\subseteq I$ omits fewer than $r$ points, the negative witnesses for every $x\in Q$ must also be larger members. Otherwise a positive witness with the same $J$ would violate the separation. On this one slice, every coordinate of $Q$ can therefore be varied on its own. The constant and the coordinates are independent, giving at least $|Q|+1$ larger members in the slice. See [PatternSlices](PatternSlices.lean).
+
+[PatternSum](PatternSum.lean) counts at least $2^r-1$ such slices, giving $u\ge 2^t+(2^r-1)|Q|$. The stated threshold follows by $2^t-2^r\ge(2^r-1)(t-r)$.
+
 ## Local exchange and extension tests for all ranks
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
