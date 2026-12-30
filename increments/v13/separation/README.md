@@ -4,6 +4,8 @@ Liuning Peng · 30 December 2026 · Lean 4.33.1 · AI-assisted with OpenAI Codex
 
 This is a necessary condition in the [homogeneous mono-unstable vertex problem](https://lefttosolve.com/physics/p/fewest-vertices-homogeneous-mono-unstable-polyhedron). It holds at arbitrary vertex counts, including thirteen. It leaves the exact minimum open.
 
+The [eight-point result](#eight-separated-vertices) gives a quantitative separation bound and a simultaneous ordered growth property.
+
 ## Ordered approximation
 
 Let $R$ be the distance from the unique unstable vertex to the uniform volume centroid. Center all positions at that centroid. [V13.Separation.five](ShortSlack.lean) selects five actual vertices starting with the unstable vertex. Each new vertex is separated from the entire preceding hull by a linear functional with gap greater than $R/55$ after normalizing the functional. In particular all ten pairwise distances exceed $R/55$.
@@ -25,6 +27,16 @@ For any three approximate steps with common error $\epsilon$ from $A$ to $B$, [d
 [SlackReach](SlackReach.lean) tracks the additive cost in the earlier quadratic reach argument. [TwoStarts](TwoStarts.lean) shows that at $0\le\delta\le1/215$ some label is beyond three approximate steps from both the root and any specified first child. The direction is the root vector plus $513/1000$ of the child's vector. The rational parameters were proposed by numerical optimization. The proof checks the inequalities on the continuous domain.
 
 [SevenOrder](SevenOrder.lean) then shows that every seven-label sample at that tolerance can be relabeled as a chain of five steps plus one leaf attached to any of its six nodes. [SlackGram](SlackGram.lean) provides an integer pivot rule for combinations of approximate steps and support tests. No classification of the original thirteen-label trees is assumed.
+
+## Eight separated vertices
+
+[EightSpread](EightSpread.lean) proves that every full-dimensional homogeneous mono-unstable convex polyhedron in three-space has **eight actual vertices**, starting with the unique unstable vertex, with all pairwise distances greater than $R/1000$. The same ordered selection simultaneously has the support gap and approximate parent property above at $\delta=1/1000$. [SixSpread](SixSpread.lean) gives six vertices at the larger threshold $R/215$. The five-, six- and eight-point statements need not use nested selections.
+
+[ChainShape](ChainShape.lean) translates the seven-label reduction into six possible attachments. For each, use $u=Y_0+Y_1$ and the support inequality at label zero. On the surviving branches use a second direction specific to the attachment and the first outcome. All seven outcomes of each query are included. The proof files for attachments [0](Spread0.lean), [1](Spread1.lean), [2](Spread2.lean), [3](Spread3.lean), [4](Spread4.lean) and [5](Spread5.lean) use 13, 13, 13, 13, 19 and 19 positive definite integer forms respectively. These 90 tests are checked by the Lean kernel. Clarabel was used to propose directions and nonnegative coefficients. Its output is not trusted.
+
+In each check the assumed comparisons would make the weighted form nonpositive. Indeed for a direction $u=\sum a_iY_i$ one has $\|u\|\le R\sum |a_i|$, so the allowance in the support comparison is at most $3\delta R^2\sum |a_i|$. A step has allowance $\delta R^2$. Subtract these multiples of the squared root radius before combining. Strictly positive pivots contradict nonpositivity because $Y_0\ne0$.
+
+[TrueCorners](TrueCorners.lean) handles weak projections with duplicate and non-extreme labels. Every strict exposing radial functional traps its fiber. Rank descent forces such a fiber to contain the root. Keeping only true corners preserves the support condition and produces a weak tree on those corners. The argument for this step requires no ambient interior of the projected hull.
 
 ## Scope and replay
 

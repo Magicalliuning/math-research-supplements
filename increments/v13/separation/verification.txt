@@ -27,3 +27,28 @@ b3989fb41f15068a30b6d8021a6a24979db62bdd5ba447f13599b7728dce294a  ShortSlack.lea
 de56e21083652b6f0fcea99ee016bc843c5663808d52c51e94c43aaf1647112c  TwoStarts.lean
 'V13.Separation.escapeSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Separation.sevenPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+678f57ef335209aa0f0f37eaff5f49d94702b22db2fee5f4db0c52e8e1b00a80  ChainShape.lean
+'V13.Separation.encodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Separation.eightFromChains' depends on axioms: [propext, Classical.choice, Quot.sound]
+021deda12c87e7663d94acebd08b2dd894ce3c5657f98dd484d0b480f14272bb  SixSpread.lean
+'V13.Separation.noFiveSample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Separation.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+9d9efad2270dbdb67e20f477eb26588bf00b15a8a3d854d333dacd5deb2c701c  TrueCorners.lean
+'V13.Separation.rootCorner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Separation.cornersSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Separation.recoverCorners' depends on axioms: [propext, Classical.choice, Quot.sound]
+5651cd7b3eded657ba39b2c26c51d6d62642ed137b273377270469130a8669af  Spread0.lean
+'V13.Separation.Spread0.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+2c55255dd159bd64403893a3dabee821f8de30f11a1836b3d931e9fb3eb8149a  Spread1.lean
+'V13.Separation.Spread1.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+4786dc19ca6db25c0780bdc60014df2adcf30360108a316f57bde7256ec34586  Spread2.lean
+'V13.Separation.Spread2.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+a6b0beaf76ff1f2582d94b367bd69a1ddb37f6fdbe9598d064b6e999760a2d22  Spread3.lean
+'V13.Separation.Spread3.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+cb3bbbd3b8aae705857bf91c1fab35036ebd0224f1493ad913a52a77a1ddd633  Spread4.lean
+'V13.Separation.Spread4.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+4816c7943ddbd41263f28ffd5afd454222908899b9f8599c034efc359ebce7ef  Spread5.lean
+'V13.Separation.Spread5.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+75f69c11fd4c096f4bd03bc98e0ab1473385d13452026b7712c5e3cf0d9b46a2  EightSpread.lean
+'V13.Separation.noSevenSample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Separation.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
