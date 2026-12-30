@@ -197,3 +197,17 @@ DelacorteRadialBound.Nine.west_strict  [propext, Classical.choice, Quot.sound]
 DelacorteRadialBound.Nine.threshold_representative  [propext, Classical.choice, Quot.sound]
 DelacorteRadialBound.Nine.tie_corners  [propext, Classical.choice, Quot.sound]
 leanchecker replayed TieCorners
+
+f7f2c711d1a93f61437fb6afb845bd1f8685bf53c6b930070bfcc569a506b1b2  Adjacent.lean
+DelacorteRadialBound.Pack.Adjacent.cap  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Adjacent
+d04357cb24626882a01faf80a6918d0bc5e212dac904ab91868e23ef2ddfada7  RecordSide.lean
+DelacorteRadialBound.Pack.RecordSide.cap  [propext, Classical.choice, Quot.sound]
+leanchecker replayed RecordSide
+047b09c43ceb128c274382a2de18e73ab918b2ffa2f133e56c878ba488bc99ae  Opposite.lean
+DelacorteRadialBound.Pack.Opposite.cap  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Opposite
+b7d60d0f0555852793db2a5269e0b38f4ccf5a1af892f46f6a75227abf2ba45c  Upper9.lean
+DelacorteRadialBound.Nine.original_bound  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Nine.large_placement  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Upper9

@@ -139,3 +139,15 @@ Earlier [order-nine diagonal work](../a9-h4r2-core) had already excluded those p
 [TieCorners.lean](TieCorners.lean) proves that every order-nine board scoring **at least 298,864** places each of 60, 72 and 80 at a corner, including on the original board before normalization. This is a necessary condition. It does not give an upper bound of 298,864.
 
 With 60 at seat 0 and 72 at seat 8, the new [seat 1](NearAll1.lean) and [seat 9](NearAll9.lean) certificates for 80 give upper bounds **298,811** and **298,817**. These require no other fixed cells. Earlier exclusions for the other edge positions are used with a score-preserving board isometry.
+
+## A narrower unconditional interval at order nine
+
+[Upper9.lean](Upper9.lean) proves **a(9) ≤ 299,052** against the original maximum. Combined with the lower grid at 298,864 this leaves a gap of 188. The previous joint bound was 299,214. No search tree is assumed.
+
+| Row-major cells of (60,72,80) | Upper bound for all completions |
+|---|---:|
+| [0,8,72](Adjacent.lean) | 298,986 |
+| [0,8,80](RecordSide.lean) | 299,052 |
+| [0,80,8](Opposite.lean) | 298,976 |
+
+The theorem `large_placement` also shows that any score above 298,986 must come from the middle row after a board isometry. This does not settle any of the three frames at 298,864.
