@@ -4,6 +4,18 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Arbitrarily many ranks with one exceptional size
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**FieldProof.many_ranks_shadow**](ColorShadow.lean) proves both conclusions of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7) under this sufficient condition. Except for the members of one chosen size, **each member contains a point that occurs only in members of its own size**. That point may occur in arbitrarily many members and may be chosen separately for every member. There is no restriction on the number of occupied ranks.
+
+Equivalently call a point mixed if it lies in two members of different sizes. A nonlayer failure must have two members of different sizes each consisting entirely of mixed points. These are necessary conditions on the family itself.
+
+Let $Q$ be the mixed points. Each point outside $Q$ determines a rank. [ColorMoments](ColorMoments.lean) allows a separate nonzero multiplier at each low test for every rank, or more generally for each color determined in this way. In a dependence, every low test using a point outside $Q$ vanishes even after an arbitrary reweighting by color. At a test $S$ inside $Q$, proceed by induction on its size and freeze the multipliers at $S$. The reweighted moments vanish on $S\cup Q^c$ by the VC bound. Separating the rows according to the first point outside $Q$ now gives zero trace sums on each part, including the single color remaining inside $Q$. This proves vanishing for every reweighting at $S$.
+
+[ColorTransfer](ColorTransfer.lean) preserves these conclusions whenever all exterior coordinates are retained. With the usual binomial multipliers, [**RankCut.independent**](ColorRanks.lean) gives full row rank of ordinary rational incidence on the actual shadow. To classify equality, enlarge $Q$ by one member if necessary to obtain a member inside $Q$. Every exchange on it inherits the rank condition. Apply induction in dimension and the connected-member criterion below.
+
 ## Two arbitrary ranks separated in either direction, and a field-valued criterion
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
