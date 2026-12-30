@@ -32,6 +32,10 @@ The conductor theorem assumes the field list, the local bounds and the stated co
 
 These results do not by themselves prove the arithmetic image condition or the distribution of traces.
 
+## Rotations and moments
+
+For a probability distribution on a three-sphere invariant under rotations mixing the first coordinate with each other coordinate, `Rotation.lean` differentiates an invariant mixed moment. The sum of the three derivative identities gives the recurrence (n + 4) M(n + 2) = (n + 1) M(n) and the first moment vanishes. The recurrence and mass determine the moment sequence.
+
 ## Reproduction
 
 Use Lean 4.34.1 and the Mathlib revision in `lakefile.toml`. Run the following in this directory.
@@ -41,6 +45,7 @@ lake update
 lake exe cache get
 lake build
 lake env lean AuditTransfer.lean
+lake env lean AuditRotation.lean
 lake env lean AuditLinear.lean
 lake env lean AuditJ.lean
 lake env lean AuditConductor.lean
