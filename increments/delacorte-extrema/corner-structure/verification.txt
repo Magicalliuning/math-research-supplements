@@ -235,3 +235,13 @@ DelacorteFilter.Four.full_core  [propext, Classical.choice, Quot.sound]
 DelacorteFilter.Four.incompatible  [propext, Classical.choice, Quot.sound]
 DelacorteFilter.Four.zero  [propext, Classical.choice, Quot.sound]
 leanchecker replayed SplitTests
+
+7cf1b7f4db8c2082fe0ca118ec7117f16b6ff2559063b6d7a697609916cc4c75  Force84.lean
+OMA guard: ok oeis-a261177.R1.H1.R1.H4.R2.H2.R1.H1.R1.H2
+OMA.solution [propext, Classical.choice, Quot.sound]
+Force84.Pack.Nested.cap [propext, Classical.choice, Quot.sound]
+Force84.Pack.SymForce10k84d11.cap [propext, Classical.choice, Quot.sound]
+Force84.outside [propext, Classical.choice, Quot.sound]
+Force84.forced [propext, Classical.choice, Quot.sound]
+Force84.solved [propext, Classical.choice, Quot.sound]
+leanchecker replayed the guarded source

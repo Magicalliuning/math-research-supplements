@@ -165,3 +165,9 @@ The theorem `large_placement` also shows that any score above 298,986 must come 
 ## Why tests must sometimes be combined
 
 [SplitTests.lean](SplitTests.lean) gives two integral assignment tests on four rows. One demands at least two fixed points, the other at most one. Every possible edge is supported in each test, so their separate stable set is the entire graph. No assignment satisfies both. Adding the two inequalities gives a valid further test that immediately deletes every edge. This is a counterexample about the filtering method alone.
+
+## Corner exclusion at order 10
+
+[Force84.lean](Force84.lean) proves that if the printed label 84 misses all four corners, the score is at most **593,368**. All other labels are free. This forces the corner even at equality with the known score of 593,378.
+
+The same file proves the exact [upstream H2](https://github.com/lefttosolve2/open-math-agents/blob/b73c5ac52ad10a98dac565d3e749394f6c72ac60/reductions/oeis-a261177.R1.H1.R1.H4.R2.H2.R1.H1.R1.lean). It passes from a full-board bound to the required cover on canonical composite placements via Hall duality. The other child remains separate. The coefficients and the nested prefix calculation are checked over integers. Reflection and coordinate exchange preserve each price entry and the exclusion mask, so 15 representative cells cover all 100 positions.
