@@ -1,0 +1,17 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Author checks, selected SHA-256 and transitive axioms from staged builds.
+174d9917882ffc0fd2a5ef5a9fc628c2720fe66086a57be1ad3e829f42b89c1b  WidePlane.lean
+'V13.Wide.detCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Wide.turnCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+cb7a89c3866bef1ea2faab6e954b36de0003b4dca331145a22b584d261ac4612  WidePrice.lean
+'V13.Wide.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Wide.variationIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Wide.gapCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+b2d4a421f65eaccdb1d98a937d129ce4c868de2bb0b947086c26e5ed3b5433b6  WideCheck.lean
+'V13.Wide.keepTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Wide.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Wide.stress' depends on axioms: [propext, Classical.choice, Quot.sound]
+21bdf05042a59d8bd2dc50693faa5d30a6578cf2fd59815e503a04154a9720e4  WideLift.lean
+'V13.Wide.Near.tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Wide.Near.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
