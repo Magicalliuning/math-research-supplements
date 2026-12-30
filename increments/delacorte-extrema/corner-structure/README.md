@@ -177,3 +177,19 @@ The same file proves the exact [upstream H2](https://github.com/lefttosolve2/ope
 [Force60.lean](Force60.lean) proves that if the printed label 60 misses all four corners, the score is at most **1,101,631**. All other labels are free. This forces the corner even at equality with the known score of 1,101,739.
 
 The same file proves the exact [upstream H2](https://github.com/lefttosolve2/open-math-agents/blob/1ce75bacc93475f210eecc2360c95d7fa0f6b8ad/reductions/oeis-a261177.R1.H1.R1.H4.R2.H2.R1.H2.R1.lean). It passes from a full-board bound to the required cover on canonical composite placements via Hall duality. The other child remains separate. The coefficients and the nested prefix calculation are checked over integers. Reflection and coordinate exchange preserve each price entry and the exclusion mask, so 21 representative cells cover all 121 positions.
+
+## A common verification for both coordinates
+
+[OneAxis.lean](OneAxis.lean) proves that identical coordinate arrays, identical transition adjustments and equal pinned biases at every charged prefix let one verification of the transition and charge inequalities suffice for both coordinates. The two coordinate paths may be completely different. A divisor-to-chain lookup also suffices to prove that no cost was counted twice.
+
+## Checking an unpinned divisor class
+
+[PrefixSets.lean](PrefixSets.lean) gives a smaller check for an unpinned group of multiples. A prefix of length ⌊n²/d⌋ with distinct labels all divisible by d contains every required label. Thus the verifier may count the entries, test inclusion in one direction and check the inverse indices. The resulting certificate implies the full nested conditions, including all bounds on the biases and scales.
+
+## Bounds on the number of labels outside a region
+
+[Quota.lean](Quota.lean) adds one nonnegative bonus to the linear test for every selected label whose cell misses a selected region. If even this rewarded assignment cannot reach the original threshold plus k bonuses, fewer than k such labels can miss. Taking k equal to one can force several labels at once. The argument applies to arbitrary positive orders and arbitrary sets of labels and allowed cells. The final implication to board scores uses the checked nested projections.
+
+## Two distinguished corners at arbitrary order
+
+[TwoMarks.lean](TwoMarks.lean) uses the simultaneous symmetry theorem. At any side length at least three, suppose every board above the proposed threshold puts the same two distinct labels at corners. Then the full upper bound is equivalent to checking the first at the origin and the second at either the next corner along the top side or the opposite corner. The proof constructs the isometry on all cells and retains the label order. The corner condition is a necessary input to this rule.

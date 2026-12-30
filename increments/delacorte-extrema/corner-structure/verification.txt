@@ -255,3 +255,24 @@ Force60.outside [propext, Classical.choice, Quot.sound]
 Force60.forced [propext, Classical.choice, Quot.sound]
 Force60.solved [propext, Classical.choice, Quot.sound]
 leanchecker replayed the guarded source
+
+e8260b57ef6181599bf8310de7fbb6f5dc221593813c4b6a013ab9880a1239a7  OneAxis.lean
+DelacorteRadialBound.Pack.Nested.Bundle.bothAxes  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Nested.distinct_keys  [propext, Classical.choice, Quot.sound]
+leanchecker replayed OneAxis
+e243ab73b61a81fcbf6a6b69073d3a2c56984d985e67c7c215ed3afaffbff722  PrefixSets.lean
+DelacorteRadialBound.Pack.Nested.described  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Nested.shortcut  [propext, Classical.choice, Quot.sound]
+leanchecker replayed PrefixSets
+51f8d014c23c2179b51871a1223da523706cf4696600af477030017df4a7f758  Quota.lean
+DelacorteFilter.count  [propext, Classical.choice, Quot.sound]
+DelacorteFilter.accepting  [propext, Classical.choice, Quot.sound]
+DelacorteFilter.quota  [propext, Classical.choice, Quot.sound]
+DelacorteFilter.all_inside  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Nested.placement_quota  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Quota
+04ca8f164e5673f3780b1e14bc07bcb33d24592094cc5aa085bd408963a5d013  TwoMarks.lean
+DelacorteRadialBound.Two.isometry  [propext, Quot.sound]
+DelacorteRadialBound.Two.normalize  [propext, Quot.sound]
+DelacorteRadialBound.Two.bound  [propext, Classical.choice, Quot.sound]
+leanchecker replayed TwoMarks
