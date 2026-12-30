@@ -1,0 +1,25 @@
+# Integer bounds along a constrained weak path
+
+Liuning Peng · 30 December 2026 · Lean 4.33.1 · AI-assisted with OpenAI Codex
+
+The [vertex-count problem](https://lefttosolve.com/physics/p/fewest-vertices-homogeneous-mono-unstable-polyhedron) leads to paths of positions measured from the volume centroid. A weak step from $X$ to $Y$ means $Y\cdot Y\le X\cdot Y$. This directory gives a support test for all intermediate positions at once, with a prescribed rectangle for the last position. The overall vertex question remains open.
+
+## A path of arbitrary length
+
+Let $R,V$ be orthogonal vectors of the same positive norm. A path $X_0,\ldots,X_d$ starts at $R$. Its terminal position satisfies $32768 X_d=xR+yV$ for real $x,y$ in a closed rectangle with integer endpoints. Intermediate positions can use all three dimensions. No condition of strictness, planarity, or distinctness is imposed on the steps.
+
+[ArcFold.plane](ArcFold.lean) takes one nonnegative integer multiplier per step, a positive integer scale, and an index $i$ from $1$ through $d$. If its Boolean check passes, then throughout this continuous family
+
+$$
+ a\|R\|^2 + (bR+cV)\cdot X_i\ge 0 .
+$$
+
+The more general [costCheck](ArcFold.lean) supports separate coefficients at every intermediate position in a single test. This is a sufficient certificate. No claim is made that every true inequality has such a certificate.
+
+[ArcStep](ArcStep.lean) eliminates intermediate vectors successively. An integer row bounds the scaled partial cost from below by a constant times $\|R\|^2$, a linear functional of the current vector, and a multiple of its squared norm. Add a nonnegative multiple of the new weak step to the lower bound, complete one square, and clear the positive pivot. At the end, [ArcMinimum](ArcMinimum.lean) checks the two remaining univariate quadratics. It uses the stationary point only for a convex quadratic with its minimum in the interval. This also handles negative and zero final pivots and collapsed intervals.
+
+This extends the [short-walk tests](../shortfan/README.md). Background on the homogeneous problem includes [Bozóki et al.](https://arxiv.org/abs/2401.17906v2) and earlier use of conditional support bounds in [0thomas's computational submission](https://github.com/lefttosolve2/open-math-agents/pull/375363). No priority claim is intended.
+
+## Replay
+
+Use the pinned dependencies in the parent directory and run `lake env bash arcs/replay.sh` there. [Source hashes](sources.sha256) cover the imports. [Verification](verification.txt) records successful author checks in fresh output directories against hash-checked dependencies. No platform acceptance or independent review is claimed.
