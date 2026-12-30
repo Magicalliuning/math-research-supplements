@@ -5,7 +5,7 @@ The target is the [Formal Conjectures statement](https://github.com/google-deepm
 The classical theorem is due to the work culminating in [Barnet-Lamb, Geraghty, Harris and Taylor, Corollary 8.9](https://virtualmath1.stanford.edu/~rltaylor/cy2fin.pdf).
 This directory does not prove the full conjecture.
 
-[The geometric theorem and list reduction](F387/Geometric.lean) use F387's actual definition of geometric complex multiplication. The only arithmetic implication still needed for the list reduction is that geometric CM over the algebraic closure forces membership in the thirteen rational j-values. Both universal F387 law goals remain explicit arguments. Their implementations have not been replayed here.
+[The reduction to three explicit inputs](F387/Periods.lean) proves the interval conclusion from the two F387 law goals and [the rational period-lattice classification](SatoTateElliptic/PeriodInput.lean). It proves the implication from a noninteger geometric endomorphism to a multiplier of the normalized lattice. The [separate D01 application](Port436/Classification.lean) establishes the classification on Lean 4.36.0. The reduction is on Lean 4.34.1. These have not been linked in one Lean environment. The large upstream proofs of both universal F387 law goals are also outside the verified subset.
 
 [The trace identity](F387/Inflation.lean) is proved for the original equation outside finitely many primes. The rank is computed from the period basis. The [Haar half-trace law](SatoTateElliptic/HaarTrace.lean) follows from left invariance.
 
@@ -199,3 +199,9 @@ lean -j1 -R "$ST" "$ST/Port436/Classification.lean"
 ```
 
 The two toolchains use different Mathlib revisions. This is a statement comparison and a separate proof on 4.36.0. It does not link 4.36.0 compiled files into the F387 environment.
+
+## From geometric endomorphisms to lattice multipliers
+
+`F387/Periods.lean` uses the differential of the original Weierstrass equation to pull back the period lattice. The shifted x-coordinate is even and doubly periodic. Its principal part and differential equation give precisely g₂ = c₄/12 and g₃ = c₆/216 by `PeriodIdentity.recognize`. A noninteger geometric endomorphism gives a noninteger multiplier through F387's `Spark.sounding`. This proves `period_cm_of_geometric`.
+
+Compile after `Geometric`, `PeriodInput` and `PeriodIdentity`, adding the upstream modules `BSD.P6.Prim.Acquire.Spark`, `BSD.P6.Prim.Curve`, `BSD.P6.Star.Arch` and `BSD.Common.GS.LatticeRank`. Run `AuditPeriods.lean`. The two law goals and the exact statement `PeriodClassification` are explicit premises of `of_period_classification`. The classification check on Lean 4.36.0 above does not discharge that premise inside Lean 4.34.1.
