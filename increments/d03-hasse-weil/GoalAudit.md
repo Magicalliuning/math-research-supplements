@@ -1,0 +1,9 @@
+# Final conditional endpoint
+
+The local proof chain ends at [GoalAudit.lean](GoalAudit.lean). Both continuation predicates are copied verbatim from the [Formal Conjectures statement](https://github.com/google-deepmind/formal-conjectures/blob/afa871bc41c37d66121cea679f4e2c3553ac5e7a/FormalConjectures/Wikipedia/HasseWeil.lean#L50-L67) with its original license notice. The standalone check uses Lean 4.34.1. The upstream file itself targets another toolchain.
+
+`HasseWeil.conditional_common` proves that the same function satisfies both predicates for every elliptic curve over every number field, including fields at arbitrary universe levels. Its only nonstandard input is the original proposition [HasseWeilWithTrueFactors](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/FontaineMazur/Automorphy/HasseWeil/EulerFactors/Statement.lean#L17). The global proof [hasseWeilTrue](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/FontaineMazur/Conclusions/Parameters.lean) is not imported in this check.
+
+The local assumptions left in [BadPlaces](BadPlaces.md) and [OneVector](OneVector.md) are no longer necessary. The final argument uses the cyclotomic twist of the ordinary Tate module. [LocalLine](LocalLine.md) constructs a signed vector at each multiplicative place. The analytic proof retains any additional roots and [avoids their zeros](Excess.md), so comparison of the exact dimensions of inertia invariants and local information at additive places are both unnecessary.
+
+For a replay from scratch use [Replay.md](Replay.md) through the original Audit module, followed by the list in [Global.md](Global.md). With the same LEAN_PATH and pinned toolchain, finish with `lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false GoalAudit.lean`. The resulting type and axiom reports apply to the conditional implications only.
