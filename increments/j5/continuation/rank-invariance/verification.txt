@@ -1,0 +1,34 @@
+Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Author checks. Build, replay and axiom lines extracted from successful module runs.
+
+Building BernsteinCore
+4dd073bd41e2a794cb5f455d326c4c72c661d0608b257e98c016e00df7a346fc  BernsteinCore.lean
+'Qutrit.BernsteinCore.sectionOK_small' depends on axioms: [propext]
+'Qutrit.BernsteinCore.sectionOK_single_large' depends on axioms: [propext, Quot.sound]
+'Qutrit.BernsteinCore.sectionOK_six_one' depends on axioms: [propext, Quot.sound]
+'Qutrit.BernsteinCore.getElem?_eq_of_eq_map' depends on axioms: [propext, Quot.sound]
+Replaying BernsteinCore
+replaying BernsteinCore
+verified BernsteinCore
+Building BernsteinPoly
+df5d608a9c2ccb0370294970d142923654c8c884112130072ecd0976bb1409bc  BernsteinPoly.lean
+Replaying BernsteinPoly
+replaying BernsteinPoly
+verified BernsteinPoly
+Building PrefixesPoly
+89114384b712c515e7fc182cd3c8f7abd01503e7620437b8ed3c11d650c9357a  PrefixesPoly.lean
+Replaying PrefixesPoly
+replaying PrefixesPoly
+verified PrefixesPoly
+Building PrefixRankInvariant
+7ab032e05bb2db79e7eee894765bd48500be57b89653310267befd55cefca2ec  PrefixRankInvariant.lean
+'Qutrit.PrefixRankInvariant.expand_irrel' depends on axioms: [propext, Quot.sound]
+'Qutrit.PrefixRankInvariant.group_irrel' depends on axioms: [propext, Quot.sound]
+'Qutrit.PrefixRankInvariant.check0' depends on axioms: [propext]
+'Qutrit.PrefixRankInvariant.check1' depends on axioms: [propext]
+'Qutrit.PrefixRankInvariant.check2' depends on axioms: [propext]
+'Qutrit.PrefixRankInvariant.check3' depends on axioms: [propext]
+'Qutrit.PrefixRankInvariant.section_irrel' depends on axioms: [propext, Quot.sound]
+Replaying PrefixRankInvariant
+replaying PrefixRankInvariant
+verified PrefixRankInvariant

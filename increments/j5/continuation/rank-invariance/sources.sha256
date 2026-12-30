@@ -1,0 +1,4 @@
+4dd073bd41e2a794cb5f455d326c4c72c661d0608b257e98c016e00df7a346fc  ../../../2026-12-30/two-qutrits/BernsteinCore.lean
+df5d608a9c2ccb0370294970d142923654c8c884112130072ecd0976bb1409bc  ../../../2026-12-30/two-qutrits/BernsteinPoly.lean
+89114384b712c515e7fc182cd3c8f7abd01503e7620437b8ed3c11d650c9357a  ../../../2026-12-30/two-qutrits/PrefixesPoly.lean
+7ab032e05bb2db79e7eee894765bd48500be57b89653310267befd55cefca2ec  PrefixRankInvariant.lean
