@@ -1,0 +1,24 @@
+import WeilGram
+
+#print axioms QuquintWeilGram.purity_eq_sum_rect_sq
+#print axioms QuquintWeilGram.weilGram_posSemidef
+#print axioms QuquintWeilGram.weilGram_isHermitian
+#print axioms QuquintWeilGram.weilGram_trace
+#print axioms QuquintWeilGram.weilGram_trace_sq
+#print axioms QuquintWeilGram.weilEv_nonneg
+#print axioms QuquintWeilGram.weilEv_sum
+#print axioms QuquintWeilGram.weilEv_sum_sq
+#print axioms QuquintWeilGram.purity_sub_welch_eq_sum_weilEv_sq
+#print axioms QuquintWeilGram.purity_ge_one_thirteenth
+#print axioms QuquintWeilGram.weilEv_window_of_lt_49_625
+#print axioms QuquintWeilGram.weilGram_rayleigh_bounds_of_lt_49_625
+#print axioms QuquintWeilGram.evenKernel_bounds_of_lt_49_625
+#print axioms QuquintWeilGram.collision_and_autocorr_bounds_of_lt_49_625
+#print axioms QuquintWeilGram.quadraticLagrangian_collision_bounds_of_lt_49_625
+#print axioms QuquintWeilGram.fourier_collision_bounds_of_lt_49_625
+#print axioms QuquintWeilGram.dual_gram_lt_37_325_of_lt_49_625
+#print axioms QuquintWeilGram.selfConv_lt_37_325_of_lt_49_625
+#print axioms QuquintWeilGram.purity_ge_49_625_of_flat
+#print axioms QuquintWeilGram.weilGram_eq_diagonal_of_flat_49_625
+#print axioms QuquintWeilGram.weilGram_splitAlltop_eq_diagonal
+#print axioms QuquintWeilGram.weilGram_irredCubic_eq_diagonal

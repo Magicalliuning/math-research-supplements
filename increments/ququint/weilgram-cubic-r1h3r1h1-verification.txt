@@ -1,0 +1,52 @@
+Verification Manifest: WeilGram + WeilGramCubic + R1H3R1H1_R1
+Date: 2026-12-30 (UTC+8)
+Author: Liuning Peng (@Magicalliuning), with Antigravity (Gemini Neon XHigh)
+Toolchain: Lean 4.33.1 + Mathlib (windows DESKTOP-3AICI8F, lean -j1 -M10600 -DwarningAsError=true)
+
+1. WeilGram.lean (1271 lines, 22 exported theorems)
+   - Compile: WG_ELAPSED=936.00s, WG_MAXRSS=6547236 KiB (~6.55 GB), exit 0 (-DwarningAsError=true)
+   - Audit (WeilGramCheck.lean): WGCHK_ELAPSED=205.72s, WGCHK_MAXRSS=6583668 KiB (~6.58 GB), exit 0
+   - Axioms (all 22 theorems): strictly [propext, Classical.choice, Quot.sound]
+     purity_eq_sum_rect_sq, weilGram_posSemidef, weilGram_isHermitian, weilGram_trace,
+     weilGram_trace_sq, weilEv_nonneg, weilEv_sum, weilEv_sum_sq,
+     purity_sub_welch_eq_sum_weilEv_sq, purity_ge_one_thirteenth, weilEv_window_of_lt_49_625,
+     weilGram_rayleigh_bounds_of_lt_49_625, evenKernel_bounds_of_lt_49_625,
+     collision_and_autocorr_bounds_of_lt_49_625, quadraticLagrangian_collision_bounds_of_lt_49_625,
+     fourier_collision_bounds_of_lt_49_625, dual_gram_lt_37_325_of_lt_49_625,
+     selfConv_lt_37_325_of_lt_49_625, purity_ge_49_625_of_flat,
+     weilGram_eq_diagonal_of_flat_49_625, weilGram_splitAlltop_eq_diagonal,
+     weilGram_irredCubic_eq_diagonal
+
+2. WeilGramCubic.lean (217 lines, 11 exported theorems)
+   - Compile: WGC_ELAPSED=435.84s, WGC_MAXRSS=6047892 KiB (~6.05 GB), exit 0 (-DwarningAsError=true)
+   - Audit (WeilGramCubicCheck.lean): WGCCHK_ELAPSED=198.67s, WGCCHK_MAXRSS=6403516 KiB (~6.40 GB), exit 0
+   - Axioms (all 11 theorems): strictly [propext, Classical.choice, Quot.sound]
+     weilGram_trace_cube_eq_sum_ev, purity_sq_le_weilGram_trace_cube,
+     one_div_169_le_weilGram_trace_cube, weilGram_cubic_lower_identity,
+     weilGram_cubic_upper_identity, weilGram_cubic_corridor_of_lt_49_625,
+     purity_ge_49_625_of_weilGram_trace_cube_le, purity_ge_49_625_of_weilGram_trace_cube_ge,
+     purity_ge_49_625_of_weilGram_trace_cube_ge_const, weilGram_trace_cube_splitAlltop,
+     weilGram_trace_cube_irredCubic
+
+3. R1H3R1H1_R1.lean (reductions/two-ququint-maximal-stabilizer-entropy.R1.H3.R1.H1.R1.lean)
+   - Compile: R1H3R1H1_R1_ELAPSED=764.39s, MAXRSS=6628788 KiB (~6.63 GB), exit 0 (-DwarningAsError=true)
+   - Audit: R1H3R1H1_R1_CHK=212.55s
+   - Axioms (OMA.R_two_ququint_maximal_stabilizer_entropy_R1_H3_R1_H1_R1.main):
+     strictly [propext, Classical.choice, Quot.sound]
+   - Upstream tools/lint.py: {"ok": true, "errors": []}
+   - Upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/407597
+     Status: OPEN, CI check=SUCCESS, 1-file diff, targeting merged unclaimed leaf R1.H3.R1.H1 (not yet merged)
+
+4. SHA-256 Checksums
+e6ec4eb16da0628ab6769670a9f17786cf9479cb60fb13d3695d89a6f4282b75  WeilGram.lean
+4a16cd46cb5256eca20391df4aee6fa57aa10363c36eb6b6acf01bc3cf6c825b  WeilGramCheck.lean
+fa5be15b47d1da84256b531b245ec6612ca32b078c579a7911d598f91e2e87f0  WeilGram.md
+98433cccec000d75e77749ffea0a32c4fab93af78dd9397fbb7c18a71fa61c7f  WeilGramCubic.lean
+0b8eef895fd558adfb4eaa1eda7dd3d5bc1d1a92e3ee1300e568edfd49b24769  WeilGramCubicCheck.lean
+3a28eb5f3c4e6fec07513079c5e2804ea9b8f21d5cc2873b614433c76430b58e  WeilGramCubic.md
+880a47cab7035f763e24f41168616bff08eeeb0300b2b4b411a10c344901be42  R1H3R1H1_R1.lean
+
+5. Honest Global Scope Note
+   - Author-verified (Lean 4.33.1 + Mathlib, zero sorry, standard axioms only) and published here.
+   - Upstream OMA PR #407597 is OPEN with CI SUCCESS (not yet merged).
+   - The full two-ququint stabilizer purity conjecture (purity ψ >= 49/625) remains OPEN.
