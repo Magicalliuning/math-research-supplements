@@ -1,0 +1,7 @@
+4dd073bd41e2a794cb5f455d326c4c72c661d0608b257e98c016e00df7a346fc  ../../../2026-12-30/two-qutrits/BernsteinCore.lean
+df5d608a9c2ccb0370294970d142923654c8c884112130072ecd0976bb1409bc  ../../../2026-12-30/two-qutrits/BernsteinPoly.lean
+89114384b712c515e7fc182cd3c8f7abd01503e7620437b8ed3c11d650c9357a  ../../../2026-12-30/two-qutrits/PrefixesPoly.lean
+7ab032e05bb2db79e7eee894765bd48500be57b89653310267befd55cefca2ec  ../rank-invariance/PrefixRankInvariant.lean
+e58e49f5886189bed77197496e6e01a810c4fb65cc6758f603b2fd7f366c4be6  ../../../2026-12-30/two-qutrits/BernsteinCoreExt.lean
+bc506d386c5a7b798e89472f7b0816e444ee49fb4f9ee2e354c2b71b094b09a3  ../../../2026-12-30/two-qutrits/certificates/PrefixesSixK1Entries.lean
+9f14a73e6b18e90ecc1f3ca58192aa03761a6b396ab6dbc283f8d64e2ba431cb  SharedSection0.lean
