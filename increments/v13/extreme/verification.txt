@@ -206,3 +206,17 @@ debdb94b0fd53e76cf99bae064c851ef251dafb14aecbf1bb73e2fe9480e96a6  JointBalance.l
 'V13.Orbit.Motion.correctOne' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.Motion.correctedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.Motion.corrected_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+719feb33702b13c5f326b210947013d3cb562820e865d170de488c9e16736462  NearestGrid.lean
+'V13.Orbit.Motion.halfGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+5cf3e7d34a044e7e743293cb45b6260b96376ec47672ee642a42633e718e6039  DiagonalBound.lean
+'V13.Orbit.Motion.closedPass_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.diagonalCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.excludesClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.diagonalFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.certify14' depends on axioms: [propext, Classical.choice, Quot.sound]
+4eda04a73375bd3450b6517cc3cf22b8d6fea4771c5fec3602244d3eca6cec54  DiagonalComplete.lean
+'V13.Orbit.Motion.useStrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.localStrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.uniformStrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.diagonalEventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.diagonal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

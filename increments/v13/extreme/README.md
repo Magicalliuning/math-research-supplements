@@ -227,6 +227,19 @@ $$
 
 These inequalities compensate for the actual common centroid shift. Any passing control provides a witness. Conversely a witness can be encoded at $F=0$ and hence passes. Numerical searches and optimizers are not proof inputs.
 
+## A single finite test for the stronger closed problem
+
+[V13.Orbit.Motion.diagonal_iff](DiagonalComplete.lean) shows that the following conditions are equivalent at each label count $n$.
+
+1. For every normalized list and rooted map, **no trace-one positive semidefinite metric** passes all weak tests.
+2. For some integer $N>0$, the single Boolean test $T(n,N,N)$ returns true.
+
+In fact the second condition then holds for every sufficiently large $N$. The two copies of $N$ serve as the metric parameter and the mesh denominator. In particular, **one successful diagonal test at 13 suffices to prove the answer 14**. This does not assert success at any particular denominator.
+
+[NearestGrid](NearestGrid.lean) rounds coordinates with error at most $1/(2N)$. In the direction test, replacing the conditioned row at a rounded point by $N$ times the pure row at the original point costs at most $(225/2+9)\|u\|^2$. The factor 9 bounds the unconditioned identity contribution by the normalized diameter and centered radius estimates. The six weights sum to at most $6N$, so the existing threshold still leaves a positive margin. This proves [the implication back to the entire continuous domain](DiagonalBound.lean), even at singular matrices. For the converse, strict positive combinations on the closed problem give a local positive gap. Multiply by a sufficiently large integer, round the coefficients and take a finite subcover. The fixed integer combinations then work at every sufficiently fine diagonal mesh.
+
+The closed problem includes passing projections which cannot be lifted. Failure of the diagonal tests alone does not certify a three-dimensional example. The earlier two-quantifier and compact-volume criteria retain exact equivalence to the original question without any extra assumption.
+
 ## Replay
 
 Prepare the Mathlib cache using [the parent project](../lakefile.toml). From that parent directory run `lake env bash extreme/replay.sh`. This compiles just the transitive source closure in [dependency order](sources.sha256). [Author checks](verification.txt) give the source hashes and transitive axioms of the new results from empty output directories using hash-matched prebuilt dependencies. Only successful module excerpts are included. There is no claim of independent review or platform acceptance.
