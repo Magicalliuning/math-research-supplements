@@ -1,0 +1,6 @@
+import SatoTateElliptic.LinearAlgebraBridge
+open SatoTateElliptic.LinearAlgebraBridge
+#print axioms isMaxCompact_SU2_of_pred
+#print axioms overQ_eq_top_of_congruence_lattice
+#print axioms trace_eq_of_jordan
+#print axioms quadratic_sub_one_sq_eq_zero

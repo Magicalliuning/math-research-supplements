@@ -1,3 +1,4 @@
 import SatoTateElliptic.PlaceTransfer
 import SatoTateElliptic.Conductor
 import SatoTateElliptic.EllipticPoints
+import SatoTateElliptic.LinearAlgebraBridge

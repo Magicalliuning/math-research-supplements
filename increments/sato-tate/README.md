@@ -21,6 +21,17 @@ The conductor theorem assumes the field list, the local bounds and the stated co
 
 `EllipticPoints.lean` proves modular invariance for the classical function E₄³/Δ and computes its values at the order-three and order-two elliptic points. The proof uses the stabilizers and the weight-four and weight-six transformation laws. It does not compute the other eleven rational CM values.
 
+## Rank-two linear algebra
+
+`SatoTateElliptic/LinearAlgebraBridge.lean` proves four independent facts used in comparing the arithmetic and compact groups.
+
+* A subgroup defined by determinant one and unitarity is maximal compact inside the determinant-one group. The argument diagonalizes the Hermitian square and bounds powers inside a compact set.
+* A rationally defined subgroup containing the matrices congruent to the identity in a full integral matrix lattice is the whole complex general linear group in dimension two. The statement gives the required rational polynomial criterion explicitly.
+* The two-dimensional generalized-eigenspace condition used for Jordan semisimplification preserves trace. In the repeated-root case the square of the shifted matrix vanishes.
+* In a characteristic-zero quadratic algebra with nonzero discriminant, a square-zero difference from one vanishes.
+
+These results do not by themselves prove the arithmetic image condition or the distribution of traces.
+
 ## Reproduction
 
 Use Lean 4.34.1 and the Mathlib revision in `lakefile.toml`. Run the following in this directory.
@@ -30,6 +41,7 @@ lake update
 lake exe cache get
 lake build
 lake env lean AuditTransfer.lean
+lake env lean AuditLinear.lean
 lake env lean AuditJ.lean
 lake env lean AuditConductor.lean
 ```
