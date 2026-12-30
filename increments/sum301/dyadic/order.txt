@@ -8,3 +8,13 @@ AuditAnnulusApplication
 AuditAnnulusRigidity
 AuditDirectDyadic
 AuditDyadicCompanion
+Absorb
+PrefixGrowth
+GuardedCounts
+AuditGuardedCounts
+OMAReductions/R_oeis_a301743_R1_H2_R1
+Window
+OMAReductions/R_oeis_a301743_R1_H2_R2
+Actual
+QueueSpectrum
+AuditQueueSpectrum
