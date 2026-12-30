@@ -4,6 +4,27 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Zhao–Ge 4.1 on at most ten used points, in every dimension
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**Sections.ten_all_shadow**](TenSupport.lean) proves both the inequality and the equivalence for equality whenever the union of the antichain has size at most ten. The ambient finite type can be larger. For $d\le2$ this uses [Zhao and Ge, Theorem 4.4](https://arxiv.org/pdf/2611.24505#page=7). For $d\ge4$ a failure needs at least $2d+3$ used points by the [one-middle-rank theorem](../../partial-results-20261228/shadows/ShadowOneMiddle.lean). The new case is $d=3$ on ten points. [**dimension_three_iff_windows_eleven**](TenSupport.lean) raises the minimum support size in the finite tests for each fixed missing-degree cap from ten to eleven.
+
+### The ten-point argument
+
+Use a minimal tight subfamily. The earlier fan theorem gives three core points $t,x,y$, two common missing extensions $z,w$, and five ordinary vertices $W$. All five core-plus-petal sets are actual members. The [trace obstruction](FanTrace.lean) allows us to choose $t$ occurring with $z$.
+
+Let $D$ be the exchange family at $t,x$. Its pair shadow is exactly the corresponding exchange graph of the triple shadow and has two more edges than $D$ has members. In $D$, the neighbors of $y$ are precisely $W$, and some edge inside $W$ is absent. At least five members contain $y$. Remove $y$ from these members to get $A$. Write $m$ for the number of ordinary edges of the exchange graph and $p,q$ for the numbers of ordinary neighbors of $z,w$. Partition the members avoiding $y$ by which of $z,w$ occur, deleting those points. Let $B,C,R,J$ be the parts for $z$ alone, $w$ alone, neither and both, respectively. With $\varepsilon=1$ if $zw$ is an edge and zero otherwise,
+
+$$m+p+q+\varepsilon+3\le |A|+|B|+|C|+|R|+|J|,\qquad |A|\le m.$$
+
+See [ExchangeAccounting](ExchangeAccounting.lean) and [OrdinaryCost](OrdinaryCost.lean). Graph edges among the five vertices are controlled by the graph $E$ of pairs extending $t$ in the original triple shadow. Let $U,V$ be the ordinary third points of $tz,tw$. [PetalGraph](PetalGraph.lean), [PetalDegrees](PetalDegrees.lean) and [ContactCount](ContactCount.lean) verify the hypotheses of the five-vertex lemma below. Each point pair occurring in some but not all members has more members through it than third points. Applied at $tz$, those members yield at least as many shadow edges as members by the local degree bound. Counting them within $U$ and through $w$ gives the required lower bound.
+
+* If $tzw$ is absent, $w$ cannot meet $t$, so $C,J$ are empty. The graph has at most seven edges and two triangles, hence $|R|\le2$. This forces $|B|$ above its support size. Its shattered pairs are disjoint from those of $A$ by the VC bound on $D$. If $|A|\ge6$, each part shatters at least four pairs. If $|A|=5$, $B$ must use just four points and cover every ordinary edge, although those edges cover all five points. See [OneAttachment](OneAttachment.lean).
+* Otherwise the [joint bound](ContactShape.lean) applies. It gives $|R|\le c(U)+c(V)\le2$, $|B|\le p$ and $|C|\le q$, forcing $J$ nonempty. Both $p,q$ are then positive and the sharper bounds $|B|+c(U)\le p$, $|C|+c(V)\le q$ force $|J|\ge4$. The same argument exchanging $t,y$ ensures that all three core points extend $zw$. As each pair has at most six third points, $J$ lives on at most three ordinary points. This contradicts Sperner's bound. See [TwinAttachment](TwinAttachment.lean).
+
+The kernel check on graphs is part of this proof. No enumeration of ten-point antichains is assumed.
+
 ## A five-vertex graph lemma for the petal analysis
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
