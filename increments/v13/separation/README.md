@@ -91,6 +91,17 @@ $$
 
 A further walk leaving $C$ can be bounded with the same ball. These inequalities retain the dependency on both endpoints even when the positions occupy three dimensions. For related bounds on earlier points see the support lemmas of [0thomas's proposed exclusion](https://github.com/lefttosolve2/open-math-agents/pull/375363).
 
+## One chain and an explicit allowance for side branches
+
+[Spine](Spine.lean) keeps a longest root-to-label chain in a rooted family on $n$ labels. If its length is $h$, every label is reached from one of its positions in at most $n-1-h$ extra steps. If attachment occurs at depth $t$, the number of extra steps is also at most $h-t$. The first bound counts labels before the first ancestor on the chain. The second uses maximality of its depth.
+
+In a passing observation with the volume support property and a nonzero root, the four-step obstruction gives $h\ge5$. Mark the position three steps before the end, at depth $d=h-3$. [BranchWindow](BranchWindow.lean) proves a common restriction. Every label is reached either from this mark in at most three steps, or from an earlier chain position in at most $n-4-d$ steps. The marked position and all earlier ones come from the same walk, so the preceding forward and backward inequalities apply jointly. [WalkStep](WalkStep.lean) supplies a recurrence for rational enclosing balls.
+
+* For thirteen labels $2\le d\le9$, with side allowance $9-d$.
+* For eight labels only $d=2,3,4$ remain, with side allowances $2,1,0$ respectively.
+
+This is a continuous restriction and does not exclude the three windows at eight labels. No sampled moment calculation forms part of the proof.
+
 ## Scope and replay
 
 For the earlier result with eleven points and a much smaller separation threshold measured in the difference body, see [Peng, Eleven separated vertices](https://hexagonmath.org/2612.01593v1). The present proofs use the support inequality directly. They do not require a ten-label exclusion. The [earlier reach argument](../Reach.lean) and [integer pivot method](../Pivot.lean) are reused or adapted. See [the parent formalization](../README.md) and [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) for the setting. No priority claim is made.

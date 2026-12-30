@@ -111,3 +111,16 @@ f05a8de5be71b2a238d0a0c1afb3c1e4764480793d502122d504ab490a5e0960  SupportCover.l
 'V13.FanCover.ballFromBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.FanCover.intermediate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.FanCover.followBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+465381b6cb5e13a2389931802a732de049c0a0944389f1a230b994206aff572f  Spine.lean
+'V13.FanCover.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.FanCover.attaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.FanCover.withSpine' depends on axioms: [propext, Classical.choice, Quot.sound]
+8fa3d0091da49ae3b79c514e406723821b420dd59e2c26cca5b1a14cedbaba67  WalkStep.lean
+'V13.FanCover.oneBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.FanCover.chainStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.FanCover.iterateBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+434d8af8b66a4c6729f3f3282fd1a7c0de73e8ff73f4d32f34e491a17e4db4ca  BranchWindow.lean
+'V13.FanCover.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.FanCover.smallWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.FanCover.window.intermediateBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.FanCover.window.supportBound' depends on axioms: [propext, Classical.choice, Quot.sound]
