@@ -1,0 +1,4 @@
+ae42f061fb54086e27965756aeaee05afa6dba8e97ac6774f262890e0b9c5276  ../weak-projection/WeakProjection.lean
+ea1e7ff9ae0b65b05e07671a27d6063a288f8fbc0da4f3f087c56dce9618985c  ../shift-detector/WeakShift.lean
+538a3eb71f2197ebac7d2cb5e4a7f03cf824c547f949142590c2cbb2b0ae61aa  ../anchored/WeakAnchored.lean
+8f7ae66a43cfb2e8e59d8e05284ca7eb024b94b60a219da890daa3db567e9b28  AnchorEndpoint.lean

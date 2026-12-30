@@ -1,0 +1,36 @@
+Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Author checks. Build, replay and axiom lines extracted from successful module runs.
+
+Building WeakProjection
+ae42f061fb54086e27965756aeaee05afa6dba8e97ac6774f262890e0b9c5276  WeakProjection.lean
+'Qutrit.WeakProjection.Test.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WeakProjection.pay_compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WeakProjection.kernel_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WeakProjection.simultaneous_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WeakProjection.strict_of_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying WeakProjection
+replaying WeakProjection
+verified WeakProjection
+Building WeakShift
+ea1e7ff9ae0b65b05e07671a27d6063a288f8fbc0da4f3f087c56dce9618985c  WeakShift.lean
+'Qutrit.WeakProjection.sandwiched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WeakProjection.shift_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WeakProjection.shift_detector' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying WeakShift
+replaying WeakShift
+verified WeakShift
+Building WeakAnchored
+538a3eb71f2197ebac7d2cb5e4a7f03cf824c547f949142590c2cbb2b0ae61aa  WeakAnchored.lean
+'Qutrit.WeakProjection.negative_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WeakProjection.anchored_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WeakProjection.strict_of_anchored' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying WeakAnchored
+replaying WeakAnchored
+verified WeakAnchored
+Building AnchorEndpoint
+8f7ae66a43cfb2e8e59d8e05284ca7eb024b94b60a219da890daa3db567e9b28  AnchorEndpoint.lean
+'Qutrit.WeakProjection.Endpoint.weak_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WeakProjection.Endpoint.lower_equality_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying AnchorEndpoint
+replaying AnchorEndpoint
+verified AnchorEndpoint
