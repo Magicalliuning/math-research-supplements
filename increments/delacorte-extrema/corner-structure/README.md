@@ -249,3 +249,15 @@ The proof uses the nested integer ledger, one common reward and the verified tra
 ## The three order-nine landmarks in one inequality
 
 [Marks9.lean](Marks9.lean) bounds the score plus 292 times the number of labels among 60, 72, 80 outside the corners by **299,125**. Hence every score above **298,833** forces all three corners. This is an earlier threshold than the 298,864 needed for the record. The stronger unconditional bound of 299,052 in [Upper9.lean](Upper9.lean) still applies.
+
+## The same corner criterion at sides ten, eleven and twelve
+
+Each row gives an unconditional bound on the score plus the bonus times the number of the two marked labels outside the four corners. The frame equivalence then follows from the two-mark isometry proof.
+
+| Side | Marks | Bonus | Total cap | Cap if either misses | Possible seat of the second mark after moving the first to 0 |
+|---|---|---:|---:|---:|---|
+| [10](Marks10.lean) | 84 and 90 | 584 | 593,957 | 593,373 | 9 or 99 |
+| [11](Marks11.lean) | 60 and 120 | 766 | 1,102,397 | 1,101,631 | 10 or 120 |
+| [12](Marks12.lean) | 120 and 144 | 1,084 | 1,937,184 | 1,936,100 | 11 or 143 |
+
+The threshold includes ties at the contest scores. These are two unrestricted residual frames per order. [Force84](Force84.lean) gives a stronger bound when 84 alone is known to be off a corner. Earlier geometric restrictions are credited in [the previous four-order work](../a10-a13-corner-locks). Each row here is a single assignment inequality using a common reward.
