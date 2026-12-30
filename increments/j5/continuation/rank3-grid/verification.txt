@@ -1,0 +1,65 @@
+Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Author checks. Build, replay and axiom lines extracted from successful module runs.
+
+Building BernsteinCore
+4dd073bd41e2a794cb5f455d326c4c72c661d0608b257e98c016e00df7a346fc  BernsteinCore.lean
+'Qutrit.BernsteinCore.sectionOK_small' depends on axioms: [propext]
+'Qutrit.BernsteinCore.sectionOK_single_large' depends on axioms: [propext, Quot.sound]
+'Qutrit.BernsteinCore.sectionOK_six_one' depends on axioms: [propext, Quot.sound]
+'Qutrit.BernsteinCore.getElem?_eq_of_eq_map' depends on axioms: [propext, Quot.sound]
+Replaying BernsteinCore
+replaying BernsteinCore
+verified BernsteinCore
+Building BernsteinCoreExt
+e58e49f5886189bed77197496e6e01a810c4fb65cc6758f603b2fd7f366c4be6  BernsteinCoreExt.lean
+'Qutrit.BernsteinCore.Ext.sectionOK_multi' depends on axioms: [propext, Quot.sound]
+Replaying BernsteinCoreExt
+replaying BernsteinCoreExt
+verified BernsteinCoreExt
+Building PrefixesSixK3Entries
+8cf44bdb34f9526d22a90b50e2f243843cc705831ff332d5e00e69af6c403185  PrefixesSixK3Entries.lean
+Replaying PrefixesSixK3Entries
+replaying PrefixesSixK3Entries
+verified PrefixesSixK3Entries
+Building PrefixesSixK3Corners0
+414c11b9eca6b0ef4daee944493b794154ef46eccc762913224a756b8a9ff9fd  PrefixesSixK3Corners0.lean
+Replaying PrefixesSixK3Corners0
+replaying PrefixesSixK3Corners0
+verified PrefixesSixK3Corners0
+Building VertexPage30
+26e8d03c5451bb1fcd6207214ed9c37e7c586590fa2359a072ee2ad13094bee3  VertexPage30.lean
+'Qutrit.VertexPage30.site_count' does not depend on any axioms
+'Qutrit.VertexPage30.sites_distinct' does not depend on any axioms
+'Qutrit.VertexPage30.all_vertices' depends on axioms: [propext]
+Replaying VertexPage30
+replaying VertexPage30
+verified VertexPage30
+Building CertificateLiterals
+ba249bef1b08d6fe6e0b7d32ab843f60b115b4a9ad43f5ed20c76664ad042d72  CertificateLiterals.lean
+Replaying CertificateLiterals
+replaying CertificateLiterals
+verified CertificateLiterals
+Building PrefixesSixK3Corners1
+8f43a57033c91d72bd617c9a535d6b4e6ac64a1f4092f275af4e2aa4dbfde050  PrefixesSixK3Corners1.lean
+Replaying PrefixesSixK3Corners1
+replaying PrefixesSixK3Corners1
+verified PrefixesSixK3Corners1
+Building VertexPage31
+250524b66d9e2952542724e99c3436fddff508f741a1603629fa4119694e5073  VertexPage31.lean
+'Qutrit.VertexPage31.site_count' does not depend on any axioms
+'Qutrit.VertexPage31.sites_distinct' does not depend on any axioms
+'Qutrit.VertexPage31.all_vertices' depends on axioms: [propext]
+Replaying VertexPage31
+replaying VertexPage31
+verified VertexPage31
+Building Rank3Vertices
+48ce525f688832505769fce1c2fcf3db93c97ce94b9b9dec8c8c64a8777ed5a8  Rank3Vertices.lean
+'Qutrit.Rank3Vertices.verified' depends on axioms: [propext, Quot.sound]
+'Qutrit.Rank3Vertices.size' does not depend on any axioms
+'Qutrit.Rank3Vertices.distinct' does not depend on any axioms
+'Qutrit.Rank3Vertices.square_count' does not depend on any axioms
+'Qutrit.Rank3Vertices.endpoint_witness' depends on axioms: [propext, Quot.sound]
+'Qutrit.Rank3Vertices.cover_checked' does not depend on any axioms
+Replaying Rank3Vertices
+replaying Rank3Vertices
+verified Rank3Vertices
