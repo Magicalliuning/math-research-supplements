@@ -4,6 +4,18 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## The empty trace pays the entire projection excess at separation d-1
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+Let all sizes be at least $d\ge1$ and suppose $|A\setminus B|\ge d-1$ for every two members with $|A|<|B|$. For **any** set of retained coordinates $Q$, [**FieldProof.single_credit**](AllTraceGap.lean) proves
+
+$$\#(F|_Q)\le \#\big((H_d(F)|_Q)\cup\{\varnothing\}\big)$$
+
+provided only the projected family has VC dimension at most $d$. This estimate does not require incomparability. In particular when the shadow already has the empty trace on $Q$ there is no extra unit.
+
+At $z\in Q$ restrict the positive link to the rows projecting to traces also realized without $z$. Its distinct traces give exactly the double section, of VC dimension at most $d-1$. This link retains separation $d-1$, so the full-distance projection theorem applies at that smaller dimension. Every projected $(d-1)$-face of the link lifts with $z$ in the original shadow. For the other lift choose a negative witness. If it is at least as large as the positive witness, it has one more available point outside $Q$. If it is smaller, it has at least $d-1$ points outside $Q$ by separation, enough for any nonempty trace. See [TraceLink](TraceLink.lean). Adjoin the empty trace once. Ordinary projection preserves this enlarged target, and summing the two section bounds proves the claim.
+
 ## Dimension three with any number of ranks at cross-rank distance two
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
