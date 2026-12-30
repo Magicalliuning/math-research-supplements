@@ -34,6 +34,15 @@ The D3Shell modules check the integral part of the cover for an observed path wi
 
 Combining this with the earlier [two possible positions](../shortfan/ShortPath.lean), [OnlyEndpoint.observedEndpoint](OnlyEndpoint.lean) leaves just **one root position** in a passing nonzero linear image with exactly eight true corners. Its weak tree on the corners must have a full seven-edge path starting at the root. The observation uses the original spatial volume centroid. The result permits additional labels hidden in projection. This is a restriction on observations and does not rule out a thirteen-vertex solid.
 
+## Switching the mark on the last path
+
+Write $x_i$ for the coordinate of the $i$th point in the root direction, in units of the root radius. [ArcTurn](ArcTurn.lean) gives the condition $x_3\le 2x_4+1$. For any nonpositive cut $b$ in units of $1/32768$, it therefore suffices to exclude two rectangles, using a different plane through the root for each.
+
+* Take the fourth position as the mark when $x_4\ge b$ and allow a three-step tail.
+* Otherwise take the third position, where $x_3\le 1+2b$, and allow a four-step tail.
+
+Here $b$ denotes the normalized cut. The code takes its integer numerator. The earlier mark has radius at least one third of the root radius by one-third support. It cannot be axial on the second branch, including when the last step comparison is an equality. The [conditional nine-corner theorem](ArcCorner.lean) requires both full rectangle exclusions at a common cut. It is independent of any asserted census of thirteen-vertex trees.
+
 ## Replay
 
 Use the pinned dependencies in the parent directory and run `lake env bash arcs/replay.sh` there. [Source hashes](sources.sha256) cover the imports. [Verification](verification.txt) records successful author checks in fresh output directories against hash-checked dependencies. No platform acceptance or independent review is claimed.
