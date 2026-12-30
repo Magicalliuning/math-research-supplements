@@ -1,0 +1,28 @@
+import AltSumCarryParity
+
+#print axioms Sum301.AltSumCarryParity.dsEven_add_dsOdd_eq_digitSum
+#print axioms Sum301.AltSumCarryParity.evenCarries_add_oddCarries_eq_carries
+#print axioms Sum301.AltSumCarryParity.dsEven_add_carry_eq
+#print axioms Sum301.AltSumCarryParity.dsOdd_add_carry_eq
+#print axioms Sum301.AltSumCarryParity.altSum_add_eq
+#print axioms Sum301.AltSumCarryParity.eleven_dvd_sub_altSum
+#print axioms Sum301.AltSumCarryParity.evenCarries_add_evenCarryEnds_eq
+#print axioms Sum301.AltSumCarryParity.evenCarries_add_oddCarryStarts_eq
+#print axioms Sum301.AltSumCarryParity.altSum_add_eq_carryStarts_ends
+#print axioms Sum301.AltSumCarryParity.abs_evenCarries_sub_oddCarries_le_carryStarts
+#print axioms Sum301.AltSumCarryParity.abs_altSum_defect_le_eleven_carryStarts
+#print axioms Sum301.AltSumCarryParity.carries_le_two_evenCarries_add_carryStarts
+#print axioms Sum301.AltSumCarryParity.carries_le_two_oddCarries_add_carryStarts
+#print axioms Sum301.AltSumCarryParity.two_mul_carryStarts_le_min_len_add_one
+#print axioms Sum301.AltSumCarryParity.two_mul_abs_altSum_defect_le_min_len
+#print axioms Sum301.AltSumCarryParity.le_maxNineRun_of_infix
+#print axioms Sum301.AltSumCarryParity.highCarries_le_maxZeroRun
+#print axioms Sum301.AltSumCarryParity.highCarries_le_max_maxNineRun
+#print axioms Sum301.AltSumCarryParity.carries_le_min_len_add_maxZeroRun
+#print axioms Sum301.AltSumCarryParity.carries_le_min_len_add_max_maxNineRun
+#print axioms Sum301.AltSumCarryParity.greedy_sum_maxZeroRun_le_sup_v10
+#print axioms Sum301.AltSumCarryParity.greedy_highCarries_le_sup_v10
+#print axioms Sum301.AltSumCarryParity.greedy_bounded_v10_implies_bounded_highCarries
+#print axioms Sum301.AltSumCarryParity.div3_sum_abs_altSum_defect_le_queue_bad3
+#print axioms Sum301.AltSumCarryParity.pos_density_implies_maxNineRun_unbounded
+#print axioms Sum301.AltSumCarryParity.fullGrowth_implies_maxNineRun_unbounded

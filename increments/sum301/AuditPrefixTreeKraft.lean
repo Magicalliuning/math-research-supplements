@@ -1,0 +1,24 @@
+import PrefixTreeKraft
+
+#print axioms Sum301.PrefixTreeKraft.A_succ_add_missingExtSum_eq
+#print axioms Sum301.PrefixTreeKraft.rightDef_le_missingExtSum
+#print axioms Sum301.PrefixTreeKraft.missingExtSum_le_ten_mul_rightDef
+#print axioms Sum301.PrefixTreeKraft.ten_mul_deadLeaves_le_missingExtSum
+#print axioms Sum301.PrefixTreeKraft.missingExtSum_telescoping_eq
+#print axioms Sum301.PrefixTreeKraft.kraft_deadLeaves_nat
+#print axioms Sum301.PrefixTreeKraft.kraft_deadLeaves_rat
+#print axioms Sum301.PrefixTreeKraft.unconditional_R_bad_count_le
+#print axioms Sum301.PrefixTreeKraft.unconditional_R_vanishing_pow10
+#print axioms Sum301.PrefixTreeKraft.unconditional_deadLeaves_vanishing_pow10
+#print axioms Sum301.PrefixTreeKraft.weierstrass_prod_ge_one_sub_sum
+#print axioms Sum301.PrefixTreeKraft.density_ratio_ge_one_sub_R_div_A
+#print axioms Sum301.PrefixTreeKraft.pos_density_implies_sum_R_div_A_le
+#print axioms Sum301.PrefixTreeKraft.sum_R_div_A_bounded_implies_small_tail
+#print axioms Sum301.PrefixTreeKraft.small_tail_R_div_A_implies_pos_density
+#print axioms Sum301.PrefixTreeKraft.pos_density_iff_sum_R_div_A_bounded
+#print axioms Sum301.PrefixTreeKraft.pos_density_iff_sum_missingExt_div_A_bounded
+#print axioms Sum301.PrefixTreeKraft.pos_density_iff_small_tail_R_div_A
+#print axioms Sum301.PrefixTreeKraft.a301743_unconditional_R_vanishing_pow10
+#print axioms Sum301.PrefixTreeKraft.summable_R_implies_disjunctive_and_unbounded_runs
+#print axioms Sum301.PrefixTreeKraft.summable_R_and_S0_implies_permutation
+#print axioms Sum301.PrefixTreeKraft.summable_R_and_S1_implies_permutation
