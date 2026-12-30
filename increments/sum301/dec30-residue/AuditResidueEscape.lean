@@ -1,0 +1,13 @@
+import ResidueEscape
+#print axioms OMA.R_oeis_a301743_R1_H2_R1_H2_R1_H2_R2.trunc
+#print axioms OMA.R_oeis_a301743_R1_H2_R1_H2_R1_H2_R2.quotient_cost
+#print axioms OMA.R_oeis_a301743_R1_H2_R1_H2_R1_H2_R2.inherited
+#print axioms OMA.R_oeis_a301743_R1_H2_R1_H2_R1_H2_R2.reach_mod
+#print axioms OMA.R_oeis_a301743_R1_H2_R1_H2_R1_H2_R2.class_cost
+#print axioms OMA.R_oeis_a301743_R1_H2_R1_H2_R1_H2_R2.capacity
+#print axioms OMA.R_oeis_a301743_R1_H2_R1_H2_R1_H2_R2.price
+#print axioms OMA.R_oeis_a301743_R1_H2_R1_H2_R1_H2_R2.priced_window
+#print axioms OMA.R_oeis_a301743_R1_H2_R1_H2_R1_H2_R2.pref_closed
+#print axioms OMA.R_oeis_a301743_R1_H2_R1_H2_R1_H2_R2.main
+#print axioms OMA.R_oeis_a301743_R1_H2_R1_H2_R1_H2_R2.decimal_scale
+#print axioms OMA.R_oeis_a301743_R1_H2_R1_H2_R1_H2_R2.uniform_obstruction
