@@ -1,0 +1,11 @@
+Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Author checks. Build, replay and axiom lines extracted from successful module runs.
+
+Building RangeWeights
+7a3725745b3a0152c3c247b430b8f070d01e13118f346356442b300738b85be8  RangeWeights.lean
+'Qutrit.Ranges.average_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Ranges.checked' does not depend on any axioms
+'Qutrit.Ranges.cubic_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying RangeWeights
+replaying RangeWeights
+verified RangeWeights
