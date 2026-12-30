@@ -5,6 +5,8 @@ The target is the [Formal Conjectures statement](https://github.com/google-deepm
 The classical theorem is due to the work culminating in [Barnet-Lamb, Geraghty, Harris and Taylor, Corollary 8.9](https://virtualmath1.stanford.edu/~rltaylor/cy2fin.pdf).
 This directory does not prove the full conjecture.
 
+The strongest result is [of_arithmetic](F387/Reduction.lean). Given the two F387 goals, a rank-two abelian-variety marking, one full integral image and the expected arithmetic trace off a finite set, it derives the exact interval limit. [The Haar half-trace law](SatoTateElliptic/HaarTrace.lean) is proved from left invariance, with no density formula assumed. The remaining inputs are listed in the final section.
+
 ## Counting transfer
 
 * `SatoTateElliptic/Portmanteau.lean` bounds a closed interval by continuous tents and restores the omitted primes in both the numerator and denominator. The proof includes singleton intervals.
@@ -44,6 +46,10 @@ For a probability distribution on a three-sphere invariant under rotations mixin
 
 `MomentLaw.lean` uses polynomial approximation on the unit interval from −1 to 1 and the uniqueness of finite measures tested on bounded continuous functions. Thus the moment calculation identifies the complete pushforward law.
 
+## Haar half trace
+
+`HaarTrace.lean` proves the pushforward identity directly for any compact subgroup of the complex general linear group given by determinant one and unitarity. It uses left translations by three explicit families of matrices to rotate the first column, then identifies the half trace with its first real coordinate.
+
 ## Reproduction
 
 Use Lean 4.34.1 and the Mathlib revision in `lakefile.toml`. Run the following in this directory.
@@ -53,6 +59,7 @@ lake update
 lake exe cache get
 lake build
 lake env lean AuditTransfer.lean
+lake env lean AuditHaar.lean
 lake env lean AuditMoment.lean
 lake env lean AuditSemicircle.lean
 lake env lean AuditRotation.lean
@@ -98,3 +105,9 @@ With the same F387 setup, build `OAI.NumberTheory.BirchSwinnertonDyer.BSD.P6.Pri
 `F387/Marked.lean` takes `Sato.Goal canonical` and `Law.Goal canonical` as explicit inputs. For one marking it needs rank two, a single full integral realization, the arithmetic Frobenius trace identity away from finitely many places, and the compact-group half-trace law. Rank elimination happens before forming the group, so no comparison of Haar measures across index casts is required.
 
 Compile `F387/Marked.lean` after `RankTwo` with the same pinned environment, then run `AuditMarked.lean`.
+
+## Arithmetic criterion
+
+`F387/Reduction.lean` assembles the group and measure calculations with the F387 marking. In `of_arithmetic` the remaining upstream inputs are `Sato.Goal canonical` and `Law.Goal canonical`. For a given rational elliptic curve one must still provide abelian-variety data and a marking of rank two such that one integral realization has full image and its arithmetic Frobenius trace agrees with the affine point-count trace away from a finite set. In particular there is no proof here that excluding the thirteen listed j-invariants supplies all these inputs.
+
+Compile `F387/Reduction.lean` after `Marked` with the optional F387 environment and the Mathlib modules built, then run `AuditReduction.lean`.

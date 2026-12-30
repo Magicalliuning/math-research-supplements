@@ -5,3 +5,4 @@ import SatoTateElliptic.LinearAlgebraBridge
 import SatoTateElliptic.Rotation
 import SatoTateElliptic.Semicircle
 import SatoTateElliptic.MomentLaw
+import SatoTateElliptic.HaarTrace
