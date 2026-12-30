@@ -1,5 +1,7 @@
 # Equal-size equal-sum integer blocks
 
+**Zero allowance.** [A direct sufficient condition on the original stock](zeroroom.md) · [Lean theorem](ZeroRoom.lean).
+
 **Triples of sum nine.** [All m, with explicit integer multiplicities](nine.md) · [Lean proof](Nine.lean).
 
 **Two sufficient tests.** [Complete batches and a dense interval](pairs.md) · [Lean theorem](PairReserves.lean).
