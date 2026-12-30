@@ -115,3 +115,19 @@ poles divided by a is 1/(s(s+a)). The integral follows by dominated
 convergence as a tends to zero, using the Perron difference formula and
 integrable bounds from SchoenfeldRH. A second lemma proves integrability
 for every y > 0.
+
+## Nonprincipal primitive characters
+
+[DirichletExplicit.lean](GRHLeastPrimeAP/DirichletExplicit.lean) derives the
+smoothed explicit formula for a primitive nonprincipal character by
+integrating the logarithmic derivative expansion against the Riesz kernel.
+The proof adapts the integration and summation argument of Sutherland's
+[SchoenfeldRH.Explicit.Formula](https://github.com/AndrewVSutherland/schoenfeld-rh-lean/blob/0e52d7b1a83fb548f6395546828a923a2e3d9627/SchoenfeldRH/Explicit/Formula.lean)
+to the two gamma factors.
+
+For even characters the pole term contributes −log N at a single cutoff.
+It becomes −2 log 2 after taking the three-scale combination. Odd characters
+have a different sequence of trivial zeros and a constant that cancels.
+Under GRH the nontrivial zero contribution is at most
+8√m (3 log q + 18). Including the other terms gives an upper bound
+(24 log q + 144)√m + 27 for the absolute value of the weighted sum.
