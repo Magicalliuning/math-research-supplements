@@ -1,8 +1,6 @@
-Lean 4.33.1. Author checks of both new modules against the clean ray build.
-See ../ray/verification.txt for the dependency replay.
+Lean 4.33.1. Clean author replay of the listed inputs.
 
-d73dffef3436e4e9d7fba654e5cc3ddbb46d80893d3567e7e4c9fcfce25e02ce  Substitution.lean
-9008dcac9de7409ace472427f5d25ae502a59cfbb3b6c2e65cb4876d3056b8ec  Premium.lean
+c5d67c51d4036d48aa74065b6784e1a2a206f439cfe4f194014426d0ee6e7f25 Interactions.lean
 
 'BerryInteractions.value_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BerryInteractions.commitment_sub' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -25,4 +25,4 @@ These inequalities quantify the effect of a coordinate improvement. The sign of 
 
 ## Replay
 
-Run `bash check.sh new-substitution` in this directory with Lean 4.33.1 and matching Mathlib on the search path. The script uses the pinned [ray proof](../ray/README.md), keeps its formal parameters and compiles the two new modules in the same clean unit after removing local imports. The [author verification](verification.txt) records the two source modules compiled against the clean ray build. This partial result does not by itself close any open Left to Solve step.
+Run `bash check.sh new-substitution` in this directory with Lean 4.33.1 and matching Mathlib on the search path. The script uses the pinned [ray proof](../ray/README.md), keeps its formal parameters and compiles the two new modules in the same clean unit after removing local imports. The [author verification](verification.txt) records the independent replay from an empty output directory, including the pinned dependencies and all four axiom checks in the combined unit. This partial result does not by itself close any open Left to Solve step.
