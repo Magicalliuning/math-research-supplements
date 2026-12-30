@@ -4,6 +4,18 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## The constant can replace any one shadow coordinate
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**FieldProof.PositiveSystem.bound**](PivotIncidence.lean) removes the equation at the empty face from the field-valued criterion below. For each nonempty subset $S$ of a member with $|S|<d$, require an equation over a common field, with weights allowed to depend on $S$, summing to one on $A\setminus S$ whenever $S\subseteq A\in F$. Then $|F|\le |H_d(F)|$.
+
+Take any $U\in H_d(F)$. Replace the moment at $U$ by the constant moment. If the resulting map annihilates a weighting, downward propagation kills all low moments whose indices are not contained in $U$. For any member containing $U$, the empty trace outside that member isolates it by incomparability. The weight there must therefore equal the constant moment, which is zero. This recovers the lost coordinate and proves injectivity even if the original incidence map is singular over that field.
+
+At equality, prescribe one on a second facet $T$ of the same $(d+1)$-face $E$, zero on the constant and all retained coordinates other than $T$. Every member containing $E$ has zero weight. [PivotFaces](PivotFaces.lean) uses this to show that any nonempty missing trace $B$ on $E$ has $|B|<d$ and every normalized equation at $B$ retains total one on every containing facet after deleting $B$.
+
+[**zero_or_high_shadow**](PivotResidues.lean) proves both conclusions when $p>d$ is prime and all sizes are congruent to zero modulo $p$, or all have the same residue greater than $d$. For common residue $d$ the [cardinality bound](PivotResidues.lean) also follows. The characteristic-zero version of the inequality with local equations was established in [ShadowLocal](../../partial-results-20261228/shadows/ShadowLocal.lean). No statement of full rank for the unmodified matrix follows from the pivot argument alone.
+
 ## Any number of occupied ranks in a residue class
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
