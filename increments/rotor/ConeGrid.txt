@@ -1,0 +1,21 @@
+Lean 4.33.1 • individual module results. Each listed module compiled to a fresh output directory.
+e3b70be8d6a74d6676ec190cb5e34fcb887c8f3b018944ddef96058c7ebcf5b9  Cone.lean
+Lean exit 0. Linter warnings 0.
+'RotorCone.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorCone.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorCone.southeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorCone.footprint' depends on axioms: [propext, Classical.choice, Quot.sound]
+484523d4077615ae23ea62bb1f9dc134132c7088e9fb6ae3c965b09077ee33ea  LinearGrid.lean
+Lean exit 0. Linter warnings 1.
+'RotorGrid.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorGrid.right_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorGrid.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorGrid.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+WorkCheck.lean reference SHA256 1f96fcaa24c2c4537902e0cd4508715a2aa8a9b17fc94422318a6a08e78d44d7
+
+96f7cea2860a37dbb3e700fb18b04d0510c02299804893ba5839fc667ec130ef  ArchivedDigitStep.lean
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+lean exit code: 0
+errors=0 warnings=0
+guard_ok=True marks=1
+AXIOMS: 'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
