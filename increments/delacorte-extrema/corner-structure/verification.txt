@@ -325,3 +325,8 @@ DelacorteRadialBound.Checkerboard.bump  [propext, Classical.choice, Quot.sound]
 DelacorteRadialBound.Pack.Nested.Projection.reserved  [propext, Classical.choice, Quot.sound]
 DelacorteRadialBound.Pack.Nested.Projection.improved  [propext, Classical.choice, Quot.sound]
 leanchecker replayed SparePenalty
+
+4f24a4e2e626092bc13d3db74c5c2dbd9221e5e6f902a21d9ae745d24072dae7  UnifiedPrice.lean
+DelacorteRadialBound.Pack.Nested.Projection.adjusted  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Nested.Projection.rebate  [propext, Classical.choice, Quot.sound]
+leanchecker replayed UnifiedPrice

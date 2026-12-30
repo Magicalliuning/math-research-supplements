@@ -231,3 +231,7 @@ The proof starts from the divisor variance identity. The term for divisor 1 is e
 ## One unit of rounding with an unused divisor class
 
 [SparePenalty.lean](SparePenalty.lean) keeps the full cost of any uncharged divisor classes when turning the prefix calculation into an assignment test. If 2 is uncharged, the side is at least two and T is even, it suffices to exclude the linear test at T + 1 to prove the actual bound T. Indeed four times the score plus the uncharged penalty is a multiple of eight and cannot lie strictly between 4T and 4(T + 2).
+
+## Signed rewards for geometric restrictions
+
+[UnifiedPrice.lean](UnifiedPrice.lean) gives an upper certificate for the original score plus an arbitrary sum of signed bonuses on label–cell pairs. All bonuses are in score units. If an off-corner placement earns a positive bonus, the same certificate gives a lower cap for that whole class. This permits one estimate to force several landmarks.
