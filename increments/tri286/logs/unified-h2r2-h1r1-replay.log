@@ -1,0 +1,23 @@
+# Clean Independent Replay Log — oeis-a286297.R1.H2.R2.H1.R1 (Stage 7B / PR #8)
+Host: k3s-compute (VM-203, /home/jizuo/locks/cpu-10.lock)
+Lean: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+File: reductions/oeis-a286297.R1.H2.R2.H1.R1.lean (8,868 lines, 519,825 UTF-8 bytes / 507.6 KiB)
+SHA256: ba87cf1879d11977c742ec6ad017734a2d74424fbed27756e2c25ab596a07aa6
+Import: OMAReductions.R_oeis_a286297_R1_H2_R2 (merged upstream PR #403564)
+
+## Live Upstream Lint Check
+tools/lint.py reductions/oeis-a286297.R1.H2.R2.H1.R1.lean data/catalog.json
+Result: {"ok": true, "module": "OMAReductions.R_oeis_a286297_R1_H2_R2_H1_R1", "theorem": "OMA.R_oeis_a286297_R1_H2_R2_H1_R1.main", "target": "OMA.R_oeis_a286297_R1_H2_R2.H1", "errors": []}
+
+## Strict Compile Check
+Command: lean -j1 -M10240 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -R src -o out/OMAReductions/R_oeis_a286297_R1_H2_R2_H1_R1.olean src/OMAReductions/R_oeis_a286297_R1_H2_R2_H1_R1.lean
+Elapsed: 361.70s
+MaxRSS: 9949676 KB (9.49 GiB)
+Exit code: 0 (zero errors, zero warnings, default 200,000 heartbeats)
+
+## Guard & Axiom Audit
+Elapsed: 7.75s, MaxRSS: 6560584 KB
+'OMA.R_oeis_a286297_R1_H2_R2_H1_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_oeis_a286297_R1_H2_R2_H1_R1.two_one_from_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_oeis_a286297_R1_H2_R2_H1_R1.flux_slope_ge_one_log_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_oeis_a286297_R1_H2_R2_H1_R1.flux_slope_ge_one_shift_free_l1_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]

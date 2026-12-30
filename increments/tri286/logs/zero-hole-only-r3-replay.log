@@ -1,0 +1,23 @@
+# Clean Independent Replay Log — oeis-a286297.R1.H2.R1.H1.R3.H1.R1 (Stage 9A / PR #10)
+Host: k3s-compute (VM-203, /home/jizuo/locks/cpu-5.lock)
+Lean: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+File: reductions/oeis-a286297.R1.H2.R1.H1.R3.H1.R1.lean (856 lines, 47,698 UTF-8 bytes / 46.6 KiB)
+SHA256: a7134a5e8c87bff4f091fa18f1a5847be1a2bdf302c258c69442ef7d90e27079
+Import: OMAReductions.R_oeis_a286297_R1_H2_R1_H1_R3 (merged upstream PR #403559)
+
+## Live Upstream Lint Check
+tools/lint.py reductions/oeis-a286297.R1.H2.R1.H1.R3.H1.R1.lean data/catalog.json
+Result: {"ok": true, "module": "OMAReductions.R_oeis_a286297_R1_H2_R1_H1_R3_H1_R1", "theorem": "OMA.R_oeis_a286297_R1_H2_R1_H1_R3_H1_R1.main", "target": "OMA.R_oeis_a286297_R1_H2_R1_H1_R3.H1", "errors": []}
+
+## Strict Compile Check
+Command: lean -j1 -M8192 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -R src -o out/OMAReductions/R_oeis_a286297_R1_H2_R1_H1_R3_H1_R1.olean src/OMAReductions/R_oeis_a286297_R1_H2_R1_H1_R3_H1_R1.lean
+Elapsed: 16.79s
+MaxRSS: 6764564 KB (6.45 GiB)
+Exit code: 0 (zero errors, zero warnings, default 200,000 heartbeats)
+
+## Guard & Axiom Audit
+Elapsed: 5.67s, MaxRSS: 6509404 KB
+'OMA.R_oeis_a286297_R1_H2_R1_H1_R3_H1_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_oeis_a286297_R1_H2_R1_H1_R3_H1_R1.window_from_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_oeis_a286297_R1_H2_R1_H1_R3_H1_R1.count_two_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZHO_R3_CLEAN_REPLAY_OK

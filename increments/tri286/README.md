@@ -4,6 +4,35 @@ Liuning Peng (@Magicalliuning), with OpenAI Codex (GPT-6) for mathematical devel
 
 [OEIS A286297](https://oeis.org/A286297) asks whether every column and both diagonal families are permutations of the nonnegative integers. The full conjecture remains open in this work.
 
+## 2×-relaxed window-free hole-only reduction for merged `R1.H2.R1.H1.R3.H1` (`R1.H2.R1.H1.R3.H1.R1`)
+
+[ZeroHoleOnlyR3.lean](ZeroHoleOnlyR3.lean) (guard: [ZeroHoleOnlyR3Guard.lean](ZeroHoleOnlyR3Guard.lean); standalone Lean 4.33.1 check against full `Mathlib` and the merged upstream parent `OMAReductions.R_oeis_a286297_R1_H2_R1_H1_R3`, zero `set_option`, default 200,000 heartbeats; [PR #407519](https://github.com/lefttosolve2/open-math-agents/pull/407519)) directly reduces the **already-merged** `ZeroFloor 2` zero-label step `OMA.R_oeis_a286297_R1_H2_R1_H1_R3.H1` (`#403559`) — which doubles the admissible zero-label logarithmic slack to `(1 - 1/2) * Nat.log 4 j` — to two completely decoupled, window-free pure-`ℕ` hole bounds that are **2× weaker** than `R1.H2.R1.H1.R1.H1.R5`:
+
+* **Unconditional greedy row-blocking (`window_from_holes`) + decoupled two-envelope contraction (`count_two_envelope`)**: `B_neg(t) = (1/16)*(C + log₄ t) + 4` and `B_pos(t) = (1/2)*(C + log₄ t) + 44`.
+* **Two completely decoupled pure-`ℕ` open hypotheses (`H1`, `H2`)**:
+  * **`H1`** (positive-column holes only): `48 * Bc ≤ C + Nat.log 4 n` on `R`-steps.
+  * **`H2`** (right-ray holes only): `24 * By ≤ C + Nat.log 4 n` on `R`-steps.
+
+All three exported declarations (`window_from_holes`, `count_two_envelope`, `main`) pass live upstream `tools/lint.py` (`ok: true`), compile cleanly in `16.79s` (`6.45 GiB` peak RSS) under `-DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true` with default heartbeats, and depend only on `[propext, Classical.choice, Quot.sound]`. Both `H1` and `H2` remain open.
+
+## Cesàro-average early bound + upper-slope-free two-sided `Φ`-energy reduction for all `v ≥ 1` (`R1.H2.R6`)
+
+[UnifiedCesaroPhi.lean](UnifiedCesaroPhi.lean) (guard: [UnifiedCesaroPhiGuard.lean](UnifiedCesaroPhiGuard.lean); standalone Lean 4.33.1 check against full `Mathlib` and the merged upstream parent `OMAReductions.R_oeis_a286297_R1`, zero `set_option`, default 200,000 heartbeats; [PR #407500](https://github.com/lefttosolve2/open-math-agents/pull/407500), CI `SUCCESS`) simultaneously weakens **both** `H1` and `H2` of `R1.H2.R4` (`#406616`) and `R1.H2.R5` (`#407051`):
+
+* **`H1` (Pure Cesàro-average early bound — zero pointwise bound)**: `∃ C : ℝ, ∀ s ≥ 2, ∑_{i < s, i < r i} max 0 (√2 (r i - i) - i) ≤ (log s / √2 + C) * s`. Proved via generalized integral telescoping (`D_integral_tel_cesaro`) and the exact identity `∑_{k=1}^m max 0 (s - √2 k) ≤ s² / (2 √2)`, allowing arbitrary sparse early spikes.
+* **`H2` (Constant-free, shift-free, upper-slope-free two-sided logarithmic `Φ`-energy)**: `∀ ε > 0, ∀ M₁, ∃ M ≥ M₁, (∑_{i < M, 1 ≤ i < r i} log(1 + (i - √2(r i - i))² / ((r i - i) * i))) + (∑_{g ∈ Icc g₀ M, 1 ≤ x g} log(1 + (x g - √2 g)² / (g * x g))) ≤ ε * log M`. Eliminates **both** the worst-case upper slope `∀ δ > 0, x g ≤ (1 + δ) √2 g` of `R5` and the fixed constant `1/20` of `R4`.
+
+All three exported declarations (`least_omission_log_cost_cesaro`, `unified_cesaro_phi_refuted`, `main`) pass live upstream `tools/lint.py` (`ok: true`), compile cleanly in `222.11s` (`6.77 GiB` peak RSS) under `-DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true` with default heartbeats, and depend only on `[propext, Classical.choice, Quot.sound]`. Both `H1` and `H2` remain open.
+
+## Unconditional `v = 1` closure inside merged `R1.H2.R2.H1` + shift-free `L¹` for `v ≥ 2` (`R1.H2.R2.H1.R1`)
+
+[UnifiedNoTwoOnesH2R2.lean](UnifiedNoTwoOnesH2R2.lean) (guard: [UnifiedNoTwoOnesH2R2Guard.lean](UnifiedNoTwoOnesH2R2Guard.lean); standalone Lean 4.33.1 check against full `Mathlib` and the merged upstream parent `OMAReductions.R_oeis_a286297_R1_H2_R2`, zero `set_option`, default 200,000 heartbeats; [PR #407484](https://github.com/lefttosolve2/open-math-agents/pull/407484), CI `SUCCESS`) directly reduces the **already-merged** two-omissions rigidity step `OMA.R_oeis_a286297_R1_H2_R2.H1` (`#403564`):
+
+* **Unconditional `v = 1` rigidity refutation (`two_one_from_rigidity`)**: proves with **zero extra hypotheses** that any `v = 1` ray function `r` satisfying `R1.H2.R2.H1`'s residue-rigidity bundle at any positive cut `c ≥ 1` (`d > 0`, `hstep`, `hUY`, `hMY`, `|F n - q0 * n| ≤ K`, `1 ≤ q0`) is impossible (`False`), transferring the bundle to cut zero and combining the kernel-verified 108-offset lost-slot certificate (`Sec_Kernel108`) with the macroscopic `L¹ √(log₂ T)` secant lower bound.
+* **Reduction to `2 ≤ v` only**: for `2 ≤ v`, splits on whether any negative column `< 0` is omitted (`least_omission_shift_free_l1_refuted`) vs. all negative columns covered (`flux_slope_ge_one_shift_free_l1_refuted`), reducing `R1.H2.R2.H1` strictly to **`2 ≤ v`** with `a = 1` early bound (`H1`) and constant-free `L¹` harmonic + upper slope `√2` (`H2`).
+
+All four exported declarations (`two_one_from_rigidity`, `flux_slope_ge_one_log_cost`, `flux_slope_ge_one_shift_free_l1_refuted`, `main`) pass live upstream `tools/lint.py` (`ok: true`, `507.6 KiB`), compile cleanly in `361.70s` (`9.49 GiB` peak RSS) under `-DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true` with default heartbeats, and depend only on `[propext, Classical.choice, Quot.sound]`. Both `H1` and `H2` remain open.
+
 ## Flux-slope `Φ`-cost + constant-free shift-free `L¹` reduction of merged `R1.H2.R2.H2` (`R1.H2.R2.H2.R1`)
 
 [UnifiedFluxL1.lean](UnifiedFluxL1.lean) (modular source: [FluxSlopeLogCost.lean](FluxSlopeLogCost.lean); guard: [UnifiedFluxL1Guard.lean](UnifiedFluxL1Guard.lean); standalone Lean 4.33.1 check against full `Mathlib` and the merged upstream parent `OMAReductions.R_oeis_a286297_R1_H2_R2`, zero `set_option`, default 200,000 heartbeats) directly reduces the **already-merged** unified single-omission flux step `OMA.R_oeis_a286297_R1_H2_R2.H2` (`#403564`) to constant-free shift-free `L¹` hypotheses on negative-column positions `x(g) = n - g` where `V n (-g) = v`:

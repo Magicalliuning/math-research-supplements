@@ -1,0 +1,23 @@
+# Clean Independent Replay Log — oeis-a286297.R1.H2.R6 (Stage 8B / PR #9)
+Host: k3s-compute (VM-203, /home/jizuo/locks/cpu-2.lock)
+Lean: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+File: reductions/oeis-a286297.R1.H2.R6.lean (5,991 lines, 295,468 UTF-8 bytes / 288.5 KiB)
+SHA256: 8e7cef03c50040e5c4568a51e4133c607c3aef85a0a15f11006cdbf35edbb1a6
+Import: OMAReductions.R_oeis_a286297_R1 (merged upstream)
+
+## Live Upstream Lint Check
+tools/lint.py reductions/oeis-a286297.R1.H2.R6.lean data/catalog.json
+Result: {"ok": true, "module": "OMAReductions.R_oeis_a286297_R1_H2_R6", "theorem": "OMA.R_oeis_a286297_R1_H2_R6.main", "target": "OMA.R_oeis_a286297_R1.H2", "errors": []}
+
+## Strict Compile Check
+Command: lean -j1 -M8192 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -R src -o out/OMAReductions/R_oeis_a286297_R1_H2_R6.olean src/OMAReductions/R_oeis_a286297_R1_H2_R6.lean
+Elapsed: 222.11s
+MaxRSS: 7093984 KB (6.77 GiB)
+Exit code: 0 (zero errors, zero warnings, default 200,000 heartbeats)
+
+## Guard & Axiom Audit
+Elapsed: 11.91s, MaxRSS: 6431196 KB
+'OMA.R_oeis_a286297_R1_H2_R6.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_oeis_a286297_R1_H2_R6.unified_cesaro_phi_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_oeis_a286297_R1_H2_R6.least_omission_log_cost_cesaro' depends on axioms: [propext, Classical.choice, Quot.sound]
+H2R6_CLEAN_REPLAY_OK
