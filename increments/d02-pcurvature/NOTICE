@@ -1,0 +1,23 @@
+Left to Solve (https://lefttosolve.com)
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+
+Licensing of this repository
+----------------------------
+- Source code of the site, the desk and the tools, and every Lean file in proofs/,
+  reductions/ and statements/: Apache License 2.0 (see LICENSE). Each Lean proof
+  remains credited to the GitHub account named in its header.
+
+The Honda modules adapt the rank-one argument of Cameron-Lyons, filed
+in lefttosolve2/open-math-agents PR 201497. The original proof used
+Antigravity and Gemini 4 Neon. The source file is
+proofs/wp-grothendieck-katz-p-curvature-conjecture.R1.H1.lean
+at commit 88af2aed79ac0cb6dd3c89fe7a9b63fffe2b500c. The polynomial
+and rational function definitions are from the statement file
+statements/wp-grothendieck-katz-p-curvature-conjecture.lean.
+
+Other portions of D02 use code from constantterm/gln at commit
+9924a353b78b2920c20fdf585ae0e302d6206451 and Formal Conjectures at
+afa871bc41c37d66121cea679f4e2c3553ac5e7a.
+Copyright 2026 The Formal Conjectures Authors.
+
+See the source headers, VERIFICATION.md and the Apache-2.0 LICENSE.
