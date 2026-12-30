@@ -4,6 +4,37 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Gap-one classification for all finite supports and the single-hole case in dimension three
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**Sections.all_gap_one_classify**](AllGapOne.lean) proves the following statement with **no bound on the support size**. Let $F$ be a nonempty antichain of VC dimension at most two with all sets of size at least three. If
+
+$$|H_2(F)|\le |F|+1,$$
+
+then $F$ is either a full layer on a support of size $r+2$, or this layer with a single member removed, where $r\ge 3$. In particular the pair shadow is complete on the used points. The gap-zero case is due to [Zhao and Ge, Theorem 4.4](https://arxiv.org/pdf/2611.24505#page=7).
+
+[**Sections.tight_all_pairs_miss_two**](AlwaysTwoHoles.lean) applies this classification to dimension three. In any minimal tight failure, **every pair** of used points is absent from the triple shadow with at least two distinct third points, and each member omits at least four used points. Any failure at all contains such a subfamily. We make the claim about the subfamily because the missing links can change under passage to a subfamily. The case of two or more missing extensions remains open.
+
+### Proof
+
+Take a nonuniversal vertex $y$ of the pair shadow. Suppose that for every edge $xy$ the exchanges at $xy$ are at least as numerous as the common neighbors. The VC-one equality case gives the entire codimension-one layer on the common neighborhood for each exchange family. Choose a largest clique containing $y$. Its edges incident to $y$ all have their common neighborhoods exactly inside that clique, since these neighborhoods are cliques themselves. Lifting the exchanges at those edges gives a full codimension-two layer in $F$. Saturation forces $F$ to equal this layer, contradicting the choice of $y$. See [GapNeighborhood](GapNeighborhood.lean).
+
+So some edge at $y$ has too few exchanges. The deletion argument below finds a nonneighbor $z$ of $y$ belonging to at most $\deg(z)$ members. The nonempty family of members avoiding $z$ still satisfies the gap-one bound. By induction it is a layer or a layer with one omission. [NoAttach](NoAttach.lean) rules out either attachment at that degree. This proves completeness. The [previous classification step](QuadraticDeficit.lean) now closes the induction from [six points](SixClassify.lean). In dimension three a pair missing one extension would have a nonempty exchange family of gap at most one by the strict projection allowance. [TightOneHole](TightOneHole.lean) excludes both possible layers. The rank bound then follows from [TwoHoleRank](TwoHoleRank.lean).
+
+The argument replaces the earlier support-by-support induction beyond six points. It requires no finite search or external certificate.
+
+## Deletion at an edge with too few exchanges, on arbitrary support
+
+[**NearTwo.deficit_deletion**](GapBoundary.lean) concerns a VC-dimension at most two antichain with minimum size three and $|H_2(F)|\le |F|+1$. Put an edge between points occurring together. Suppose $xy$ is an edge, $y$ has a nonneighbor among the used points, and there are fewer exchanges at $xy$ than common neighbors. Then some nonneighbor $z$ of $y$ belongs to at most $\deg(z)$ members. Deleting all members through $z$ preserves the gap bound. This is a necessary condition, with no upper bound on the support.
+
+Here an exchange is a set $R$ avoiding both endpoints with $R+x,R+y\in F$. In the projection $P$ deleting $x,y$, use $U=(N(x)\cup N(y))\setminus\{x,y\}$. Counting the losses under projection as in [Zhao–Ge, Appendix A](https://arxiv.org/pdf/2611.24505#page=9) forces equality $|P|=1+|U|+|H_2(P)|$. The marked points are those outside $U$ in the projection.
+
+* With no marked points, $P$ is shattering-extremal. At any nonneighbor of $y$ the member section is a one-point projection of an antichain. This section remains extremal and has no three-term inclusion chain, so it has VC dimension at most one.
+* Otherwise, the shadow graph is connected by strictness on every nonempty proper subfamily. Choose a marked point $z$ adjacent to $U$. Its double section consists of the sets $R$ for which both $R$ and $R+z$ occur in $P$. Equality forces this section to be the entire codimension-one layer on $Q=U\cap N(z)$. Every pair from $Q$ is shattered without $z$, by [the equality case for point marks](BoundaryMark.lean). Any additional member through $z$ would miss two points of $Q$ by incomparability. Together with the layer, it would shatter that pair also with $z$, violating the VC bound. Thus all members through $z$ are accounted for. See [**marked_saturation**](MarkedSaturation.lean).
+
+This argument uses the earlier Lean proofs of the dimension-one and dimension-two results and marked Sauer equality in this repository. Work by Liuning Peng with OpenAI Codex, 30 December 2026. No priority or platform acceptance is claimed.
+
 ## Saturation at a marked point in dimension two
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
