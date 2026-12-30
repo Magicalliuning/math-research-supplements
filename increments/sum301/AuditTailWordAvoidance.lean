@@ -1,0 +1,21 @@
+import TailWordAvoidance
+
+#print axioms Sum301.TailWordAvoidance.ofDigits_inj_of_same_len
+#print axioms Sum301.TailWordAvoidance.digits_exact_len_split
+#print axioms Sum301.TailWordAvoidance.card_avoid_word_exact_len_le
+#print axioms Sum301.TailWordAvoidance.avoid_word_zero_density
+#print axioms Sum301.TailWordAvoidance.not_tail_infix_implies_not_rep_infix
+#print axioms Sum301.TailWordAvoidance.avoid_tail_word_zero_density
+#print axioms Sum301.TailWordAvoidance.pos_density_implies_tail_infix_io
+#print axioms Sum301.TailWordAvoidance.pos_density_implies_term_infix_io
+#print axioms Sum301.TailWordAvoidance.pos_density_implies_raw_disjunctive
+#print axioms Sum301.TailWordAvoidance.eventual_not_dvd_pow10_forbids_zero_run_tail
+#print axioms Sum301.TailWordAvoidance.eventual_not_dvd_pow10_implies_zero_prefix_density
+#print axioms Sum301.TailWordAvoidance.pos_density_implies_v10_unbounded
+#print axioms Sum301.TailWordAvoidance.eventual_not_dvd_pow10_implies_not_fullGrowth
+#print axioms Sum301.TailWordAvoidance.fullGrowth_implies_v10_unbounded
+#print axioms Sum301.TailWordAvoidance.eventual_const_mod_forbids_pair_tail
+#print axioms Sum301.TailWordAvoidance.eventual_const_mod_implies_zero_prefix_density
+#print axioms Sum301.TailWordAvoidance.pos_density_rules_out_eventual_const_mod
+#print axioms Sum301.TailWordAvoidance.eventual_const_mod_implies_not_fullGrowth
+#print axioms Sum301.TailWordAvoidance.fullGrowth_rules_out_eventual_const_mod

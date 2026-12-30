@@ -1,0 +1,21 @@
+import Div3Collapse
+
+#print axioms Sum301.Div3Collapse.bad3_eq_sum_digit
+#print axioms Sum301.Div3Collapse.dMod3_1_eq_sum_digit
+#print axioms Sum301.Div3Collapse.dMod3_2_eq_sum_digit
+#print axioms Sum301.Div3Collapse.bad3_eq_dMod3_1_add_dMod3_2
+#print axioms Sum301.Div3Collapse.tail_div3_bad3_le
+#print axioms Sum301.Div3Collapse.carryStarts_le_dMod3_2_of_tail_div3
+#print axioms Sum301.Div3Collapse.dMod3_2_le_carryStarts_of_tail_div3
+#print axioms Sum301.Div3Collapse.carryStarts_le_dMod3_1_of_tail_div3
+#print axioms Sum301.Div3Collapse.dMod3_1_le_carryStarts_of_tail_div3
+#print axioms Sum301.Div3Collapse.two_mul_carryStarts_le_bad3_of_tail_div3
+#print axioms Sum301.Div3Collapse.bad3_le_two_mul_carryStarts_of_tail_div3
+#print axioms Sum301.Div3Collapse.two_mul_carries_le_two_nzDeficit_add_bad3_of_tail_div3
+#print axioms Sum301.Div3Collapse.zeroCarryStart_le_of_tail_div3
+#print axioms Sum301.Div3Collapse.bad3_queue_conservation
+#print axioms Sum301.Div3Collapse.div3_two_mul_sum_carryStarts_le_queue_bad3
+#print axioms Sum301.Div3Collapse.div3_queue_bad3_le_two_mul_sum_carryStarts
+#print axioms Sum301.Div3Collapse.div3_two_mul_sum_freeDeaths_add_absorbs_le
+#print axioms Sum301.Div3Collapse.div3_two_mul_sum_carries_le
+#print axioms Sum301.Div3Collapse.div3_linear_queue_implies_linear_carryStarts_and_ends
