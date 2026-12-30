@@ -4,6 +4,20 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Saturation at a marked point in dimension two
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**Sections.marked_saturation**](MarkedSaturation.lean) is a rigidity result on arbitrary finite supports for the equality case in the marked counting argument of [Zhao–Ge, Appendix A](https://arxiv.org/pdf/2611.24505#page=9). Let $P$ have VC dimension at most two and let $U$ be the unmarked points. At every point outside $U$, the members through it form an antichain of sets of size at least two. Suppose
+
+$$|P|=1+|U|+|H_2(P)|.$$
+
+Fix $z$ outside $U$ occurring with some point of $U$, and assume every member through $z$ has size at least three. **Deleting $z$ from any such member produces another member of $P$.** In particular there are at most $\deg(z)$ members through $z$, with degrees in the actual pair shadow.
+
+Write $Q=U\cap N(z)$. The double section consists of those $R$ avoiding $z$ for which both $R$ and $R+z$ occur. The marked projection inequality forces this section to have $|Q|$ members. It is a VC-one antichain of minimum size two on $Q$, so it is the entire codimension-one layer there. By [marked equality](BoundaryMark.lean), every pair of $Q$ is shattered by members avoiding $z$. Any extra member through $z$ would miss two points of $Q$ by incomparability. Together with the layer it would shatter those two points also with $z$, contradicting the VC bound.
+
+This lemma concerns equality in an auxiliary bound. It does not require $P$ itself to be an antichain.
+
 ## All-$m$ gap-one nonedge exclusion (`|shat C| ≤ 6`), VC-1 extremal layer rigidity, and 10-point two-hole double-section bounds
 
 * [**Sections.vc1_card_eq_used_shadow_complete**](GapOneUniversal.lean) proves an all-$m$ rigidity theorem for VC-1 antichains: every VC-1, `Large 1` antichain `A` with `3 ≤ A.card` and `A.card = (usedPoints A).card` is uniquely the complete layer `(usedPoints A).powersetCard (A.card - 1)` and has complete pair shadow `(shadow 2 A).card = A.card.choose 2`.
