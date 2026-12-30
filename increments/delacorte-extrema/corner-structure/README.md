@@ -155,3 +155,9 @@ The theorem `large_placement` also shows that any score above 298,986 must come 
 ## Exact integral prices on a restricted set of edges
 
 [RestrictedCover.lean](RestrictedCover.lean) turns a weighted matching exclusion into an equivalent integer price inequality for **any** set of permitted positions. The two finite types have equal cardinality. Weights and target are signed integers. The graph need not contain a perfect matching. A single penalty larger than the sum of all absolute gains plus the absolute target converts it to the complete assignment problem. The resulting theorem also tests a particular label and seat by forcing one row. Its proof uses the Hall duality lemma from the [original reduction](https://github.com/lefttosolve2/open-math-agents/pull/399861). This exact criterion refers to a given linear test.
+
+## Repeated assignment tests on the same positions
+
+[FilterCore.lean](FilterCore.lean) starts with a finite set of allowed label–cell pairs. Retain a pair if each test has an acceptable assignment containing it, using only current pairs. The witness can depend on the test. A removed pair has an exact restricted integer price certificate for at least one test. Repetition stabilizes in at most the starting number of pairs and finds the greatest stable subset. A single test needs only one pass.
+
+[NestedTests.lean](NestedTests.lean) applies the rule at every positive order to any family of checked nested charges. With the pins enforced, every board above the cutoff passes each associated assignment test. It follows that imposing the final set of positions preserves the original universal upper-bound question in both directions. Acceptance by these separate tests is only necessary for a higher score.

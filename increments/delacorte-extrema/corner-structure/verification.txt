@@ -217,3 +217,15 @@ DelacorteFilter.Test.restricted  [propext, Classical.choice, Quot.sound]
 DelacorteFilter.no_support  [propext, Classical.choice, Quot.sound]
 DelacorteFilter.Test.both  [propext, Classical.choice, Quot.sound]
 leanchecker replayed RestrictedCover
+
+7613b5899606e0e8b1da25a972beab5581d07c6f28ce1811f9f2dda29cf3d32b  FilterCore.lean
+DelacorteFilter.deletion  [propext, Classical.choice, Quot.sound]
+DelacorteFilter.greatest  [propext, Classical.choice, Quot.sound]
+DelacorteFilter.kept  [propext, Classical.choice, Quot.sound]
+DelacorteFilter.one_pass  [propext, Classical.choice, Quot.sound]
+leanchecker replayed FilterCore
+86f8e938979b80171ed20732b24947baeca2be48f225fab77d9ac2ba6adf1bce  NestedTests.lean
+DelacorteRadialBound.Pack.Nested.Projection.necessary  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Nested.survive  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Nested.reduce  [propext, Classical.choice, Quot.sound]
+leanchecker replayed NestedTests
