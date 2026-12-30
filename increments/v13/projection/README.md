@@ -67,6 +67,12 @@ Here $k,l$ are the two remaining vertices of each tetrahedron. For a full-dimens
 
 To see the sign take $g(X)=\det(e,h,X)$ for an off-edge generator $h$ with $f(h)\ne0$. At a point $X$ relative to $v_i$ take the slope $g(X)/f(X)$. The absolute slope gap in each cell, divided by $|f(h)|$, is the absolute value of its summand. The threshold comparison uses the two planes defined by $f$ and $g-tf$. Integrating their crossing-count difference proves the sign.
 
+## A 13-label illustration with arbitrary heights
+
+[ScreenInteger](ScreenInteger.lean) implements exact integer checks of the preceding linear inequalities. [Profile13](Profile13.lean) gives a symmetric test list in the six-plus-six family, using the thirteen outline positions of Peng's earlier beam example. No additional projected labels are included. The scale is $Q=10^{10}$, with the front point at $(Q,0)$. A linear program proposed 13 auxiliary vectors, rounded before the integer check. The kernel checks all triples and every pair.
+
+For any full-dimensional lift of this list, the actual uniform centroid has first coordinate **at least $Q/50$**. The bound requires neither symmetry of the heights nor a specified face lattice. It applies only to this projected list. Adding even one extra label requires another certificate. This lower bound alone does not exclude a spatial mono-unstable lift.
+
 ## Prior work and replay
 
 The pair expression comes from Peng's earlier stress-field work. See the [existing formalization of equilibrium and stress margins](https://github.com/Magicalliuning/math-research-supplements/blob/7321f2e5e1cc30a63c5a3e77cd8847db32f04a6c/increments/v13-core/StressField.lean). The relation between planar stresses and polyhedral lifts is classical. See [Rote and Schulz, Theorem 3](https://people.csail.mit.edu/schulz/papers/LoadResolving-long.pdf#page=8) for background. No priority claim is made.

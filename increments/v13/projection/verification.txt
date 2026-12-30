@@ -58,3 +58,9 @@ ba7b67ab3516cbcbc8bfdb9af8180cba44d4e252c42c1906678d1a04dc0338af  ScreenPair.lea
 'V13.Screen.atOrigin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Screen.allHeights' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Screen.rejectCenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+429bd668de857adf8e24c13a56b4f375209c9d1667536b94006570cff5afca35  ScreenInteger.lean
+'V13.Screen.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Screen.soundI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Screen.checkedLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+691e6099a12db2970d0b49f1a713cd7170736ab4182dd7995344bde44ee42810  Profile13.lean
+'V13.Screen.Profile.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
