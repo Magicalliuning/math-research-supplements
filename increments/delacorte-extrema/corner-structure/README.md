@@ -92,3 +92,9 @@ The certificate is either an integer assignment cover on the retained edges or t
 ## Orders 11, 12 and 13
 
 [Record11.lean](Record11.lean), [Record12.lean](Record12.lean) and [Record13.lean](Record13.lean) give exact maximum scores of **1,101,739**, **1,936,342** and **3,216,080** in the respective families with every composite label fixed as in the contest witness. Every optimal completion fixes every prime up to half the number of cells. It may permute 1 and the larger primes freely on the remaining sites. The theorem checks all permitted edges and characterizes equality in both directions. No unconditional upper bound for those orders follows from fixing the composite locations.
+
+## Sharpening the near-corner bound
+
+[WestStep.lean](WestStep.lean) is a standalone proof of H1 of [the proposed order-nine split](https://github.com/lefttosolve2/open-math-agents/pull/407672). It places 60 at seat 0, 72 at 8, 80 at 1, 36 at 72 and (30,40,48) at one of (71,79,80), (71,80,79), (79,71,80) or (79,80,71). The theorem `WestStep.strict_room` bounds every completion by **298,863**, which excludes a tie with the contest score. Its proof checks the threshold for 298,864 or higher during domain pruning as well as during the final inequality. Reusing the old 298,865 pruning threshold would leave a gap.
+
+The upstream-ready declaration has the exact weaker H1 type. The author-side check used the proposed parent with Git blob ID `4e545506480d212627949fde87739cd62b620745`. It includes the official statement guard and an independent kernel replay. Use `--extra` as described above if this reduction is missing in the supplied upstream checkout.

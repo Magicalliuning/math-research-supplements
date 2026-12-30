@@ -129,3 +129,9 @@ Record13.value  [propext, Classical.choice, Quot.sound]
 Record13.w_check  [propext, Classical.choice, Quot.sound]
 Record13.classify  [propext, Classical.choice, Quot.sound]
 leanchecker replayed Record13
+
+47be3ccd471aad0877add8b5f0cb0cebc784e3faf58e6c1d48921dc064aa8ee5  WestStep.lean
+OMA guard: ok oeis-a261177.R1.H1.R1.H4.R2.H1.R1.H3.R1.H4.R1.H1
+OMA.solution [propext, Classical.choice, Quot.sound]
+WestStep.strict_room [propext, Classical.choice, Quot.sound]
+leanchecker replayed the guarded source
