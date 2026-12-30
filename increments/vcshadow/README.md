@@ -4,6 +4,14 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## An exchange layer cannot reach the largest projected size
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**FieldProof.TopExchange.impossible**](FullTwinExcluded.lean) gives a necessary restriction on equality in a two-coordinate projection. Let $d=k+1\ge2$, $m\ge d+1$, and let an antichain of VC dimension at most $d$ have member sizes at least $m$ and retained sizes at most $m$ after deleting $x,y$. If its projected size equals the projected size of its actual $d$-shadow, the exchange family at $x,y$ cannot even contain a complete $m$-layer on $m+k$ points.
+
+Suppose that layer has support $Q$. The earlier projection estimate gives equality on $Q$. The shadow already realizes every $k$-set and $(k+1)$-set on $Q$. By the avoidance lemma these exhaust all its traces. Thus no member has two points outside $Q$. See [FullTwinTrace](FullTwinTrace.lean). Incomparability against the two lifts of the layer now forces every member through either endpoint to retain $m$ points. So the projected family is uniform of rank $m$. Its own $d$-shadow already pays for every projected member, and the projected original shadow has a further $k$-face. This contradicts equality.
+
 ## Recovering a trace from a small set of avoided points
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
