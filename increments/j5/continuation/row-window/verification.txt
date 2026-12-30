@@ -1,0 +1,14 @@
+Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Author checks. Build, replay and axiom lines extracted from successful module runs.
+
+Building RowWindow
+4809616a7ceffdc149dde5013a22dfc606013d6caa6024777aa7c72083cf0588  RowWindow.lean
+'Qutrit.RowWindow.loss_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowWindow.determinant_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowWindow.pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowWindow.below_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowWindow.cutoff_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowWindow.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying RowWindow
+replaying RowWindow
+verified RowWindow
