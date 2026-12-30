@@ -5,7 +5,9 @@ The target is the [Formal Conjectures statement](https://github.com/google-deepm
 The classical theorem is due to the work culminating in [Barnet-Lamb, Geraghty, Harris and Taylor, Corollary 8.9](https://virtualmath1.stanford.edu/~rltaylor/cy2fin.pdf).
 This directory does not prove the full conjecture.
 
-The [basis-free criterion](F387/Intrinsic.lean) transfers the arithmetic inputs to [of_image_and_local_trace](F387/LocalTrace.lean), which supplies the point-count comparison in [of_image_and_trace](F387/Curve.lean). Given the two F387 goals, a full integral Galois image at one auxiliary prime for each non-CM curve and the good reduction trace formula, it derives the interval limit for the original equation. The rank-two condition is proved from the period basis. The [Haar half-trace law](SatoTateElliptic/HaarTrace.lean) follows from left invariance with no density formula assumed.
+[The latest reduction](F387/Inflation.lean) proves that the trace in a marking of the original curve agrees with the target point count outside a finite set of primes. The remaining hypotheses of `of_full_image` are the two universal law specifications from F387 and full integral image at some auxiliary prime for each curve outside the thirteen listed j-invariants. The rank-two condition is proved from the period basis. The [Haar half-trace law](SatoTateElliptic/HaarTrace.lean) follows from left invariance with no density formula assumed.
+
+Earlier intermediate criteria below retain hypotheses discharged later in the sequence.
 
 ## Counting transfer
 
@@ -150,3 +152,9 @@ Build the above upstream module, compile `F387/Coefficient.lean` after `Intrinsi
 `F387/PointFactor.lean` verifies that a model with unit discriminant is minimal over the local discrete valuation ring. Translating the residue fields using Mathlib's p-adic equivalence gives F387's `FromReduction` predicate for the polynomial with constant term 1, linear coefficient −aₚ and quadratic coefficient p, for all but finitely many primes. This supplies a point-count input for a comparison with Frobenius. It does not by itself compute a Galois trace.
 
 Build the upstream `BSD.Comparator.Elliptic.Factors` module, compile `F387/PointFactor.lean` against the Mathlib library and run `AuditFactor.lean`.
+
+## Removing the trace hypothesis
+
+`F387/Inflation.lean` uses the actual F387 Euler comparison. The geometric Frobenius polynomial is reversed and the variable scaled by the norm. Its linear coefficient is minus the norm times the geometric trace. The adjugate identity for a similitude of a nondegenerate alternating form turns this into minus the arithmetic trace on the integral Tate module. The comparison with the supplied equation holds at all but finitely many primes. This removes the independent trace input from the interval criterion.
+
+Compile after `Coefficient` and `PointFactor` with the pinned upstream `BSD.Comparator.Elliptic.Fresh` and its imports built, then run `AuditInflation.lean`. The two universal goals and the full integral image criterion remain hypotheses of `of_full_image`.
