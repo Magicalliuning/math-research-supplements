@@ -5,7 +5,7 @@ The target is the [Formal Conjectures statement](https://github.com/google-deepm
 The classical theorem is due to the work culminating in [Barnet-Lamb, Geraghty, Harris and Taylor, Corollary 8.9](https://virtualmath1.stanford.edu/~rltaylor/cy2fin.pdf).
 This directory does not prove the full conjecture.
 
-[of_image_and_local_trace](F387/LocalTrace.lean) uses the trace formula at good reduction to discharge the comparison in [of_image_and_trace](F387/Curve.lean). Given the two F387 goals, a full integral Galois image at one auxiliary prime for each non-CM curve and the good reduction trace formula, it derives the interval limit for the original equation. The rank-two condition is proved from the period basis. The [Haar half-trace law](SatoTateElliptic/HaarTrace.lean) follows from left invariance with no density formula assumed.
+The [basis-free criterion](F387/Intrinsic.lean) transfers the arithmetic inputs to [of_image_and_local_trace](F387/LocalTrace.lean), which supplies the point-count comparison in [of_image_and_trace](F387/Curve.lean). Given the two F387 goals, a full integral Galois image at one auxiliary prime for each non-CM curve and the good reduction trace formula, it derives the interval limit for the original equation. The rank-two condition is proved from the period basis. The [Haar half-trace law](SatoTateElliptic/HaarTrace.lean) follows from left invariance with no density formula assumed.
 
 ## Counting transfer
 
@@ -132,3 +132,9 @@ Use the [numerical compatibility patch](Port434/README.md) to reproduce the D01 
 ## A pointwise trace input
 
 `F387/LocalTrace.lean` takes the trace formula only at a good integral model and an auxiliary prime distinct from the residue characteristic. It supplies the finite-exception argument and the passage to the point count on the original equation. It does not prove the good reduction trace formula itself. Compile after `F387/Curve.lean` and the Mathlib project, then run `AuditLocal.lean`.
+
+## Arithmetic without a marking
+
+`F387/Intrinsic.lean` identifies the compatible sequences in the F387 marking with the integral Tate module in the group scheme library. The comparison is linear and intertwines the two Galois actions. It preserves traces and transfers surjectivity onto integral automorphisms to the full matrix image in any marking. Thus `of_tate_image_and_trace` needs only intrinsic arithmetic statements on that Tate module in addition to the two upstream goals. It does not prove either arithmetic input.
+
+Compile after `F387/LocalTrace.lean`, including `OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.GS.GS` among the upstream dependencies. Then run `AuditIntrinsic.lean`.
