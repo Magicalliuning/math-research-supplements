@@ -9,6 +9,7 @@ variable {W : Type} [Fintype W] [DecidableEq W]
 
 def many (l : List (Edge W)) (g : Sym2 W) : ℝ := (l.map lab).count g
 
+omit [Fintype W] in
 lemma manyCons (l : List (Edge W)) (e : Edge W) :
     many (e::l) = Function.update (many l) (lab e) (many l (lab e) + 1) := by
   ext k

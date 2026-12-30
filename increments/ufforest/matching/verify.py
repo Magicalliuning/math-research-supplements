@@ -35,8 +35,10 @@ else:
     requested = ['ProjectedMatching', 'Certify']
     if len(sys.argv) > 1:
         requested.extend(['MainLink','FullAudit'])
-        if '--equivalence' in sys.argv:
+        if '--equivalence' in sys.argv or '--real' in sys.argv:
             requested.extend(['WordBase','WordRealize','Converse','FurtherAudit'])
+if '--real' in sys.argv:
+    requested.extend(['Subdivision','UniformLabels','RealWeights','WeightAudit'])
 for name in requested:
     if name == 'WordBase':
         from assemble import word_source

@@ -24,6 +24,7 @@ def MatchedGrid (W : Type) [Fintype W] [DecidableEq W] : Prop :=
   w s(a,d) = 0 → w s(b,c) = 0 → w s(b,d) = 0 →
   GridTest (fun x y => gap (two w s(a,c) s(b,d) x y) s(a,b) s(c,d))
 
+omit [Fintype W] in
 lemma keepEnds {a b c d : W}
     (ab : a ≠ b) (ac : a ≠ c) (ad : a ≠ d) (bc : b ≠ c) (bd : b ≠ d) (cd : c ≠ d)
     (w : Sym2 W → ℝ) (hw : ∀ k, 0 ≤ w k) (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) :
