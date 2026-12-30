@@ -4,6 +4,22 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Two outside extensions in every dimension, and overlap across a point in dimension three
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**Lubell.fresh_pair**](FreshExtensions.lean) holds without a VC hypothesis. In a minimal tight antichain of shadow order $d\ge1$, let $B$ be a member with at least two support points outside it. Some $(d-1)$-subset of $B$ extends in the shadow by at least two distinct points outside $B$. In particular, for a family with at least two members, if $|B|\ge d$ and every $(d-1)$-subset of this one member misses at least $m\ge1$ support points, then
+
+$$|B|+m+2\le |\mathrm{supp}(F)|.$$
+
+Indeed suppose every such subset has at most one outside extension. A cut at the members with at most one point outside $B$ forces every member to have that property. After deleting $B$, the remaining family is still connected by common $d$-faces, since a disjoint split would cost at least two units of shadow slack. No shared $d$-face can connect two members with different outside points, which gives a contradiction. See [TightCut](TightCut.lean).
+
+Write $L_x$ for the member section at $x$, $G_x$ for the subfamily avoiding it and $L_{xy}$ for the iterated member section. [**Sections.point_surplus**](MixedPoint.lean) gives a necessary bound for any dimension-three family in the question with $|F|\ge |H_3(F)|$:
+
+$$|H_2(L_{xy})|+|H_3(G_x)\setminus H_3(L_x)|\le |G_x|+1.$$
+
+This follows by using point marks on the projection of $L_x$ off $y$. In particular, the inequality in the original question is strict whenever every member contains the same point. In a minimal tight failure every used point varies, and the number of triples common to both section shadows is at least $|H_2(L_{xy})|$. Each occurring pair has from four to $|\mathrm{supp}(F)|-4$ third points. See [TripleOverlap](TripleOverlap.lean).
+
 ## Zhao–Ge 4.1 on at most ten used points, in every dimension
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
