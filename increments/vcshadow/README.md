@@ -4,6 +4,22 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Subtracting lost shadow faces from the joint Hall test
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**Descent.conjecture_iff_corrected**](CutLossSum.lean) improves the numerical test below for [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7). For any candidate selection $G\subseteq F$ the new allowance is at least as large. The choice of a successful selection for every tight family is still open.
+
+At $x$ let $S$ consist of the tails of members of $G$ containing $x$. Keep those tails and every negative row not containing one of them. Call the resulting projected antichain $C_x$. Write $\ell_x$ for the number of $d$-faces avoiding $x$ that no member of $C_x$ covers.
+
+The [exact identity](CutAccount.lean) for a tight family gives
+
+$$\text{cut capacity at }x-b_x=\ell_x+|H_d(C_x)|-|C_x|.$$
+
+In a least failure the [last difference is nonnegative](CutResidue.lean). It is positive whenever $C_x$ contains a member larger than $d$, except possibly when $S$ is the whole positive link and $C_x$ is a complete extremal layer. Put $a_x=1$ in the certified positive case and $a_x=0$ otherwise. This handles the projected members of size exactly $d$ separately.
+
+In the joint test, replace the allowance $n$ by $\sum_x\max(1,\ell_x+a_x)$. [CutCorrection](CutCorrection.lean) proves the resulting lower bound at a least failure. The sum of the losses has a [direct expression using original incidences](CutLoss.lean). A face $T$ contributes for $x\notin T$ exactly when **all** original members $B$ containing $T$ are rejected at $x$. A positive $B$ is rejected if $B\notin G$, a negative one if $x\in J_G(B)$. This accounts for overlap. The earlier equitable quotient preserves the uncorrected capacity. The face loss must be checked on the actual selected cut.
+
 ## Exact aggregation of the Hall cuts and a joint numerical test
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
