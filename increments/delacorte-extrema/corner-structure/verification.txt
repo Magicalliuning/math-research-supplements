@@ -11,3 +11,12 @@ TenTie.score_two  [propext, Classical.choice, Quot.sound]
 TenTie.no_global_move  [propext, Classical.choice, Quot.sound]
 TenTie.two_orbits  [propext, Classical.choice, Quot.sound]
 leanchecker replayed TenTie
+
+0fd13adfe6900ca622df010127757d07a4da2d4400b65fbaf6f2d8201380779d  Transfer.lean
+DelacorteRadialBound.Nine.corner_representative  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Nine.forced_corners  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Transfer
+d0030ca01599fc1d801f7781a48a39695b792126181f8c604e8e26cbfe6c7e29  CornerCases.lean
+DelacorteRadialBound.Nine.first_room  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Nine.remaining_three  [propext, Classical.choice, Quot.sound]
+leanchecker replayed CornerCases
