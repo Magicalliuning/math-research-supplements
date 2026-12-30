@@ -1,0 +1,11 @@
+# Rational separation with a prescribed five-gap mask
+
+Liuning Peng (Magicalliuning), 30 December 2026. OpenAI Codex assisted with the mathematical arguments, Lean development and verification. Inputs include Hildebrand's spectral characterization, the two linear directions of [Pei Li and Bang-Hai Wang](https://zenodo.org/records/25472047), and the simultaneous comparisons studied by [a22886](https://github.com/a22886/low-dim-ASEP-APPT/tree/8bce4aa18923421a66d54f15960fe44b25f22a13) and [Yi Yu](https://zenodo.org/records/25777180). No priority claim.
+
+[RationalFace.lean](RationalFace.lean) treats every real price list and any prescribed subset of the eight gaps. Failure of the two-triple certificate is equivalent to a rational separating spectrum with precisely that set of positive gaps, positive least entry and **positive definite** pencils. Compactness of the full two-triple unit sphere makes the strict inequality open in the permitted gap variables. The forbidden gaps are kept identically zero during rational approximation.
+
+[ScreenedMasks.lean](ScreenedMasks.lean) combines this with [strict rational witness prices](../strict-rates), the [strengthened purity bound](../amplified-wedge) and [mask selection](../short-masks). Its `rational_obstruction` proves that failure of the two-qutrit problem is equivalent to a unitary frame with a rational strictly increasing witness spectrum and a rational separating state spectrum on a selected five-gap face containing the sixth gap. The same frame realizes the block-positive witness and the nonseparable state. The witness has trace one, a strict product margin and purity below one. It exceeds each applicable strengthened purity threshold. The rational state spectrum here is homogeneous, without a trace-one requirement.
+
+The converse uses the original nonseparability and homogeneity. There is no claim of existence of an obstruction. The frame is still a complex matrix, and the witness must pass product tests on the full complex spaces.
+
+In a full checkout run `bash replay.sh` here with Lean 4.33.1, leanchecker and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) and dependencies on LEAN_PATH. See [verification.txt](verification.txt).
