@@ -1,0 +1,15 @@
+Lean 4.33.1 • individual module results. Each listed module compiled to a fresh output directory.
+c5b03d1e42ebd17de670ea42bfe32776f066026a4ee435ca88b5b15191dbf263  WindowCone.lean
+Lean exit 0. Linter warnings 0.
+'RotorWindow.test_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorWindow.truncated_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorWindow.missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ec17c63f527cfc4388ab74df9fcc6f39cd1e47b0c444fd6a8e3191f84c384d2e  Strip.lean
+Lean exit 0. Linter warnings 0.
+'RotorMode.near_prim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.far_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.strip_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+f9f308f7ab0efb87750611cca56f732f30dbedec9d36d94de8ca82fd156b0e8f  Saturation.lean
+Lean exit 0. Linter warnings 0.
+'RotorMode.sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.no_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
