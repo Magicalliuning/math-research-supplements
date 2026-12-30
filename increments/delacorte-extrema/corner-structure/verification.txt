@@ -871,3 +871,11 @@ PriceThirteen.outside [propext, Classical.choice, Quot.sound]
 PriceThirteen.forced [propext, Classical.choice, Quot.sound]
 PriceThirteen.solved [propext, Classical.choice, Quot.sound]
 leanchecker replayed the guarded source
+
+b1026e2d91735cff1f0339afafdae3a6f0ad136485f5d1522d50ab313c848ef7  Corners11p120q60at10d15.lean
+DelacorteRadialBound.Pack.Corners11p120q60at10d15.cap  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Corners11p120q60at10d15
+6932f6caabf080debc3ee3136fd5dfaa159b9199f24fc2e26fd69571be1f23ee  ElevenDiagonal.lean
+DelacorteRadialBound.Eleven.opposite  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Eleven.precise  [propext, Classical.choice, Quot.sound]
+leanchecker replayed ElevenDiagonal

@@ -288,3 +288,9 @@ The two-coordinate price arrays agree after mirroring. Each divisor is billed on
 The same file proves the exact [upstream H2](https://github.com/lefttosolve2/open-math-agents/blob/60a6470a9459ff921093d40a94cc944ffa1e2ad9/reductions/oeis-a261177.R1.H1.R1.H4.R2.H3.R1.H2.R1.lean). It passes from a full-board bound to the required cover on canonical composite placements via Hall duality. The other child remains separate. The coefficients and the nested prefix calculation are checked over integers. Reflection and coordinate exchange preserve each price entry and the exclusion mask, so 28 representative cells cover all 169 positions.
 
 The new standalone bound is slightly stronger than the shared two-marker estimate for 120 alone. The checker uses only 35 chains. Seven low-impact chains have been omitted and the label prices increased wherever necessary to cover the omitted contributions.
+
+## A single opposite-corner frame for side eleven
+
+[ElevenDiagonal.lean](ElevenDiagonal.lean) proves that any score above 1,101,631 forces 120 and 60 to occupy **opposite corners**. In particular, this applies at the competition score. It is equivalent to check the upper bound of 1,101,739 with 120 fixed at the origin and 60 at (10,10). None of the 119 other labels is restricted.
+
+One ingredient is the two-corner estimate in Marks11. The second is the [adjacent-corner bound](Corners11p120q60at10d15.lean) of 1,100,669. The position of the first mark is retained under the normalization. The opposite-corner bound at the record itself remains to be shown.
