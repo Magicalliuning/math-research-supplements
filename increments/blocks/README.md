@@ -1,5 +1,7 @@
 # Equal-size equal-sum integer blocks
 
+**Bounded exchange.** [Positive groups can be rearranged to lengths within K−1 of each other](trades.md). A stock of (K−2)(m−1) zeros suffices for padding and is sharp without monotonicity.
+
 - **Small block count (unrestricted `n, K, c`).** [All `m ≤ 4`](four-blocks.md), unconditionally for all `n ≥ 2`, `K ≥ 1`, `c ≥ K` and arbitrary nonincreasing inventories (extending [All `m ≤ 3`](three-blocks.md)). [Lean theorem](FourBlocks.lean) · [clean replay](four-blocks-verification.txt).
 
 - **Bounded-support range through `4n` (and all `K ≤ 8, 2K ≤ n`).** [All `2K ≤ n, c ≤ 4n, K ≤ 11` and all `K ≤ 8, 2K ≤ n`](shift-two.md), with the original `m`, block size `n`, block sum `c`, and nonincreasing inventory (including unconditional `Shift-by-2` length repair and zero-budget repair for all `K` with `2K ≤ n, 3n < c ≤ 4n`, settling all `K = 7, n ≥ 14` and `K = 8, n ≥ 16` instances). [Lean theorem](ShiftTwoRange.lean) · [clean replay](shift-two-verification.txt).

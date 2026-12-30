@@ -1,0 +1,10 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+ab781dd0a42bf60cbcadd7ba09ca3d728f61373eebd57062efed0fc0f16061ae  IrreducibleTrade.lean
+6960c01c4a2df7e8dd50d5b7b1e5870e3703575ca22d1f5491944583c6e89ed4  BalanceLengths.lean
+1e0afa114fce0e47dd6a5e6377ed38d4c43d48a2b0bda196354f78ef702df625  SharpLength.lean
+1b8c286583f7971c57b7d259f566c83e604b53c0733d97e16966de8c2b787cdd  SharpCheck.lean
+'BlockTrade.irreducible_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrade.trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrade.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrade.lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockTrade.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
