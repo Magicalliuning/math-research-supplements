@@ -75,6 +75,22 @@ The first assertion follows by applying $L$ to a hypothetical difference of poin
 
 [TreeHeight](TreeHeight.lean) constructs exact integer depths and bounds the number of steps before hitting a selected set of labels containing the root by the size of its complement. This keeps track of the remaining budget outside a chosen branch.
 
+## Joint constraint on one intermediate point
+
+[WalkLens](WalkLens.lean) turns each quadratic reach estimate into a ball constraint. Suppose the same unknown point $C$ lies between endpoints $A,B$ of a walk and satisfies
+
+$$
+\|C-bA\|^2\le s\|A\|^2,\qquad \|B-aC\|^2\le t\|C\|^2.
+$$
+
+For $l\ge0$, put $D=1+l(a^2-t)$ and $W=bA+laB$. Whenever $D>0$ the proof gives
+
+$$
+\|DC-W\|^2\le\|W\|^2-D\big((b^2-s)\|A\|^2+l\|B\|^2\big).
+$$
+
+A further walk leaving $C$ can be bounded with the same ball. These inequalities retain the dependency on both endpoints even when the positions occupy three dimensions. For related bounds on earlier points see the support lemmas of [0thomas's proposed exclusion](https://github.com/lefttosolve2/open-math-agents/pull/375363).
+
 ## Scope and replay
 
 For the earlier result with eleven points and a much smaller separation threshold measured in the difference body, see [Peng, Eleven separated vertices](https://hexagonmath.org/2612.01593v1). The present proofs use the support inequality directly. They do not require a ten-label exclusion. The [earlier reach argument](../Reach.lean) and [integer pivot method](../Pivot.lean) are reused or adapted. See [the parent formalization](../README.md) and [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) for the setting. No priority claim is made.
