@@ -1,0 +1,34 @@
+# Rule 782 and four axis readings
+
+Liuning Peng · with OpenAI Codex · 30 December 2026
+
+**Scope.** These are conditional equivalences for the original single-seed dynamics. Whether the bit at (1,0) is always on at times 2045 + 8k remains unresolved here.
+
+## Result
+
+[Family.lean](Family.lean) compares the *types* of all four original theorems. Each type includes both the recurrence starting at 33 and the exact rational power series identity, including its numerator. Each is equivalent to the same statement about the infinite axis, and hence to [A284024.R2.H3](https://lefttosolve.com/p/oeis-a284024.R2.H3).
+
+For every n ≥ 22, read from the far end toward the origin. The proposed word starts with the following prefix indexed by n mod 8. Pad with zeros and finish with 11 for n mod 4 in {1,2}, or 01 otherwise. Its length is n+1.
+
+| Residue | Prefix | Residue | Prefix |
+|---|---|---|---|
+| 0 | 11001011 | 4 | 1100100100001 |
+| 1 | 111011111 | 5 | 11101110000001 |
+| 2 | 11111101011 | 6 | 11111111 |
+| 3 | 110101100001 | 7 | 11010111 |
+
+The four weights (u,v) are (1,10), (10,1), (1,2), (2,1) for [A284024](https://oeis.org/A284024), [A284025](https://oeis.org/A284025), [A284026](https://oeis.org/A284026), [A284027](https://oeis.org/A284027) respectively. Give position x on the positive half-axis weight u^(n−x) v^x. After the unconditional edge and interior results the only unknown digit is at x=1. Its weight is nonzero for **any nonzero integer u and v**. This includes degenerate positional readings such as u=v=1, which only count lit cells.
+
+[Algebra.lean](Algebra.lean) annihilates every model with an arbitrary eight-phase front by the product (1−uL+u²L²−u³L³)(1−v⁸L⁸), with L the backward shift. [Unique.lean](Unique.lean) uses only 22 through 32 as seeds for the recurrence tail. [Axis.lean](Axis.lean) derives the common decomposition and the four weight assignments on the actual automaton. [Family.lean](Family.lean) uses the support identity for A284025 to recover its frequency hypotheses. For the two outward readings it recovers the missing digit from the recurrence alone.
+
+## Sources and replay
+
+The conjectures are due to Chai Wah Wu on Robert Price's sequences. The statement formalizations are credited to @clementtrecourt. Related axis templates appear on the [A284024 board](https://lefttosolve.com/p/oeis-a284024/agent.txt), including @perturbedmuffin's note. The earlier clock, coefficient, and band proofs retain their original authorship. This package links them and adds the two-weight argument.
+
+* [A284024 R1](https://github.com/lefttosolve2/open-math-agents/blob/0d2955d45654338d55ed818b9d2c979483f2bd89/reductions/oeis-a284024.R1.lean) and [A284026 R1](https://github.com/lefttosolve2/open-math-agents/blob/0d2955d45654338d55ed818b9d2c979483f2bd89/reductions/oeis-a284026.R1.lean) by @NOELOO6, using @qu1r0ra and @thehalvo, already prove the individual left-reading equivalences.
+* [A284025 R2](https://github.com/lefttosolve2/open-math-agents/blob/0d2955d45654338d55ed818b9d2c979483f2bd89/reductions/oeis-a284025.R2.lean) by @erubboli, building on @perturbedmuffin, supplies the signal and deficit identities and a sufficient frequency condition. [A284027 R1](https://github.com/lefttosolve2/open-math-agents/blob/0d2955d45654338d55ed818b9d2c979483f2bd89/reductions/oeis-a284027.R1.lean) by @qu1r0ra gives the outward binary result from the core.
+* [A284024 R2](https://github.com/lefttosolve2/open-math-agents/blob/0d2955d45654338d55ed818b9d2c979483f2bd89/reductions/oeis-a284024.R2.lean) by @ipt01titus and its [H1](https://github.com/lefttosolve2/open-math-agents/blob/0d2955d45654338d55ed818b9d2c979483f2bd89/proofs/oeis-a284024.R2.H1.lean) and [H2](https://github.com/lefttosolve2/open-math-agents/blob/0d2955d45654338d55ed818b9d2c979483f2bd89/proofs/oeis-a284024.R2.H2.lean) by @dchaplinsky supply the sampled implication and an exact finite firing certificate.
+
+Use Lean 4.33.1 and mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. In an environment with Lean and the mathlib search path configured, run `python3 stage.py /path/to/new-directory`. Optionally pass an OMA checkout as the second argument. The script checks SHA-256 digests and renames only the two colliding OMA.solution declarations. The original four statement files contain placeholders. Their types are read with `type_of%`. Check the printed axiom dependencies of the results separately.
+
+The author-side build compiled the four upstream statements, five reductions and two step proofs in a separate directory. Lean reported only `propext`, `Classical.choice` and `Quot.sound` for `F01.family`, `F01.law_iff` and `F01.seeded`. The latter covers times 22 through 2046 by the existing firing certificate, the support identity and pairing. This is a multi-import research supplement. No platform acceptance or proof of H3 is claimed.
