@@ -4,6 +4,26 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## A difference condition only between ranks
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**FieldProof.cross_distance_shadow**](RiseShadow.lean) proves both conclusions of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7) if
+
+$$|A|<|B|\quad\Longrightarrow\quad |A\setminus B|\ge d$$
+
+for members $A,B$. No condition is required on intersections within any one rank. This allows arbitrarily large members and an arbitrary number of occupied ranks. Under this difference condition, [**cross_distance_traces**](RiseShadow.lean) bounds the number of distinct traces on **every** coordinate set by the number for the actual shadow, even without incomparability and with minimum size $d$.
+
+Here is a more local obstruction. For a nonempty set $Q$ of retained coordinates consider an integer $t<d$ such that for **each** $x\in Q$ there are original members $A,B$ satisfying
+
+$$x\notin A,\quad Q\cap B=(Q\cap A)\cup\{x\},\quad |A\setminus Q|=t,\quad |A|<|B|.$$
+
+The witnesses can depend on $x$. [RiseCriterion](RiseCriterion.lean) shows that any strict projection excess requires such a configuration inside the retained set. This is impossible under the displayed difference bound, since $A\setminus B\subseteq A\setminus Q$.
+
+[Reservoir](Reservoir.lean) tracks the available points through repeated ordinary projections and double sections. After $t$ double sections, each remaining trace $X$ has a witness $A$ with $|X|+t\le |A|$. Every $Y\subseteq X$ of size at most $d-t$ is accounted for in the current shadow section whenever $d-|Y|\le |A|-|X|$. Projection preserves the rule. A double section can keep the smaller of its two witnesses unless the negative witness has no spare point. Precisely then the offending increase above can occur. The recursion terminates at VC dimension zero or an empty coordinate set.
+
+[**failure_rises**](RiseShadow.lean) also handles equality. For $d\ge2$, in any nonlayer family at weak overflow every member admits a nontrivial split such that each cross pair can be avoided by such a $Q$. This needs no conjectural input. The same configuration in an exchange family [lifts](RiseLifting.lean) on the same coordinates at the next value of $t$.
+
 ## Two different losses at large overlaps in an arbitrary mixed family
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
