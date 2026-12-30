@@ -8,3 +8,8 @@ Copyright 2025 The Formal Conjectures Authors.
 FormalConjectures/Wikipedia/SatoTateConjecture.lean
 Copyright 2026 The Formal Conjectures Authors.
 The imports, arrangement and module header have been adapted.
+
+SatoTateElliptic/Semicircle.lean adapts the interior derivative calculation
+from the satoTateMeasure_eq_satoTateIntegral test in
+FormalConjectures/Wikipedia/SatoTateConjecture.lean.
+Copyright 2026 The Formal Conjectures Authors. Apache License 2.0.

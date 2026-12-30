@@ -36,6 +36,10 @@ These results do not by themselves prove the arithmetic image condition or the d
 
 For a probability distribution on a three-sphere invariant under rotations mixing the first coordinate with each other coordinate, `Rotation.lean` differentiates an invariant mixed moment. The sum of the three derivative identities gives the recurrence (n + 4) M(n + 2) = (n + 1) M(n) and the first moment vanishes. The recurrence and mass determine the moment sequence.
 
+## Semicircle law
+
+`Semicircle.lean` defines the probability measure using the semicircle density. It proves the exact closed interval mass for every pair of ordered real endpoints, including singleton intervals and intervals outside the support. It derives the moment recurrence by integrating the derivative of a monomial times the three-halves power of one minus the square.
+
 ## Reproduction
 
 Use Lean 4.34.1 and the Mathlib revision in `lakefile.toml`. Run the following in this directory.
@@ -45,6 +49,7 @@ lake update
 lake exe cache get
 lake build
 lake env lean AuditTransfer.lean
+lake env lean AuditSemicircle.lean
 lake env lean AuditRotation.lean
 lake env lean AuditLinear.lean
 lake env lean AuditJ.lean

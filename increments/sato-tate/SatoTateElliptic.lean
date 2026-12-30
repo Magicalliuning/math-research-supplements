@@ -3,3 +3,4 @@ import SatoTateElliptic.Conductor
 import SatoTateElliptic.EllipticPoints
 import SatoTateElliptic.LinearAlgebraBridge
 import SatoTateElliptic.Rotation
+import SatoTateElliptic.Semicircle
