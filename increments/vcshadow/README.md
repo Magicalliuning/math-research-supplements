@@ -4,6 +4,18 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## When two exchanges in the shadow force a joint member
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+In dimension three consider a minimal tight family for [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7). Let $Z$ contain every singleton difference point on the smaller side of a cross-rank pair. Assume each member has at least two points outside $Z$. Call these points ordinary.
+
+[**three_shadow_pair**](LocalFaces.lean) proves the following implication. If two distinct ordinary points $x,y$ have two distinct common pairs in their triple-shadow links, a member contains $x,y$ and a third ordinary point. The converse follows from [two_swaps](LocalFrame.lean). The statement concerns the actual shadow, so observed triples through $x$ and through $y$ may initially have unrelated witnesses.
+
+For $d=k+1$, $k\ge2$, the same result holds in the [local induction step](LocalFrame.lean) with a one-unit exchange allowance, under the dimension-$k$ stability hypothesis for protected families. The [exchange support](AvailablePair.lean) has at least $k$ ordinary points. Otherwise at least two sets of the near-complete exchange layer would be entirely inside $Z$, and no lift of either would have enough ordinary points.
+
+Choose two ordinary points $u,v$ in that support. The near-complete layer gives members containing $x,u,v$ and $y,u,v$. The [exclusion of outside points](LocalOutside.lean) now puts both $x,y$ in the exchange support of $u,v$. [Lifting back](LocalTurn.lean) proves the claim. [LocalFrame.move](LocalMove.lean) shows the union of all members through a pair stays the same after moving to any other ordinary pair in this union. This is local propagation within one support. Comparing different supports that share just one ordinary point requires a further argument.
+
 ## Hitting short differences while leaving enough points in every member
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
