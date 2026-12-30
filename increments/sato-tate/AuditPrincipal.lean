@@ -1,0 +1,4 @@
+import SatoTateElliptic.CofinitePrincipal
+open SatoTateElliptic.CofinitePrincipal
+#print axioms outside_finite_set
+#print axioms of_cofinite_principal

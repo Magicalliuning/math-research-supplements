@@ -56,6 +56,10 @@ For a probability distribution on a three-sphere invariant under rotations mixin
 
 `SatoTateElliptic/GoodModel.lean` compares the affine count in the target with the number of points over the residue field including the point at infinity. It constructs a p-adic integral lift of the supplied rational equation with unit discriminant outside a finite set. The equation is not assumed to be minimal. No trace of a Galois representation is computed in this module.
 
+## From almost all principal primes to all ideals
+
+`SatoTateElliptic/CofinitePrincipal.lean` proves a criterion for a Dedekind domain to be a principal ideal ring. If generators are given for all but finitely many height-one primes, take any exceptional prime P. The Chinese remainder theorem produces an element in P but outside P² that is one modulo every other exception. Its ideal is P times a product of principal primes. Cancellation shows P is principal too. This removes the finite exceptions without invoking a separate density or class field theorem.
+
 ## Reproduction
 
 Use Lean 4.34.1 and the Mathlib revision in `lakefile.toml`. Run the following in this directory.
@@ -65,6 +69,7 @@ lake update
 lake exe cache get
 lake build
 lake env lean AuditTransfer.lean
+lake env lean AuditPrincipal.lean
 lake env lean AuditModel.lean
 lake env lean AuditHaar.lean
 lake env lean AuditMoment.lean
