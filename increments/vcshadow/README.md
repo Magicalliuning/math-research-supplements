@@ -4,6 +4,16 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Two different losses at large overlaps in an arbitrary mixed family
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+Fix a lower bound $m>d$ on member size. [**FieldProof.fixed_drop_shadow**](MobilePair.lean) proves both conclusions of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7) if, for each member $A$, all other members $B$ with $|A\cap B|\ge m$ give the **same difference** $A\setminus B$. This difference may depend on $A$. The condition allows arbitrarily many large overlaps. At adjacent ranks $m,m+1$, it suffices to impose it only on members avoiding a fixed point. Equivalently, every upper member avoiding that point has at most one of its own points that can be exchanged to give another upper member.
+
+More generally, in any nonlayer failure, for every specified point there is a nonempty coordinate set $Q$ avoiding it with the following property at **every** $x\in Q$. Three members have traces $U$, $U\setminus\{x\}$ and $V$ on $Q$, where $x\in U\cap V$, $V\ne U$, $|U|>m$ and $|U\cap V|\ge m$. This strengthens the two-trace obstruction below. [LiftObstruction](LiftObstruction.lean) proves that it lifts from an exchange family by adjoining either endpoint.
+
+For the proof, [TracedRank](TracedRank.lean) retains the highest $s$ points in a common order and keeps all shorter rows unchanged. The distinct outputs remain independent for inclusion tests through order $d$ when the source has VC dimension at most $d$. Indeed a dependence using a long row would have an active row with largest minimum retained point. Its intersections with all the other active rows are recorded in the source, so the low moments determine its own coefficient. [ClipTransfer](ClipTransfer.lean) transfers this independence to a projected shadow by lifting all shortened rows to size $s$. In the application $s=m-1$ and the source is a one-coordinate double section in a minimal overfull projection. [ClipDouble](ClipDouble.lean) supplies the lifts, so two different double rows must collide in **every** common order. [SecondExchange](SecondExchange.lean) recovers the two distinct differences on actual members.
+
 ## An equivalent condition using intervals of lift sizes
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
