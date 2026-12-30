@@ -1,0 +1,28 @@
+=== ENV ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03  /home/jizuo/build/oma-math/mathlib/lake-manifest.json
+35ab1ec9b0fad25ed6f1f267d045812c90505d81472bcaafb6b93d0e05938ff7  /home/jizuo/build/oma-math/mathlib/.lake/build/lib/lean/Mathlib.olean
+=== SHA256 ===
+501ea8a8657fcedce7115c36d8d631f9a1f2af53ee88b445fac3a8bd08cd461a  CriterionBarrier.lean
+e3c559c45c13d258235fc9b3c40992376d2bff3369bdefd64467dfd1a65640c0  Grid14Witnesses.lean
+0bd88efb5fa4552e6c9b4fba612c27f14415cf253978d6ac96235b826389a9c1  ToeplitzMidSwapNonMonotone.lean
+34944dc745ae24a885391a54be9f5fbffcfd4831e35e13fa97f0e055052b756e  OMAStatements/S_oeis_a369831.lean
+4c65bf0d50b8a0a7fb41a2dc22cfc6e1591095fcb945db98d5482d5508a47774  OMAStatements/S_oeis_a369833.lean
+ce16ed5ab7a72c370dbf8041f16764341f8bcc29e06a483180804aaf6a42a36e  OMAStatements/S_maximum_axis_parallel_square_free_grid_subsets.lean
+=== COMPILE & AXIOM CHECK ===
+--- CriterionBarrier.lean ---
+'F02.Barrier.criterion_implies_linnik2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F02.Barrier.criterion_implies_dyadic_subquadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- Grid14Witnesses.lean ---
+'F04.Grid14.karpov_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F04.Grid14.ddanilaA_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F04.Grid14.ddanilaB_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F04.Grid14.exists_112_square_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- ToeplitzMidSwapNonMonotone.lean ---
+'F04.Toeplitz.a369831_mid_swap_non_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F04.Toeplitz.a369833_mid_swap_non_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== DISK & PROCS CHECK ===
+Filesystem       Size  Used Avail Use% Mounted on
+/dev/sda1        290G  215G   76G  74% /
+10.66.0.30:/nas   28T   11T   18T  37% /nas
+(no leftover search processes)
