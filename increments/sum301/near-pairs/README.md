@@ -84,3 +84,11 @@ If m > 0 is absent and 10m+9 < 10ᵏ, [LimitedWindows.lean](LimitedWindows.lean)
 The extension used in the proof repeats the last observed value. Its range equals the finite inventory, and every legal guarded predecessor is still earlier. The proof never applies the infinite adjacent-sum equation or injectivity to that extension. This certificate is an existence criterion with a large threshold. It has not been obtained at arbitrary widths.
 
 See the [scale audit](AuditLimitedWindows.lean) and [inventory audit](AuditPairInventory.lean).
+
+## Unconditional bound for reciprocal losses
+
+For any finite set of positive attained values x that fail to start a run of h+1 consecutive attained values, the sum of 1/x over the set is at most 19200 h². [HarmonicBoundary.lean](HarmonicBoundary.lean) proves this uniformly for every stream guarded from index 12, without assuming positive density or divergence of the whole reciprocal sum. Charge the first missing successor to a one-step boundary, and bound the latter by the summable decimal-scale deficits. See the [axiom report declarations](AuditHarmonicBoundary.lean).
+
+## Keeping the initial seed in a test of the guard
+
+[NineCounter.lean](NineCounter.lean) constructs a positive injective stream with the same first twelve terms as A301743. After the seed take, in increasing order and skipping terms already used, positive multiples of ten with no adjacent nonzero digits. Every guarded prefix appears earlier, but the stream misses 5. This checks the limits of the guarded rule alone. It does not refute the OEIS conjecture. See [the audit](AuditNineCounter.lean).

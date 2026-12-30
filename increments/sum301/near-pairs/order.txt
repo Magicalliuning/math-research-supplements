@@ -68,7 +68,11 @@ Displacement
 AuditDisplacement
 TenGrowth
 LimitedWindows
+HarmonicBoundary
+AuditHarmonicBoundary
 AuditLimitedWindows
+NineCounter
+AuditNineCounter
 PairInventory
 AuditPairInventory
 TenCriterion
