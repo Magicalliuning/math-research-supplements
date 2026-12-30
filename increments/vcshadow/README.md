@@ -4,6 +4,18 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Local exchange and extension tests for all ranks
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+For each pair of members $A,B$ with $n=|A|<|B|$, put $u=|A\setminus B|$. Only pairs with $u<d$ enter the following tests. Each of these three conditions, imposed separately, suffices for both conclusions of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7).
+
+* [**extension_test**](ModeCriteria.lean) requires each $(|A\cap B|+1)$-subset of $B$ to lie in fewer than $2^u$ members of size greater than $n$.
+* [**overlap_test**](ModeCriteria.lean) requires at most $u$ other members of size greater than $n$ to share at least $n$ points with $B$.
+* [**local_moves_shadow**](ModeCriteria.lean) allows a fixed exempt point $z$. On each $(n+1)$-set $D\subseteq B$ avoiding $z$, at most $u$ points $i\in D$ can have $D\setminus\{i\}$ contained in a member of size greater than $n$ missing $i$. For adjacent sizes $m,m+1$, $D=B$ and these are exactly the points that can be exchanged for a different upper member.
+
+The proof uses [the simultaneous pattern](ModeState.lean). At its negative trace of minimum guaranteed size take $A$, and at the positive trace with all earlier bits present take $B$. With $t$ earlier bits there is a set $D\subseteq B$ of size $n+1$ supporting $t+1$ distinct moves, where $u\le t<d$. Dropping any one earlier bit uses a positive witness, and dropping the current bit uses a negative witness that must have more than $n$ points by incomparability. See [ActivePattern](ActivePattern.lean). Distinct moves require distinct neighbors. Varying just $u$ of the earlier bits gives the $2^u$ distinct extensions in [ModeCounts](ModeCounts.lean).
+
 ## Simultaneous patterns on the earlier double coordinates
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
