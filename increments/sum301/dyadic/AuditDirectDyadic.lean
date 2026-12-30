@@ -1,0 +1,24 @@
+import DirectDyadic
+#print axioms OMA.R_oeis_a301743_R2.crosses
+#print axioms OMA.R_oeis_a301743_R2.close_bucket
+#print axioms OMA.R_oeis_a301743_R2.powers_below
+#print axioms OMA.R_oeis_a301743_R2.near_square
+#print axioms OMA.R_oeis_a301743_R2.align
+#print axioms OMA.R_oeis_a301743_R2.chain
+#print axioms OMA.R_oeis_a301743_R2.discard
+#print axioms OMA.R_oeis_a301743_R2.count_mono
+#print axioms OMA.R_oeis_a301743_R2.lost_mono
+#print axioms OMA.R_oeis_a301743_R2.transfer
+#print axioms OMA.R_oeis_a301743_R2.two_losses
+#print axioms OMA.R_oeis_a301743_R2.fast_windows
+#print axioms OMA.R_oeis_a301743_R2.large_counts
+#print axioms OMA.R_oeis_a301743_R2.last_column
+#print axioms OMA.R_oeis_a301743_R2.finite_test
+#print axioms OMA.R_oeis_a301743_R2.all_positive
+#print axioms OMA.R_oeis_a301743_R2.prefix_extendible
+#print axioms OMA.R_oeis_a301743_R2.digitStr_congr
+#print axioms OMA.R_oeis_a301743_R2.valid_of_lex
+#print axioms OMA.R_oeis_a301743_R2.guarded_cut
+#print axioms OMA.R_oeis_a301743_R2.valid_here
+#print axioms OMA.R_oeis_a301743_R2.prefixes
+#print axioms OMA.R_oeis_a301743_R2.main
