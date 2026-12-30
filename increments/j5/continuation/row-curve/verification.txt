@@ -1,0 +1,104 @@
+Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Author checks. Build, replay and axiom lines extracted from successful module runs.
+
+Building RowWindow
+4809616a7ceffdc149dde5013a22dfc606013d6caa6024777aa7c72083cf0588  RowWindow.lean
+'Qutrit.RowWindow.loss_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowWindow.determinant_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowWindow.pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowWindow.below_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowWindow.cutoff_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowWindow.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying RowWindow
+replaying RowWindow
+verified RowWindow
+Building RowSelection
+429f919e46748aff6a19ac6cda3d93bf551ea2e9a49ef33378755f498b8bc54f  RowSelection.lean
+'Qutrit.RowWindow.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowWindow.select_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowWindow.below_three_quarters' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying RowSelection
+replaying RowSelection
+verified RowSelection
+Building Qutrit
+926edefc5d79c1b24c14787bf8897fa3ff96edfc7b10a96563af497315b49cc5  Qutrit.lean
+'Qutrit.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Qutrit
+replaying Qutrit
+verified Qutrit
+Building CommonList
+1977bd47de1ae8bb8a43f2c15fc0441f5046a585fcb9c02fd1fb565650c18723  CommonList.lean
+'Qutrit.CommonList.pure_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.edge_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.region_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.fits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.edge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.separate_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying CommonList
+replaying CommonList
+verified CommonList
+Building ListPencils
+383b62022c942b69083ec85276c13a34bf23645df5e6d4b2e639180b42389a8d  ListPencils.lean
+'Qutrit.CommonList.halfForm_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.gaps_fromGaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.halfForm_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.score_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.envelope_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ListPencils
+replaying ListPencils
+verified ListPencils
+Building ListCollapse
+cd94e0a29e84eff2ccaf3b0493f47dd781a9859d75246f993c462c9a0c891d13  ListCollapse.lean
+'Qutrit.CommonList.charge_rms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.envelope_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.one_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.positive_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ListCollapse
+replaying ListCollapse
+verified ListCollapse
+Building ListDual
+73b33e7197fb3077835fdeba74d924cd9e79e344482fc7807fc7e17b7d6b1491  ListDual.lean
+'Qutrit.CommonList.envelope_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.gap_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.return_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.exact_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.all_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.absent_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ListDual
+replaying ListDual
+verified ListDual
+Building ListOrdered
+e6c50f40ffe16047b480b26a453bd9619c76bf00d80b8dc8ecd7e2f0dcb82869  ListOrdered.lean
+'Qutrit.CommonList.sorted_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.best_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.ordered_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.ordered_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ListOrdered
+replaying ListOrdered
+verified ListOrdered
+Building ListInterval
+1917375da5d442f96662dfd2a959f30ff159dbda0e4508c03fa7cbbdf8f1a45d  ListInterval.lean
+'Qutrit.CommonList.ordered_compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.realize_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.end_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.scalar_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ListInterval
+replaying ListInterval
+verified ListInterval
+Building EndCurve
+815cf90cafc1824720bdaa695e1281762d7913ffe86bb715dbfce06c72c91afb  EndCurve.lean
+'Qutrit.CommonList.curve_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.fits17_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.valid17' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying EndCurve
+replaying EndCurve
+verified EndCurve
+Building RowCurve
+f7faa46875e46ef4cc56434c7cfc640c783c39bed65f1da2038df72fca667e87  RowCurve.lean
+'Qutrit.RowWindow.high_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowWindow.critical_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowWindow.whole_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowWindow.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying RowCurve
+replaying RowCurve
+verified RowCurve
