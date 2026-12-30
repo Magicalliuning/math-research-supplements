@@ -4,7 +4,7 @@ Liuning Peng · 30 December 2026 · Lean 4.33.1 · AI-assisted with OpenAI Codex
 
 This is a reduction for the [homogeneous mono-unstable vertex problem](https://lefttosolve.com/physics/p/fewest-vertices-homogeneous-mono-unstable-polyhedron). The exact minimum remains open here.
 
-For the exact count criteria see [the two branches](#exact-statement) and [the lattice version](#integer-weights-and-a-raw-lattice). The [previous thirteen-vertex projection example](../CloudView.lean) and the [separate five-vertex example](../shadow-probe/README.md) test different types of lost projection information.
+For the exact count criteria see [the Boolean test](#the-original-question-as-an-integer-test), [the two branches](#exact-statement) and [the lattice version](#integer-weights-and-a-raw-lattice). The [previous thirteen-vertex projection example](../CloudView.lean) and the [separate five-vertex example](../shadow-probe/README.md) test different types of lost projection information.
 
 ## The positive definite branch
 
@@ -149,6 +149,24 @@ The denominator is strictly positive. [IntegerExchange](IntegerExchange.lean) mu
 [IntegerCenter](IntegerCenter.lean) sums the absolute integer determinants and the determinant-weighted corner sums over the selected four-sets. For any full-dimensional list of integer points with the root at the origin, the integer weight sum $W$ is strictly positive and the resulting integer vector $M$ satisfies $M=4W G$, where $G$ is the true uniform volume centroid. No supplied triangulation is used.
 
 [LatticeScale](LatticeScale.lean) checks the root and three unit axes using lattice indices. For positive denominator $N$, it proves that the centered data in the integer hull are exactly $N$ times those in the normalized hull. This works through arbitrary changes in combinatorial type between distinct lattice inputs.
+
+## The original question as an integer test
+
+[DiscreteCount.originalDiscrete](DiscreteCount.lean) gives the count criterion directly in terms of a Boolean function of three natural numbers. The right side of the theorem expands the original strict frontier maximum, the extreme-point requirement, nonempty interior, and the normalized three-dimensional volume integral. In this section write $T(n,k,N)$ for `V13.Orbit.Motion.allI n k N`.
+
+$$
+\begin{aligned}
+n<V_U &\iff \forall k\in\mathbb N\ \exists N>0,\ T(n,k,N)=\mathrm{true},\\
+V_U\le n &\iff \exists k\in\mathbb N\ \forall N>0,\ T(n,k,N)=\mathrm{false}.
+\end{aligned}
+$$
+
+* `belowFourteen` specializes the first line to $n=13$ using the verified fourteen-vertex upper example. `atThirteen` combines the first line at 12 with the second at 13.
+* At fixed $k$ one common mesh size suffices for **all** roots and parent maps. If $n<V_U$, all sufficiently large $N$ work simultaneously for that $k$. A decreasing natural-valued rank can be replaced by one with values below $n$.
+* The Boolean definitions use bounded finite types, integer sums, comparisons, determinants and lexicographic choices. [IntegerQuadratic](IntegerQuadratic.lean) includes singular pivots. [LatticeRows](LatticeRows.lean) proves that clearing the positive factor $4WN^2$ preserves the test. The coordinate hull, integral and arbitrary direction variables no longer appear on the Boolean side.
+* The two outer natural-number quantifiers remain. This result does **not** assert a finite cutoff for the whole problem. The literal finite enumeration constructs extremely large finite types even for moderate parameters. It is a reference specification, not a practical exhaustive search at thirteen labels.
+
+The proofs use no numerical acceptance criterion. In a separate executable smoke test, the expected outcomes were observed for a repeated-anchor simplex, for two neighboring choices of weights at a tetrahedron, and for the trivial one- and two-label meshes. Direct kernel reduction of the first two example computations did not close by definitional evaluation. Those evaluations are not proof inputs.
 
 ## Replay
 

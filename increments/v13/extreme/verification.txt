@@ -126,3 +126,20 @@ b919a812a3ea1174e924636be3da9d29bf9ace4792b67bbf117cf9ce20c652aa  IntegerCenter.
 1a2281d0e1ec8fc6c2dbd7911a10193c043023bf2c5512b4a2d8bbea626b7f6f  LatticeScale.lean
 'V13.Orbit.Motion.anchors_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.Motion.scaleBody' depends on axioms: [propext, Classical.choice, Quot.sound]
+8434e96e8b381a8a98352b8c81bc25610f489a8fc776af1b9bc24b1fe25e8aa3  IntegerQuadratic.lean
+'V13.Orbit.Motion.testI_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.pairI_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.conditionedI_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+ae1fee32d28bc3c9805d4a70a9bd2170bfb0ecd97bb11fa41af03d84aa3fdceb  LatticeRows.lean
+'V13.Orbit.Motion.dataISound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.scoreISound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.residualISound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.integerEquivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+0c8bbd2e712fa5c95f841104bf51503c4917b0f0c3b552b77bbf3de3797b3aaa  DiscreteCount.lean
+'V13.Orbit.Motion.rootedI_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.meshI_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.eventualAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.exactTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.belowFourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.atThirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.originalDiscrete' depends on axioms: [propext, Classical.choice, Quot.sound]
