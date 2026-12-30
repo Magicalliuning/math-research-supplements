@@ -4,6 +4,14 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## A nine-point structure theorem for VC dimension one
+
+Liuning Peng · 30 December 2026 · AI-assisted work using Antigravity and OpenAI Codex.
+
+[**Sections.vc1_eight_nine_struct**](VC1NineDeg.lean) determines the actual pair shadow of eight incomparable sets of size at least three on nine points, under VC dimension at most one and a pair-shadow upper bound of 19. Exactly 16 pairs occur. Four points form a clique and the other five connect only to the same two vertices of this clique, with both connections present. The two vertices have degrees eight, the other two clique vertices have degrees three and the five remaining vertices have degrees two.
+
+The proof first finds a coordinate present and absent at least twice each. The two sections use disjoint sets of varying coordinates and attain their cardinality bounds. Separating out the coordinates constant in either section and counting the resulting edges forces the partition. [**Sections.vc1_eight_nine_deg_bounds**](VC1NineDeg.lean) also bounds degrees and cliques after adding up to three edges. These statements concern a structural subproblem, independent of the unrestricted gap-one classification below.
+
 ## A missing exchange even among the third points of a two-hole pair
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
