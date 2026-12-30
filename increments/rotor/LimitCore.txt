@@ -1,0 +1,6 @@
+Lean 4.33.1 • individual module results. Each listed module compiled to a fresh output directory.
+fafafa68c409923d7bf2a745008b506418c41fb61bfca9e12236e32b8749d662  LimitCore.lean
+Lean exit 0. Linter warnings 0.
+'RotorLog.deficit_ratio_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorLog.cesaro_price_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorLog.capacity_excess_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
