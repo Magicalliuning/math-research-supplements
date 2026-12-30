@@ -4,6 +4,16 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## At most m+2 members above any lower size bound m
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**FieldProof.few_above_two**](SmallUpper.lean) proves both conclusions of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7) whenever all sizes are at least $m>d$ and at most $m+2$ members are larger than $m$. Their sizes and the ambient size are unrestricted. This extends the earlier $d+3$ theorem at $m=d+1$ to every minimum size. If a larger member occurs and $d\ge2$, the inequality is strict.
+
+Write $U$ for the larger members. At weak overflow, each pair of points in a member of $U$ forces a strictly overfull projection avoiding the pair, by the exchange cost below. Take a minimal such projection on $Q$. Independence of the coordinate columns forces $|Q|=m+1$ and $|U|=m+2$. Each coordinate of $Q$ has a witnessing trace missing just that coordinate, and one further member $A$ contains all of $Q$. The traces exhaust $U$ by [SmallCoreLabels](SmallCoreLabels.lean).
+
+Fewer than $d$ points of $A$ lie outside $Q$, since otherwise every subset of $Q$ of size at most $d$ would be a shadow trace and Sauer's bound would suffice. Each coordinate of $Q$ is omitted by a unique larger member. Any alternative coordinate with the same unique omission must be in $A\setminus Q$. Hence at least two coordinates have no alternative. Any second minimal overfull projection must use at least one of these two by [UniqueLabels](UniqueLabels.lean), contradicting the required projection avoiding both.
+
 ## A linear bound on the size of an obstruction and a cost for exact exchanges
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
