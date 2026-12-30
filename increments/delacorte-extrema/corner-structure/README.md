@@ -280,3 +280,11 @@ Each bound is for the original maximum, with no fixed labels or cells. All check
 The two-coordinate price arrays agree after mirroring. Each divisor is billed once at the verified prefix of a doubling chain. Fewer restrictions and more flexible prices are used here than in the geometric tests. These caps remain above the records. In particular, the first two rows are not claimed as improvements over the [external enumeration through side eleven](https://github.com/Cameron-Lyons/open-math-agents/tree/3c94c1b0f60a63faa4ebe3cb82d5c340f7d9f430/supplements/delacorte-max-a261177).
 
 [FormalThirteen.lean](FormalThirteen.lean) converts the two-marker certificate into the precise [second hypothesis of the merged order-thirteen reduction](https://github.com/lefttosolve2/open-math-agents/blob/60a6470a9459ff921093d40a94cc944ffa1e2ad9/reductions/oeis-a261177.R1.H1.R1.H4.R2.H3.R1.H2.R1.lean). It uses the author's Hall bridge from that reduction. This is a modular verification of the step. Replaying it requires the parent source and the modules above.
+
+## Corner exclusion at order 13
+
+[PriceThirteen.lean](PriceThirteen.lean) proves that if the printed label 120 misses all four corners, the score is at most **3,216,070**. All other labels are free. This forces the corner even at equality with the known score of 3,216,080.
+
+The same file proves the exact [upstream H2](https://github.com/lefttosolve2/open-math-agents/blob/60a6470a9459ff921093d40a94cc944ffa1e2ad9/reductions/oeis-a261177.R1.H1.R1.H4.R2.H3.R1.H2.R1.lean). It passes from a full-board bound to the required cover on canonical composite placements via Hall duality. The other child remains separate. The coefficients and the nested prefix calculation are checked over integers. Reflection and coordinate exchange preserve each price entry and the exclusion mask, so 28 representative cells cover all 169 positions.
+
+The new standalone bound is slightly stronger than the shared two-marker estimate for 120 alone. The checker uses only 35 chains. Seven low-impact chains have been omitted and the label prices increased wherever necessary to cover the omitted contributions.
