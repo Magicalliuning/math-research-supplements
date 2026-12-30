@@ -1,0 +1,17 @@
+--- a/SerreUniformity/FixedPoint.lean
++++ b/SerreUniformity/FixedPoint.lean
+@@ -196,0 +197 @@
++  push_cast at h0
+@@ -228,0 +230 @@
++  push_cast at h0
+--- a/SerreUniformity/IntegralTable.lean
++++ b/SerreUniformity/IntegralTable.lean
+@@ -219,3 +219,5 @@
+-  have prod := ((hasProd_eulerFunction (norm_qParam_lt_one 1 τ)).pow 24).tprod_eq
+-  rw [discriminant_eq_q_prod]
+-  exact congrArg (fun w : ℂ => qParam 1 τ * w) prod
++  have hq : ‖qParam 1 τ‖ < 1 :=
++    Function.Periodic.norm_qParam_lt_one (h := 1) (by norm_num) τ.im_pos
++  have prod := ((hasProd_eulerFunction hq).pow 24).tprod_eq
++  rw [discriminant_eq_q_prod, ← prod]
++  <;> simp only [eta_q, Pi.pow_apply]
