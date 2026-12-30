@@ -119,3 +119,10 @@ e1914edb1320bc7d35b1c8cb9cfa6e982b384e4ab7bce5706ca0bed6476100f8  ExchangeFrame.
 d52118e4ffbc77fe115398e283b44ae824a1bf46abd785391c7dd1eaa434a07e  IntegerExchange.lean
 'V13.Partition.exchangeCast' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Partition.keepI_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+b919a812a3ea1174e924636be3da9d29bf9ace4792b67bbf117cf9ce20c652aa  IntegerCenter.lean
+'V13.Partition.weightICast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Partition.firstICast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Partition.integerCenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+1a2281d0e1ec8fc6c2dbd7911a10193c043023bf2c5512b4a2d8bbea626b7f6f  LatticeScale.lean
+'V13.Orbit.Motion.anchors_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.scaleBody' depends on axioms: [propext, Classical.choice, Quot.sound]

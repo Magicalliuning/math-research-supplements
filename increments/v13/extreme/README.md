@@ -144,6 +144,12 @@ $$
 
 The denominator is strictly positive. [IntegerExchange](IntegerExchange.lean) multiplies each exchange by the square of its determinant to obtain an integer test on integer inputs. This retains ties and works for either orientation. The formula requires no external list of faces.
 
+## Integer volume and moment
+
+[IntegerCenter](IntegerCenter.lean) sums the absolute integer determinants and the determinant-weighted corner sums over the selected four-sets. For any full-dimensional list of integer points with the root at the origin, the integer weight sum $W$ is strictly positive and the resulting integer vector $M$ satisfies $M=4W G$, where $G$ is the true uniform volume centroid. No supplied triangulation is used.
+
+[LatticeScale](LatticeScale.lean) checks the root and three unit axes using lattice indices. For positive denominator $N$, it proves that the centered data in the integer hull are exactly $N$ times those in the normalized hull. This works through arbitrary changes in combinatorial type between distinct lattice inputs.
+
 ## Replay
 
 Prepare the Mathlib cache using [the parent project](../lakefile.toml). From that parent directory run `lake env bash extreme/replay.sh`. This compiles just the transitive source closure in [dependency order](sources.sha256). [Author checks](verification.txt) give the source hashes and transitive axioms of the new results from empty output directories using hash-matched prebuilt dependencies. Only successful module excerpts are included. There is no claim of independent review or platform acceptance.
