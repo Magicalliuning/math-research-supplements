@@ -1,0 +1,19 @@
+Lean 4.33.1 • individual module results. Each listed module compiled to a fresh output directory.
+a1590e725f8c0a629975cc9ce5fab138f05fb3b99a757890209c29f7c526440f  LandingGeometry.lean
+Lean exit 0. Linter warnings 0.
+'HalfPlane.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_oeis_a402155_R1_H4_R2_H3_R1.main' depends on axioms: [propext]
+3838be486584f9a9884d06a50680ab62e0ad26cfeef18a7446e83bd87b6746c0  CapTable.lean
+Lean exit 0. Linter warnings 0.
+'RotorCone.source_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorCone.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorCone.in_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorCone.cap_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+f1f75045acf2b38665ba7df18fdbddb16a7d6f9af0381c543d7d1aae233c41f0  FiniteGrid.lean
+Lean exit 0. Linter warnings 0.
+'RotorGrid.solvable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorGrid.unpacked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorGrid.readout_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorGrid.all_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorGrid.pair_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
