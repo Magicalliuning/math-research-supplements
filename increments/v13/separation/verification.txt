@@ -133,3 +133,21 @@ f8797a264738bfadeb81dcfe2e89870c92304deb53ccf538e1205613f13c03df  TransverseMark
 'V13.FanCover.mustUse' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.FanCover.requiredMark' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.FanCover.windowOfCorners' depends on axioms: [propext, Classical.choice, Quot.sound]
+07e74cb85902221e97a90ea5c0c64551b0bd317dc0ef1fe33962cb308e50aac9  DiameterCore.lean
+'V13.Diameter.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Diameter.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+a4187e30bc5b4f4c87f8222e2047c9b3b2a528fd07518eefeb38a75eec753d5a  DiameterTest.lean
+'V13.Diameter.usingPivots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Diameter.wholeImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Diameter.armsSeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+58ae7eff052d5f0bd0cd0680fb3de1050d81f8c0c01a117e0488e108fd6db3ee  DiameterProof.lean
+'V13.Diameter.radiusThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+84f5fa0a69289290c16abc92795df478150ab2cf277e8d76e305894bf5223e49  RadiusEscape.lean
+'V13.Diameter.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Diameter.noStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Diameter.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Diameter.originalSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+ec609427f2762368a8d63afc79bacbdc7b93eecc2f834b461ff79fe4fb436933  PathTight.lean
+'V13.Diameter.pathAtEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Diameter.observedPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Diameter.mandatory' depends on axioms: [propext, Classical.choice, Quot.sound]

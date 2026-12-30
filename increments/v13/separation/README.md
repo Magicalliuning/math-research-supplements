@@ -112,6 +112,24 @@ $$
 
 A point with axial dot product at most $-r^2/3$ cannot be reached in three steps directly from the root. Therefore the marked branch must reach such a point. The predecessor of the mark lies within three steps of the root. Combining these comparisons forces a nonzero transverse coordinate even for highly singular observations. This removes the collinear mark from the remaining continuous parameter regions.
 
+## A support obstruction to diameter at most six
+
+[RadiusEscape](RadiusEscape.lean) proves `V13.Diameter.originalSeven`. **Every weak blocking tree on an actual homogeneous mono-unstable solid has undirected diameter at least seven**, at every vertex count. The statement is explicit about what is measured. There are two labels such that the numbers of parent steps to a common ancestor always sum to at least seven. The proof first works for arbitrary finite centered families in Euclidean three-space having the one-third support property and a nonzero root. It allows coincident positions and does not need full dimension at this step.
+
+Here is the short contradiction. Pick a deepest label and write $R,A,B,C$ for its ancestors six, five, four and three steps back, staying at the root when necessary. If all pairs meet within six steps in total, $R$ is the root. Every label is either $R$, within one outward step of $A$, within two of $B$, or within three of $C$. All steps are weak. Let $Z$ be a point from this union of four regions.
+
+For any direction $u$ and any reference $P$ in the family, some $Z$ must satisfy $u\cdot(P+3Z)\le0$. [DiameterProof](DiameterProof.lean) disproves this requirement with just three choices of direction, the last two used in mutually exclusive cases.
+
+1. Take $P=R$, $u=R+A$. The first three regions are impossible. Write the remaining path as $C,U,V,W$.
+2. If $9\|B\|^2\le4\|A\|^2$, take $P=A$, $u=33A+100B$. All four regions are impossible.
+3. Otherwise take $P=B$, $u=2R+2A+50B+36C-5V-3W$. Again all four are impossible.
+
+[DiameterCore](DiameterCore.lean) encodes the four endpoint classes and [DiameterTest](DiameterTest.lean) supplies the branch implications. Unused auxiliary vectors are set to zero. The 3 + 4 + 4 positive-definiteness tests were proposed using Clarabel and are checked by exact integer pivots in the kernel. The bound is a structural restriction. It does not use a count of remaining thirteen-label trees.
+
+For related one-third support obstructions see [Dr.Jo's preprint](https://hexagonmath.org/2612.02973v1), the earlier [one-point formalization](../ProjectionOnly.lean), and the geometric diameter arguments in [0thomas's work](https://github.com/lefttosolve2/open-math-agents/pull/375363). The present theorem concerns the weak support relaxation and gives an independent Lean proof. It makes no claim to a best diameter bound for actual solids.
+
+[PathTight](PathTight.lean) specializes the result at eight labels. The ancestor chains from the two distant labels have seven edges in total, intersect only at the root and exhaust the labels. Thus an eight-corner passing projection has a weak tree which is a path, irrespective of the total number of vertices in the original spatial lift. The root need not be an endpoint. The theorem `V13.Diameter.mandatory` restricts the exact test at every count, including thirteen, to rooted maps satisfying the distance bound.
+
 ## Scope and replay
 
 For the earlier result with eleven points and a much smaller separation threshold measured in the difference body, see [Peng, Eleven separated vertices](https://hexagonmath.org/2612.01593v1). The present proofs use the support inequality directly. They do not require a ten-label exclusion. The [earlier reach argument](../Reach.lean) and [integer pivot method](../Pivot.lean) are reused or adapted. See [the parent formalization](../README.md) and [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) for the setting. No priority claim is made.
