@@ -13,3 +13,12 @@ ba686b83ec305d2e02d8aa83074fc175af30dd96fbc019a088772c79cc7cb7f0  ArcFold.lean
 'V13.Arc.unfoldCost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Arc.costCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Arc.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+b5568a83f901f42f0d72877b382c6813219beb0aafefb19b44098c1561a8ede4  ManyShell.lean
+'V13.Arc.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Arc.Series.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+5d89ef8e2ba8a5380625078f94352e642338075b2f5977859207a250b68d7452  ArcScene.lean
+'V13.Arc.Scene.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Arc.Scene.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Arc.Scene.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Arc.splitX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Arc.splitY' depends on axioms: [propext, Classical.choice, Quot.sound]

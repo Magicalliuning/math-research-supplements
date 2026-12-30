@@ -20,6 +20,12 @@ The more general [costCheck](ArcFold.lean) supports separate coefficients at eve
 
 This extends the [short-walk tests](../shortfan/README.md). Background on the homogeneous problem includes [Bozóki et al.](https://arxiv.org/abs/2401.17906v2) and earlier use of conditional support bounds in [0thomas's computational submission](https://github.com/lefttosolve2/open-math-agents/pull/375363). No priority claim is intended.
 
+## Many integral tests on the same body
+
+[ManyShell](ManyShell.lean) extends the two-center construction to any finite number of marked points in a centered chart. For each mark, contract the entire three-dimensional solid towards a preimage of the mark and integrate its own nonnegative polynomial on the portion outside that copy. The resulting integrals are separately nonnegative. The corresponding polynomial differences can be added even when the copies overlap. A negative constant dominating all terms of degree at least two then contradicts the two zero means, by exact interpolation and positivity of volume.
+
+[ArcScene](ArcScene.lean) specifies the inputs for using these certificates on constrained arcs. It includes a rule for deducing a known chart point from two path inequalities at a common intermediate position. This follows by inclusion in the triangle formed by the origin, the root, and the intermediate point. The hypotheses for a particular arc must still be supplied.
+
 ## Replay
 
 Use the pinned dependencies in the parent directory and run `lake env bash arcs/replay.sh` there. [Source hashes](sources.sha256) cover the imports. [Verification](verification.txt) records successful author checks in fresh output directories against hash-checked dependencies. No platform acceptance or independent review is claimed.
