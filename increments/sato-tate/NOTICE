@@ -13,3 +13,10 @@ SatoTateElliptic/Semicircle.lean adapts the interior derivative calculation
 from the satoTateMeasure_eq_satoTateIntegral test in
 FormalConjectures/Wikipedia/SatoTateConjecture.lean.
 Copyright 2026 The Formal Conjectures Authors. Apache License 2.0.
+
+SatoTateElliptic/PeriodInput.lean specializes the period-lattice condition
+from lsernau/abc-lean, src/Definitions/EllipticCurve/GaloisAction.lean,
+revision 6b1a33c1a32933e35fb9584b09ac00f74f4eea16.
+Copyright 2026 Anthropic, PBC. Apache License 2.0.
+The Arithmetic project rewrites work of Alpöge, Anonymous and Claude.
+The separate D01 proof is used by import in Port436/Classification.lean.

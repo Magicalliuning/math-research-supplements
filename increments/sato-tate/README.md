@@ -177,3 +177,20 @@ Build the upstream `BSD.Common.EC.NonCM` and `BSD.P6.Prim.CM` modules and compil
 `F387/FieldClass.lean` applies `Acquire.fromCM`, `exists_sailing` and `Sailing.span`. The reference curve has good reduction away from finitely many primes, so all but finitely many prime ideals of its quadratic field have explicit generators. The Dedekind-domain argument proves that the whole ring of integers is principal. Consequently `cm_yields_principal_field` supplies an isogeny to a reference curve with class number one for the maximal order, with no class-number assumption. The separate corollary `palette_disc_listed` still takes the forward direction of the field classification. This result does not classify nonmaximal orders of isogenous curves.
 
 Build `BSD.P6.Prim.Acquire.Acquire` and `BSD.P6.Prim.Sail` in the optional upstream setup. Compile after `PlateDiscriminant` and the Mathlib project, then run `AuditField.lean`.
+
+## Comparing the CM statements on Lean 4.36.0
+
+`SatoTateElliptic/PeriodInput.lean` defines the statement `PeriodClassification` and the period condition it uses. The exact same source files for `Defs` and `PeriodInput` were checked on Lean 4.34.1 and 4.36.0. The optional [classification check](Port436/Classification.lean) on Lean 4.36.0 imports the [D01 proof](https://github.com/Magicalliuning/math-research-supplements/blob/7f6faf56100f17a195a3eda2b3343fa04c33049b/increments/serre-periods/wang/SerreUniformity/ClassInput.lean). Both the period condition and the list agree by definitional equality. The application of D01 yields `PeriodClassification` on that toolchain.
+
+To reproduce this part, follow the D01 [CM reproduction instructions](https://github.com/Magicalliuning/math-research-supplements/blob/7f6faf56100f17a195a3eda2b3343fa04c33049b/increments/serre-periods/CM.md) and keep the resulting Lean path with `SerreUniformity.ClassInput`. Use a fresh directory for the two shared files and the check. With the absolute source directory in `ST`, run the following with the 4.36.0 tools.
+
+```sh
+mkdir -p SatoTateElliptic
+export LEAN_PATH="$PWD:$LEAN_PATH"
+for f in Defs PeriodInput; do
+  lean -j1 -R "$ST" -o "SatoTateElliptic/$f.olean" "$ST/SatoTateElliptic/$f.lean" || exit 1
+done
+lean -j1 -R "$ST" "$ST/Port436/Classification.lean"
+```
+
+The two toolchains use different Mathlib revisions. This is a statement comparison and a separate proof on 4.36.0. It does not link 4.36.0 compiled files into the F387 environment.
