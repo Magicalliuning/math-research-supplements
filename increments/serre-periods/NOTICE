@@ -1,0 +1,14 @@
+Serre uniformity over the rationals — partial formalization
+Liuning Peng (Magicalliuning), with AI assistance (AGY and Codex), 2026.
+
+SerreUniformity/Statement.lean is adapted from
+FormalConjectures/Paper/SerreUniformity.lean, revision
+afa871bc41c37d66121cea679f4e2c3553ac5e7a, google-deepmind/formal-conjectures.
+Copyright 2026 The Formal Conjectures Authors.
+Licensed under Apache 2.0, see LICENSE-Apache-2.0. Changes include importing
+Mathlib directly and exposing the target type without its declaration or attributes.
+
+The other local files are licensed under the MIT license (LICENSE).
+The external dependency lsernau/abc-lean is Copyright 2026 Anthropic, PBC,
+under Apache 2.0. It rewrites the work of Alpöge, Anonymous and Claude.
+It is used by import and is not bundled here.

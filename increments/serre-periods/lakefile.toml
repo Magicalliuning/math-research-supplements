@@ -1,0 +1,17 @@
+name = "SerrePeriods"
+defaultTargets = ["SerrePeriods"]
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "Arithmetic"
+git = "https://github.com/lsernau/abc-lean"
+rev = "6b1a33c1a32933e35fb9584b09ac00f74f4eea16"
+
+[[lean_lib]]
+name = "SerrePeriods"
+roots = ["SerreUniformity"]
+globs = ["SerreUniformity.+"]
