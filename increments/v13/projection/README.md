@@ -23,7 +23,7 @@ where $k,l$ are the other two indices for each summand. Multiplication by the ab
 
 ## A signed layer identity
 
-[ScreenLayer.sumGaps](ScreenLayer.lean) gives a general comparison for a finite list of pairs of nonzero real numbers $p,q$ and slopes $a,b$. Count pairs of opposite signs. If for almost all thresholds $t$ outside the finite list of endpoints the count after replacing each pair by $(p(a-t),q(b-t))$ never exceeds the original count, the signed sum of $|a-b|$ is nonnegative. The sign is positive for original opposite pairs and negative for original same-side pairs. The proof integrates the differences of counts. The Lean hypothesis checks every threshold away from the listed endpoints.
+[ScreenLayer.sumGaps](ScreenLayer.lean) gives a general comparison for a finite list of pairs of nonzero real numbers $p,q$ and slopes $a,b$. Count pairs of opposite signs. If for all thresholds $t$ outside the finite list of endpoints the count after replacing each pair by $(p(a-t),q(b-t))$ never exceeds the original count, the signed sum of $|a-b|$ is nonnegative. The sign is positive for original opposite pairs and negative for original same-side pairs. The proof integrates the differences of counts. The Lean hypothesis checks every threshold away from the listed endpoints.
 
 The local formula alone does not justify a global sign after summing over cells. The relation between the layer integral and the actual volume weights is a separate step.
 
@@ -40,6 +40,18 @@ For a transverse plane through an edge, count incident cells whose two off-edge 
 [ScreenCount.countLe](ScreenCount.lean) proves that if the first plane has labels strictly on both sides, its count is at least that of every independent second plane missing all off-edge generators. Both planes must miss those generators. The argument also handles edges in interior subdivisions and coplanar faces. This is the geometric comparison needed for the layer integral.
 
 [ScreenMeasure](ScreenMeasure.lean) identifies the determinant in shared-edge coordinates with the original volume weight by translating the cell. [ScreenTurn](ScreenTurn.lean) gives a transverse functional and the scalar triple product identity used to compare slopes.
+
+## Signs of the actual volume coefficients
+
+Fix two distinct indices $i,j$ and write $e=v_j-v_i$. Take any linear functional $f$ vanishing on $e$, nonzero on the differences to the other two vertices of every incident tetrahedron. [ScreenSign](ScreenSign.lean) assigns the pair a total coefficient
+
+$$
+ W_{ij}=\sum_{T\supset\{i,j\}}\frac{-|\det_T|}{f(v_k-v_i)f(v_l-v_i)} .
+$$
+
+Here $k,l$ are the two remaining vertices of each tetrahedron. For a full-dimensional convex hull with one source label at the origin, `nonnegative` proves $W_{ij}\ge0$ if labels occur on both sides of the plane. Otherwise `nonpositive` proves $W_{ij}\le0$. Empty stars give zero. No assumption on incidence with the boundary, or on how many labels project to the interior, is needed.
+
+To see the sign take $g(X)=\det(e,h,X)$ for an off-edge generator $h$ with $f(h)\ne0$. At a point $X$ relative to $v_i$ take the slope $g(X)/f(X)$. The absolute slope gap in each cell, divided by $|f(h)|$, is the absolute value of its summand. The threshold comparison uses the two planes defined by $f$ and $g-tf$. Integrating their crossing-count difference proves the sign.
 
 ## Prior work and replay
 

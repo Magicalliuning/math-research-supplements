@@ -41,3 +41,8 @@ fee197d3ceb8bb93553aa07a68e4efa05987ef64458dece1de254c0f76708301  ScreenCount.le
 'V13.Screen.productRule' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Screen.axlePair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Screen.QuotientPair.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+fa65cbf44e04751f5e0c892e58eb98f2107e797aff33459747759990b57b026f  ScreenSign.lean
+'V13.Screen.sumSlopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Screen.termIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Screen.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Screen.nonpositive' depends on axioms: [propext, Classical.choice, Quot.sound]
