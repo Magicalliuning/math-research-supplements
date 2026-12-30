@@ -193,3 +193,11 @@ The same file proves the exact [upstream H2](https://github.com/lefttosolve2/ope
 ## Two distinguished corners at arbitrary order
 
 [TwoMarks.lean](TwoMarks.lean) uses the simultaneous symmetry theorem. At any side length at least three, suppose every board above the proposed threshold puts the same two distinct labels at corners. Then the full upper bound is equivalent to checking the first at the origin and the second at either the next corner along the top side or the opposite corner. The proof constructs the isometry on all cells and retains the label order. The corner condition is a necessary input to this rule.
+
+## A sparse certificate for every surviving position
+
+[FilterSparse.lean](FilterSparse.lean) places the restricted tests in the [group 380 interface](../duality/Interface380.lean). For each test, a surviving position has a dual obstruction of support exactly one more than the number of labels. An explicit integer penalty ensures that any assignment read from such an obstruction avoids every banned edge. This characterizes support in the linear test. It does not assert that a higher-scoring board exists.
+
+## Removing fixed rows before the support test
+
+[PinSparse.lean](PinSparse.lean) gives an exact reduction to a smaller certificate. Use any reference bijection realizing the prescribed fixed rows. Subtract their gains and index the remaining cells by their preimages in that reference bijection. A witness in the restricted assignment problem extends to the whole board with every pin intact. Conversely, every allowed witness gives such a free permutation. If m labels remain, support size m + 1 suffices in the group 380 format. This test is for the linearized gain.

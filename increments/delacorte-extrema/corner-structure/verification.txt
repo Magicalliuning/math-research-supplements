@@ -276,3 +276,14 @@ DelacorteRadialBound.Two.isometry  [propext, Quot.sound]
 DelacorteRadialBound.Two.normalize  [propext, Quot.sound]
 DelacorteRadialBound.Two.bound  [propext, Classical.choice, Quot.sound]
 leanchecker replayed TwoMarks
+
+abef2b2ac5fdb777a8038a648cbd882dbcdd4f3777181d0ef5c18312bde6ce6e  FilterSparse.lean
+DelacorteFilter.Test.masked_iff  [propext, Classical.choice, Quot.sound]
+DelacorteFilter.Test.violation  [propext, Classical.choice, Quot.sound]
+DelacorteFilter.keep_iff  [propext, Classical.choice, Quot.sound]
+leanchecker replayed FilterSparse
+616cc202fd914387122f926f76b85d0a9f5d82d3986d1350090634cfc7a89bb6  PinSparse.lean
+DelacorteFilter.Pin.recover  [propext, Classical.choice, Quot.sound]
+DelacorteFilter.Pin.split  [propext, Classical.choice, Quot.sound]
+DelacorteFilter.Pin.compressed  [propext, Classical.choice, Quot.sound]
+leanchecker replayed PinSparse
