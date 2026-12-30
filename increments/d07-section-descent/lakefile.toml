@@ -1,5 +1,5 @@
 name = "d07"
-defaultTargets = ["SectionDescent.FiniteDescent"]
+defaultTargets = ["SectionDescent.Cocycles"]
 
 [[require]]
 name = "mathlib"
