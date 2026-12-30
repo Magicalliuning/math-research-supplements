@@ -5,7 +5,9 @@ The target is the [Formal Conjectures statement](https://github.com/google-deepm
 The classical theorem is due to the work culminating in [Barnet-Lamb, Geraghty, Harris and Taylor, Corollary 8.9](https://virtualmath1.stanford.edu/~rltaylor/cy2fin.pdf).
 This directory does not prove the full conjecture.
 
-[The latest reduction](F387/Inflation.lean) proves that the trace in a marking of the original curve agrees with the target point count outside a finite set of primes. The remaining hypotheses of `of_full_image` are the two universal law specifications from F387 and full integral image at some auxiliary prime for each curve outside the thirteen listed j-invariants. The rank-two condition is proved from the period basis. The [Haar half-trace law](SatoTateElliptic/HaarTrace.lean) follows from left invariance with no density formula assumed.
+[The geometric theorem and list reduction](F387/Geometric.lean) use F387's actual definition of geometric complex multiplication. The only arithmetic implication still needed for the list reduction is that geometric CM over the algebraic closure forces membership in the thirteen rational j-values. Both universal F387 law goals remain explicit arguments. Their implementations have not been replayed here.
+
+[The trace identity](F387/Inflation.lean) is proved for the original equation outside finitely many primes. The rank is computed from the period basis. The [Haar half-trace law](SatoTateElliptic/HaarTrace.lean) follows from left invariance.
 
 Earlier intermediate criteria below retain hypotheses discharged later in the sequence.
 
@@ -163,3 +165,9 @@ Build the upstream `BSD.Comparator.Elliptic.Factors` module, compile `F387/Point
 `F387/Inflation.lean` uses the actual F387 Euler comparison. The geometric Frobenius polynomial is reversed and the variable scaled by the norm. Its linear coefficient is minus the norm times the geometric trace. The adjugate identity for a similitude of a nondegenerate alternating form turns this into minus the arithmetic trace on the integral Tate module. The comparison with the supplied equation holds at all but finitely many primes. This removes the independent trace input from the interval criterion.
 
 Compile after `Coefficient` and `PointFactor` with the pinned upstream `BSD.Comparator.Elliptic.Fresh` and its imports built, then run `AuditInflation.lean`. The two universal goals and the full integral image criterion remain hypotheses of `of_full_image`.
+
+## Geometric non-CM hypothesis
+
+`F387/Geometric.lean` applies F387's own integral image results `EC.broad` and `EC.Broad.full`. Under the two F387 law goals, `geometric` gives the interval theorem for an elliptic curve with no noninteger endomorphism over an algebraic closure. The theorem `of_cm_classification` retains the implication from geometric CM to membership of the j-invariant in the list of thirteen. It does not substitute one definition for the other.
+
+Build the upstream `BSD.Common.EC.NonCM` and `BSD.P6.Prim.CM` modules and compile after `Inflation`. The check uses the [author patches published with the independent verification](https://math.mit.edu/~drew/full-bsd/), specifically the local-field conversion patch for a transitive dependency in `BSD/Modular/TameImpl`. Both patch files were checked against [the published checksums](https://math.mit.edu/~drew/full-bsd/patches/SHA256SUMS). Reapply them at the root of the pinned openai/math checkout before building the optional upstream dependencies. Run `AuditGeo.lean` to inspect the axioms.
