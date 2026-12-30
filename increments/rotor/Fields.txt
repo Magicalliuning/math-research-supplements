@@ -1,0 +1,30 @@
+Lean 4.33.1 • individual module results. Each listed module compiled to a fresh output directory.
+1a16efa8bdfcf2a25d47d053fd31afa260e4d1daa533f3b1d141578b6550fe9a  LandingGeometry.lean
+Lean exit 0. Linter warnings 0.
+'HalfPlane.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+2e564552202fc4b9e4bfc66a95fa2c0b7a4ab3a793263ad7752a4a932fb9a54d  FiniteGrid.lean
+Lean exit 0. Linter warnings 0.
+'RotorGrid.solvable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorGrid.unpacked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorGrid.readout_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorGrid.all_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorGrid.pair_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean 4.33.1 • individual module results. Each listed module compiled to a fresh output directory.
+c4f953c9f2da583170763da00fd87c03148893722b7e3d218f1dc031c3cce8ea  RealLift.lean
+Lean exit 0. Linter warnings 0.
+'RotorGrid.auto_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorGrid.real_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorGrid.real_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorGrid.existential_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+98e01c911029df937f03c2b0c17120c27baa001ca63b1ec13072eeb794309f17  FieldMode.lean
+Lean exit 0. Linter warnings 0.
+'RotorGrid.grid_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorGrid.grid_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+3f431eabbffb2690f6100dc852ffa15883fed31c5bcbe336a615b83b13854f02  RowMode.lean
+Lean exit 0. Linter warnings 0.
+'RotorMode.model_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+3e978287fc3ebba40adac7b3770bdf1b9c96d90e9c323e06049b0a1216f290c9  RowsBound.lean
+Lean exit 0. Linter warnings 0.
+'RotorMode.single_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
