@@ -29,3 +29,17 @@ cb0368c621af54e0b077fb747e2233dbc6039d9b60e9fcdf5594f0570b52f41f  PairException.
 'V13.Orbit.Extreme.pairSolves' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.Extreme.pairSolid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.Extreme.thirdIfExcluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+30f5d5396f58ec147037ae38ddc5225bc9c23d5998d341066eb95724c5d0f979  SecondShadow.lean
+'V13.Orbit.splitTraceless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.heightToShadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.twoRowsAllow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.secondShadow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.twoPlanesSolid' depends on axioms: [propext, Classical.choice, Quot.sound]
+2a5838dd31861d7415a072bd7c4601476e0879d6050ebf5774f7472bcca0f32f  NormalStress.lean
+'V13.Orbit.normalStress_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.normalEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.uniquePlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+7a8cc42f29e60d6244cf782a0b87f23c3951905dfa6d490a45aff9804d48c0a5  ForcedRows.lean
+'V13.Orbit.Extreme.forcedOnCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Extreme.forced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Extreme.joint' depends on axioms: [propext, Classical.choice, Quot.sound]

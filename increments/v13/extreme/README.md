@@ -39,6 +39,37 @@ Necessity uses the maximizer. Sufficiency of the second alternative uses the exa
 
 Let $W(n)$ mean that one of these alternatives occurs for **some** rooted map and normalized list of length $n$. [ExtremeAudit.original](ExtremeAudit.lean) states $W(n)$ directly as existence with at most $n$ actual vertices, expanding the volume integral and the strict local maximum on the boundary. Thus $V_U=14$ iff $W(13)$ fails, using the [verified upper example](../Mattioni.lean). Also $V_U=13$ iff $W(13)$ holds and $W(12)$ fails. The fixed-tree statement specializes to all seven placements of a root on a thirteen-label path up to reversal. No completeness of an external residual list is assumed. Neither continuous branch has been exhausted.
 
+## Testing a second projection on equalities alone
+
+Fix any passing projected pair $a,b$ with a completing vector $c$, without assuming extremality. [SecondShadow](SecondShadow.lean) proves an equivalent test for the existence of a spatial metric. Find rows $d,e$ such that $a,b,d$ span space and
+
+$$
+L_i(d)+L_i(e)\le 0
+$$
+
+on just the equality steps of the first projection. The other steps impose no test on this second pair. One can even require $e=xa+yb$. Given the four LP variables above, take $d=c+Ca+Db$ and solve
+
+$$
+x^2-y^2=A-C^2+D^2,\qquad xy=B-CD.
+$$
+
+The real equations always have a solution, including when both right-hand sides vanish. Expanding at a tight step gives the LP inequality exactly. Conversely a failed lift gives a nonnegative quadratic form vanishing on $a,b$ and positive at $d$, contradicting the summed tests. Thus two feasible projections on distinct planes for the **same** centered list and parent map suffice to recover an actual solid in the rooted normalized setting.
+
+[NormalStress](NormalStress.lean) gives the quantitative obstruction. Fix any nonzero $n$ perpendicular to both $a$ and $b$. Lift failure is equivalent to finding a subset $S$ of at most five tight non-root steps and nonnegative weights with
+
+$$
+\sum_{i\in S} q_i L_i(u)=(n\cdot u)^2
+\quad\text{for every }u.
+$$
+
+The same weights work for every finite family of rows $u_j$. If $\sum_j L_i(u_j)\le\epsilon$ for $i\in S$, then $\sum_j(n\cdot u_j)^2\le\epsilon\sum_{i\in S}q_i$. In particular every exact passing pair lies in the original plane. The constant depends on the certificate. See [Peng's singular example and earlier four-variable test](https://gist.github.com/Magicalliuning/8e3cb4e778a508a866f2e43df5db5579/1cedf570b3315a08d3cc247f0d379d181fd5a30b).
+
+## Which equalities are mandatory?
+
+[ForcedRows](ForcedRows.lean) starts with any positive definite solution of a fixed tree. An off-root row is zero for **all** such solutions iff its negative is a nonnegative combination of at most five other off-root rows as linear forms on symmetric matrices. The same equality then holds for every symmetric solution of the linear inequalities. A single positive definite solution simultaneously makes every non-mandatory row strictly negative. This last assertion adds finitely many individual solutions. It does not require any one of the original solutions to have all these strict inequalities.
+
+All these tests fix the actual volume centroid throughout. The [five-point example](../shadow-probe/README.md) illustrates why matching horizontal positions and a separate distribution of heights cannot replace this condition.
+
 ## Replay
 
 Prepare the Mathlib cache using [the parent project](../lakefile.toml). From that parent directory run `lake env bash extreme/replay.sh`. This compiles just the transitive source closure in [dependency order](sources.sha256). [Author checks](verification.txt) give the source hashes and transitive axioms of the new results from empty output directories using hash-matched prebuilt dependencies. Only successful module excerpts are included. There is no claim of independent review or platform acceptance.
