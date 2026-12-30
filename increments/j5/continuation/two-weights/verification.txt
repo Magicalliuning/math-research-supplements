@@ -1,0 +1,9 @@
+Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Author checks. Build, replay and axiom lines extracted from successful module runs.
+
+Building TwoWeights
+827a96b8e25d8e589270a256bdeb096f450751a8d7bc7ffd7a6dfc99ffbec837  TwoWeights.lean
+'Qutrit.CommonList.weights_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying TwoWeights
+replaying TwoWeights
+verified TwoWeights
