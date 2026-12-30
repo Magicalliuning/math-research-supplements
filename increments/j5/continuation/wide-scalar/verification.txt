@@ -1,0 +1,13 @@
+Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Author checks. Build, replay and axiom lines extracted from successful module runs.
+
+Building WideScalar
+225a2564f39d414fc27f3fcf536e2eb0c536e47f104d079320d866fa57761f42  WideScalar.lean
+'Qutrit.WideResidual.large_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WideResidual.small_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WideResidual.proximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WideResidual.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WideResidual.gap_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying WideScalar
+replaying WideScalar
+verified WideScalar
