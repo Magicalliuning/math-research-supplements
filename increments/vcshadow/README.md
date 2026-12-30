@@ -4,6 +4,19 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Two points covering the upper rank in dimension three
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**FieldProof.pair_cover_three**](CoveredThree.lean) proves both parts of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7) for VC dimension at most three, ranks $m,m+1$ with $m\ge4$, and an arbitrary support, if every upper member meets a fixed pair $x,y$. No restriction is placed on the lower members. Whenever both sizes occur the inequality is strict.
+
+For every $d\ge2$ the same conclusion follows if the conjecture holds for the adjacent ranks $m-1,m$ in dimension $d-1$. The only instance needed is the exchange family at $x,y$. In dimension three this uses [Zhao–Ge, Theorem 4.4](https://arxiv.org/pdf/2611.24505#page=7).
+
+Here are the two steps. An upper exchange means that both $T+x$ and $T+y$ are members for some $m$-set $T$ avoiding the pair.
+
+* If there is no upper exchange, the proof is unconditional in every dimension. For another point $z$, first delete $x,z,y$. All retained sets then have size at most $m$. When restoring $y$, every trace having both lifts is shorter than $m$. Otherwise the two original members must be $T+y$ and $T+x$ by the cover and incomparability. [DoubleStep](DoubleStep.lean) and [CoveredPair](CoveredPair.lean) therefore give the projection bound for every pair through $x$. Each of these exchange families has its upper rank covered by $y$, so the one-point theorem applies. See [**PairCover.no_upper_swap**](CoveredStar.lean).
+* If an upper exchange occurs and the original inequality is not strict, deleting $x,y$ gives the projection bound directly. The lower-dimensional instance then forces equality in both the projection and the exchange family. The latter must be a complete $m$-layer, which is impossible by [the projection ceiling theorem](FullTwinExcluded.lean).
+
 ## An exchange layer cannot reach the largest projected size
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
