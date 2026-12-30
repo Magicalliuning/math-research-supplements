@@ -4,11 +4,39 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Both conclusions for every common residue, and a prime-power extension
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**FieldProof.all_residues_shadow**](AllResidues.lean) proves the inequality and both directions of equality in [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7) if all member sizes are congruent modulo a prime $p>d$. The residue is arbitrary. The newly covered equality case has residue $d$. In that case [**prime_power_shadow**](PrimePowerTransfer.lean) allows any prime power $p^e>d$, even with $p\le d$. For instance, when $d=3$ any choices from $7,11,15,19,\ldots$ are covered. These are sufficient hypotheses. General mixed ranks remain open here.
+
+The following transfer works in any field. Give each subset $S$ of size at most $d$ a nonzero weight $c_S$. For each member $A$ and each $S\subseteq A$ of size at most $d$, require
+
+$$\sum_{S\subseteq T\subseteq A,\ |T|=d} c_T = c_S.$$
+
+[TraceTransfer](TraceTransfer.lean) shows that the number of distinct traces on **every** coordinate set is at most the corresponding number for the actual shadow. Indeed a member maps to the weighting $c_T 1_{T\subseteq A}$. Its low moments are the inclusion tests scaled by $c_S$. Pushing the weighting forward to projected faces preserves all retained tests, and low moments distinguish every weighting of a family of VC dimension at most $d$. This last argument works without an antichain assumption.
+
+[FaceTransfer](FaceTransfer.lean) restricts the equations to exchanges at a pair $x,y$ using the weights $c_{S\cup\{x\}}$. At equality, projecting off the pair and applying the lower-dimensional bound forces exact equality for the exchange family, including every exchange face. [TransferRigidity](TransferRigidity.lean) iterates this argument down to dimension one and applies the previous swap rigidity theorem.
+
+When $|A|\equiv d\pmod{p^e}$ and $d<p^e$, take all weights equal to one in characteristic $p$. The number of intervening $d$-sets is $\binom{|A|-|S|}{d-|S|}\equiv1\pmod p$ by [Lucas's theorem in Mathlib](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Choose/Lucas.html). Other residues for prime moduli above $d$ follow from the signed trades and the separated weights below.
+
+## A single used point suffices in the projection reduction
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**Sections.conjecture_iff_one_point**](AnchorReduction.lean) is an equivalence for the full question. For every minimal tight candidate in dimension $d\ge3$, find **one** point $x$ of the actual support such that for each $y$ occurring with $x$,
+
+$$ |\pi_{xy} F| \le |\pi_{xy} H_d(F)| . $$
+
+Here $\pi_{xy}$ deletes both coordinates and keeps only distinct images. There is no requirement on pairs avoiding the chosen point. The existence of such a point in general is open here.
+
+Indeed in a least failing dimension, the lower-dimensional theorem gives the opposite inequality at every pair. At the specified pairs this forces complete exchange layers, with all exchange faces accounted for. [**ExactAt.layer**](Anchor.lean) propagates these layers using only pairs through $x$. Starting from a pair $xy$, its joint support is unchanged on replacing $y$ by any point of that support other than $x$. Every set of the required size can then be lifted using one such pair, choosing the second endpoint outside the set when it contains $x$ and inside otherwise. Saturation gives the whole family. The converse uses the complement map on the support of a complete layer.
+
 ## Equality for every common residue other than d
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
 
-[**FieldProof.congruent_shadow**](TradeRigidity.lean) proves both parts of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7) when the sizes have a common residue $r\ne d$ modulo a prime $p>d$. There can be arbitrarily many occupied ranks. Equality means the complete layer of some rank $k>d$ on a support of size $k+d$, allowing unused ground points. The result below already supplies the inequality for $r=d$. That residue and arbitrary mixtures still need separate equality arguments.
+[**FieldProof.congruent_shadow**](TradeRigidity.lean) proves both parts of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7) when the sizes have a common residue $r\ne d$ modulo a prime $p>d$. There can be arbitrarily many occupied ranks. Equality means the complete layer of some rank $k>d$ on a support of size $k+d$, allowing unused ground points. The result below already supplies the inequality for $r=d$. The prime-power argument above supplies equality for that residue. Arbitrary mixtures remain open here.
 
 Here is the argument for $r<d$. Assume equality and suppose a $(d+1)$-face $E$ misses a nonempty trace $B$. Pick $i\in B$ and $j\in E\setminus B$. Set $T=E\setminus\{j\}$. Pair $i$ with $j$ and another $r$ points of $T$ with $r$ points outside $E$ in a single member containing it. Such a member has at least $d+r+1$ points. Take the alternating sum over all choices of one endpoint per pair, keeping the other points of $T$ fixed. Its starting coefficient at $T$ is one. Its $r$-moments vanish, since an $r$-set misses at least one pair. See [TradeRule](TradeRule.lean), [TradeCube](TradeCube.lean) and [TradeFacet](TradeFacet.lean).
 
