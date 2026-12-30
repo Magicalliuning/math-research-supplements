@@ -33,3 +33,11 @@ done
 ```
 
 The author-side clean build checked six declarations with only propext, Classical.choice and Quot.sound.
+
+## Application to actual weighted forest counts
+
+[PairGrid.lean](PairGrid.lean) proves the quadrant equivalence for the determinant of a fixed graph with any two distinct nonloop optional weights allowed to vary. Its inputs are the actual weighted sums over acyclic extensions. Holding either activity fixed makes every count affine in the other one, by the proved deletion and insertion identity. Thus the determinant is separately quadratic.
+
+[MarkGrid.lean](MarkGrid.lean) gives a fixed-order equivalence, `segments_iff_grid`. The universal sign with nonnegative weights and cross support a matching is equivalent to the nine-value certificate on every background with all six terminal weights zero. Orient the two marks as ab,cd and use ac,bd as the two variables. Exchanging c and d covers the other matching. Both orientations are required in the universal criterion. The vertex set and the weights off the four terminals are unchanged. The reduction allows any interior graph, including components attached to all four terminals.
+
+For this application, build ProjectedMatching, Ray and Triangle in order, then IntervalTest, QuarticTest, PairGrid, MarkGrid and PairAudit, using the command above. All three additional declarations in [PairAudit.lean](PairAudit.lean) passed with the standard axioms. The compiler also identified an unused Fintype instance in the helper keepEnds.
