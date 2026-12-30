@@ -94,3 +94,14 @@ part is at most 3. Under GRH, each difference term contributes
 3mρ/(9/4 + Im(ρ)²), at least mρ/(3|ρ|²). The result also includes
 summability, so the bound cannot hold by the default value of a divergent
 sum in Lean.
+
+## The principal estimate
+
+[Principal.lean](GRHLeastPrimeAP/Principal.lean) proves, under Mathlib RH,
+
+    |Σ_{0<n<16m} Λ(n) wₘ(n) − 7m| ≤ √m + 25    (m ≥ 1).
+
+The proof applies Sutherland’s smoothed zeta formula at the three cutoffs.
+His inverse-square sum bound 1/20 for the zeros on RH controls the nontrivial
+zeros. The bound for the trivial zeros uses the inverse-square kernel
+estimate. This supplies the scalar estimate needed at conductor one.
