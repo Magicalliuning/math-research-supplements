@@ -79,3 +79,18 @@ force every remaining zero outside the open strip to be a negative even
 integer. Applying the strip hypothesis just to modulus one then yields
 Mathlib's `RiemannHypothesis`. This implication retains the hypothesis
 `DirichletLZerosOnLine` and imports no proof of it.
+
+## The inverse-square sum over zeros
+
+[DirichletZeroSum.lean](GRHLeastPrimeAP/DirichletZeroSum.lean) proves,
+under the Dirichlet strip hypothesis and for primitive nonprincipal χ
+of modulus N, that the sum of mρ/|ρ|² over completed L-function zeros is
+at most 3 log N + 18. Here mρ is the analytic order of vanishing.
+
+Subtract the logarithmic derivative identities at 2 and −1. The functional
+equation expresses the resulting real part in terms of log N and two
+logarithmic derivatives at 2, one for χ and one for its inverse. Each real
+part is at most 3. Under GRH, each difference term contributes
+3mρ/(9/4 + Im(ρ)²), at least mρ/(3|ρ|²). The result also includes
+summability, so the bound cannot hold by the default value of a divergent
+sum in Lean.
