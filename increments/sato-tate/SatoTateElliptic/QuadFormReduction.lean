@@ -30,11 +30,10 @@ Three self-contained arithmetic components of the CM classification for elliptic
    `{7, 8, 11, 19, 43, 67, 163}` admits a prime `p < absD / 4` and `x < p` with
    `p ∣ x² + (absD % 2) x + ((absD % 2)² + absD) / 4` (hence a non-principal prime
    ideal of norm `p`, ruling out `h(K) = 1`).
-2. `cm13_of_conductor_index`: Elementary Euler-phi/Dedekind-index bound showing that if
-   `D_K ∈ {-3, -4, -7, -8, -11, -19, -43, -67, -163}` and the order `O_D` of conductor
-   `f ≥ 1` satisfies `h(O_D) = 1` (i.e. `[(O_K / f O_K)ˣ : (ℤ / f ℤ)ˣ] ∣ w(D_K) / 2`),
-   then `D = f² D_K` lies in the 13 class-number-one discriminants.
-3. `exists_sl2z_equiv_principal_form` & `exists_sl2z_equiv_tau`: Classical Gauss reduction
+2. `prime_pow_conductor_bound` restricts individual prime powers in the conductor from
+   divisibility of their order indices by the half unit count. The argument combining
+   the local inequalities, including the mixed modulus 6, is in `Conductor.lean`.
+3. `PosQuadForm.exists_sl2z_equiv_tauNeg_of_cm13`: Classical Gauss reduction
    combined with a finite check for `a ≤ 7` proves that for every `D` in the 13
    class-number-one discriminants, every primitive positive definite quadratic form
    `(a, b, c)` of discriminant `b² - 4ac = D` is `SL(2, ℤ)`-equivalent to the principal

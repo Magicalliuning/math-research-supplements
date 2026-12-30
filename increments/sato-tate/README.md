@@ -32,3 +32,19 @@ lake env lean AuditConductor.lean
 The local check used direct single-threaded Lean invocations with pinned Mathlib artifacts. The audit lists the theorem dependencies on axioms. The checked declarations use only `propext`, `Classical.choice`, and `Quot.sound`. The Mathlib-only build does not import the F387 proof.
 
 See `NOTICE` for source credits and `LICENSE` for the Apache 2.0 license.
+
+## Link to the F387 specification
+
+`F387/RationalFrame.lean` imports OpenAI's actual `Frame` and `Distributed` declarations. The frame can be arbitrary. The proof transports its index across the standard rational frame and uses the norm identity to prove injectivity and identify the range with the primes. Consequently `Distributed.initial` supplies the required continuous-test law. In this result, `Distributed`, the trace comparison and the trace distribution remain hypotheses. The file is separate from the default Mathlib build.
+
+For this optional check, use a checkout of [openai/math](https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean) at that commit. Build the two imports with its Lake configuration. After building the Mathlib-only project above, set `ST` to this directory and run from the upstream `lean` directory.
+
+```sh
+lake build OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.RegularLaw OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.TracePlusFrame
+export LEAN_PATH="$(lake env printenv LEAN_PATH):$ST/.lake/build/lib/lean"
+mkdir -p "$ST/.lake/build/lib/lean/F387"
+lean -j1 -R "$ST" -o "$ST/.lake/build/lib/lean/F387/RationalFrame.olean" "$ST/F387/RationalFrame.lean"
+lean -j1 -R "$ST" "$ST/AuditFrame.lean"
+```
+
+The local verification used the pinned Lean binary, existing dependency artifacts, and direct compilation of the missing interface modules. It did not replay the large proof modules implementing the two upstream goals.
