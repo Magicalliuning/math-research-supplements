@@ -1,0 +1,33 @@
+Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Author checks. Build, replay and axiom lines extracted from successful module runs.
+
+Building BernsteinCore
+4dd073bd41e2a794cb5f455d326c4c72c661d0608b257e98c016e00df7a346fc  BernsteinCore.lean
+'Qutrit.BernsteinCore.sectionOK_small' depends on axioms: [propext]
+'Qutrit.BernsteinCore.sectionOK_single_large' depends on axioms: [propext, Quot.sound]
+'Qutrit.BernsteinCore.sectionOK_six_one' depends on axioms: [propext, Quot.sound]
+'Qutrit.BernsteinCore.getElem?_eq_of_eq_map' depends on axioms: [propext, Quot.sound]
+Replaying BernsteinCore
+replaying BernsteinCore
+verified BernsteinCore
+Building BernsteinPoly
+df5d608a9c2ccb0370294970d142923654c8c884112130072ecd0976bb1409bc  BernsteinPoly.lean
+Replaying BernsteinPoly
+replaying BernsteinPoly
+verified BernsteinPoly
+Building PrefixesPoly
+89114384b712c515e7fc182cd3c8f7abd01503e7620437b8ed3c11d650c9357a  PrefixesPoly.lean
+Replaying PrefixesPoly
+replaying PrefixesPoly
+verified PrefixesPoly
+Building PrefixPhaseData
+c5ca180576ebc9546a731dac7512579f205789a8a96eb6264f70363abbed1fb4  PrefixPhaseData.lean
+'Qutrit.PrefixPhaseData.groups' does not depend on any axioms
+'Qutrit.PrefixPhaseData.separation' does not depend on any axioms
+'Qutrit.PrefixPhaseData.coverage' does not depend on any axioms
+'Qutrit.PrefixPhaseData.distinguish' depends on axioms: [propext, Quot.sound]
+'Qutrit.PrefixPhaseData.cover' depends on axioms: [propext, Quot.sound]
+'Qutrit.PrefixPhaseData.occurrence' depends on axioms: [propext, Quot.sound]
+Replaying PrefixPhaseData
+replaying PrefixPhaseData
+verified PrefixPhaseData
