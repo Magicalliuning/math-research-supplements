@@ -45,6 +45,10 @@ Here $b$ denotes the normalized cut. The code takes its integer numerator. The e
 
 [LateComplete](LateComplete.lean) verifies the fourth-position rectangle at $b=-1/8$. It uses 54 closed cells, with 10 rejected by the path constraints, 27 by support and 17 by integrals. This rules out every eight-corner path for which the fourth position has normalized axial coordinate at least $-1/8$. The other side requires a separate cover for the third position.
 
+The earlier-mark side uses 132 further integral tests in [EarlyShell0](EarlyShell0.lean) through [EarlyShell21](EarlyShell21.lean). The required inequalities for 410 marked groups and 1,353 squared terms have been checked as implications. A separate proof must still provide all support and point hypotheses across the rectangle.
+
+[ArcSource](ArcSource.lean) recovers one-third support and the nonzero root from a nonzero linear map on any full-dimensional convex body with the given observed hull. It does not require the list of source vertices to be normalized.
+
 ## Replay
 
 Use the pinned dependencies in the parent directory and run `lake env bash arcs/replay.sh` there. [Source hashes](sources.sha256) cover the imports. [Verification](verification.txt) records successful author checks in fresh output directories against hash-checked dependencies. No platform acceptance or independent review is claimed.
