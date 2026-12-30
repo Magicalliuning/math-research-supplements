@@ -4,6 +4,26 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Dimension three with any number of ranks at cross-rank distance two
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**FieldProof.far_three_shadow**](NearExchangeRanks.lean) proves both parts of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7) in dimension three under the single additional condition
+
+$$|A|<|B|\quad\Longrightarrow\quad |A\setminus B|\ge2.$$
+
+There is no restriction on support size, number of ranks, number of larger members or intersections within a rank. In particular any failure in dimension three must have two members of different sizes with exactly one point of the smaller outside the larger. The case allowing such pairs remains open here.
+
+### Proof
+
+[FarMarked](FarMarked.lean) proves that on **any** retained coordinate set $Q$ the number of distinct member traces exceeds the number of shadow traces by at most one. When every used singleton is a shadow trace, mark the missing pairs. Above a marked pair the rows are still an antichain since they must already be original members. The marked Sauer bound pays for everything except the empty set.
+
+Otherwise let $z$ be a missing singleton and let $D$ consist of traces admitting both values of $z$, with $z$ removed. Each member through $z$ loses at most one point under projection. [FarProjection](FarProjection.lean) shows that two strict inclusions of such projected members would violate cross-rank distance two. Hence $D$ has no square. Its members have size at least two and each of its pairs is paid for by the corresponding double section of the shadow.
+
+For any strict inclusion $X\subsetneq Y$ in $D$, every point of $X$ is paid for as a singleton in that shadow section. Indeed a lift of $X$ loses at least two points along the chain $X,Y,Y+z$, and a lift of $X+z$ loses at least one. If $D$ is an antichain the dimension-two bound applies. Otherwise, equality at one above the required bound would strongly shatter a paid pair inside $X$, producing a square. Thus [MissingSingleton](MissingSingleton.lean) allows deleting $z$ without increasing the required allowance. Induct on $|Q|$.
+
+In a minimal tight family, apply this estimate after deleting any co-occurring pair. The [gap-one classification](AllGapOne.lean) gives a complete exchange layer, possibly with one omission. Each other point of a joint member is on two distinct exchange edges of the shadow by tightness, so [all such points lie in the exchange support](FarThreeBound.lean). A lift of the layer can be chosen to miss at most one point of the smaller of it and the joint member. Their sizes must therefore agree. Tightness connects the members across every rank cut by a shared triple. This gives uniformity, and the uniform theorem and saturation finish the proof.
+
 ## Two smaller members with exponentially many common larger neighbors
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
