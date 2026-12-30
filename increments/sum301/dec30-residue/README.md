@@ -43,3 +43,24 @@ guarantees that every m > 0 with 10m+1 < 10ᵏ has appeared before M. The theore
 From a Mathlib project with Lean 4.33.1 run `lake env bash /path/to/dec30-residue/replay.sh`. It stages the parent [Window.lean](../Window.lean) under the exact upstream module name. The parent is the file of [PR 400065](https://github.com/lefttosolve2/open-math-agents/pull/400065), Git blob fb28976fb9a8cd38ca2831b1f6129985ff561a2b. The inherited seed and guarded cuts are credited in [the parent directory](../README.md). See [LICENSE](../LICENSE) and [NOTICE](../NOTICE).
 
 As a separate finite check, `python3 box_test.py` exhausts 677 binary and 81 ternary prefix-closed sets at small heights. It checks both the missing-quotient inequality and the class-extension inequality. These tests do not establish an infinite density assertion.
+
+## From three density inputs to pointwise coverage
+
+[LowerDensitySlices.lean](LowerDensitySlices.lean) applies the obstruction to the three [density modules](../../2026-12-30/a301743) by Liuning Peng with Antigravity. This application and its Lean formalization are by Liuning Peng with OpenAI Codex (GPT-6).
+
+Write P for post-seed prefixes and S for minimal representatives, as above. A sufficient condition for the permutation is the conjunction of
+
+* **Density.** Some c > 0 satisfies 10ⁿ ≤ c A(n) for every n.
+* **A thin progression.** For every L, some q > 0 has arbitrarily late n admitting r < q with L q S(n,q,r) ≤ 10ⁿ.
+
+Conversely, a permutation gives both conditions. In the forward direction, the constant in the obstruction is chosen before q, r and the selected cutoffs. This quantifier order permits a different modulus for each required saving. The density assumption supplies growth at *every sufficiently large scale* for each fixed window width.
+
+The theorem `bridge` accepts any one of three inputs for the density part. Each uses a single constant and an unbounded subsequence.
+
+* The sum of the first M terms is at most C M².
+* The sum of 1/x over distinct attained x in [1,10ᴺ] is at least N/c.
+* At least 10ⁿ/c distinct significant parts occur below 10ⁿ after removing trailing zeroes.
+
+Each input still requires the thin progression hypothesis. No bound on the actual infinite sequence is certified by the finite experiments.
+
+To replay the dependencies from source, run `lake env bash /path/to/dec30-residue/replay-density.sh` with Lean 4.33.1 and matching Mathlib. This compiles the earlier [Window.lean](../Window.lean) under its local name. The replay creates a copy of ResidueEscape with only that import renamed, avoiding duplicate declarations of the same parent. The [audit](AuditSlices.lean) checks the five application theorems.
