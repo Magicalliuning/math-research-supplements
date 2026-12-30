@@ -1,5 +1,7 @@
 # Equal-size equal-sum integer blocks
 
+**Two plateaus.** [All admissible multiplicities for triples of sum 3j+1](flat.md) · [Lean theorem](FlatTriples.lean).
+
 **All m and c for n ≥ 7K/4+r.** [Parameter bounds and proof](tail.md) · [Lean theorem](TailMain.lean).
 
 **Strict-slack steps.** [Proof adapters for H1 and H2 of R2.H2.R1.H2.R1](strict-steps/README.md) · [PR 409570](https://github.com/lefttosolve2/open-math-agents/pull/409570).

@@ -1,0 +1,12 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2a2098f5b2c909929492e7cc4aeb9ae1e4144f87609259c8512d9725b1a75a1b  Fill.lean
+25119283eeca9dd63e2243f8b3d39ccd74f886a0da58c5826605c7d7a3a4e41d  UniformBatches.lean
+e4fd451f86e086717c9dadf7d7d6ff34a6cbbbb868b78879a971d4526fad16f9  PlateauMoments.lean
+1201f5aa14c3f8533b5b66547177e04c9a34de774482be20f9e47f27ba433fcf  HalfStrip.lean
+86fb92218ddf67cd17a115adcdada1f3d7aad41d5fb4cb5cae3e370d55831196  FlatTriples.lean
+c80cd88b0df211ffbaf3619e05e559dcd3aea1f324cf70f6cf5481c7e2ace073  FlatCheck.lean
+'UniformStrip.flat_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformStrip.solve_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformStrip.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformStrip.from_flat_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformStrip.flat_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
