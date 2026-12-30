@@ -8,3 +8,15 @@ Author checks, selected SHA-256 and transitive axioms from staged builds.
 'V13.Screen.change' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Screen.layerIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Screen.sumGaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+f9906a349565adcfd8faa569886e18a0e866d9330ac747e79519a5f3db00b386  ScreenStar.lean
+'V13.Screen.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Screen.signedUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Screen.forceBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+8979f932ec8745375123f310d036537bc39c6119921abfb16aa9c9ef300185d7  ScreenCone.lean
+'V13.Screen.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Screen.regionShadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Screen.directionCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+57537950ef11be261580c866eb2020a2d8956554e479a60784be6baf3018f45f  ScreenRay.lean
+'V13.Screen.rayInject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Screen.rayNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Screen.sameSector' depends on axioms: [propext, Classical.choice, Quot.sound]

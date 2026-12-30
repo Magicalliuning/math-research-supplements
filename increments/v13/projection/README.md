@@ -27,6 +27,12 @@ where $k,l$ are the other two indices for each summand. Multiplication by the ab
 
 The local formula alone does not justify a global sign after summing over cells. A geometric proof of the crossing comparison and its relation to the actual tetrahedral decomposition is needed.
 
+## The incident sectors
+
+[ScreenStar](ScreenStar.lean) works in the [lexicographic tetrahedral decomposition](../extreme/LexCenter.lean) of the actual solid. If a pair is present in one cell then every cell containing its midpoint contains both indices. [ScreenCone.directionCover](ScreenCone.lean) shows that the sectors of the incident tetrahedra cover the directions from the midpoint towards every point of the solid, modulo the shared edge. This follows by taking a small initial segment and using finiteness and closedness of the cells.
+
+[ScreenRay](ScreenRay.lean) gives the uniqueness statement. If a direction with nonzero coordinates on both off-edge generators is prescribed in the quotient by two independent linear forms, at most one incident tetrahedron can realize it with strictly positive coefficients. The proof uses the lexicographic comparison in both directions. No assumption that the shared edge lies on the outer boundary is needed.
+
 ## Prior work and replay
 
 The pair expression comes from Peng's earlier stress-field work. See the [existing formalization of equilibrium and stress margins](https://github.com/Magicalliuning/math-research-supplements/blob/7321f2e5e1cc30a63c5a3e77cd8847db32f04a6c/increments/v13-core/StressField.lean). The relation between planar stresses and polyhedral lifts is classical. See [Rote and Schulz, Theorem 3](https://people.csail.mit.edu/schulz/papers/LoadResolving-long.pdf#page=8) for background. No priority claim is made.
