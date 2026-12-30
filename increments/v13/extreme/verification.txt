@@ -143,3 +143,7 @@ ae1fee32d28bc3c9805d4a70a9bd2170bfb0ecd97bb11fa41af03d84aa3fdceb  LatticeRows.le
 'V13.Orbit.Motion.belowFourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.Motion.atThirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.Motion.originalDiscrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+e4560fa86fc079bd16e5f9482c805e5d19a1b343aae0601fd2ac67b4d65aaad5  DiscreteProbe.lean
+'V13.Orbit.Motion.Probe.anchorCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.Probe.repeatedCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.Probe.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
