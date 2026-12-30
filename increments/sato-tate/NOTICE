@@ -1,0 +1,10 @@
+Sato–Tate elliptic curve formalization
+Copyright 2026 Magicalliuning
+
+SatoTateElliptic/Defs.lean collects the relevant definitions from
+google-deepmind/formal-conjectures under the Apache License 2.0.
+FormalConjectures/Wikipedia/ModularityConjecture.lean
+Copyright 2025 The Formal Conjectures Authors.
+FormalConjectures/Wikipedia/SatoTateConjecture.lean
+Copyright 2026 The Formal Conjectures Authors.
+The imports, arrangement and module header have been adapted.

@@ -1,0 +1,6 @@
+import SatoTateElliptic.PlaceTransfer
+open SatoTateElliptic.PlaceTransfer
+#print axioms cutoff_average
+#print axioms interval_of_class_law
+#print axioms elliptic_of_class_law
+#print axioms SatoTateElliptic.Portmanteau.tendsto_interval_freq_of_continuous_equidist

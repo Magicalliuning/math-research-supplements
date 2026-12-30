@@ -1,0 +1,27 @@
+# Prime counting for the elliptic Sato–Tate theorem
+
+This is a partial Lean formalization by Liuning Peng (Magicalliuning) with AI assistance.
+The target is the [Formal Conjectures statement](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Wikipedia/SatoTateConjecture.lean#L169).
+The classical theorem is due to the work culminating in [Barnet-Lamb, Geraghty, Harris and Taylor, Corollary 8.9](https://virtualmath1.stanford.edu/~rltaylor/cy2fin.pdf).
+This directory does not prove the full conjecture.
+
+## Counting transfer
+
+* `SatoTateElliptic/Portmanteau.lean` bounds a closed interval by continuous tents and restores the omitted primes in both the numerator and denominator. The proof includes singleton intervals.
+* `SatoTateElliptic/PlaceTransfer.lean` takes a complex continuous-test law on places indexed by residue norm, with the cutoff and finite-set sums of [OpenAI family 387](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/RegularLaw.lean#L46-L54). It proves the reindexing at the real cutoff N − 1 for every natural N. The limit holds for any continuous real statistic that agrees with the samples outside a finite set, without a bound at the exceptional primes.
+* `elliptic_of_class_law` specializes this to the precise affine point count, half-trace normalization and closed-form CDF of the target. The relevant definitions in `Defs.lean` are extracted from Formal Conjectures. The proof takes the class law, the trace comparison and the pushforward interval mass as hypotheses. It does not establish these for all curves outside the thirteen CM values.
+
+## Reproduction
+
+Use Lean 4.34.1 and the Mathlib revision in `lakefile.toml`. Run the following in this directory.
+
+```sh
+lake update
+lake exe cache get
+lake build
+lake env lean AuditTransfer.lean
+```
+
+The local check used direct single-threaded Lean invocations with pinned Mathlib artifacts. The audit lists the theorem dependencies on axioms. The checked declarations use only `propext`, `Classical.choice`, and `Quot.sound`. The Mathlib-only build does not import the F387 proof.
+
+See `NOTICE` for source credits and `LICENSE` for the Apache 2.0 license.
