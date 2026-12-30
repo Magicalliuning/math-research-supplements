@@ -1,0 +1,9 @@
+4dd073bd41e2a794cb5f455d326c4c72c661d0608b257e98c016e00df7a346fc  ../../../2026-12-30/two-qutrits/BernsteinCore.lean
+e58e49f5886189bed77197496e6e01a810c4fb65cc6758f603b2fd7f366c4be6  ../../../2026-12-30/two-qutrits/BernsteinCoreExt.lean
+06f6a1dd8310e9b476b0af0d94c775d570b323235deed893d27ac7213e572487  PrefixesSixK2Entries.lean
+8cf44bdb34f9526d22a90b50e2f243843cc705831ff332d5e00e69af6c403185  PrefixesSixK3Entries.lean
+7532b4e16cc4e15fb43577df2c9d8be0014a552af82adcad2bdca4f96e783914  PrefixesSixK6Entries.lean
+bc506d386c5a7b798e89472f7b0816e444ee49fb4f9ee2e354c2b71b094b09a3  ../../../2026-12-30/two-qutrits/certificates/PrefixesSixK1Entries.lean
+e69cf9bee6cd03c75b85698f2bad0e08426957159be72ed47ae23bf7ed696998  ../../../2026-12-30/two-qutrits/certificates/PrefixesSixK4Entries.lean
+386f375a51be108b343ce2daaf47a03c2bca9468f189d68d26dd4fb460bedba3  ../../../2026-12-30/two-qutrits/certificates/PrefixesSixK5Entries.lean
+eec6cb0d38ae328478fad41b71e14c970d8ed933d998519fae80716fa2251fd7  StoredSix.lean
