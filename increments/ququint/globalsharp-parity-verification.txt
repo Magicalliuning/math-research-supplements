@@ -1,0 +1,56 @@
+=== VERIFICATION LOG 2026-12-29T11:38:31Z DESKTOP-3AICI8F ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+35ab1ec9b0fad25ed6f1f267d045812c90505d81472bcaafb6b93d0e05938ff7  /root/build/oma-math/mathlib/.lake/build/lib/lean/Mathlib.olean
+6f6486b623084c39c17266f0cbdeb9d37716db2dcc86771941b434f2ed24b557  /root/work/topic-17-gsharp/src/GlobalSharp.lean
+46336422566ec0c989008ec39f9df49ae287a5d0294acafa616d3a1e480eda40  /root/work/topic-17-gsharp/src/GlobalSharpCheck.lean
+9531a79f9968f16e99cb901bb2f3cd257297e73498331b268f448d46d18e53ea  /root/work/topic-17-parity/ParityWindow.lean
+a02e895fdc21a2e155089d83802df3d85e4b1e5753d00963e6a3d6b298476148  /root/work/topic-17-parity/ParityWindowCheck.lean
+=== GlobalSharpCheck ===
+'QuquintGlobalSharp.sum_pow4_ge_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintGlobalSharp.c_ge_inv25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintGlobalSharp.c_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintGlobalSharp.diag_lower_c3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintGlobalSharp.global_energy_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintGlobalSharp.global_cross_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintGlobalSharp.global_energy_minLag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintGlobalSharp.global_energy_minLag_5pct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintGlobalSharp.global_phase_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintGlobalSharp.global_phase_minLag' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== ParityWindowCheck ===
+'QuquintParity.isNormalized_displace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.purity_displace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.wignerVal_eq_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.parity_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.Bmat_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.Bpp_even_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.Bmm_even_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.Bo_even_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.Bmat_even_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.Bpp_even_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.Bmm_even_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.Bo_odd_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.Bmm_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.Kmat_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.Bpp_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.Bmm_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.Bo_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.Kmat_trace_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.ι_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.ι_reps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.ι_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.Bmm13_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.Bmm13_det_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.exists_unit_ker_Bmm13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.B13_mulVec_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.Bmm_mulVec_eq_zero_of_Bmm13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.K13_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.K13_trace_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.hermitian13_quad_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.exists_parity_param' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.odd_parity_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.parity_exp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.parity_exp_neg24_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.wigner_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.wigner_min_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintParity.wigner_eq_neg_one_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== ALL CHECKS PASSED ===

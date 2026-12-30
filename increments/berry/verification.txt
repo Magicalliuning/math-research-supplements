@@ -1,0 +1,173 @@
+Lean 4.33.1, Linux x86_64. Clean author replay.
+
+83a0db0ce8dd1b86d8b3da60fa4114aec8b87184139b0a96920f2cd904e556be OMAStatements/S_finance_berry_two_armed_bandit.lean
+0402b67f947abac549104d83ec2760ad5bc0105cb945e9047c2121d5513cd598 OMAReductions/R_finance_berry_two_armed_bandit_R3.lean
+7ad4aa02cd3590d47106488f7ed7c9d8a947da3fb119fe55ecc9b82c84e1d0a7 Established.lean
+02f4e74e0b3e063125dd4caec97d27ea2c9ed759dfe4de2c220beae9c5d8623d External.lean
+4e6eb68e58ee6754663d625a29c6d63529e8a58f0284355574c369d185196c00 ChargeDefs.lean
+2f1d57e6420367429c1bb5ac74d1b6f7980af557cec32306bc5920bf88785883 Reduction.lean
+b49e4772f14037e2af2f4166c0349619929c616c4abc0c68ac61215b97ee4567 Guard.lean
+18bb02c33a19b765822257037630d7c9d7f985909b53fa3d021b38e91c8b9fe4 Bridge.lean
+d80dabf1e9cb636146a68542b579630445ee8bf20402bb2b49eda872e86d21e8 Shift.lean
+b6c6b463853a318d2048fe7cdc48617fd690855988a8fe7c5cb6acb11f4c1ddf Reversal.lean
+1ad36ebb371cca5a77f97a1d3c94ae9a14d4fb4c3eccc04af71c2c9804c790ce Transfer.lean
+8746d9b146a23e9b1106824ab757416cff9b703a48de35fe41260ff7c405602f FailureTest.lean
+3a0e887bc0646b41b0bd385cfd6f1f6e59dcedd1fb563993390fed803eb70aa2 Bound.lean
+129b6d456872866284834107ac9d10ce6aaab1efdd886ce727fd353802ad31c2 Barrier.lean
+c5deee5bfa6b1d75ef98949a426feea38e5465ceda307d7e3f6f7c5a10f15483 Offset.lean
+122486acfee07929dd6ff9dcb100c9b4d46dc6b93fd1961f9cb52df91f20a175 Wide.lean
+fe13e78b22a915630abd7d20449a7f62a0b57e7c01997b2cba6c6b544fd70135 Witness.lean
+b64c0b5bc4da8873c427f689a1a6eb31e1e89f2a0fc1b1c7a559ad3e60319b97 Harmonic.lean
+74bf3599deb7a39c50c09c9a29254d14f804b612e4b665cb4eac3726a309e300 Seven.lean
+d854a378ceccac5c474a1c7d2d967011d8ed86848ef1b3b603f8255371c5e4b3 Gain.lean
+311d3292a1402d7e2f644b6270b8e85a1ecb19a0416f7edf6285ed8e96847f79 Slice.lean
+8e156e7e46c11da7cbeafab5804287ef80442824624e933e9e42b53c3d63adaf Uniform.lean
+99b18e56a745e24bc97211538e5581480ae081411059587140c2e4f1c5dccb47 Frontier.lean
+dd3c61e744dc4b786d4631bb26dbb19759bdd32d539be5f97847f153d6e3878c Lattice.lean
+497d9a53fbbc36d2ae296e610a6e5de41ee80c50447e7a331bbd327f8e28c218 Separation.lean
+7921a5540d16c3e731ddde8bef995406eba37981024fbb745a5399d99f694392 Mesh.lean
+41d2a70459ab9d4fa86855fbcd53ca123dd20c82f7b170c1711c35c020a58a95 Narrow.lean
+fab3d9e8a90e932b0be7d22349d10efa40238fe86c4cc022820f1c08600f199e Allowance.lean
+cef02166aa459fd60586ec08d82bcf1d5024eb4c334e2fd46914fe5c4108b919 AllowanceTest.lean
+bfa5fd037cfbf490e3b47df7ad697a402f90ef4a68bcf4bea4bb9c146bfc48ef Runs.lean
+4b90f48e15cbbed44c7d96db4ff1af39cc2e827ef67d7d027befeac90a5f9cb8 Solo.lean
+d0eb8d213721cb45e926e0de80e69b0c0565bf8c96a6ec6a4a49c784c877d583 Pivot.lean
+7ae38a1d91ec7571ffc7a98b777990f15b771be2bcfcfe33f9b331e9eb6ae5c3 Rival.lean
+2911fd69bf7289012817ab746e0e8b2d2f0dea22fd1f227eaedca2209c09a022 RivalCount.lean
+f853a274378ac1c4101c49fc47f78f347ae9190344f39b8a5859e5d881fb5265 QuadraticLow.lean
+974626f9bdc9c67a24e5296ebd254e9f8d4efd725077400b6bdb9191b14762ef Free.lean
+0d1ec3ea9aec5fb0416b4f1310c58f323bc3f29f34f11503ee4c0e6dc4c7157b FloorLaw.lean
+c322a78de03640c957a5b39cd854c349226f939c2208dd1a9e2f74dd2c6add40 LinearBarrier.lean
+974bc856b545c5323ee12b944a20c6ee5847dbf7611e5510d1dd3d5955129709 LinearLow.lean
+75aaacbc8bb3d4ac697aa8302c2e6a577f51fcb71c34b34dda898ee2f59e2321 Recovery.lean
+e2a76fca5624ddb6c07306b6b04770b9614963fa7b6569c68469537d23a21740 Returning.lean
+426eee65adf480e8a257b159e407b67c8ce7afd63060dbc13eccc659b30c98ae Moments.lean
+48d886872e15f12f3ff3be2b55f85dd664bff041aad5a7dc5cad80cbf22d6082 Probe.lean
+8f94749b998de93527b2b60c5b799546d240cccc5e520870383ed1197f252dc8 Duel.lean
+f4036b3310fafb1b4d9493e6959c487756e0650c11cafd23741a59749958bf48 SinglePrior.lean
+e45d514ff49463d19d25d5f34e921ae3b97d12163bf5742bc446e6b11de61454 FailureTie.lean
+6cefe9e53018b501c35761696e6354e280fcfd7aa7cf92ac00e9bd81ad99746f Cell.lean
+ee2393e1537b0b751382215f66102222969a9cbf6c7a6b04e9d25a52ec2a0827 CheckCell.lean
+66d117a378ec0863afa35e56435950a7cb91da3b0ecf33bb848269017c097dfb Grid.lean
+5cf5c67b6c28d9195e564252fe52618e0ee49e9c4fcdd539fe134c2b54db59b5 Discard.lean
+d0087c8c4d21e14d28932a6c25e3c19943be04f87b31d66b263866938efc1101 Dense.lean
+c6c6949f2cc196a71b7b353a8901b55dcef271ed5a4a14c51bcf0e97bd874e93 Arithmetic.lean
+
+'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'low_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'high_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_finance_berry_two_armed_bandit_R3.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'original_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'counterexample_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.compare_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.same_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.ordered_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.gap_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.same_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.low_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.one_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.weaker_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.positive_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.plus_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.tighter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.reach_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.improved_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.limited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.improved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.inside1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.inside2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.low_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.near_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.first_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.frontier_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryLattice.histories_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryCrossing.high_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryLattice.separated_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryLattice.real_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryLattice.mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryLattice.rational_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryLattice.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryLattice.middle_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryLattice.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryLattice.remaining_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryAllowance.failure_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryAllowance.short_rival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryAllowance.concentrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.core_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.score_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.score_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.solo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.exact_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.score_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.reach_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.no_squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.after_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.sampled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.low_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.lower_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.low_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryInformation.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryInformation.gain_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryInformation.value_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryInformation.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryInformation.one_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryInformation.short_after_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.linear_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.linear_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRecovery.above_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRecovery.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRecovery.retry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRecovery.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryProbe.labelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryProbe.valid_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryProbe.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryProbe.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryProbe.no_sign_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.duel_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.lattice_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.must_duel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.one_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.unique_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.reversal_at_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryShift.tie_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'exact_probe' does not depend on any axioms
+'BerryGrid.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryGrid.grid_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryGrid.positive_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryGrid.not_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryGrid.test_scope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryGrid.order_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryGrid.real_priors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryGrid.grid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

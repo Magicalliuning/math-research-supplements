@@ -1,0 +1,13 @@
+import CubicMinimizers
+
+#print axioms QuquintCubicMinimizers.isNormalized_cubicState
+#print axioms QuquintCubicMinimizers.weylPow_cubicState_vertical
+#print axioms QuquintCubicMinimizers.weylPow_cubicState_nonvertical
+#print axioms QuquintCubicMinimizers.purity_cubicState_eq_49_625
+#print axioms QuquintCubicMinimizers.purity_splitAlltop
+#print axioms QuquintCubicMinimizers.purity_irredCubic
+#print axioms QuquintCubicMinimizers.wignerM3_cubicState
+#print axioms QuquintCubicMinimizers.wignerM3_splitAlltop
+#print axioms QuquintCubicMinimizers.wignerM3_irredCubic
+#print axioms QuquintCubicMinimizers.CliffordEquiv.wignerM3_eq
+#print axioms QuquintCubicMinimizers.splitAlltop_not_cliffordEquiv_irredCubic

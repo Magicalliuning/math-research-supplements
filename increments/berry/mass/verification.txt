@@ -1,0 +1,40 @@
+Lean 4.33.1, Linux x86_64. Clean compact author replay.
+
+83a0db0ce8dd1b86d8b3da60fa4114aec8b87184139b0a96920f2cd904e556be OMAStatements/S_finance_berry_two_armed_bandit.lean
+0402b67f947abac549104d83ec2760ad5bc0105cb945e9047c2121d5513cd598 OMAReductions/R_finance_berry_two_armed_bandit_R3.lean
+e9f7db79775f184ddd07755668bd5f99cde6dcbd702f8c033756a7bafe56c317 MassTheorem.lean
+
+'BerryInformation.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryInformation.gain_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.core_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.score_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.score_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.V_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.commit_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.reserve_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.margin_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.run_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.all_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.small_first_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.extreme_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryKernel.fork_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryKernel.fork_wider' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryKernel.update_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryKernel.wider' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.opponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.curve_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.forced_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.curve_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.forced_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.strong_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.run_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.budget_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.divide_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryRuns.half_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

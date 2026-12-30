@@ -1,0 +1,1885 @@
+X 2880
+X 1440
+Y 34927668
+X 720
+Y 34130500
+X 360
+angle
+Y 33731916
+ray
+ray
+X 360
+angle
+Y 34529084
+X 540
+angle
+ray
+X 540
+angle
+ray
+Y 34130500
+X 1080
+Y 33731916
+ray
+X 900
+ray
+ray
+Y 33731916
+X 1260
+ray
+ray
+X 1260
+ray
+ray
+X 1080
+Y 34529084
+X 900
+ray
+ray
+X 900
+ray
+ray
+Y 34529084
+X 1260
+ray
+Y 34329792
+ray
+ray
+X 1260
+ray
+Y 34728376
+X 1350
+ray
+ray
+X 1350
+ray
+ray
+X 720
+Y 35724835
+X 360
+angle
+Y 35326251
+X 540
+angle
+angle
+X 540
+angle
+angle
+X 360
+angle
+angle
+Y 35724835
+X 1080
+Y 35326251
+X 900
+ray
+ray
+X 900
+ray
+ray
+Y 35326251
+X 1260
+Y 35126959
+ray
+X 1170
+ray
+ray
+Y 35126959
+X 1350
+ray
+ray
+X 1350
+ray
+Y 35226605
+ray
+ray
+X 1260
+Y 35525543
+X 1170
+ray
+ray
+X 1170
+ray
+ray
+Y 35525543
+X 1350
+ray
+Y 35425897
+X 1395
+ray
+ray
+X 1395
+ray
+ray
+X 1350
+ray
+Y 35625189
+X 1395
+ray
+ray
+X 1395
+ray
+ray
+X 1080
+Y 36123419
+X 900
+ray
+ray
+X 900
+ray
+Y 36322711
+ray
+ray
+Y 36123419
+X 1260
+Y 35924127
+X 1170
+ray
+ray
+X 1170
+ray
+ray
+Y 35924127
+X 1350
+Y 35824481
+ray
+ray
+Y 35824481
+X 1395
+ray
+ray
+X 1395
+ray
+ray
+X 1350
+Y 36023773
+X 1305
+ray
+ray
+X 1305
+ray
+ray
+Y 36023773
+X 1395
+ray
+Y 35973950
+X 1417
+ray
+ray
+X 1417
+ray
+ray
+X 1395
+ray
+Y 36073596
+X 1417
+ray
+ray
+X 1417
+ray
+ray
+X 1260
+Y 36322711
+X 1170
+ray
+ray
+X 1170
+ray
+ray
+Y 36322711
+X 1350
+Y 36223065
+X 1305
+ray
+ray
+X 1305
+ray
+ray
+Y 36223065
+X 1395
+ray
+Y 36173242
+X 1417
+ray
+ray
+X 1417
+ray
+ray
+X 1395
+Y 36272888
+ray
+ray
+Y 36272888
+X 1417
+ray
+ray
+X 1417
+ray
+Y 36297799
+ray
+ray
+X 1350
+Y 36422357
+X 1305
+ray
+ray
+X 1305
+ray
+ray
+Y 36422357
+X 1395
+Y 36372534
+X 1372
+ray
+ray
+X 1372
+ray
+ray
+Y 36372534
+X 1417
+ray
+Y 36347622
+X 1428
+ray
+ray
+X 1428
+ray
+ray
+X 1417
+ray
+Y 36397445
+X 1428
+ray
+angle
+X 1428
+angle
+angle
+X 1395
+Y 36472180
+X 1372
+ray
+ray
+X 1372
+ray
+ray
+Y 36472180
+X 1417
+ray
+Y 36447268
+X 1428
+angle
+angle
+X 1428
+angle
+angle
+X 1417
+ray
+Y 36497091
+X 1428
+angle
+angle
+X 1428
+angle
+angle
+Y 34927668
+X 2160
+Y 34130500
+X 1800
+Y 33731916
+X 1620
+ray
+Y 33532624
+ray
+X 1710
+ray
+ray
+X 1620
+Y 33931208
+ray
+X 1530
+ray
+ray
+Y 33931208
+X 1710
+ray
+ray
+X 1710
+ray
+Y 34030854
+ray
+X 1755
+ray
+ray
+Y 33731916
+X 1980
+Y 33532624
+X 1890
+ray
+angle
+X 1890
+ray
+angle
+angle
+X 1980
+Y 33931208
+X 1890
+Y 33831562
+ray
+X 1845
+angle
+angle
+angle
+X 1890
+Y 34030854
+X 1845
+angle
+angle
+X 1845
+angle
+angle
+angle
+angle
+X 1800
+Y 34529084
+X 1620
+Y 34329792
+X 1530
+ray
+ray
+X 1530
+ray
+ray
+Y 34329792
+X 1710
+Y 34230146
+ray
+X 1665
+ray
+ray
+Y 34230146
+X 1755
+ray
+ray
+X 1755
+ray
+ray
+X 1710
+Y 34429438
+X 1665
+ray
+ray
+X 1665
+ray
+ray
+Y 34429438
+X 1755
+ray
+angle
+X 1755
+Y 34479261
+X 1732
+ray
+angle
+X 1732
+ray
+angle
+angle
+X 1620
+Y 34728376
+X 1530
+ray
+Y 34628730
+X 1575
+ray
+ray
+X 1575
+ray
+ray
+X 1530
+Y 34828022
+ray
+ray
+Y 34828022
+X 1575
+ray
+ray
+X 1575
+ray
+ray
+Y 34728376
+X 1710
+Y 34628730
+X 1665
+ray
+Y 34578907
+ray
+X 1687
+ray
+ray
+X 1665
+ray
+Y 34678553
+X 1687
+ray
+ray
+X 1687
+ray
+ray
+Y 34628730
+X 1755
+Y 34578907
+X 1732
+angle
+angle
+X 1732
+angle
+angle
+angle
+X 1755
+Y 34678553
+X 1732
+angle
+angle
+X 1732
+angle
+angle
+angle
+X 1710
+Y 34828022
+X 1665
+Y 34778199
+X 1642
+ray
+ray
+X 1642
+ray
+ray
+Y 34778199
+X 1687
+ray
+ray
+X 1687
+ray
+angle
+X 1665
+Y 34877845
+X 1642
+ray
+ray
+X 1642
+ray
+ray
+Y 34877845
+X 1687
+ray
+angle
+X 1687
+Y 34902756
+X 1676
+angle
+angle
+X 1676
+angle
+angle
+angle
+Y 34828022
+X 1755
+Y 34778199
+X 1732
+angle
+angle
+angle
+angle
+X 1755
+angle
+angle
+Y 34529084
+X 1980
+Y 34329792
+X 1890
+Y 34230146
+X 1845
+angle
+angle
+angle
+angle
+X 1890
+angle
+angle
+angle
+X 1980
+Y 34728376
+X 1890
+angle
+angle
+X 1890
+angle
+angle
+angle
+angle
+X 2160
+Y 35724835
+X 1800
+Y 35326251
+X 1620
+Y 35126959
+X 1530
+Y 35027313
+X 1485
+ray
+ray
+X 1485
+ray
+ray
+Y 35027313
+X 1575
+ray
+Y 34977490
+X 1597
+ray
+ray
+X 1597
+ray
+ray
+X 1575
+ray
+Y 35077136
+X 1597
+ray
+ray
+X 1597
+ray
+ray
+X 1530
+Y 35226605
+X 1485
+ray
+ray
+X 1485
+ray
+ray
+Y 35226605
+X 1575
+Y 35176782
+X 1552
+ray
+ray
+X 1552
+ray
+ray
+Y 35176782
+X 1597
+ray
+Y 35151870
+ray
+X 1608
+ray
+ray
+X 1597
+ray
+Y 35201693
+X 1608
+ray
+ray
+X 1608
+ray
+ray
+X 1575
+Y 35276428
+X 1552
+ray
+ray
+X 1552
+ray
+ray
+Y 35276428
+X 1597
+ray
+Y 35251516
+X 1608
+ray
+ray
+X 1608
+ray
+ray
+X 1597
+Y 35301339
+X 1586
+ray
+ray
+X 1586
+ray
+ray
+Y 35301339
+X 1608
+ray
+Y 35288883
+X 1614
+angle
+angle
+X 1614
+angle
+angle
+X 1608
+ray
+Y 35313795
+X 1614
+angle
+angle
+X 1614
+angle
+angle
+Y 35126959
+X 1710
+Y 35027313
+X 1665
+Y 34977490
+X 1642
+ray
+Y 34952579
+ray
+X 1653
+ray
+angle
+X 1642
+ray
+Y 35002401
+X 1653
+ray
+angle
+X 1653
+ray
+angle
+Y 34977490
+X 1687
+Y 34952579
+X 1676
+angle
+angle
+angle
+angle
+X 1687
+angle
+angle
+X 1665
+Y 35077136
+X 1642
+Y 35052224
+ray
+ray
+Y 35052224
+X 1653
+angle
+angle
+X 1653
+angle
+angle
+X 1642
+Y 35102047
+X 1631
+ray
+ray
+X 1631
+ray
+ray
+Y 35102047
+X 1653
+angle
+angle
+X 1653
+angle
+angle
+Y 35077136
+X 1687
+angle
+angle
+X 1687
+angle
+angle
+Y 35027313
+X 1755
+angle
+angle
+X 1755
+angle
+angle
+X 1710
+Y 35226605
+X 1665
+Y 35176782
+X 1642
+Y 35151870
+X 1631
+ray
+angle
+X 1631
+ray
+angle
+Y 35151870
+X 1653
+angle
+angle
+X 1653
+angle
+angle
+X 1642
+Y 35201693
+X 1631
+ray
+angle
+X 1631
+ray
+angle
+angle
+Y 35176782
+X 1687
+angle
+angle
+X 1687
+angle
+angle
+X 1665
+Y 35276428
+X 1642
+Y 35251516
+X 1631
+angle
+angle
+X 1631
+angle
+angle
+angle
+X 1642
+Y 35301339
+X 1631
+angle
+angle
+X 1631
+angle
+angle
+angle
+angle
+Y 35226605
+X 1755
+angle
+angle
+X 1755
+angle
+angle
+X 1620
+Y 35525543
+X 1530
+Y 35425897
+X 1485
+ray
+Y 35376074
+ray
+X 1507
+ray
+ray
+X 1485
+ray
+Y 35475720
+X 1507
+ray
+ray
+X 1507
+ray
+ray
+Y 35425897
+X 1575
+Y 35376074
+X 1552
+ray
+ray
+X 1552
+ray
+Y 35400985
+X 1563
+ray
+ray
+X 1563
+ray
+ray
+Y 35376074
+X 1597
+Y 35351162
+X 1586
+ray
+ray
+X 1586
+ray
+ray
+Y 35351162
+X 1608
+ray
+angle
+X 1608
+Y 35363618
+X 1602
+angle
+angle
+X 1602
+angle
+angle
+angle
+X 1597
+Y 35400985
+X 1586
+ray
+ray
+X 1586
+ray
+Y 35413441
+ray
+X 1591
+angle
+angle
+Y 35400985
+X 1608
+Y 35388529
+X 1602
+angle
+angle
+X 1602
+angle
+angle
+angle
+X 1608
+angle
+angle
+X 1575
+Y 35475720
+X 1552
+ray
+Y 35450808
+X 1563
+ray
+ray
+X 1563
+ray
+ray
+X 1552
+Y 35500631
+ray
+ray
+Y 35500631
+X 1563
+ray
+ray
+X 1563
+ray
+Y 35513087
+ray
+X 1569
+ray
+ray
+Y 35475720
+X 1597
+Y 35450808
+X 1586
+ray
+Y 35438352
+X 1591
+angle
+angle
+X 1591
+angle
+angle
+X 1586
+Y 35463264
+ray
+X 1580
+ray
+angle
+Y 35463264
+X 1591
+angle
+angle
+X 1591
+angle
+angle
+Y 35450808
+X 1608
+angle
+angle
+X 1608
+angle
+angle
+X 1597
+Y 35500631
+X 1586
+Y 35488175
+X 1580
+ray
+angle
+X 1580
+angle
+angle
+angle
+X 1586
+Y 35513087
+X 1580
+angle
+angle
+X 1580
+angle
+angle
+angle
+Y 35500631
+X 1608
+angle
+angle
+X 1608
+angle
+angle
+X 1530
+Y 35625189
+X 1485
+Y 35575366
+ray
+ray
+Y 35575366
+X 1507
+ray
+ray
+X 1507
+ray
+ray
+X 1485
+Y 35675012
+X 1462
+ray
+ray
+X 1462
+ray
+ray
+Y 35675012
+X 1507
+ray
+Y 35650100
+ray
+X 1518
+ray
+ray
+X 1507
+ray
+Y 35699923
+X 1518
+ray
+ray
+X 1518
+ray
+ray
+Y 35625189
+X 1575
+Y 35575366
+X 1552
+Y 35550454
+X 1541
+ray
+ray
+X 1541
+ray
+ray
+Y 35550454
+X 1563
+ray
+Y 35537998
+X 1569
+ray
+ray
+X 1569
+ray
+angle
+X 1563
+ray
+Y 35562910
+X 1569
+ray
+angle
+X 1569
+ray
+angle
+X 1552
+Y 35600277
+X 1541
+ray
+ray
+X 1541
+ray
+ray
+Y 35600277
+X 1563
+Y 35587821
+ray
+ray
+Y 35587821
+X 1569
+angle
+angle
+X 1569
+angle
+angle
+X 1563
+Y 35612733
+X 1557
+ray
+ray
+X 1557
+ray
+ray
+Y 35612733
+X 1569
+angle
+angle
+X 1569
+angle
+angle
+Y 35575366
+X 1597
+Y 35550454
+X 1586
+Y 35537998
+X 1580
+angle
+angle
+X 1580
+angle
+angle
+angle
+X 1586
+Y 35562910
+X 1580
+angle
+angle
+angle
+angle
+Y 35550454
+X 1608
+angle
+angle
+angle
+X 1597
+Y 35600277
+X 1586
+angle
+angle
+X 1586
+angle
+angle
+angle
+X 1575
+Y 35675012
+X 1552
+Y 35650100
+X 1541
+ray
+ray
+X 1541
+ray
+Y 35662556
+ray
+X 1546
+ray
+ray
+Y 35650100
+X 1563
+Y 35637644
+X 1557
+ray
+angle
+X 1557
+angle
+angle
+Y 35637644
+X 1569
+angle
+angle
+X 1569
+angle
+angle
+X 1563
+Y 35662556
+X 1557
+angle
+angle
+X 1557
+angle
+angle
+angle
+X 1552
+Y 35699923
+X 1541
+ray
+Y 35687467
+X 1546
+ray
+ray
+X 1546
+ray
+angle
+X 1541
+ray
+Y 35712379
+X 1546
+ray
+angle
+X 1546
+angle
+angle
+Y 35699923
+X 1563
+Y 35687467
+X 1557
+angle
+angle
+X 1557
+angle
+angle
+angle
+X 1563
+Y 35712379
+X 1557
+angle
+angle
+angle
+angle
+Y 35675012
+X 1597
+Y 35650100
+X 1586
+angle
+angle
+X 1586
+angle
+angle
+angle
+X 1597
+Y 35699923
+X 1586
+angle
+angle
+angle
+angle
+Y 35525543
+X 1710
+Y 35425897
+X 1665
+Y 35376074
+X 1642
+Y 35351162
+X 1631
+angle
+angle
+angle
+angle
+X 1642
+angle
+angle
+angle
+X 1665
+Y 35475720
+X 1642
+angle
+angle
+X 1642
+angle
+angle
+angle
+angle
+X 1710
+Y 35625189
+X 1665
+Y 35575366
+X 1642
+angle
+angle
+X 1642
+angle
+angle
+angle
+X 1665
+angle
+angle
+angle
+Y 35326251
+X 1980
+Y 35126959
+X 1890
+angle
+angle
+X 1890
+angle
+angle
+angle
+X 1980
+angle
+angle
+X 1800
+Y 36123419
+X 1620
+Y 35924127
+X 1530
+Y 35824481
+X 1485
+Y 35774658
+X 1462
+ray
+ray
+X 1462
+ray
+ray
+Y 35774658
+X 1507
+ray
+Y 35749746
+X 1518
+ray
+ray
+X 1518
+ray
+ray
+X 1507
+Y 35799569
+ray
+X 1496
+ray
+ray
+Y 35799569
+X 1518
+ray
+Y 35787113
+ray
+ray
+X 1518
+ray
+Y 35812025
+X 1524
+ray
+ray
+X 1524
+ray
+ray
+X 1485
+Y 35874304
+X 1462
+ray
+ray
+X 1462
+ray
+ray
+Y 35874304
+X 1507
+Y 35849392
+X 1496
+ray
+ray
+X 1496
+ray
+ray
+Y 35849392
+X 1518
+ray
+Y 35836936
+X 1524
+ray
+angle
+X 1524
+ray
+angle
+X 1518
+ray
+Y 35861848
+X 1524
+ray
+angle
+X 1524
+angle
+angle
+X 1507
+Y 35899215
+X 1496
+ray
+ray
+X 1496
+ray
+ray
+Y 35899215
+X 1518
+Y 35886759
+ray
+X 1512
+ray
+ray
+Y 35886759
+X 1524
+angle
+angle
+X 1524
+angle
+angle
+X 1518
+Y 35911671
+X 1512
+ray
+angle
+X 1512
+angle
+angle
+Y 35911671
+X 1524
+angle
+angle
+X 1524
+angle
+angle
+Y 35824481
+X 1575
+Y 35774658
+X 1552
+Y 35749746
+X 1541
+Y 35737290
+ray
+X 1535
+ray
+ray
+Y 35737290
+X 1546
+angle
+angle
+X 1546
+angle
+angle
+X 1541
+Y 35762202
+X 1535
+ray
+ray
+X 1535
+ray
+angle
+Y 35762202
+X 1546
+angle
+angle
+X 1546
+angle
+angle
+Y 35749746
+X 1563
+angle
+angle
+X 1563
+angle
+angle
+X 1552
+Y 35799569
+X 1541
+Y 35787113
+X 1535
+angle
+angle
+X 1535
+angle
+angle
+Y 35787113
+X 1546
+angle
+angle
+angle
+X 1541
+Y 35812025
+X 1535
+angle
+angle
+X 1535
+angle
+angle
+angle
+Y 35799569
+X 1563
+angle
+angle
+X 1563
+angle
+angle
+Y 35774658
+X 1597
+angle
+angle
+X 1597
+angle
+angle
+X 1575
+Y 35874304
+X 1552
+Y 35849392
+X 1541
+Y 35836936
+X 1535
+angle
+angle
+X 1535
+angle
+angle
+angle
+X 1541
+Y 35861848
+X 1535
+angle
+angle
+angle
+angle
+Y 35849392
+X 1563
+angle
+angle
+X 1563
+angle
+angle
+X 1552
+Y 35899215
+X 1541
+angle
+angle
+X 1541
+angle
+angle
+angle
+Y 35874304
+X 1597
+angle
+angle
+X 1597
+angle
+angle
+X 1530
+Y 36023773
+X 1485
+Y 35973950
+X 1462
+ray
+Y 35949038
+ray
+X 1473
+ray
+ray
+X 1462
+ray
+Y 35998861
+X 1473
+ray
+ray
+X 1473
+ray
+ray
+Y 35973950
+X 1507
+Y 35949038
+X 1496
+ray
+ray
+X 1496
+ray
+Y 35961494
+ray
+ray
+Y 35949038
+X 1518
+Y 35936582
+X 1512
+angle
+angle
+X 1512
+angle
+angle
+Y 35936582
+X 1524
+angle
+angle
+angle
+X 1518
+Y 35961494
+X 1512
+angle
+angle
+X 1512
+angle
+angle
+angle
+X 1507
+Y 35998861
+X 1496
+ray
+Y 35986405
+X 1501
+angle
+angle
+X 1501
+angle
+angle
+X 1496
+ray
+Y 36011317
+X 1501
+angle
+angle
+X 1501
+angle
+angle
+Y 35998861
+X 1518
+Y 35986405
+X 1512
+angle
+angle
+angle
+angle
+X 1518
+angle
+angle
+X 1485
+Y 36073596
+X 1462
+ray
+Y 36048684
+X 1473
+ray
+ray
+X 1473
+ray
+ray
+X 1462
+ray
+Y 36098507
+X 1473
+ray
+ray
+X 1473
+ray
+Y 36110963
+ray
+ray
+Y 36073596
+X 1507
+Y 36048684
+X 1496
+ray
+Y 36036228
+X 1501
+angle
+angle
+X 1501
+angle
+angle
+X 1496
+Y 36061140
+X 1490
+angle
+angle
+X 1490
+angle
+angle
+angle
+Y 36048684
+X 1518
+angle
+angle
+X 1518
+angle
+angle
+X 1507
+Y 36098507
+X 1496
+Y 36086051
+X 1490
+angle
+angle
+X 1490
+angle
+angle
+angle
+X 1496
+Y 36110963
+X 1490
+angle
+angle
+angle
+angle
+Y 36098507
+X 1518
+angle
+angle
+X 1518
+angle
+angle
+Y 36023773
+X 1575
+Y 35973950
+X 1552
+Y 35949038
+X 1541
+angle
+angle
+X 1541
+angle
+angle
+angle
+X 1552
+Y 35998861
+X 1541
+angle
+angle
+angle
+angle
+Y 35973950
+X 1597
+angle
+angle
+X 1597
+angle
+angle
+X 1575
+Y 36073596
+X 1552
+angle
+angle
+X 1552
+angle
+angle
+angle
+Y 35924127
+X 1710
+Y 35824481
+X 1665
+angle
+angle
+X 1665
+angle
+angle
+angle
+X 1710
+Y 36023773
+X 1665
+angle
+angle
+X 1665
+angle
+angle
+angle
+X 1620
+Y 36322711
+X 1530
+Y 36223065
+X 1485
+Y 36173242
+X 1462
+Y 36148330
+ray
+X 1451
+ray
+ray
+Y 36148330
+X 1473
+ray
+Y 36135874
+X 1479
+angle
+angle
+X 1479
+angle
+angle
+X 1473
+ray
+Y 36160786
+X 1479
+angle
+angle
+X 1479
+angle
+angle
+X 1462
+Y 36198153
+X 1451
+ray
+ray
+X 1451
+ray
+ray
+Y 36198153
+X 1473
+ray
+angle
+X 1473
+ray
+angle
+Y 36173242
+X 1507
+Y 36148330
+X 1496
+angle
+angle
+X 1496
+angle
+angle
+Y 36148330
+X 1518
+angle
+angle
+angle
+X 1507
+Y 36198153
+X 1496
+angle
+angle
+X 1496
+angle
+angle
+angle
+X 1485
+Y 36272888
+X 1462
+Y 36247976
+X 1451
+ray
+ray
+X 1451
+ray
+ray
+Y 36247976
+X 1473
+angle
+angle
+X 1473
+angle
+angle
+X 1462
+Y 36297799
+X 1451
+ray
+angle
+X 1451
+ray
+angle
+Y 36297799
+X 1473
+angle
+angle
+X 1473
+angle
+angle
+Y 36272888
+X 1507
+Y 36247976
+X 1496
+angle
+angle
+angle
+angle
+X 1507
+angle
+angle
+Y 36223065
+X 1575
+Y 36173242
+X 1552
+angle
+angle
+X 1552
+angle
+angle
+angle
+X 1575
+Y 36272888
+X 1552
+angle
+angle
+X 1552
+angle
+angle
+angle
+X 1530
+Y 36422357
+X 1485
+Y 36372534
+X 1462
+Y 36347622
+X 1451
+angle
+angle
+X 1451
+angle
+angle
+Y 36347622
+X 1473
+angle
+angle
+X 1473
+angle
+angle
+X 1462
+Y 36397445
+X 1451
+angle
+angle
+X 1451
+angle
+angle
+angle
+Y 36372534
+X 1507
+angle
+angle
+X 1507
+angle
+angle
+X 1485
+Y 36472180
+X 1462
+Y 36447268
+X 1451
+angle
+angle
+X 1451
+angle
+angle
+angle
+X 1462
+angle
+angle
+Y 36472180
+X 1507
+angle
+angle
+X 1507
+angle
+angle
+Y 36422357
+X 1575
+angle
+angle
+X 1575
+angle
+angle
+Y 36322711
+X 1710
+Y 36223065
+X 1665
+angle
+angle
+angle
+angle
+X 1710
+angle
+angle
+Y 36123419
+X 1980
+angle
+angle
+X 1980
+angle
+angle
+angle
+angle

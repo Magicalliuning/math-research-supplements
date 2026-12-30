@@ -1,0 +1,2 @@
+import Reduction
+#print axioms OMA.R_two_ququint_maximal_stabilizer_entropy_R2_H2_R1.main

@@ -1,0 +1,21 @@
+import Checks
+
+#print axioms EffectiveABC.natAt_of_tower
+#print axioms EffectiveABC.natAt_of_eff
+#print axioms EffectiveABC.effective_power_bound_nat
+#print axioms EffectiveABC.effective_sq_radical_cut
+#print axioms EffectiveA402459.two_sq_plus_one_rad_le
+#print axioms EffectiveA402459.window_y_joint_bound
+#print axioms EffectiveA402459.window_valuation_bound
+#print axioms EffectiveA402459.r3h1_high_val_bound
+#print axioms EffectiveA402459.r3h1_high_val_tower
+#print axioms EffectiveA402459.r3_even_joint_bound
+#print axioms EffectiveA402459.r3_even_valuation_bound
+#print axioms EffectiveA402459.r3h2_valuation_tower
+#print axioms EffectiveA402459.core_two_sq_pow3_rad
+#print axioms EffectiveA402459.r3_even_const_block_bound
+#print axioms EffectiveA402459.r3h2_const_block_tower
+#print axioms EffectiveA402459.r3_even_const_block_eff
+#print axioms EffectiveA402459.r3h1_high_val_m1
+#print axioms EffectiveA402459.r3h2_valuation_m1
+#print axioms EffectiveA402459.r3h2_const_block_m1

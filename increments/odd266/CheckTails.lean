@@ -1,0 +1,20 @@
+import Tails
+#print axioms OMA.R_oeis_a266191_R1_H1_R1_H1_R1.two
+#print axioms OMA.R_oeis_a266191_R1_H1_R1_H1_R1.three
+#print axioms OMA.R_oeis_a266191_R1_H1_R1_H1_R1.choice_spec
+#print axioms OMA.R_oeis_a266191_R1_H1_R1_H1_R1.positive
+#print axioms OMA.R_oeis_a266191_R1_H1_R1_H1_R1.ordered
+#print axioms OMA.R_oeis_a266191_R1_H1_R1_H1_R1.injective_shift
+#print axioms OMA.R_oeis_a266191_R1_H1_R1_H1_R1.down
+#print axioms OMA.R_oeis_a266191_R1_H1_R1_H1_R1.core_mem
+#print axioms OMA.R_oeis_a266191_R1_H1_R1_H1_R1.core_odd
+#print axioms OMA.R_oeis_a266191_R1_H1_R1_H1_R1.core_unique
+#print axioms OMA.R_oeis_a266191_R1_H1_R1_H1_R1.core_mul
+#print axioms OMA.R_oeis_a266191_R1_H1_R1_H1_R1.core_fib
+#print axioms OMA.R_oeis_a266191_R1_H1_R1_H1_R1.pattern
+#print axioms OMA.R_oeis_a266191_R1_H1_R1_H1_R1.residue
+#print axioms OMA.R_oeis_a266191_R1_H1_R1_H1_R1.charge
+#print axioms OMA.R_oeis_a266191_R1_H1_R1_H1_R1.retain
+#print axioms OMA.R_oeis_a266191_R1_H1_R1_H1_R1.adjacent
+#print axioms OMA.R_oeis_a266191_R1_H1_R1_H1_R1.gap
+#print axioms OMA.R_oeis_a266191_R1_H1_R1_H1_R1.main

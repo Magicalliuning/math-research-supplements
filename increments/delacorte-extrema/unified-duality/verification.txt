@@ -1,0 +1,19 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Host: VM-203 (k3s-compute, x86_64 Linux)
+Date: 2026-12-29 UTC
+Flags: lean -j1 -M8192 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true (LEAN_NUM_THREADS=1)
+
+=== Build & Independent Kernel Replay ===
+DelacorteUnified.lean : ELAPSED=8.79s MAXRSS=6604544KB
+leanchecker -v DelacorteUnified : OK (ELAPSED=5.30s MAXRSS=5976772KB)
+
+=== Axiom Audit (#print axioms) ===
+'DelacorteUnified.four_val_eq_radial_sub_centroid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteUnified.four_val_le_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteUnified.four_val_eq_radial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteUnified.W_mono_of_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteUnified.W_eq_of_dvd_iff_prime_power_twin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteUnified.val_le_of_dual_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== SHA-256 ===
+54a4018d3dc114f27582ebe52d6c1637693cfbf11eb27b3a0eaca1ce299a84e3  DelacorteUnified.lean

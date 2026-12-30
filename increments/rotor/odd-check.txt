@@ -1,0 +1,122 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+835d9a2d67355b02fd78f57e1d57602eb79f04e7514bb44ebd34fbdd4e5c5e3e  OddChecks.lean
+OddChecks.lean:2217:34: warning: Try `simp at hu` instead of `simpa using hu`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+OddChecks.lean:2233:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OddChecks.lean:2233:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OddChecks.lean:2366:67: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OddChecks.lean:2573:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+OddChecks.lean:2575:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+OddChecks.lean:2884:25: warning: Variable name `tx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _tx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OddChecks.lean:3080:19: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OddChecks.lean:3091:19: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OddChecks.lean:3136:72: warning: This simp argument is unused:
+  Int.natCast_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← mul_sum, sum_add_distrib, sum_const, card_range, nsmul_eq_mul] at hp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OddChecks.lean:3298:57: warning: Variable name `yw` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _yw
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OddChecks.lean:3821:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OddChecks.lean:3821:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OddChecks.lean:3992:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OddChecks.lean:3992:55: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OddChecks.lean:4170:4: warning: This simp argument is unused:
+  show x - 1 + 1 = x by ring
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [gain, Finset.sum_range_succ, OMA.S_oeis_a402155.dir, dipole, ey, show y + (-1) = y - 1 by ring,
+    show x + (-1) = x - 1 by ring, show x + 1 - 1 = x by ring] at harmonic ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OddChecks.lean:4263:36: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+OddChecks.lean:4690:49: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OddChecks.lean:4690:49: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RotorBridge.all_static :
+  OMA.S_oeis_a402155.Four ↔ ∃ b, ∀ (k : ℕ), |↑(RotorCycles.minimum (2 * k)) - 2 * ↑(RotorCycles.minimum k)| ≤ ↑b
+RotorBridge.all_residues :
+  OMA.S_oeis_a402155.Four ↔
+    ∃ b,
+      ∀ (k : ℕ),
+        (∃ w, RotorCycles.Upper (RotorCycles.P k) w ∧ RotorCycles.B (RotorCycles.P k) w 0 1 ≤ ↑b) ∧
+          ∃ w, RotorCycles.Lower (RotorCycles.P k) w ∧ -↑b ≤ RotorCycles.B (RotorCycles.P k) w 0 1
+'RotorScoreReduction.fixed_target_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorVerifiedClaims.only_discrepancy_remains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorBridge.from_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorBridge.h4_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorBridge.four_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorBridge.all_static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorBridge.all_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorBridge.four_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorBridge.direct_h3' depends on axioms: [propext, Quot.sound]
+'RotorBridge.last_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorBridge.analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorBridge.digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+RotorBridge.last_step : Four ↔ OMA.R_oeis_a402155_R1_H4_R2.H3
+RotorBridge.even_restarts :
+  ∃ F, ∀ (n : ℕ) (z : ZTable), RotorCycles.Balanced n z → quiet F z → parityScore n = 0 ∧ 2 ∣ n
+RotorBridge.all_local : Four ↔ localControl
+'RotorBridge.even_restarts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorBridge.all_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorBridge.all_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorBridge.disproof_by_restarts' depends on axioms: [propext, Classical.choice, Quot.sound]
+RotorBridge.reset_constraints (r : ℕ) (hr : Odd r) :
+  ∃ F, ∀ (n : ℕ) (z : ZTable), RotorCycles.Balanced n z → quiet F z → 2 ∣ n ∧ ↑r ∣ 3 * ↑n - 2 * (↑(c n 0) - ↑(c n 1))
+'RotorSpectrum.odd_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorSpectrum.odd_constraint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorSpectrum.reset_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorBridge.odd_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorBridge.reset_constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

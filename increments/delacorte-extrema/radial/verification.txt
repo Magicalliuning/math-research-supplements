@@ -1,0 +1,51 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2e5911b5b7cad017cda5c08691d2a47acf922f55f9a4a44e217d743699b67dc7  Pair9.lean
+'DelacorteRadialBound.Pair9.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK bounds/Pair9
+3be1f1a583b7e2e8a6c5b654706288a579f64ed4d68801977556230d5bfbb921  Pair10.lean
+'DelacorteRadialBound.Pair10.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK bounds/Pair10
+8621aaa5d8cd171aa22fcc39cc865348b16458773c003b55247dd933eed776be  Pair11.lean
+'DelacorteRadialBound.Pair11.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK bounds/Pair11
+26a1fc3291ec15d64106912538a9f0070d62b61a98c39b2230f6a341b2986b5b  Joint9.lean
+DelacorteRadialBound.Joint9.cap : OMA.S_oeis_a261177.a 9 ≤ 299214
+'DelacorteRadialBound.Joint9.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK bounds/Joint9
+f26d4c699cfd5ea234275c3eab353dfaefe6e9fa2f6ef1215a1d338b63ebaaae  Joint10.lean
+DelacorteRadialBound.Joint10.cap : OMA.S_oeis_a261177.a 10 ≤ 593760
+'DelacorteRadialBound.Joint10.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK bounds/Joint10
+ccef17e5f71471662ff0709fdf44a2e08c347030b9369eb5f21e092f5b78c245  Joint11.lean
+DelacorteRadialBound.Joint11.cap : OMA.S_oeis_a261177.a 11 ≤ 1102564
+'DelacorteRadialBound.Joint11.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK bounds/Joint11
+511da072644e90dbe89d0981029238799a089938bff6571962d81baf50d22d8d  Joint12.lean
+DelacorteRadialBound.Joint12.cap : OMA.S_oeis_a261177.a 12 ≤ 1937420
+'DelacorteRadialBound.Joint12.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK bounds/Joint12
+2caced52c910684f0a4ef4dce71f142d17edec65b4542e1dc9c05104a4353bf3  Joint13.lean
+DelacorteRadialBound.Joint13.cap : OMA.S_oeis_a261177.a 13 ≤ 3218170
+'DelacorteRadialBound.Joint13.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK bounds/Joint13
+82069610f20a40445122fd93494716624d195d8977945ea64f8bda4fe76db35d  Joint8.lean
+DelacorteRadialBound.Joint8.cap : OMA.S_oeis_a261177.a 8 ≤ 137734
+'DelacorteRadialBound.Joint8.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK bounds/Joint8
+ae7c1e5b5f7df48b89244993a1a673c9d6f1ab880bd34ab016e88e91b14ed8d7  Off60.lean
+'DelacorteRadialBound.Off60.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK bounds/Off60
+67b987f3f45c37ef2610a8f17998aa45b7fe1254149fef20635f6134733a228b  Off72.lean
+'DelacorteRadialBound.Off72.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK bounds/Off72
+a163465d9a89031ff3be427dc8218585de7f28554687fab53e1c3bad18043221  Inner80.lean
+'DelacorteRadialBound.Inner80.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK bounds/Inner80
+05ee4adb966ed11d6e541633bfc51a3b98579c5abe27536fc0edc975cc3c1f48  Locations.lean
+'DelacorteRadialBound.location9' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK bounds/Locations
+699f6cf611d0508b768069072a77e5d9e4a555d48c5f80b63c919fa4db19075f  Frame9.lean
+'DelacorteRadialBound.Nine.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteRadialBound.Nine.exact_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteRadialBound.Nine.count_frames' depends on axioms: [propext, Quot.sound]
+OK bounds/Frame9

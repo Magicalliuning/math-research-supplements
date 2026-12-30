@@ -1,0 +1,13 @@
+A402459 coupled returns
+Copyright 2026 Liuning Peng
+Licensed under Apache License 2.0.
+
+The modules HalfBasic, Cuts, NoMeet, Distinct, Arithmetic, HalfReturn
+and Macroscopic are used unchanged from ../half-return-blocks/.
+Steps, Straight, Early and Period are from ../square-period/.
+ThreeParts and Separation are from ../signed-root-gap/.
+
+The earlier A402459ShortOrderABC package and its OAI dependencies are
+external. The pinned checkout includes the original attribution and
+modification notices for the OpenAI proof and Steven Kearney's
+compatibility port. No endorsement is implied.

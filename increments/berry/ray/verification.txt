@@ -1,0 +1,18 @@
+Lean 4.33.1. Clean author replay.
+
+83a0db0ce8dd1b86d8b3da60fa4114aec8b87184139b0a96920f2cd904e556be OMAStatements/S_finance_berry_two_armed_bandit.lean
+1e2d06af4308a41f4bc40cc8b21b534baf14e3fb7344d50368714437790094bc OMAReductions/R_finance_berry_two_armed_bandit_R1.lean
+2234e28b685e43d326b82e6829f90956442d62fd1c049826ce2454d1d1528934 OMAReductions/R_finance_berry_two_armed_bandit_R1_H1_R2.lean
+dbe22bf6df3740a5fcdcfcab912acd38cfe95704a8ff5e31932ef9e1486e4551 RayMonotone.lean
+56643a2ca6e2f00563e48746b9188ac2cf3f2128243ac5d732afbc58ca54d3f3 RayProof.lean
+3968b29a9f3ba4c7257411fbc4a3c9af851ddbb4a5a5c9d11fc98bc2e17a6d04 RayGuard.lean
+
+'OMA.R_finance_berry_two_armed_bandit_R1_H1_R2.between_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_finance_berry_two_armed_bandit_R1_H1_R2.rational_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_finance_berry_two_armed_bandit_R1_H1_R2.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ray_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'equal_iff_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'original_iff_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'failure_iff_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

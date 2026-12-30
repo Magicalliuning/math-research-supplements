@@ -1,0 +1,2153 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Building Qutrit
+'Qutrit.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Faces
+'Qutrit.three_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Pencil
+'Qutrit.psd_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Directions
+'Qutrit.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.rigid_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Rank
+'Qutrit.rank_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Eight
+Qutrit.original_iff :
+  (∀ (x : Fin 9 → ℝ),
+      Antitone x →
+        (∀ (i : Fin 9), 0 ≤ x i) →
+          ∑ i, x i = 1 →
+            Matrix.PosSemidef (H x 5 6) → Matrix.PosSemidef (H x 6 5) → ∀ (U : Frame), Unitary U → Sep (orbit U x)) ↔
+    ∀ (y : Spec), Feasible y → Eight y → Corner y → Rigid y → ∀ (U : Frame), Unitary U → Sep (orbit U y)
+'Qutrit.original_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.eight_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.normalize_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Design
+'Qutrit.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.pack_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.pure_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Singular
+'Qutrit.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.residual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Hull
+'Qutrit.compact_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.tr_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.sep_iff_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Dual
+'Qutrit.dual_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.price_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Witness
+'Qutrit.herm_repr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.doubly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Spectral
+Qutrit.spectral_eight :
+  Problem ↔
+    ∀ (x : Spec),
+      Feasible x →
+        Eight x → ∀ (V : Frame) (w : Spec), Unitary V → Monotone w → ∑ i, w i = 1 → Block V w → 0 ≤ ∑ i, x i * w i
+'Qutrit.spectral_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.spectral_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.returns_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.spectral_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.spectral_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Slices
+'Qutrit.local_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.witness_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.witness_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Purity
+'Qutrit.ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.hard_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Contact
+'Qutrit.peak_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.fill_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.contact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Tangent
+'Qutrit.inward_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Interval
+'Qutrit.mix_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Normals
+'Qutrit.supporting_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Prefix
+Qutrit.certified_iff : ¬Problem ↔ ∃ V w x, CertifiedContact V w x
+'Qutrit.prefix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.normal_certificate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.certified_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Mesh
+'Qutrit.mesh_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Interpolate
+'Qutrit.grid_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Grid
+Qutrit.grid_contact_iff : ¬Problem ↔ ∃ V w x, GridContact V w x
+'Qutrit.mesh_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.grid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.grid_contact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building PhasePairs
+'Qutrit.phase_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Orthogonal
+'Qutrit.rows_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.orth_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building PositiveRay
+'Qutrit.positive_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.positive_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Inner
+'Qutrit.price_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.basic_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.spike' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Gershgorin
+'Qutrit.fees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.budget_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.gershgorin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Clipped
+'Qutrit.clipped_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.outside_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Relaxed
+'Qutrit.radial_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.down_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.weak_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.weak_exact_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.optimized_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Examples
+'Qutrit.four_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.two_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Arc
+'Qutrit.arc_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.arc_iff_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.corner_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.corner_all_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Angle
+'Qutrit.U117.angle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Weights
+'Qutrit.U117.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.weighted_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building MixedAngle
+'Qutrit.U117.mixed_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.scalar_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Cross
+'Qutrit.U117.weighted_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.weighted_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Payment
+'Qutrit.U117.frobenius_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.cross_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.array_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.common_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Geometry
+'Qutrit.U117.complex_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building GramMark
+'Qutrit.U117.mark_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.mixed_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BasisChange
+'Qutrit.U117.coord_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.coord_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building MatrixCross
+'Qutrit.U117.matrix_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.mixed_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Control
+'Qutrit.U117.Dom.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.Dom.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building DomLift
+'Qutrit.U117.Dom.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Projections
+'Qutrit.U117.projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Contraction
+'Qutrit.U117.Dom.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building LowerAngle
+'Qutrit.U117.mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.dominated_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.joint_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building TwoRows
+'Qutrit.U117.basic_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.twin_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.twin_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RankMark
+'Qutrit.U117.mark_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.mark_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.normalized_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Unscaled
+'Qutrit.U117.dual_unscaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ConeImage
+'Qutrit.U117.cone_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OperatorDual
+'Qutrit.U117.operator_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.closed_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Feasibility
+'Qutrit.U117.pair_via_functionals' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Multipliers
+'Qutrit.U117.pair_via_multipliers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Primal
+'Qutrit.U117.primal_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WeakSplit
+'Qutrit.U117.split_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.free_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.paid_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building StrongPair
+'Qutrit.U117.simple_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ThreeEdges
+'Qutrit.U117.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EffectBudget
+'Qutrit.U126.Range.pay_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U126.Range.B_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U126.Range.F_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EffectCore
+'Qutrit.U126.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U126.edge_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U126.two_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EffectEdge
+'Qutrit.U126.effect_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RowDirections
+'Qutrit.U126.unspent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickThree
+'Qutrit.Wick.wick_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickFunctional
+'Qutrit.Wick.wick_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.triple_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickBlocks
+'Qutrit.Wick.slice_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickTraces
+'Qutrit.Wick.first_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.second_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.third_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickSums
+'Qutrit.Wick.expand_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.expand_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickSwitch
+'Qutrit.Wick.both_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.side_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickInequality
+'Qutrit.Wick.cubic_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BaseZ2
+'Zeta2.radical_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.knot_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.weight_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.weight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.weight_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.split_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.outer_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.outer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.middle_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.middle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.outer_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.middle_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.middle_schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.middle_bonus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.det_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.sharp_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.parse_bytes' depends on axioms: [propext]
+'Zeta2.serialized' depends on axioms: [propext]
+'Zeta2.parse_exact' depends on axioms: [propext]
+'Zeta2.leaf_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.outer_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.middle_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.outer_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.valid_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.choose_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.certified_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.chord_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.cap_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.allocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.schur_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.schur_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.schmidt_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.complement_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.gram_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.small_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.row_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.row_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.endpoint_for' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.endpoint_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.uncoupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.beyond_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.mass_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.dot_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.mass_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.two_masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.row_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.gram_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.gram_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.two_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.two_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.positive_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.tr_real_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.pair_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.pair_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.trace_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.trace_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.ket_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.ket_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.ket_perp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.ket_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.projection_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.row_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.projected_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.projection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.second_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.second_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.stacked_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.complete_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.rank_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.band_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.band_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.band_schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.dyad_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.dyad_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.dyad_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.ordinary_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.transposed_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.unit_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.coupling_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.tensor_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.ket_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.ket_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.ket_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.tensor_dyad_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.tensor_ket_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.schmidt_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.unit_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.neg_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.lift_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.basis_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.support_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.lift_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.lift_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.ket_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.two_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.support_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.smaller_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.signed_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.unit_normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.orthogonal_normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.schmidt_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.product_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.entangled_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.schmidt_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.pt_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.pt_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.pt_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.trace_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.trace_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.positive_on_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.pt_from_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.row_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.schmidt_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.matrix_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.pt_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.blocks_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.diagonal_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.diagonal_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.real_ket_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.unused_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.debit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.debit_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.residual_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.residual_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.ppt_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.trace_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.pt_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.unit_ray_ppt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.rows_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.uncoupled_ppt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.product_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.sep_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.sep_ppt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.rowMap_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.rowMap_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.rowMap_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.sep_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.rowMap_ket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.move_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.rowMap_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.move_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.action_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.move_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.rowMap_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.sep_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.move_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.move_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.sect_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.sect_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.sect_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.sect_ket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.sect_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.sect_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.sep_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.sect_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.rowMap_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.sep_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.sect_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.join_strand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.dyad_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.dyad_zero_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.dyad_zero_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.dyad_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.scaled_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.ket_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.cross_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.assemble_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.assemble_uncoupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.ket_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.reject_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.axis_for' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.choose_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.last_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.coupling_ppt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.reduced_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.uncoupled_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.interchange_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.move_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.reject_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.rotated_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.sorted_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.third_ne' depends on axioms: [propext]
+'Zeta2.extend_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.join_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.join_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.move_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.arbitrary_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.zero_last_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.permute_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.zero_rotated_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.singular_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.mix_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.mix_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.mix_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.pencil_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.two_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.push_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.push_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.push_left_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.push_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_trace_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_sep_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_pt_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_pt_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_realpart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_make_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_kernel_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_rank_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.br_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.br_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.br_nz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.br_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.br_s' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.br_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.br_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.br_lsub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.br_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.br_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_ket_mv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_ket_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_ket_tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_normal_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_compressed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_dual_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_dual_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_unshift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_b_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_trace_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_last_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_lift_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.border_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.border_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.border_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.border_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.border_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.border_mv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.border_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_push_ket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_sep_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_center_herm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_pair_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_pt_sect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_sect_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_sect_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_pair_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_pair_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_kern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_all_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_sec_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_sec_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_sec_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_sec_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_sec_ppt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_sec_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_ranks_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_gram_sect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_one_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_birank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_reach_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_commuting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_defect_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.low_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.ppt_of_two_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.diagonal_projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.extract_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.amp_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.amp_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.two_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.amp_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.indices' depends on axioms: [propext]
+'Zeta2.frame_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.anti_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.eta_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.eta_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.eta_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.anti_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.transpose_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.sharp_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.rank_two_npt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.cone_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.rank_two_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.ray_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.ray_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.ppt23_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.zeta_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.pieces_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.reverse_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.recover_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.undo_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.unpack_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.reduced_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.edge_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.uncoupled_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.construct_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.construct_zero_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.construct_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.construct_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.endpoint_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.ppt_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.ppt_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.pt_rowMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.ppt_rowMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.unpack_ppt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.pack_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.tail_blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.blend_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.interpolate_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.uniform_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.peak_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.peak_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.spectrum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.spectrum_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.orbit_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.orbit_ppt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.orbit_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.zeta_two_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.zeta_two_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.zeta_two_absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.zeta_two_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.value_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.value_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.value_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.value_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.value_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.sign_positive_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.sign_negative_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.sign_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.leQ_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.ltQ_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.value_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.value_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.vertex_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.vertex_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.end_tests_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.positive_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.times_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.times_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.scaled_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.scaled_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.scaled_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.scaled_schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.cleared_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.numbers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.half_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.leaf_test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.twice_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.test_tree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.verify_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.execute_certificate' depends on axioms: [propext]
+'Zeta2.verify_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.checker_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.alternative_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.invalid_middle_controls' depends on axioms: [propext]
+'Zeta2.invalid_structure_controls' depends on axioms: [propext]
+'Zeta2.checked_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.zeta_two_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.choose_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.choose_eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.choose_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.choose_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.choose_at_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.mark_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.consumes_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.capacity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.read_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.decode_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.encoding_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.forced_adjustment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.accepted_adjustment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.accepted_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.checked_allocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.checked_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.middle_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.reject_lowered_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.reject_no_adjustment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.reject_excess_adjustment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.zero_row_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.enhanced_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.pair_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.mixed_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.mix_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.mix_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.mix_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.relation_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.twice_re_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.relation_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.mix_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.compress_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.mix_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta2.zeta_two_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RankTwo
+'Qutrit.rank_two_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.pair_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.actual_vs_relaxed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.double_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building PairExclusion
+'Qutrit.joint_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.three_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Assemble
+'Qutrit.U117.prepared_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Prepare
+'Qutrit.U117.row_zero_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building FullArc
+Qutrit.U117.two_column_sep (x y : Ket) (hm : ‖outer x + outer y‖ ^ 2 ≤ 4) : Sep (1 + (outer x + outer y))
+'Qutrit.U117.two_column_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.full_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.no_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qutrit.U117.last_seven {x : Spec} (hx : Feasible x) (he : x 2 = x 8) : ASep x
+'Qutrit.U117.last_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U117.outside_after_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EffectBlocks
+'Qutrit.U126.edges_ppt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U126.diagonal_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U126.effect_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building AllEffects
+Qutrit.U126.all_effects {v : Ket} {Q : Op} {b : ℝ} (hb : 0 ≤ b) (hb' : b ≤ 1) (hv : star v ⬝ᵥ v = 1) (hp : PosSemidef Q)
+  (hc : PosSemidef (1 - outer v - Q)) : Sep (1 + (2 - b ^ 2) • outer v + b • Q)
+'Qutrit.U126.all_effects' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EffectSpectra
+'Qutrit.U126.all_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U126.three_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U126.curve126' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building TailSix
+'Qutrit.TailSix.triple_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.third_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.completion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.range_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NegativeTriple
+'Qutrit.TailSix.negative_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.gate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.all_effect_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qutrit.TailSix.face_gate : OnFace FaceSix ↔ WitnessGate
+'Qutrit.TailSix.face_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.witness_to_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ScalarLimit
+'Qutrit.TailSix.sample_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.scalar_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building CubicScalar
+'Qutrit.Cubic.scalar_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Cubic.marginal_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building CubicObstruction
+'Qutrit.Cubic.sample_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickEnergy
+'Qutrit.Wick.plane_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickRow
+'Qutrit.Wick.row_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickDiagonal
+'Qutrit.Wick.row0_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.weight_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WickRotate
+'Qutrit.Wick.both_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Marginal
+'Qutrit.Wick.axes_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.Axes.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qutrit.Wick.W333 {W : Big} (hw : BlockPositive W) (ht : trace W = 1) :
+  3 * (tr2 W).re - 73 / 64 - 3 * (tr2 W).re ^ 2 / 4 ≤ (tr3 W).re + (tr3 (revA W)).re
+'Qutrit.Wick.marginal_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.joint_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.W333' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building CubicWitness
+'Qutrit.Wick.spectral_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.exclude_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Wick.remaining_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building MomentLimit
+'Qutrit.Cubic.exact_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Cubic.extra_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Cubic.separate_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Cubic.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Schmidt
+'Qutrit.Schmidt.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building PartialRay
+'Qutrit.Schmidt.eig_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Schmidt.pt_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SchmidtBound
+'Qutrit.Schmidt.partial_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Schmidt.sorted_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building JointLimit
+'Qutrit.Cubic.no_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Hildebrand
+'Qutrit.hildebrand_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.orbit_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Physical
+Qutrit.physical_grid : ¬PhysicalProblem ↔ ∃ V w x, GridContact V w x
+'Qutrit.physical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.physical_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.physical_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Mixture
+def Qutrit.DensityQuestion : Prop :=
+∀ (A : Op),
+  PosSemidef A →
+    trace A = 1 →
+      ((∀ (V : Op), Vᴴ * V = 1 → V * Vᴴ = 1 → PosSemidef (revA (V * A * Vᴴ))) ↔
+        ∀ (V : Op), Vᴴ * V = 1 → V * Vᴴ = 1 → Mixture (V * A * Vᴴ))
+Qutrit.density_eight :
+  DensityQuestion ↔
+    ∀ (x : Spec),
+      Feasible x →
+        Eight x → ∀ (V : Frame) (w : Spec), Unitary V → Monotone w → ∑ i, w i = 1 → Block V w → 0 ≤ ∑ i, x i * w i
+Qutrit.GridContact.density {V : Frame} {w x : Spec} (h : GridContact V w x) :
+  have A := orbit V ((total x)⁻¹ • x);
+  Density A ∧ AbsolutePPT A ∧ ¬Mixture A
+'Qutrit.sep_iff_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.density_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.density_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.GridContact.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building TopPencil
+'Qutrit.Cubic.cap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Cubic.eigen_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Cubic.partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building PositiveTest
+'Qutrit.Cubic.positive_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Cubic.cap_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building CubeTail
+'Qutrit.Cubic.moment_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Cubic.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building PartnerExclusion
+Qutrit.Cubic.exclude_first (V : Frame) (hv : Unitary V) : ¬Block V first
+'Qutrit.Cubic.partner_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Cubic.exclude_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Cubic.filter_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Cubic.eight_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Completions
+'Qutrit.TailSix.all_pencils' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.lower_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building FlagChoice
+'Qutrit.TailSix.flag_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.large_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building TailGate
+Qutrit.TailSix.uniform_iff : UniformFour ↔ TailGate
+'Qutrit.TailSix.flag_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.tail_to_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EffectPairing
+'Qutrit.TailSix.dual_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.effect_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building UniformEffects
+Qutrit.TailSix.effects_gate : UniformEffects ↔ TailGate
+'Qutrit.TailSix.effects_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.effects_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building TailSplit
+Qutrit.TailSix.density_split : ¬DensityQuestion ↔ (∃ V w, TailFailure V w) ∨ ∃ V w x, OuterFailure V w x
+'Qutrit.TailSix.TailFailure.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.tail_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.TailSix.density_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SignProbe
+Qutrit.SignProbe.statistics_fail {s r : ℝ} (hs : 0 ≤ s) (hr : 0 ≤ r) (ht : 9 * s + 4 * r = 1) (h : s < 2 * r) :
+  ∃ A B U,
+    Density A ∧
+      Density B ∧
+        Uᴴ * U = 1 ∧
+          U * Uᴴ = 1 ∧
+            U * A * Uᴴ = B ∧
+              (∀ (i : Ix), A i i = B i i) ∧
+                (∀ (i j : Ix), ‖A i j‖ = ‖B i j‖) ∧ Mixture A ∧ ¬PosSemidef (revA B) ∧ ¬Mixture B ∧ ¬AbsolutePPT A
+'Qutrit.SignProbe.statistics_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.SignProbe.same_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.SignProbe.statistics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.SignProbe.both_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.SignProbe.loses_ppt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building PolynomialFrame
+'Qutrit.Exact.projected_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.continuous_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.unit_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.norm_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OpenPencil
+'Qutrit.Exact.strict_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.strict_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.open_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OpenFailure
+'Qutrit.Exact.base_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.margin_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.strict_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RationalTrial
+'Qutrit.Exact.dense_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.rational_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.PassAt.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.rational_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building GaussFrame
+'Qutrit.Exact.embed_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.cast_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.cast_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RationalTests
+'Qutrit.Exact.base_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RationalMesh
+'Qutrit.Exact.valid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.near_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.mesh_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RationalCross
+'Qutrit.Exact.cross_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.mesh_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RationalChecker
+Qutrit.Exact.counterexample {q : Data} {n : ℕ} (h : check q n = true) :
+  have t := lift q;
+  have U := normalize (project t.1);
+  have A := orbit U ((total (values t))⁻¹ • values t);
+  Density A ∧ AbsolutePPT A ∧ ¬Mixture A
+Qutrit.Exact.universal_iff : DensityQuestion ↔ ∀ (q : Data) (n : ℕ), check q n = false
+'Qutrit.Exact.check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.check_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.failure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.universal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ReadyFrame
+'Qutrit.Exact.aligned_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.ready_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.ready_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RationalFilter
+Qutrit.Exact.verified_density {q : Data} {n : ℕ} (h : verify q n = true) :
+  have V := normalize (columns q.1);
+  have x := cast (stateQ q);
+  have A := orbit V ((total x)⁻¹ • x);
+  Density A ∧ AbsolutePPT A ∧ ¬Mixture A
+Qutrit.Exact.verified_all : DensityQuestion ↔ ∀ (q : Data) (n : ℕ), verify q n = false
+'Qutrit.Exact.verify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.verify_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.verified_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.verified_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.verified_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RationalState
+Qutrit.Exact.rational_matrix_iff :
+  ¬DensityQuestion ↔ ∃ A, Density (realize A) ∧ AbsolutePPT (realize A) ∧ ¬Mixture (realize A)
+'Qutrit.Exact.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.output_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Exact.rational_matrix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Shrink
+'Qutrit.Joint.cut_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Joint.cut_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building JointCompact
+'Qutrit.Joint.witness_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Joint.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RayOrder
+'Qutrit.Joint.middle_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Joint.order_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building MatrixCut
+'Qutrit.Joint.Universal.unnormalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Joint.Universal.support_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Joint.lift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building LocalLift
+'Qutrit.Joint.Lift.congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Joint.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Vanishing
+'Qutrit.Joint.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Relative
+'Qutrit.Joint.price_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Joint.relative_of_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Joint.purity_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building JointContact
+Qutrit.Joint.joint_iff : ¬DensityQuestion ↔ ∃ V u x, ContactPair V u x
+'Qutrit.Joint.joint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Joint.ContactPair.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SandwichCone
+'Qutrit.Joint.sep_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Joint.between_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SandwichDual
+'Qutrit.Joint.dual_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Joint.Universal.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SandwichEquality
+'Qutrit.Joint.complement_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Joint.sandwich_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Spanning
+'Qutrit.Joint.full_of_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Joint.zero_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Exposure
+Qutrit.Joint.exposure_iff : ¬DensityQuestion ↔ ∃ V w x s A, Exposure V w x s A
+'Qutrit.Joint.exposure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Joint.Exposure.commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Joint.Exposure.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Hessian
+'Qutrit.ZeroTest.second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.ZeroTest.scalar_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ZeroCross
+'Qutrit.ZeroTest.sum_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.ZeroTest.diff_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.ZeroTest.hessian_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.ZeroTest.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ZeroSum
+Qutrit.ZeroTest.zero_bound {I J : Type} [Fintype I] [Fintype J] {W : Bi I J} (hw : BlockPositive W) {a : I → ℂ}
+  {b : J → ℂ} (hz : energy W (ket a b) = 0) : 0 ≤ energy (residue W) (ket a b)
+'Qutrit.ZeroTest.double_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.ZeroTest.zero_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ExposedBound
+Qutrit.ZeroTest.face_inequality {I J : Type} [Fintype I] [Fintype J] {L : Type} [Fintype L] {W : Bi I J}
+  (hw : BlockPositive W) {p : L → ℝ} {a : L → I → ℂ} {b : L → J → ℂ} (hp : ∀ (i : L), 0 ≤ p i)
+  (hz : (W * mix p a b).trace.re = 0) : 0 ≤ (residue W * mix p a b).trace.re
+'Qutrit.ZeroTest.face_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qutrit.Joint.coupled {V : Frame} {w x : Spec} {s : ℝ} {A : Op} (h : Exposure V w x s A) :
+  have W := orbit V w;
+  have S := revA W;
+  ∑ i, x i * cut s w i * w i + tr (S * S * revA A) ≤
+    tr (kroneckerMap (fun x1 x2 => x1 * x2) (marginalA W) (marginalB W) * A)
+'Qutrit.Joint.exposure_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Joint.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SegreChain
+'Qutrit.Segre.prime_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SegreSection
+'Qutrit.Segre.section_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Segre.factored' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ProductKernel
+Qutrit.Segre.product_kernel {K : Type} [Field K] {m n : ℕ} [IsAlgClosed K] {L : Type} [Fintype L] (hm : 0 < m)
+  (hn : 0 < n) (hc : Fintype.card L < m + n - 1) (v : L → Slots m n → K) :
+  ∃ a b, a ≠ 0 ∧ b ≠ 0 ∧ ∀ (l : L), ∑ p, v l p * (a p.1 * b p.2) = 0
+'Qutrit.Segre.product_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NegativeIndex
+'Qutrit.Segre.index_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Segre.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Segre.strict_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Segre.loss_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building FiveTail
+Qutrit.FiveTail.completion_with_ppt {x : Spec} (ho : Antitone x) (hp : 0 ≤ x 8) :
+  (∀ (y : Spec), Completion x y → Feasible y ∧ ASep y) ↔ ASep (flat x)
+'Qutrit.FiveTail.raised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.FiveTail.completion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.FiveTail.completion_with_ppt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.FiveTail.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building FivePencil
+'Qutrit.FiveTail.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.FiveTail.fourth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.FiveTail.scalar_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building FourthGap
+'Qutrit.Joint.Exposure.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Joint.restricted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NeutralPencil
+'Qutrit.Neutral.singular_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Neutral.singular_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NeutralReal
+Qutrit.Neutral.real_pair {A B : M ℝ} (ha : NullTrace A) (hb : NullTrace B) : ∃ v, v ≠ 0 ∧ value A v = 0 ∧ value B v = 0
+'Qutrit.Neutral.real_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NeutralComplex
+Qutrit.Neutral.triple_zero {A B C : M ℂ} (ha : NullTrace A) (hb : NullTrace B) (hc : NullTrace C) :
+  ∃ v, v ≠ 0 ∧ star v ⬝ᵥ A *ᵥ v = 0 ∧ star v ⬝ᵥ B *ᵥ v = 0 ∧ star v ⬝ᵥ C *ᵥ v = 0
+'Qutrit.Neutral.phase_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Neutral.triple_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BalancedRow
+Qutrit.Neutral.balance {J : Type} [Fintype J] (X Y : Matrix J (Fin 3) ℂ) (hx : (Xᴴ * X).trace = 1)
+  (hy : (Yᴴ * Y).trace = 1) (hxy : (Xᴴ * Y).trace = 0) :
+  ∃ v p,
+    star v ⬝ᵥ v = 1 ∧
+      0 ≤ p ∧ p ≤ 1 ∧ star (X *ᵥ v) ⬝ᵥ X *ᵥ v = ↑p ∧ star (Y *ᵥ v) ⬝ᵥ Y *ᵥ v = ↑p ∧ star (X *ᵥ v) ⬝ᵥ Y *ᵥ v = 0
+'Qutrit.Neutral.normalized_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Neutral.mixed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Neutral.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BudgetBoxes
+'Qutrit.U711.box1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box14' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BudgetDomains
+'Qutrit.U711.P_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.D_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BudgetSplit
+'Qutrit.U711.easy_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.middle_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BudgetParameters
+'Qutrit.U711.top_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.middle_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BudgetInterior
+Qutrit.U711.costs_all {t h g : ℝ} (H : Domain t h g) :
+  Costs (limitC t h) (limitM t h) (firstFee h) (secondFee h g) (crossFee t h g)
+'Qutrit.U711.cap_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.det_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.costs_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BudgetPhysical
+Qutrit.U711.physical {a b g r₀ r₁ : ℝ} (h : Input a b g) (hr0 : 0 ≤ r₀) (hr1 : 0 ≤ r₁) (hu : r₀ ≤ (1 - b ^ 2) ^ 2)
+  (ht : r₀ + r₁ ≤ (1 - b ^ 2) ^ 2 + (2 * b) ^ 2 * g) : Allocation a b g r₀ r₁
+'Qutrit.U711.Input.units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RayMinimum
+'Qutrit.Ray.compact_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Ray.normalize_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Ray.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OneDirection
+Qutrit.Ray.selection {I : Type} [Fintype I] [DecidableEq I] {K : Set (SqM I)} (hk : IsCompact K) (hc : Convex ℝ K)
+  (hne : K.Nonempty) (hh : ∀ A ∈ K, IsHermitian A) (ho : ∀ A ∈ K, OneBad A)
+  (h : ∀ u ∈ unitSet I, ∃ B ∈ K, 0 ≤ energy B u) : ∃ A ∈ K, PosSemidef A
+'Qutrit.Ray.unique_worst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Ray.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building TwoDirections
+'Qutrit.Ray.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Ray.no_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ResidualCone
+'Qutrit.U711.candidates_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.candidates_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.select_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building CostCone
+'Qutrit.U711.lower_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.cost_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Deficit
+'Qutrit.U711.Pair.frob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.Pair.bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.Pair.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building DeficitCone
+'Qutrit.U711.plane_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.dir_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building FiberBound
+'Qutrit.U711.row_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building WeakEdge
+'Qutrit.U711.edge_ppt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building DeficitBlocks
+'Qutrit.U711.assemble_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.allow_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ChannelBounds
+'Qutrit.U711.majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ChannelEnergy
+'Qutrit.U711.single_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.strong_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ChannelTest
+'Qutrit.U711.eval_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.adapted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building RowTransport
+'Qutrit.U711.eval_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.map_include' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building AdaptRows
+'Qutrit.U711.transport_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.direction_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.made_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BalancedPair
+Qutrit.U711.boundary {X Y : Ket} (h : Pair X Y) {b : ℝ} (hb : 0 < b) (ht : 2 * b ≤ 1 - b ^ 2) :
+  Sep (1 - mark2 (1 - b ^ 2) (2 * b) X Y)
+'Qutrit.U711.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Arc711
+Qutrit.U711.deficit_iff {A B : ℝ} (hb : 0 ≤ B) (hab : B ≤ A) : ASep (dropTwo A B) ↔ A + B ^ 2 / 4 ≤ 1
+Qutrit.U711.first_seven {x : Spec} (hx : Feasible x) (he : x 0 = x 6) : ASep x
+'Qutrit.U711.boundary_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.deficit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.appt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.first_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.top_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building TopTwo
+Qutrit.U711.top_reduced :
+  ¬DensityQuestion ↔
+    ∃ V w x s A,
+      Restricted V w x s A ∧
+        x 6 < x 0 ∧
+          w 8 + w 7 ≤ beta ∧
+            (w 7 ≤ endpoint * w 8 → w 7 ^ 2 ≤ w 8 * (1 - w 8)) ∧ ∃ u, ContactPair V u x ∧ u 8 + u 7 < beta
+'Qutrit.U711.two_largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.curved_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.strict_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.top_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Qutrit
+replaying Qutrit
+Replaying Faces
+replaying Faces
+Replaying Pencil
+replaying Pencil
+Replaying Directions
+replaying Directions
+Replaying Rank
+replaying Rank
+Replaying Eight
+replaying Eight
+Replaying Design
+replaying Design
+Replaying Singular
+replaying Singular
+Replaying Hull
+replaying Hull
+Replaying Dual
+replaying Dual
+Replaying Witness
+replaying Witness
+Replaying Spectral
+replaying Spectral
+Replaying Slices
+replaying Slices
+Replaying Purity
+replaying Purity
+Replaying Contact
+replaying Contact
+Replaying Tangent
+replaying Tangent
+Replaying Interval
+replaying Interval
+Replaying Normals
+replaying Normals
+Replaying Prefix
+replaying Prefix
+Replaying Mesh
+replaying Mesh
+Replaying Interpolate
+replaying Interpolate
+Replaying Grid
+replaying Grid
+Replaying PhasePairs
+replaying PhasePairs
+Replaying Orthogonal
+replaying Orthogonal
+Replaying PositiveRay
+replaying PositiveRay
+Replaying Inner
+replaying Inner
+Replaying Gershgorin
+replaying Gershgorin
+Replaying Clipped
+replaying Clipped
+Replaying Relaxed
+replaying Relaxed
+Replaying Examples
+replaying Examples
+Replaying Arc
+replaying Arc
+Replaying Angle
+replaying Angle
+Replaying Weights
+replaying Weights
+Replaying MixedAngle
+replaying MixedAngle
+Replaying Cross
+replaying Cross
+Replaying Payment
+replaying Payment
+Replaying Geometry
+replaying Geometry
+Replaying GramMark
+replaying GramMark
+Replaying BasisChange
+replaying BasisChange
+Replaying MatrixCross
+replaying MatrixCross
+Replaying Control
+replaying Control
+Replaying DomLift
+replaying DomLift
+Replaying Projections
+replaying Projections
+Replaying Contraction
+replaying Contraction
+Replaying LowerAngle
+replaying LowerAngle
+Replaying TwoRows
+replaying TwoRows
+Replaying RankMark
+replaying RankMark
+Replaying Unscaled
+replaying Unscaled
+Replaying ConeImage
+replaying ConeImage
+Replaying OperatorDual
+replaying OperatorDual
+Replaying Feasibility
+replaying Feasibility
+Replaying Multipliers
+replaying Multipliers
+Replaying Primal
+replaying Primal
+Replaying WeakSplit
+replaying WeakSplit
+Replaying StrongPair
+replaying StrongPair
+Replaying ThreeEdges
+replaying ThreeEdges
+Replaying EffectBudget
+replaying EffectBudget
+Replaying EffectCore
+replaying EffectCore
+Replaying EffectEdge
+replaying EffectEdge
+Replaying RowDirections
+replaying RowDirections
+Replaying WickThree
+replaying WickThree
+Replaying WickFunctional
+replaying WickFunctional
+Replaying WickBlocks
+replaying WickBlocks
+Replaying WickTraces
+replaying WickTraces
+Replaying WickSums
+replaying WickSums
+Replaying WickSwitch
+replaying WickSwitch
+Replaying WickInequality
+replaying WickInequality
+Replaying BaseZ2
+replaying BaseZ2
+Replaying RankTwo
+replaying RankTwo
+Replaying PairExclusion
+replaying PairExclusion
+Replaying Assemble
+replaying Assemble
+Replaying Prepare
+replaying Prepare
+Replaying FullArc
+replaying FullArc
+Replaying EffectBlocks
+replaying EffectBlocks
+Replaying AllEffects
+replaying AllEffects
+Replaying EffectSpectra
+replaying EffectSpectra
+Replaying TailSix
+replaying TailSix
+Replaying NegativeTriple
+replaying NegativeTriple
+Replaying ScalarLimit
+replaying ScalarLimit
+Replaying CubicScalar
+replaying CubicScalar
+Replaying CubicObstruction
+replaying CubicObstruction
+Replaying WickEnergy
+replaying WickEnergy
+Replaying WickRow
+replaying WickRow
+Replaying WickDiagonal
+replaying WickDiagonal
+Replaying WickRotate
+replaying WickRotate
+Replaying Marginal
+replaying Marginal
+Replaying CubicWitness
+replaying CubicWitness
+Replaying MomentLimit
+replaying MomentLimit
+Replaying Schmidt
+replaying Schmidt
+Replaying PartialRay
+replaying PartialRay
+Replaying SchmidtBound
+replaying SchmidtBound
+Replaying JointLimit
+replaying JointLimit
+Replaying Hildebrand
+replaying Hildebrand
+Replaying Physical
+replaying Physical
+Replaying Mixture
+replaying Mixture
+Replaying TopPencil
+replaying TopPencil
+Replaying PositiveTest
+replaying PositiveTest
+Replaying CubeTail
+replaying CubeTail
+Replaying PartnerExclusion
+replaying PartnerExclusion
+Replaying Completions
+replaying Completions
+Replaying FlagChoice
+replaying FlagChoice
+Replaying TailGate
+replaying TailGate
+Replaying EffectPairing
+replaying EffectPairing
+Replaying UniformEffects
+replaying UniformEffects
+Replaying TailSplit
+replaying TailSplit
+Replaying SignProbe
+replaying SignProbe
+Replaying PolynomialFrame
+replaying PolynomialFrame
+Replaying OpenPencil
+replaying OpenPencil
+Replaying OpenFailure
+replaying OpenFailure
+Replaying RationalTrial
+replaying RationalTrial
+Replaying GaussFrame
+replaying GaussFrame
+Replaying RationalTests
+replaying RationalTests
+Replaying RationalMesh
+replaying RationalMesh
+Replaying RationalCross
+replaying RationalCross
+Replaying RationalChecker
+replaying RationalChecker
+Replaying ReadyFrame
+replaying ReadyFrame
+Replaying RationalFilter
+replaying RationalFilter
+Replaying RationalState
+replaying RationalState
+Replaying Shrink
+replaying Shrink
+Replaying JointCompact
+replaying JointCompact
+Replaying RayOrder
+replaying RayOrder
+Replaying MatrixCut
+replaying MatrixCut
+Replaying LocalLift
+replaying LocalLift
+Replaying Vanishing
+replaying Vanishing
+Replaying Relative
+replaying Relative
+Replaying JointContact
+replaying JointContact
+Replaying SandwichCone
+replaying SandwichCone
+Replaying SandwichDual
+replaying SandwichDual
+Replaying SandwichEquality
+replaying SandwichEquality
+Replaying Spanning
+replaying Spanning
+Replaying Exposure
+replaying Exposure
+Replaying Hessian
+replaying Hessian
+Replaying ZeroCross
+replaying ZeroCross
+Replaying ZeroSum
+replaying ZeroSum
+Replaying ExposedBound
+replaying ExposedBound
+Replaying SegreChain
+replaying SegreChain
+Replaying SegreSection
+replaying SegreSection
+Replaying ProductKernel
+replaying ProductKernel
+Replaying NegativeIndex
+replaying NegativeIndex
+Replaying FiveTail
+replaying FiveTail
+Replaying FivePencil
+replaying FivePencil
+Replaying FourthGap
+replaying FourthGap
+Replaying NeutralPencil
+replaying NeutralPencil
+Replaying NeutralReal
+replaying NeutralReal
+Replaying NeutralComplex
+replaying NeutralComplex
+Replaying BalancedRow
+replaying BalancedRow
+Replaying BudgetBoxes
+replaying BudgetBoxes
+Replaying BudgetDomains
+replaying BudgetDomains
+Replaying BudgetSplit
+replaying BudgetSplit
+Replaying BudgetParameters
+replaying BudgetParameters
+Replaying BudgetInterior
+replaying BudgetInterior
+Replaying BudgetPhysical
+replaying BudgetPhysical
+Replaying RayMinimum
+replaying RayMinimum
+Replaying OneDirection
+replaying OneDirection
+Replaying TwoDirections
+replaying TwoDirections
+Replaying ResidualCone
+replaying ResidualCone
+Replaying CostCone
+replaying CostCone
+Replaying Deficit
+replaying Deficit
+Replaying DeficitCone
+replaying DeficitCone
+Replaying FiberBound
+replaying FiberBound
+Replaying WeakEdge
+replaying WeakEdge
+Replaying DeficitBlocks
+replaying DeficitBlocks
+Replaying ChannelBounds
+replaying ChannelBounds
+Replaying ChannelEnergy
+replaying ChannelEnergy
+Replaying ChannelTest
+replaying ChannelTest
+Replaying RowTransport
+replaying RowTransport
+Replaying AdaptRows
+replaying AdaptRows
+Replaying BalancedPair
+replaying BalancedPair
+Replaying Arc711
+replaying Arc711
+Replaying TopTwo
+replaying TopTwo
+clean replay passed
+
+Standalone --left clean run
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Building Angle
+'Qutrit.U117.angle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BudgetBoxes
+'Qutrit.U711.box1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.box14' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BudgetDomains
+'Qutrit.U711.P_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.D_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BudgetSplit
+'Qutrit.U711.easy_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.middle_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BudgetParameters
+'Qutrit.U711.top_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.middle_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BudgetInterior
+Qutrit.U711.costs_all {t h g : ℝ} (H : Domain t h g) :
+  Costs (limitC t h) (limitM t h) (firstFee h) (secondFee h g) (crossFee t h g)
+'Qutrit.U711.cap_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.det_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.costs_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building BudgetPhysical
+Qutrit.U711.physical {a b g r₀ r₁ : ℝ} (h : Input a b g) (hr0 : 0 ≤ r₀) (hr1 : 0 ≤ r₁) (hu : r₀ ≤ (1 - b ^ 2) ^ 2)
+  (ht : r₀ + r₁ ≤ (1 - b ^ 2) ^ 2 + (2 * b) ^ 2 * g) : Allocation a b g r₀ r₁
+'Qutrit.U711.Input.units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U711.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building LeftBoxes
+'Qutrit.U171.box1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.box2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.box3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.box4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.box5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.box6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.box7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.box8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.box9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.box10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.box11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.box12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.box13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.box14' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building LeftDomains
+'Qutrit.U171.P_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.D_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building LeftBudget
+'Qutrit.U171.top_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.middle_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qutrit.U171.costs_all {t h g : ℝ} (H : Domain t h g) :
+  Costs (limitC t h) (limitM t h) (firstFee h) (secondFee h g) (crossFee t h g)
+'Qutrit.U171.cap_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.det_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.costs_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building LeftTransfer
+'Qutrit.U171.interpolate_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.harmonic_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.endpoint_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.transfer_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building LeftPhysical
+'Qutrit.U171.base_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.mixed_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SignedPlan
+Qutrit.U171.plan_all {a b u v : ℝ} (h : Left a b) (hu : 0 ≤ u) (hu1 : u ≤ 1) (hv : 0 ≤ v) (hv1 : v ≤ 1) :
+  HasPlan a b u v
+'Qutrit.U171.plan_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Angle
+replaying Angle
+Replaying BudgetBoxes
+replaying BudgetBoxes
+Replaying BudgetDomains
+replaying BudgetDomains
+Replaying BudgetSplit
+replaying BudgetSplit
+Replaying BudgetParameters
+replaying BudgetParameters
+Replaying BudgetInterior
+replaying BudgetInterior
+Replaying BudgetPhysical
+replaying BudgetPhysical
+Replaying LeftBoxes
+replaying LeftBoxes
+Replaying LeftDomains
+replaying LeftDomains
+Replaying LeftBudget
+replaying LeftBudget
+Replaying LeftTransfer
+replaying LeftTransfer
+Replaying LeftPhysical
+replaying LeftPhysical
+Replaying SignedPlan
+replaying SignedPlan
+clean replay passed
+
+=== Independent clean replay: U171 full signed (1,7,1) family (2026-12-29T10:07:31Z) ===
+Host: independent Linux x86_64 verifier host (single-core pinned, LEAN_NUM_THREADS=1, nice -n 19)
+Flags: lean -j1 -M6144 -DautoImplicit=false -DrelaxedAutoImplicit=false
+Lean version: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+lean binary SHA-256: e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550
+Mathlib lake-manifest.json SHA-256: 1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03
+Scope: Fresh isolated build directory with zero prior .olean files and pure Mathlib LEAN_PATH (no staged dirs).
+Replayed ALL 142 transitive non-Mathlib modules from source (BaseZ2.lean + 132 frozen increments/j5/*.lean deps + 9 new U171 modules) plus standalone AuditU171.lean, followed by leanchecker --verbose on all 143 modules.
+The remaining 43 modules in default replay.sh are not imported by U171, were unchanged, and were not re-run in this pass.
+Timings: BUILD_TOTAL_SEC=626 (142 modules; AuditU171: 1s), CHECK_TOTAL_SEC=353 (all 143 modules), GRAND_TOTAL_SEC=981.
+
+Source SHA-256 digests (BaseZ2.lean + 9 new U171 modules):
+e919510a3d38978144f6b734f5501dba8d3d9ead6101bdfe1350a8cba686781d  BaseZ2.lean
+bb2055d331329ff5001c61a036a7f81d77e39a589502bac8489fb7d4a2e86973  HollowTwo.lean
+a01ca44f6494258f17f012d104445f0ecb85db2010be9a9653a4b318fe28d992  SignedRows.lean
+85d7e2ea132c9a7641fa54c4f1b2c58204bf525eb7e61bc06829c7ad0e957f7c  SignedWeak.lean
+bd0b007a77d8edede40e3a228cf0c44345231651e0eeb1279c1c21052c2f49e0  CompletePair.lean
+b4e13e811fc22ae54e72586e5c103ac65fc630f01ecb96df291b9b4bf822f173  SignedLeft.lean
+c33dca018b50c4bbb8807d79bcb689fb7f7514fb520182b836524f17505c70cb  RightBoxes.lean
+efa1ff7623bd6d417df3fb537280cb2ec7960910378d8c20e9ec52c5889e68bd  RightTakagi.lean
+0858f38427cf40eeb6e60e7f4b101a4612189dcf733158ebe2ac74f3fcb5dd0e  RightEdges.lean
+9081fdd0ed30e9d9660bb65f88afd2882f3a3d34fea23dedb205fc0e38d3b881  RightArc.lean
+
+Forbidden-token scan across the 9 new .lean files:
+- sorry / admit / axiom (excl. #print axioms) / unsafe / implemented_by / extern / native_decide / ofReduceBool / trustCompiler / skipKernelTC / opaque / partial / macro / elab / syntax / initialize / builtin_initialize / run_cmd / run_meta / run_tac / simproc / local instance / #eval / #reduce: 0 hits.
+- set_option maxHeartbeats: 11 hits total (SignedWeak.lean: 1 line, 1200000; RightBoxes.lean: 10 lines, 2000000 x6 and 8000000 x4).
+
+Compiler diagnostics across all 142 modules:
+- Errors: 0.
+- Non-standard axioms (across all 780 '#print axioms' lines): 0 (every line is a subset of [propext, Classical.choice, Quot.sound]).
+- Harmless linter warnings only: 118 unused simp args, 3 unused variables (h, ht, hx), 2 unnecessarySeqFocus, 1 unused tactic push_cast, 1 unused tactic linear_combination, 1 unexecuted tactic.
+
+Build timings and '#print axioms' for the 9 new modules:
+Building HollowTwo
+'Qutrit.U171.hollow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.same_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT HollowTwo (2s)
+Building SignedRows
+'Qutrit.U171.signed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT SignedRows (2s)
+Building SignedWeak
+'Qutrit.U171.weak_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT SignedWeak (5s)
+Building CompletePair
+'Qutrit.U171.extend_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.plane_ppt' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT CompletePair (3s)
+Building SignedLeft
+'Qutrit.U171.strong_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_made_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_made_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_left_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_left_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_left_appt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_left_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT SignedLeft (5s)
+Building RightBoxes
+'Qutrit.U171.rY_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.rZ_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.rQ1_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.rQ2_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT RightBoxes (27s)
+Building RightTakagi
+'Qutrit.U171.selection_one_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.sym2_takagi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.takagi_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT RightTakagi (8s)
+Building RightEdges
+'Qutrit.U171.RightParams.scalar_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.planeY_one_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.rev_mark_planeY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.right_made_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT RightEdges (63s)
+Building RightArc
+'Qutrit.U171.right_u_lt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_full_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_full_appt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT RightArc (53s)
+
+Standalone AuditU171 (#check + #print axioms):
+@Qutrit.U171.signed_left_iff : ∀ {A B : ℝ},
+  0 ≤ A → 0 ≤ B → B ≤ 1 → (Qutrit.ASep (Qutrit.U171.signedSpec A B) ↔ A + B ^ 2 / 4 ≤ 1)
+@Qutrit.U171.signed_left_appt_iff : ∀ {A B : ℝ},
+  0 ≤ A → 0 ≤ B → B ≤ 1 → (Qutrit.APPT (Qutrit.U171.signedSpec A B) ↔ Qutrit.ASep (Qutrit.U171.signedSpec A B))
+@Qutrit.U171.right_made_sep : ∀ {b p q t u : ℝ},
+  Qutrit.U171.RightParams b p q t u →
+    ∀ {x : Qutrit.U711.PlaneVec} {x2 : Qutrit.LocalVec},
+      Qutrit.U117.sqLen x = 1 - u → Qutrit.U117.sqLen x2 = u → Qutrit.Sep (Qutrit.U171.rightMade b p q t x x2)
+@Qutrit.U171.right_u_lt_bound : ∀ {b p q t u : ℝ},
+  1 / 2 < b →
+    b < 1 →
+      0 ≤ t →
+        t ≤ q →
+          q ≤ p →
+            p + q + t = 1 →
+              2 / 5 < √(p * q) →
+                (∀ (μ : ℝ),
+                    μ = min 1 (2 * (1 - √(t / q))) →
+                      μ * ((1 - b ^ 2) * u + 2 * b ^ 2 * t) / (1 + b ^ 2) < 1 - b / ((1 + b ^ 2) * √(p * q))) →
+                  t < 1 / 5 ∧ q > t ∧ u < (1 - 6 * t) / 3
+@Qutrit.U171.signed_full_price : ∀ {b : ℝ},
+  0 ≤ b →
+    b ≤ 1 →
+      ∀ {V : Qutrit.Frame},
+        Qutrit.Unitary V →
+          ∀ {w : Qutrit.Spec}, Qutrit.total w = 1 → Qutrit.Block V w → (1 - b ^ 2) * w 8 - 2 * b * w 0 ≤ 1
+@Qutrit.U171.signed_full_iff : ∀ {A B : ℝ},
+  0 ≤ A → 0 ≤ B → B ≤ 2 → (Qutrit.ASep (Qutrit.U171.signedSpec A B) ↔ A + B ^ 2 / 4 ≤ 1)
+@Qutrit.U171.signed_full_appt_iff : ∀ {A B : ℝ},
+  0 ≤ A → 0 ≤ B → B ≤ 2 → (Qutrit.APPT (Qutrit.U171.signedSpec A B) ↔ Qutrit.ASep (Qutrit.U171.signedSpec A B))
+'Qutrit.U171.signed_left_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_left_appt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.right_made_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.right_u_lt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_full_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.U171.signed_full_appt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+leanchecker --verbose timings (9 new modules + AuditU171; all 143/143 passed):
+CHECKED HollowTwo (3s)
+CHECKED SignedRows (2s)
+CHECKED SignedWeak (3s)
+CHECKED CompletePair (2s)
+CHECKED SignedLeft (3s)
+CHECKED RightBoxes (3s)
+CHECKED RightTakagi (2s)
+CHECKED RightEdges (5s)
+CHECKED RightArc (3s)
+CHECKED AuditU171 (2s)
+
+ALL_142_PLUS_AUDIT_CLEAN_REPLAY_PASSED
+
+=== Independent clean replay: sec:fourth zero-certificate fourth-moment theorem (2026-12-29T10:25:40Z) ===
+Host: independent Linux x86_64 verifier host (single-core pinned, LEAN_NUM_THREADS=1, nice -n 19)
+Flags: lean -j1 -M6144 -DautoImplicit=false -DrelaxedAutoImplicit=false
+Lean version: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+lean binary SHA-256: e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550
+Mathlib lake-manifest.json SHA-256: 1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03
+Scope: Fresh isolated build directory with zero prior .olean files and pure Mathlib LEAN_PATH (no staged dirs).
+Replayed ALL 109 transitive non-Mathlib modules from source (BaseZ2.lean + 105 frozen increments/j5/*.lean deps + FourthWick.lean, FourthGaussian.lean, FourthMarginals.lean) plus standalone AuditFourth.lean, followed by leanchecker --verbose on all 110 modules.
+The remaining 79 modules in default replay.sh are not imported by FourthMarginals.lean, were unchanged, and were not re-run in this pass.
+Timings: BUILD_TOTAL_SEC=385 (109 modules; AuditFourth: 2s), CHECK_TOTAL_SEC=277 (all 110 modules), GRAND_TOTAL_SEC=664.
+
+Source SHA-256 digests (BaseZ2.lean + 3 new fourth-moment modules):
+e919510a3d38978144f6b734f5501dba8d3d9ead6101bdfe1350a8cba686781d  BaseZ2.lean
+6c2997aaf1a5a8dc387caeaa290bf28328816a049ed8676a464040ea0968f389  FourthWick.lean
+37a1bda6ed61e4e005f83d57e80b9fd7b587c7eadb09b7671ca56a97528187a0  FourthGaussian.lean
+e15569d6f6d9f6737bc361388aecccba58a0652f03485dd0a9df282a2eb1d622  FourthMarginals.lean
+
+Forbidden-token scan across the 3 new .lean files:
+- sorry / admit / axiom / unsafe / implemented_by / extern / native_decide / ofReduceBool / trustCompiler / skipKernelTC / opaque / partial / macro / elab / syntax / initialize / builtin_initialize / run_cmd / run_meta / run_tac / simproc / local instance / #eval / #reduce / set_option (incl. maxHeartbeats): 0 hits.
+
+Compiler diagnostics across all 109 modules:
+- Errors: 0.
+- Non-standard axioms (across all 709 '#print axioms' lines): 0 (every line is a subset of [propext, Classical.choice, Quot.sound]).
+- Harmless linter warnings only: 25 unused simp args, 3 unused variables (ht, hu1 x2), 2 unnecessarySeqFocus, 1 unused tactic (change _ = _).
+
+Key build timings:
+BUILT FourthWick (8s)
+BUILT FourthGaussian (10s)
+BUILT BaseZ2 (48s)
+BUILT FourthMarginals (31s)
+BUILT AuditFourth (2s)
+
+Standalone AuditFourth (#check + #print axioms for 21 theorems):
+Qutrit.Fourth.wick_second : ∀ (i j : Qutrit.Fourth.Pair),
+  Qutrit.Fourth.expect2 (Qutrit.Fourth.pairMon2 i j) = ↑(Qutrit.Fourth.wickCount2 i j)
+Qutrit.Fourth.pair_eval : ∀ (A B : Qutrit.Wick.Small),
+  (Qutrit.Fourth.moment2 fun x => Qutrit.Wick.qform A x * Qutrit.Wick.qform B x) =
+    Matrix.trace A * Matrix.trace B + (A * B).trace
+Qutrit.Fourth.bi_qform_sq : ∀ (M : Qutrit.Wick.Big),
+  (Qutrit.Fourth.biMoment2 fun x y => (star (Qutrit.Wick.ket x y) ⬝ᵥ Matrix.mulVec M (Qutrit.Wick.ket x y)) ^ 2) =
+    Matrix.trace M ^ 2 + Qutrit.Wick.tr2 (Qutrit.Wick.marginalA M) + Qutrit.Wick.tr2 (Qutrit.Wick.marginalB M) +
+      Qutrit.Wick.tr2 M
+@Qutrit.Fourth.bi_comp_fourth : ∀ {W : Qutrit.Wick.Big},
+  Matrix.IsHermitian W →
+    (Qutrit.Fourth.biMoment2 fun x y =>
+        (Qutrit.Fourth.compBlock W x y * Matrix.conjTranspose (Qutrit.Fourth.compBlock W x y) *
+            (Qutrit.Fourth.compBlock W x y * Matrix.conjTranspose (Qutrit.Fourth.compBlock W x y))).trace) =
+      2 * Qutrit.Wick.tr2 (Qutrit.Wick.marginalB (W * W)) + Qutrit.Fourth.tr4 W + Qutrit.Fourth.tr4 (Qutrit.Wick.revA W)
+Qutrit.Fourth.svd_fin3 : ∀ (B : Qutrit.Wick.Small),
+  ∃ s V,
+    (∀ (i : Qutrit.Wick.T), 0 ≤ s i) ∧
+      (B * Matrix.conjTranspose B).trace.re = ∑ i, s i ^ 2 ∧
+        (B * Matrix.conjTranspose B * (B * Matrix.conjTranspose B)).trace.re = ∑ i, s i ^ 4 ∧
+          Matrix.conjTranspose V * V = 1 ∧
+            V * Matrix.conjTranspose V = 1 ∧ (Matrix.conjTranspose V * B).trace.re = ∑ i, s i
+@Qutrit.Fourth.unitary_diag_fin3 : ∀ {V : Qutrit.Wick.Small},
+  Matrix.conjTranspose V * V = 1 →
+    V * Matrix.conjTranspose V = 1 →
+      ∃ S μ,
+        Matrix.conjTranspose S * S = 1 ∧
+          S * Matrix.conjTranspose S = 1 ∧
+            (∀ (i : Qutrit.Wick.T), (starRingEnd ℂ) (μ i) * μ i = 1) ∧
+              Matrix.conjTranspose S * V * S = Matrix.diagonal μ
+@Qutrit.Fourth.defMat_blockPositive : ∀ {W : Qutrit.Wick.Big},
+  Qutrit.Wick.BlockPositive W → Qutrit.Wick.BlockPositive (Qutrit.Fourth.defMat W)
+@Qutrit.Fourth.blockPositive_purity_le : ∀ {M : Qutrit.Wick.Big},
+  Qutrit.Wick.BlockPositive M → Qutrit.Fourth.frobSq M ≤ (Matrix.trace M).re ^ 2
+@Qutrit.Fourth.lem_gaussian : ∀ {W : Qutrit.Wick.Big},
+  Qutrit.Wick.BlockPositive W →
+    Matrix.trace W = 1 →
+      have t := (Qutrit.Wick.tr2 W).re;
+      have δ := 1 - t;
+      have Q := (Qutrit.Fourth.tr4 W).re;
+      have Q' := (Qutrit.Fourth.tr4 (Qutrit.Wick.revA W)).re;
+      have EA := Qutrit.Wick.marginalA W - Qutrit.Wick.marginalA (W * W);
+      have EB := Qutrit.Wick.marginalB W - Qutrit.Wick.marginalB (W * W);
+      have DA := Qutrit.Fourth.defMat W;
+      have DB := Qutrit.Fourth.defMat (Qutrit.Wick.switch W);
+      have R := Qutrit.Fourth.frobSq (Qutrit.Fourth.gramMat W);
+      Qutrit.Wick.BlockPositive DA ∧
+        Qutrit.Wick.BlockPositive DB ∧
+          Matrix.trace DA = ↑δ ∧
+            Matrix.trace DB = ↑δ ∧
+              t ^ 2 +
+                  1 / 2 *
+                    (R - δ ^ 2 / 2 - Qutrit.Fourth.frobSq EA - Qutrit.Fourth.frobSq DA / 2 +
+                      (R - δ ^ 2 / 2 - Qutrit.Fourth.frobSq EB - Qutrit.Fourth.frobSq DB / 2)) ≤
+                Q + Q'
+@Qutrit.Fourth.traceless_quartic_eq : ∀ {X : Qutrit.Wick.Small},
+  Matrix.IsHermitian X → Matrix.trace X = 0 → (Qutrit.Fourth.tr4 X).re = 1 / 2 * Qutrit.Fourth.frobSq X ^ 2
+@Qutrit.Fourth.lem_gram : ∀ {W : Qutrit.Wick.Big},
+  Qutrit.Wick.BlockPositive W →
+    Matrix.trace W = 1 →
+      ∀ {k z : ℝ},
+        0 ≤ z →
+          (∃ a b,
+              star a ⬝ᵥ a = 1 ∧
+                star b ⬝ᵥ b = 1 ∧ z ≤ (star (Qutrit.Wick.ket a b) ⬝ᵥ Matrix.mulVec W (Qutrit.Wick.ket a b)).re) →
+            ((∃ v, star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalA (W * W)) v).re) ∨
+                ∃ v, star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalB (W * W)) v).re) →
+              (Qutrit.Wick.tr2 W).re ^ 2 / 9 + Qutrit.Fourth.G_fun k z (Qutrit.Wick.tr2 W).re ≤
+                Qutrit.Fourth.frobSq (Qutrit.Fourth.gramMat W)
+@Qutrit.Fourth.lem_local_Y_general : ∀ {W : Qutrit.Wick.Big},
+  Qutrit.Wick.BlockPositive W →
+    Matrix.trace W = 1 →
+      have δ := 1 - (Qutrit.Wick.tr2 W).re;
+      have YA := Qutrit.Wick.marginalA W - Qutrit.Wick.marginalA (W * W) - (δ / 3) • 1;
+      have YB := Qutrit.Wick.marginalB W - Qutrit.Wick.marginalB (W * W) - (δ / 3) • 1;
+      Qutrit.Fourth.frobSq YA + Qutrit.Fourth.frobSq YB ≤ 4 / 3 * δ ^ 2
+@Qutrit.Fourth.lem_local_Y_contact : ∀ {W R : Qutrit.Wick.Big},
+  Qutrit.Wick.BlockPositive W →
+    Matrix.trace W = 1 →
+      (W * R).IsHermitian →
+        Qutrit.Wick.marginalA (W * R) = 0 →
+          Qutrit.Wick.marginalB (W * R) = 0 →
+            ∀ (α : ℝ),
+              have δ := 1 - (Qutrit.Wick.tr2 W).re;
+              have YA := Qutrit.Wick.marginalA W - Qutrit.Wick.marginalA (W * W) - (δ / 3) • 1;
+              have YB := Qutrit.Wick.marginalB W - Qutrit.Wick.marginalB (W * W) - (δ / 3) • 1;
+              have Z := Qutrit.Fourth.frobSq (W - W * W - α • (W * R) - (δ / 9) • 1);
+              Qutrit.Fourth.frobSq YA + Qutrit.Fourth.frobSq YB ≤ 3 * Z
+@Qutrit.Fourth.thm_fourth_bound1 : ∀ {W : Qutrit.Wick.Big},
+  Qutrit.Wick.BlockPositive W →
+    Matrix.trace W = 1 →
+      ∀ {k z : ℝ},
+        0 ≤ z →
+          (∃ a b,
+              star a ⬝ᵥ a = 1 ∧
+                star b ⬝ᵥ b = 1 ∧ z ≤ (star (Qutrit.Wick.ket a b) ⬝ᵥ Matrix.mulVec W (Qutrit.Wick.ket a b)).re) →
+            ((∃ v, star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalA (W * W)) v).re) ∨
+                ∃ v, star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalB (W * W)) v).re) →
+              have t := (Qutrit.Wick.tr2 W).re;
+              have δ := 1 - t;
+              Qutrit.Fourth.G_fun k z t - 2 * δ ^ 2 ≤
+                (Qutrit.Fourth.tr4 W).re + (Qutrit.Fourth.tr4 (Qutrit.Wick.revA W)).re - 10 * t ^ 2 / 9
+@Qutrit.Fourth.thm_fourth_bound2 : ∀ {W R : Qutrit.Wick.Big},
+  Qutrit.Wick.BlockPositive W →
+    Matrix.trace W = 1 →
+      (W * R).IsHermitian →
+        Qutrit.Wick.marginalA (W * R) = 0 →
+          Qutrit.Wick.marginalB (W * R) = 0 →
+            ∀ (α : ℝ) {k z : ℝ},
+              0 ≤ z →
+                (∃ a b,
+                    star a ⬝ᵥ a = 1 ∧
+                      star b ⬝ᵥ b = 1 ∧ z ≤ (star (Qutrit.Wick.ket a b) ⬝ᵥ Matrix.mulVec W (Qutrit.Wick.ket a b)).re) →
+                  ((∃ v, star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalA (W * W)) v).re) ∨
+                      ∃ v, star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalB (W * W)) v).re) →
+                    have t := (Qutrit.Wick.tr2 W).re;
+                    have δ := 1 - t;
+                    have Z := Qutrit.Fourth.frobSq (W - W * W - α • (W * R) - (δ / 9) • 1);
+                    Qutrit.Fourth.G_fun k z t - 4 * δ ^ 2 / 3 - 3 * Z / 2 ≤
+                      (Qutrit.Fourth.tr4 W).re + (Qutrit.Fourth.tr4 (Qutrit.Wick.revA W)).re - 10 * t ^ 2 / 9
+@Qutrit.Fourth.thm_fourth_bound3 : ∀ {W R : Qutrit.Wick.Big},
+  Qutrit.Wick.BlockPositive W →
+    Matrix.trace W = 1 →
+      (W * R).IsHermitian →
+        Qutrit.Wick.marginalA (W * R) = 0 →
+          Qutrit.Wick.marginalB (W * R) = 0 →
+            ∀ (α : ℝ),
+              have t := (Qutrit.Wick.tr2 W).re;
+              have δ := 1 - t;
+              have Z := Qutrit.Fourth.frobSq (W - W * W - α • (W * R) - (δ / 9) • 1);
+              -8 * δ ^ 2 / 9 - (5 / 4 + 1 / t) * Z ≤
+                (Qutrit.Fourth.tr4 W).re + (Qutrit.Fourth.tr4 (Qutrit.Wick.revA W)).re - 10 * t ^ 2 / 9
+@Qutrit.Fourth.thm_fourth_bound4 : ∀ {W R : Qutrit.Wick.Big},
+  Qutrit.Wick.BlockPositive W →
+    Matrix.trace W = 1 →
+      (W * R).IsHermitian →
+        Qutrit.Wick.marginalA (W * R) = 0 →
+          Qutrit.Wick.marginalB (W * R) = 0 →
+            ∀ (α k : ℝ),
+              (∃ v, star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalA (W * W)) v).re) →
+                (∃ v, star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalB (W * W)) v).re) →
+                  have t := (Qutrit.Wick.tr2 W).re;
+                  have δ := 1 - t;
+                  have f := max (k - t / 3) 0;
+                  have Z := Qutrit.Fourth.frobSq (W - W * W - α • (W * R) - (δ / 9) • 1);
+                  -8 * δ ^ 2 / 9 - (5 / 4 + (1 + δ ^ 2) / t) * Z + t * f ^ 2 / 2 ≤
+                    (Qutrit.Fourth.tr4 W).re + (Qutrit.Fourth.tr4 (Qutrit.Wick.revA W)).re - 10 * t ^ 2 / 9
+@Qutrit.Fourth.witness_gaussian : ∀ {V : Qutrit.Frame} {w : Qutrit.Spec},
+  Qutrit.Joint.Witness V w →
+    have W := Qutrit.orbit V w;
+    have t := Qutrit.squareSum w;
+    have δ := 1 - t;
+    have Q := ∑ i, w i ^ 4;
+    have Q' := (Qutrit.Fourth.tr4 (Qutrit.Wick.revA W)).re;
+    have EA := Qutrit.Wick.marginalA W - Qutrit.Wick.marginalA (W * W);
+    have EB := Qutrit.Wick.marginalB W - Qutrit.Wick.marginalB (W * W);
+    have DA := Qutrit.Fourth.defMat W;
+    have DB := Qutrit.Fourth.defMat (Qutrit.Wick.switch W);
+    have R := Qutrit.Fourth.frobSq (Qutrit.Fourth.gramMat W);
+    Qutrit.Wick.BlockPositive DA ∧
+      Qutrit.Wick.BlockPositive DB ∧
+        Matrix.trace DA = ↑δ ∧
+          Matrix.trace DB = ↑δ ∧
+            t ^ 2 +
+                1 / 2 *
+                  (R - δ ^ 2 / 2 - Qutrit.Fourth.frobSq EA - Qutrit.Fourth.frobSq DA / 2 +
+                    (R - δ ^ 2 / 2 - Qutrit.Fourth.frobSq EB - Qutrit.Fourth.frobSq DB / 2)) ≤
+              Q + Q'
+@Qutrit.Fourth.witness_fourth_bound1 : ∀ {V : Qutrit.Frame} {w : Qutrit.Spec},
+  Qutrit.Joint.Witness V w →
+    ∀ {k z : ℝ},
+      0 ≤ z →
+        (∃ a b,
+            star a ⬝ᵥ a = 1 ∧
+              star b ⬝ᵥ b = 1 ∧
+                z ≤ (star (Qutrit.Wick.ket a b) ⬝ᵥ Matrix.mulVec (Qutrit.orbit V w) (Qutrit.Wick.ket a b)).re) →
+          ((∃ v,
+                star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalA (Qutrit.orbit V (w * w))) v).re) ∨
+              ∃ v,
+                star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalB (Qutrit.orbit V (w * w))) v).re) →
+            have t := Qutrit.squareSum w;
+            have δ := 1 - t;
+            Qutrit.Fourth.G_fun k z t - 2 * δ ^ 2 ≤
+              ∑ i, w i ^ 4 + (Qutrit.Fourth.tr4 (Qutrit.Wick.revA (Qutrit.orbit V w))).re - 10 * t ^ 2 / 9
+@Qutrit.Fourth.contactPair_fourth_one_party : ∀ {V : Qutrit.Frame} {u x : Qutrit.Spec},
+  Qutrit.Joint.ContactPair V u x →
+    ∀ (α : ℝ) {k z : ℝ},
+      0 ≤ z →
+        (∃ a b,
+            star a ⬝ᵥ a = 1 ∧
+              star b ⬝ᵥ b = 1 ∧
+                z ≤ (star (Qutrit.Wick.ket a b) ⬝ᵥ Matrix.mulVec (Qutrit.orbit V u) (Qutrit.Wick.ket a b)).re) →
+          ((∃ v,
+                star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalA (Qutrit.orbit V (u * u))) v).re) ∨
+              ∃ v,
+                star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalB (Qutrit.orbit V (u * u))) v).re) →
+            have W := Qutrit.orbit V u;
+            have t := Qutrit.squareSum u;
+            have δ := 1 - t;
+            have Q := ∑ i, u i ^ 4;
+            have Q' := (Qutrit.Fourth.tr4 (Qutrit.Wick.revA W)).re;
+            have Z := Qutrit.Fourth.frobSq (W - Qutrit.orbit V (u * u) - α • Qutrit.orbit V (x * u) - (δ / 9) • 1);
+            Qutrit.Fourth.G_fun k z t - 2 * δ ^ 2 ≤ Q + Q' - 10 * t ^ 2 / 9 ∧
+              Qutrit.Fourth.G_fun k z t - 4 * δ ^ 2 / 3 - 3 * Z / 2 ≤ Q + Q' - 10 * t ^ 2 / 9 ∧
+                -8 * δ ^ 2 / 9 - (5 / 4 + 1 / t) * Z ≤ Q + Q' - 10 * t ^ 2 / 9
+@Qutrit.Fourth.contactPair_fourth : ∀ {V : Qutrit.Frame} {u x : Qutrit.Spec},
+  Qutrit.Joint.ContactPair V u x →
+    ∀ (α : ℝ) {k z : ℝ},
+      0 ≤ z →
+        (∃ a b,
+            star a ⬝ᵥ a = 1 ∧
+              star b ⬝ᵥ b = 1 ∧
+                z ≤ (star (Qutrit.Wick.ket a b) ⬝ᵥ Matrix.mulVec (Qutrit.orbit V u) (Qutrit.Wick.ket a b)).re) →
+          (∃ v, star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalA (Qutrit.orbit V (u * u))) v).re) →
+            (∃ v,
+                star v ⬝ᵥ v = 1 ∧ k ≤ (star v ⬝ᵥ Matrix.mulVec (Qutrit.Wick.marginalB (Qutrit.orbit V (u * u))) v).re) →
+              have W := Qutrit.orbit V u;
+              have t := Qutrit.squareSum u;
+              have δ := 1 - t;
+              have f := max (k - t / 3) 0;
+              have Q := ∑ i, u i ^ 4;
+              have Q' := (Qutrit.Fourth.tr4 (Qutrit.Wick.revA W)).re;
+              have Z := Qutrit.Fourth.frobSq (W - Qutrit.orbit V (u * u) - α • Qutrit.orbit V (x * u) - (δ / 9) • 1);
+              (1 / 9 ≤ t ∧ t < 1) ∧
+                Qutrit.Fourth.G_fun k z t - 2 * δ ^ 2 ≤ Q + Q' - 10 * t ^ 2 / 9 ∧
+                  Qutrit.Fourth.G_fun k z t - 4 * δ ^ 2 / 3 - 3 * Z / 2 ≤ Q + Q' - 10 * t ^ 2 / 9 ∧
+                    -8 * δ ^ 2 / 9 - (5 / 4 + 1 / t) * Z ≤ Q + Q' - 10 * t ^ 2 / 9 ∧
+                      -8 * δ ^ 2 / 9 - (5 / 4 + (1 + δ ^ 2) / t) * Z + t * f ^ 2 / 2 ≤ Q + Q' - 10 * t ^ 2 / 9
+'Qutrit.Fourth.wick_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.pair_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.bi_qform_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.bi_comp_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.svd_fin3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.unitary_diag_fin3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.defMat_blockPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.blockPositive_purity_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.lem_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.traceless_quartic_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.lem_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.lem_local_Y_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.lem_local_Y_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.thm_fourth_bound1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.thm_fourth_bound2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.thm_fourth_bound3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.thm_fourth_bound4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.witness_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.witness_fourth_bound1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.contactPair_fourth_one_party' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Fourth.contactPair_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+leanchecker --verbose timings (key modules; all 110/110 passed):
+CHECKED FourthWick (3s)
+CHECKED FourthGaussian (3s)
+CHECKED BaseZ2 (4s)
+CHECKED FourthMarginals (3s)
+CHECKED AuditFourth (3s)
+
+ALL_109_PLUS_AUDIT_CLEAN_REPLAY_PASSED
+
+=== Independent clean replay: lem:three two-phase product test and top-3-eigenvalue bounds (2026-12-29T10:38:01Z) ===
+Host: independent Linux x86_64 verifier host (single-core pinned, LEAN_NUM_THREADS=1, nice -n 19)
+Flags: lean -j1 -M6144 -DautoImplicit=false -DrelaxedAutoImplicit=false
+Lean version: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+lean binary SHA-256: e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550
+Mathlib lake-manifest.json SHA-256: 1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03
+Scope: Fresh isolated build directory with zero prior .olean files and pure Mathlib LEAN_PATH (no staged dirs).
+Replayed ALL 77 transitive non-Mathlib modules from source (BaseZ2.lean + 74 frozen increments/j5/*.lean deps + TwoPhaseBlock.lean, ThreeLargest.lean) plus standalone AuditThree.lean, followed by leanchecker --verbose on all 78 modules.
+The remaining 113 modules in default replay.sh are not imported by ThreeLargest.lean, were unchanged, and were not re-run in this pass.
+Timings: BUILD_TOTAL_SEC=325 (77 modules; AuditThree: 2s), CHECK_TOTAL_SEC=193 (all 78 modules), GRAND_TOTAL_SEC=520.
+
+Source SHA-256 digests (BaseZ2.lean + 2 new lem:three modules):
+e919510a3d38978144f6b734f5501dba8d3d9ead6101bdfe1350a8cba686781d  BaseZ2.lean
+26086aa5150b1017228d953a9c0bea06a867494593c829f8974a87bbff455211  TwoPhaseBlock.lean
+6a8f2e0f75a0ed636b08c8c03c4c59ad3d334b6d26c13d0aba5af68f87f4e0c0  ThreeLargest.lean
+
+Forbidden-token scan across the 2 new .lean files:
+- sorry / admit / axiom / unsafe / implemented_by / extern / native_decide / ofReduceBool / trustCompiler / skipKernelTC / opaque / partial / macro / elab / syntax / initialize / builtin_initialize / run_cmd / run_meta / run_tac / simproc / local instance / #eval / #reduce / set_option (incl. maxHeartbeats): 0 hits.
+
+Compiler diagnostics across all 77 modules:
+- Errors: 0.
+- Non-standard axioms (across all 603 '#print axioms' lines): 0 (every line is a subset of [propext, Classical.choice, Quot.sound]).
+- Harmless linter warnings only: 16 unused simp args, 2 unused tactic (ring), 2 unexecuted tactics, 1 unused variable (hq).
+
+Key build timings:
+BUILT BaseZ2 (51s)
+BUILT TwoPhaseBlock (21s)
+BUILT ThreeLargest (40s)
+BUILT AuditThree (2s)
+
+Standalone AuditThree (#check + #print axioms for 10 theorems):
+@Qutrit.Three.two_phase_product_test : ∀ {W : Qutrit.Op},
+  Matrix.IsHermitian W →
+    Qutrit.PositiveOnProducts (Qutrit.pairing W) →
+      ∀ (a₀ b₀ u v : Qutrit.LocalVec),
+        ‖Qutrit.Three.qform W (Qutrit.productVec a₀ b₀) (Qutrit.productVec u v)‖ +
+            ‖Qutrit.Three.qform W (Qutrit.productVec u b₀) (Qutrit.productVec a₀ v)‖ ≤
+          √(Qutrit.Three.qenergy W (Qutrit.productVec a₀ b₀) * Qutrit.Three.qenergy W (Qutrit.productVec u v)) +
+            √(Qutrit.Three.qenergy W (Qutrit.productVec a₀ v) * Qutrit.Three.qenergy W (Qutrit.productVec u b₀))
+@Qutrit.Three.rank_le_two_in_span : ∀ {x y : Qutrit.Ket},
+  (∀ (α β : ℂ), α • x + β • y = 0 → α = 0 ∧ β = 0) →
+    ∃ v, star v ⬝ᵥ v = 1 ∧ Matrix.det (Qutrit.Three.toLocalMat v) = 0 ∧ ∃ α β, v = α • x + β • y
+@Qutrit.Three.schmidt_rank_two_frame : ∀ {v : Qutrit.Ket},
+  star v ⬝ᵥ v = 1 →
+    Matrix.det (Qutrit.Three.toLocalMat v) = 0 →
+      ∃ U V p q,
+        (U.conjTranspose * U = 1 ∧ U * U.conjTranspose = 1) ∧
+          (V.conjTranspose * V = 1 ∧ V * V.conjTranspose = 1) ∧
+            0 ≤ q ∧
+              q ≤ p ∧
+                p + q = 1 ∧
+                  Matrix.mulVec (Qutrit.Three.kronOp U V) v = fun ij =>
+                    if ij = (0, 0) then ↑√p else if ij = (1, 1) then ↑√q else 0
+@Qutrit.Three.two_qubit_floor : ∀ {W : Qutrit.Op},
+  Qutrit.PositiveOnProducts (Qutrit.pairing W) →
+    ∀ {p q : ℝ},
+      0 ≤ p →
+        0 ≤ q →
+          p + q = 1 →
+            0 ≤
+              (W (0, 0) (0, 0)).re + (W (0, 1) (0, 1)).re + (W (1, 0) (1, 0)).re + (W (1, 1) (1, 1)).re +
+                2 * Qutrit.Three.qenergy W (Qutrit.Three.chiVec p q)
+@Qutrit.Three.phase_avg_three_real : ∀ {W : Qutrit.Op},
+  Qutrit.PositiveOnProducts (Qutrit.pairing W) →
+    ∀ {p q η : ℝ},
+      0 ≤ p →
+        0 ≤ q →
+          0 ≤ η →
+            0 ≤
+              Qutrit.Three.qenergy W (Qutrit.Three.phaseChiVec p q η) +
+                    √(p * q) * ((W (0, 1) (0, 1)).re + (W (1, 0) (1, 0)).re) +
+                  √p * η * ((W (0, 2) (0, 2)).re + (W (2, 0) (2, 0)).re) +
+                √q * η * ((W (1, 2) (1, 2)).re + (W (2, 1) (2, 1)).re)
+@Qutrit.Three.two_phase_weighted_test : ∀ {W : Qutrit.Op},
+  Matrix.IsHermitian W →
+    Qutrit.PositiveOnProducts (Qutrit.pairing W) →
+      ∀ {p q : ℝ},
+        0 < q →
+          q ≤ p →
+            p + q = 1 →
+              have k := √(p * q);
+              have χ := Qutrit.Three.chiVec p q;
+              have T := fun ij => if ij.1 ≠ 2 ∧ ij.2 ≠ 2 then W ij (2, 2) else 0;
+              have d := (W (2, 2) (2, 2)).re;
+              have c := (W (0, 0) (0, 0)).re + (W (0, 1) (0, 1)).re + (W (1, 0) (1, 0)).re + (W (1, 1) (1, 1)).re;
+              have L := ((W (2, 0) (2, 0)).re + (W (2, 1) (2, 1)).re + (W (0, 2) (0, 2)).re + (W (1, 2) (1, 2)).re) / 2;
+              have D₀ := c + Qutrit.Three.qenergy W χ / k;
+              0 ≤ d ∧ 0 ≤ D₀ ∧ 0 ≤ L ∧ √(∑ ij, ‖T ij‖ ^ 2 + ‖star χ ⬝ᵥ T‖ ^ 2 / k) ≤ √(d * D₀) + √(1 + p / k) * L
+@Qutrit.Three.ky_fan_three : ∀ {V : Qutrit.Frame},
+  Qutrit.Unitary V →
+    ∀ {w : Qutrit.Spec},
+      Monotone w →
+        ∀ (f : Fin 3 → Qutrit.Ket),
+          (∀ (i j : Fin 3), star (f i) ⬝ᵥ f j = if i = j then 1 else 0) →
+            ∑ j, Qutrit.Three.qenergy (Qutrit.orbit V w) (f j) ≤ w 6 + w 7 + w 8
+@Qutrit.Three.three_largest_second_neg : ∀ {V : Qutrit.Frame},
+  Qutrit.Unitary V → ∀ {w : Qutrit.Spec}, Monotone w → Qutrit.Block V w → -3 * w 1 ≤ w 6 + w 7 + w 8
+@Qutrit.Three.three_largest_380 : ∀ {V : Qutrit.Frame},
+  Qutrit.Unitary V →
+    ∀ {w : Qutrit.Spec},
+      Monotone w →
+        Qutrit.total w = 1 →
+          Qutrit.Block V w → 38 / 100 ≤ -w 0 → 3 * -w 0 - 27 / 10 * (1 - 2 * -w 0) ^ 2 ≤ w 6 + w 7 + w 8
+@Qutrit.Three.three_largest_395 : ∀ {V : Qutrit.Frame},
+  Qutrit.Unitary V →
+    ∀ {w : Qutrit.Spec},
+      Monotone w →
+        Qutrit.total w = 1 →
+          Qutrit.Block V w → 395 / 1000 ≤ -w 0 → 3 * -w 0 - 22 / 10 * (1 - 2 * -w 0) ^ 2 ≤ w 6 + w 7 + w 8
+'Qutrit.Three.two_phase_product_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Three.rank_le_two_in_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Three.schmidt_rank_two_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Three.two_qubit_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Three.phase_avg_three_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Three.two_phase_weighted_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Three.ky_fan_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Three.three_largest_second_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Three.three_largest_380' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Three.three_largest_395' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+leanchecker --verbose timings (key modules; all 78/78 passed):
+CHECKED BaseZ2 (4s)
+CHECKED TwoPhaseBlock (3s)
+CHECKED ThreeLargest (4s)
+CHECKED AuditThree (2s)
+
+ALL_77_PLUS_AUDIT_CLEAN_REPLAY_PASSED
+
+=== Milestone 1 Clean Independent Replay (bash replay.sh --m1, 2026-12-29 UTC) ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Modules built & replayed via leanchecker --verbose: 167/167 (including FirstSixChecker, FirstSixCert, CasesCoverage, SixForms, Variance, SixKernel, SixSpikes, FirstSix, RowBounds)
+REPLAY_ELAPSED=1917.21s MAXRSS=4299804KB
+
+=== Milestone 1 Axiom Audit (AuditM1.lean + leanchecker --verbose AuditM1) ===
+'Qutrit.FirstSix.Cert.six_check_of_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CasesCoverage.foundLabels_perm_neededLabels' depends on axioms: [propext, Quot.sound]
+'Qutrit.CasesCoverage.firstSix_all72_partition' depends on axioms: [propext, Quot.sound]
+'Qutrit.CasesCoverage.singleProfiles_full_partition' depends on axioms: [propext, Quot.sound]
+'Qutrit.CasesCoverage.doubleProfiles_partition' depends on axioms: [propext, Quot.sound]
+'Qutrit.CasesCoverage.lem_coverage_feasible_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Six.forms69_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Six.lem_forms_cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Six.lem_forms_H_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Six.fixedSix_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Six.lem_admissible_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Variance.fixed_vertices_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Variance.relaxed_vertices_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Variance.lem_variance_contactPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Six.lem_six_kernel_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Six.lem_six_kernel_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Six.lem_six_kernel_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Six.lem_six_target_from_eig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Six.six_common_to_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Six.lem_spikes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Six.lem_five_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.FirstSixAssembly.thm_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowBounds.rank_two_top_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowBounds.contact_gapSet_ne_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowBounds.contact_gapSet_ne_78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowBounds.decomposable_two_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowBounds.lem_row_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowBounds.lem_row_product_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying AuditM1
+AUDIT_M1_OK

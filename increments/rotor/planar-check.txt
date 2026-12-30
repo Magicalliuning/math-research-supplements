@@ -1,0 +1,93 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+4d69e9f71e70496f8b19fc663463db8be6c5967d70f13495716fb8110912c721  PlanarCheck.lean
+PlanarCheck.lean:2217:34: warning: Try `simp at hu` instead of `simpa using hu`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+PlanarCheck.lean:2233:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PlanarCheck.lean:2233:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PlanarCheck.lean:2366:67: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PlanarCheck.lean:2573:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+PlanarCheck.lean:2575:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+PlanarCheck.lean:2884:25: warning: Variable name `tx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _tx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+PlanarCheck.lean:3080:19: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PlanarCheck.lean:3091:19: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PlanarCheck.lean:3136:72: warning: This simp argument is unused:
+  Int.natCast_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← mul_sum, sum_add_distrib, sum_const, card_range, nsmul_eq_mul] at hp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PlanarCheck.lean:3298:57: warning: Variable name `yw` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _yw
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+PlanarCheck.lean:3821:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PlanarCheck.lean:3821:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PlanarCheck.lean:3992:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PlanarCheck.lean:3992:55: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PlanarCheck.lean:4170:4: warning: This simp argument is unused:
+  show x - 1 + 1 = x by ring
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [gain, Finset.sum_range_succ, OMA.S_oeis_a402155.dir, dipole, ey, show y + (-1) = y - 1 by ring,
+    show x + (-1) = x - 1 by ring, show x + 1 - 1 = x by ring] at harmonic ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PlanarCheck.lean:4263:36: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+PlanarCheck.lean:4690:49: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+PlanarCheck.lean:4690:49: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'OMA.R_oeis_a402155_R1_H4_R1_H2_R2.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorPlanar.current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorPlanar.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorPlanar.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorPlanar.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+RotorPlanar.central : Four ↔ ∃ B, ∀ (n : ℕ), |RotorDual.marginal n 0 + RotorDual.marginal n 1 - ↑n| ≤ B
+exit 0

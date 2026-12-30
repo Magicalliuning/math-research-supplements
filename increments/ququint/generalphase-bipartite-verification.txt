@@ -1,0 +1,144 @@
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+=== REPLAY START 2026-12-29T08:41:51Z k3s-compute ===
+9.59 9.37 8.79 9/333 1848845
+               total        used        free      shared  buff/cache   available
+Mem:           32089        5832       13800         618       13532       26257
+wait loadavg (1): 9.59 9.37 8.79 9/333 1848850
+wait loadavg (2): 9.46 9.34 8.78 8/395 1848983
+wait loadavg (3): 9.26 9.31 8.77 7/313 1849109
+wait loadavg (4): 9.16 9.28 8.77 9/359 1849479
+wait loadavg (5): 9.07 9.26 8.77 10/362 1849572
+wait loadavg (6): 9.06 9.26 8.77 8/316 1849751
+locked cpu 6 | load: 8.90 9.22 8.76 10/324 1850009
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+35ab1ec9b0fad25ed6f1f267d045812c90505d81472bcaafb6b93d0e05938ff7  /home/jizuo/build/oma-math/mathlib/.lake/build/lib/lean/Mathlib.olean
+77e118a7f0a6da648a948cafe3347204cea97c0a10b8d9cbd3b8177eb5dd8194  OMAStatements/S_two_ququint_maximal_stabilizer_entropy.lean
+runtime=3.51 rssKB=6581920
+5c27e8751afdfa6cfc5df0cd194ccc4dc572bbdbe717c3203fa2cda74ba98640  OMAReductions/R_two_ququint_maximal_stabilizer_entropy_R2.lean
+runtime=3.55 rssKB=6582464
+782e37b73a03a183c81b54ed97061683557c36364ef3b809af2981d1355093fb  Reduction.lean
+runtime=5.50 rssKB=6648140
+cf28349741dd8d388b7df2ad01d94aa3045581957e6fe9a58afbfe076c903523  Check.lean
+'OMA.R_two_ququint_maximal_stabilizer_entropy_R2_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+runtime=3.35 rssKB=6575172
+2019afcf0cd4bf0f92e6df370daff874dd5307e1e5b5bdeb98d83dea494b9845  Energy.lean
+runtime=6.51 rssKB=6669260
+1e2893fc7c87267ebc628291ceca60a54f0bd8a977f9ae110ff3787b3c6bc9be  Shear.lean
+runtime=5.14 rssKB=6642240
+ede4c5db8c5d2a899aa3f80993c144691027f4f6420c03bae2ff006683048164  Bridge.lean
+runtime=4.29 rssKB=6629420
+c1819976c010069bbc63af175e65b09e7b0b17b1b44395c6dfb12e30b3b43fc9  ParentData.lean
+runtime=5.55 rssKB=6666680
+5682fa394eeeaa3de00d5778a5c4d09996577072865878899cef34c6e0c02219  Global.lean
+runtime=3.88 rssKB=6627400
+9463fd459d7026c9b73b10e2260f46c0770560c11b87e4fe61570a34ddc222a9  Deficit.lean
+runtime=4.63 rssKB=6637368
+f478c1e8a0a5ca6fe21ac1bf31dfbd2d88afba2727356fbc16cd1ee6f54d9c25  Rows.lean
+runtime=4.58 rssKB=6628680
+b7ff3bd990ed1b7e7f807dc2553eea684e1f2040a41437c47606008e7e1872e7  Frame.lean
+runtime=5.65 rssKB=6641184
+4eeea97638acc21736e5b1d4989aed5757135b571e458641c6ca8478bd14f06a  Minimum.lean
+runtime=5.84 rssKB=6636028
+63805a4652f18468e8c654cce71a0133f616f94f857cdadb089c25837f4dce05  Variation.lean
+runtime=4.36 rssKB=6647116
+26ac61913428b461522a3ca2f289100fc1977b980749b4120342571cfcaf8921  Extremal.lean
+runtime=3.96 rssKB=6633236
+59b68646dc8d0ea0b5da9d80a18077b6890f7adbace484d1c127e581888e524a  Alignment.lean
+runtime=4.77 rssKB=6649508
+c4614826a60a303660ee5621701aeffc7021d4ac046c1842a2ae84a7fc7effbd  PhaseArc.lean
+runtime=3.92 rssKB=6630492
+7d6fb34bcc63a2838b37afd0d6f553163eb8253114fef4fb96214fdba4259124  HalfPlane.lean
+runtime=5.10 rssKB=6647800
+7460a18dc87f85232920a5b71fd29d9f2e80b92372eb26fc55c383ee6f3a2dff  Lines.lean
+runtime=4.89 rssKB=6661788
+8de9c3af9ef5905f6e1d3d5eaa8b32c61720af21efc8c362c167547efb254d42  PartialAlignment.lean
+runtime=4.36 rssKB=6641360
+96eeb12516bff9b740eece550be411a90f0e3f8a264c71a89c427bc96b0127e7  RowFormula.lean
+runtime=4.55 rssKB=6629556
+f3677aec8941af083e743c656445ad586aea9b333e0535f680a5b7e91c4a91ac  FourShifts.lean
+runtime=4.67 rssKB=6651616
+adc365c413c2202fb0512396171333f2fcb0afa33a5fd9863d9693e86d4d44b8  Generators.lean
+runtime=5.28 rssKB=6640656
+7bf66a66cb2ac0d9c864cba54cc027f27cdf9325c2f0b3b14bfa07b0e182d1eb  LineForm.lean
+runtime=6.04 rssKB=6674772
+4e57364e40f669e83c25b5d78606309f568aaef74cf2dadedecd2eae6af11c28  Peak.lean
+runtime=5.39 rssKB=6634480
+1d75a74aa3b9aca6ba0d22448a872df1ed3fb2c99e67b44893397c0a271c0e80  PeakPair.lean
+runtime=4.33 rssKB=6652464
+a4021faf4726e66a4d86b503e51d3eba150ca63f280ce372703b0bb2fed7e1a3  PeakEnergy.lean
+runtime=5.38 rssKB=6667412
+8c8f1bf7dd7ab1f5f37b6d1cb528ec32857984827a7fd25fec27e13db3dddb1f  PeakSector.lean
+runtime=3.66 rssKB=6629912
+0fdc336ef708198faff6793760c36079dc86383e0c9b89bfee4a0cfda5595144  GeneralPhase.lean
+runtime=10.78 rssKB=6772744
+429430d9ac796764a38051e5923e3276e3d6eed4392d5ddcfe1b4570af56fff0  GeneralPhaseCheck.lean
+'QuquintGeneral.diag_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintGeneral.diag_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintGeneral.off_eq_diag_add_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintGeneral.global_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintGeneral.global_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintGeneral.global_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintGeneral.diffuse_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintGeneral.jointPeak_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintGeneral.one_line_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintGeneral.one_line_phase_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintGeneral.multi_line_of_rowConc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintGeneral.two_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintGeneral.three_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintGeneral.four_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintGeneral.five_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintGeneral.arbitrary_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+runtime=3.33 rssKB=6592220
+70151cd2131bb080749a531f7c7e21dc7d1e62ee6c20b785315a651f2612101a  Bipartite.lean
+runtime=9.79 rssKB=6735372
+13b1b06469d19694b340c0186bccff892186ccffa48bb0fa1a796df6bd333d0a  BipartiteCheck.lean
+'QuquintBipartite.weylPow_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintBipartite.weylPow_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintBipartite.weylPow_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintBipartite.purity_eq_weylPow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintBipartite.cyclic_line_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintBipartite.cyclic_line_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintBipartite.sideA_eq_cutPurity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintBipartite.sideB_eq_cutPurity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintBipartite.bipartition_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintBipartite.bipartition_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintBipartite.bipartition_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintBipartite.product_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintBipartite.max_entangled_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintBipartite.purity_comp_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuquintBipartite.bipartition_lower_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+runtime=3.28 rssKB=6594444
+=== REPLAY DONE 2026-12-29T08:45:02Z ===
+CLEANUP_OK
+/dev/sda1       290G  255G   35G  88% /

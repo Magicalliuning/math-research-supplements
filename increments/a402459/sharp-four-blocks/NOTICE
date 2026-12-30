@@ -1,0 +1,6 @@
+Sharp four-block and digit-type support bounds for A402459
+Copyright 2026 Liuning Peng
+Licensed under Apache License 2.0.
+
+Support.lean, FourBlocks.lean, Density.lean, and Shift.lean are reused verbatim
+from ../four-block-support. Pure Mathlib, Lean 4.33.1.

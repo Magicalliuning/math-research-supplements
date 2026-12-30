@@ -1,0 +1,17 @@
+import WignerMoments
+
+#print axioms QuquintWignerMoments.wignerVal_sum
+#print axioms QuquintWignerMoments.wignerVal_sum_sq
+#print axioms QuquintWignerMoments.realign_trace_cube_eq_wigner_cube
+#print axioms QuquintWignerMoments.wignerVal_sum_pow4_eq_purity
+#print axioms QuquintWignerMoments.purity_ge_inv_mana_sq
+#print axioms QuquintWignerMoments.wigner_l1_lower
+#print axioms QuquintWignerMoments.wignerL1_eq
+#print axioms QuquintWignerMoments.wigner_negativity_lower
+#print axioms QuquintWignerMoments.Q_ge_hankel_M3
+#print axioms QuquintWignerMoments.wigner_cube_window
+#print axioms QuquintWignerMoments.wignerM3_of_floor
+#print axioms QuquintWignerMoments.wigner_nonneg_purity_ge_one
+#print axioms QuquintWignerMoments.wigner_floor_lower_sharp
+#print axioms QuquintWignerMoments.wigner_floor_lower_tenth
+#print axioms QuquintWignerMoments.wigner_two_sided_min_window

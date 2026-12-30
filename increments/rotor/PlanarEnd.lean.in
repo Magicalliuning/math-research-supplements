@@ -1,0 +1,63 @@
+namespace RotorPlanar
+open OMA.S_oeis_a402155 RotorDual OMA.R_oeis_a402155_R1_H4_R1_H2_R2
+
+theorem current : H1 := RotorDual.all_sites
+
+theorem coarse : H2 :=
+  fun m _ => ⟨4840,by norm_num,fun n => RotorEnergy.envelope n m⟩
+
+/-- The mixed marginal test on nonzero targets suffices even for the origin. -/
+theorem complete : Four ↔ H3 := by
+  constructor
+  · intro h
+    change ∀ m : ℤ, m ≠ 0 → ∃ D : ℕ, ∀ n : ℕ,
+      |marginal (2*n) m - 2*marginal n m| ≤ D
+    intro m _
+    obtain ⟨B,hB⟩ := (RotorVerifiedClaims.only_discrepancy_remains.mp h) m
+    obtain ⟨d,hd⟩ := exists_nat_gt (3*B)
+    refine ⟨2*d+3,fun n => ?_⟩
+    have a := abs_le.mp (hB (2*n))
+    have b := abs_le.mp (hB n)
+    push_cast at a
+    have r : |(c (2*n) m:ℝ)-2*(c n m:ℝ)| ≤ d := by
+      rw [abs_le]
+      constructor <;> linarith
+    have t : |(c (2*n) m:ℤ)-2*(c n m:ℤ)| ≤ d := by exact_mod_cast r
+    have u := abs_le.mp (all_sites (2*n) m)
+    have v := abs_le.mp (all_sites n m)
+    rw [abs_le] at t ⊢
+    omega
+  · intro h
+    have nz := OMA.R_oeis_a402155_R1_H4_R1_H2_R2.main current coarse h
+    apply RotorVerifiedClaims.only_discrepancy_remains.mpr
+    intro m
+    by_cases e : m = 0
+    · subst m
+      obtain ⟨B,hB⟩ := nz 1 (by decide)
+      obtain ⟨C,hC⟩ := RotorScoreReduction.fixed_target_difference 1
+      refine ⟨B+C,fun n => ?_⟩
+      have a := abs_le.mp (hB n)
+      have b := abs_le.mp (hC n)
+      unfold RotorTwoSites.err at b
+      rw [abs_le]
+      constructor <;> linarith
+    · exact nz m e
+
+/-- A single uniform mixed second difference of a minimum, with neither
+probabilities nor walkers in the right-hand assertion. -/
+theorem central : Four ↔ ∃ B : ℤ, ∀ n : ℕ,
+    |marginal n 0 + marginal n 1 - n| ≤ B := by
+  rw [RotorScoreReduction.exact_score_iff]
+  constructor <;> rintro ⟨B,hB⟩ <;> refine ⟨B+2,fun n => ?_⟩ <;>
+    have a := abs_le.mp (all_sites n 0) <;>
+    have b := abs_le.mp (all_sites n 1) <;>
+    have t := abs_le.mp (hB n) <;>
+    rw [abs_le] <;> omega
+
+end RotorPlanar
+#print axioms OMA.R_oeis_a402155_R1_H4_R1_H2_R2.main
+#print axioms RotorPlanar.current
+#print axioms RotorPlanar.coarse
+#print axioms RotorPlanar.complete
+#print axioms RotorPlanar.central
+#check RotorPlanar.central

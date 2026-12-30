@@ -1,0 +1,3 @@
+import OMAReductions.R_oeis_a266191_R2_H3_R1_H1_R1
+
+#print axioms OMA.R_oeis_a266191_R2_H3_R1_H1_R1.main

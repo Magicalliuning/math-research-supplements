@@ -1,0 +1,9 @@
+Lean 4.33.1. Clean author replay.
+
+88c01d694fa9ce72adedbe733e7054ff866a2e5a9e06c4c4ccddafeb2c7e6c7b  GridReduction.lean
+13153067b8e942fbe0ff3418cfcd7c43d287aad7ca18520c1a24a4a572be2aa8  GridGuard.lean
+'OMA.R_finance_berry_two_armed_bandit_R3_H2_R3.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_finance_berry_two_armed_bandit_R3_H2_R3.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'integer_split_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'split_examples' does not depend on any axioms
+exit 0

@@ -1,0 +1,25 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Host: VM-203 (k3s-compute, x86_64 Linux)
+Date: 2026-12-29 UTC
+Flags: lean -j1 -M8192 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true (LEAN_NUM_THREADS=1)
+
+=== Build & Independent Kernel Replay ===
+DelacorteSymmetry.lean : ELAPSED=8.24s MAXRSS=6572528KB
+leanchecker -v DelacorteSymmetry : OK (ELAPSED=5.01s MAXRSS=5973032KB)
+
+=== Axiom Audit (#print axioms) ===
+'DelacorteSymmetry.identical_gcd_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSymmetry.val_swap_identical_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSymmetry.val_swap_prime_power_twin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSymmetry.val_perm_large_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSymmetry.val_spatial_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSymmetry.twins_n7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSymmetry.twins_n8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSymmetry.twins_n9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSymmetry.twins_n10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSymmetry.twins_n11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSymmetry.twins_n12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteSymmetry.twins_n13' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== SHA-256 ===
+887bfa6e426129bee8e80ce11435eab33d7174a5f64cc106207f4a2840168fc6  DelacorteSymmetry.lean

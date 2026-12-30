@@ -1,0 +1,439 @@
+# Actual shadows of antichains of bounded VC dimension
+
+Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
+
+We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
+
+## All-$m$ gap-one nonedge exclusion (`|shat C| ≤ 6`), VC-1 extremal layer rigidity, and 10-point two-hole double-section bounds
+
+* [**Sections.vc1_card_eq_used_shadow_complete**](GapOneUniversal.lean) proves an all-$m$ rigidity theorem for VC-1 antichains: every VC-1, `Large 1` antichain `A` with `3 ≤ A.card` and `A.card = (usedPoints A).card` is uniquely the complete layer `(usedPoints A).powersetCard (A.card - 1)` and has complete pair shadow `(shadow 2 A).card = A.card.choose 2`.
+* [**Sections.nonedge_shat_le_six_forces_excess_ge_four**](GapOneUniversal.lean) proves an all-$m$ universal gap-one nonedge exclusion theorem (combining `PhiShadowSix`, `UniversalDeficit`, and `QuadraticDeficit`): in **any** finite VC-2, `Large 2` antichain `F` on an arbitrary ground set with `(shadow 2 F).card ≤ F.card + 1` and a non-deletable nonedge `v ∉ nbr u F`, whenever `C := (F.nonMemberSubfamily u).nonMemberSubfamily v` satisfies `(shatteredPairs C).card ≤ 6`, we have `5 ≤ C.card`, `sA + sB ≤ 2 * eA + 2 * eB + 3`, and `4 ≤ eA ∨ 4 ≤ eB` — simultaneously ruling out all six low-excess cells `(eA, eB) ∈ {1, 2, 3}²` on every ground-set size $m$ (together with the reusable excess-to-shattering table [**Sections.vc2_ac_excess_shat_bounds**](GapOneUniversal.lean)).
+* [**Sections.two_hole_allowance**](TenTwoHoleTwins.lean) generalizes `SingleHole.single_allowance` to arbitrary two-hole pairs (`(missingLink F x y).card = 2 → (allowance 3 F x y).card ≤ 3`). Combined with `TenOneHole.ten_tight_five_petals`, `TwoHoleRank.twelve_tight_max_size`, and `EightClassify.eight_gap_one_classify`, [**Sections.ten_petal_pair_twins**](TenTwoHoleTwins.lean) proves that at every pair `{x, y} ⊂ T` of the 10-point 2-hole 5-petal fan `(T = {x, y, t}, Z, W)`, the double section `D := twins x y F` satisfies `3 ≤ D.card`, `K.card ≤ D.card + 2`, `{t, z} ∉ K` for all `z ∈ Z`, `t ∈ usedPoints D`, `3 ≤ deg_{shadow 2 D}(t, W)`, and `3 ≤ |A| ≤ 5` for all `A ∈ D`; moreover [**Sections.ten_petal_pair_twins_gap_one_sub_tW**](TenTwoHoleTwins.lean) shows that any gap-one petal-pair double section avoids `Z` completely (`usedPoints D ⊆ insert t W`, `|usedPoints D| ≤ 6`) and is a complete or single-omission layer of rank `r ∈ {3, 4}`.
+
+Both modules (`GapOneUniversal.lean`, `TenTwoHoleTwins.lean`) passed clean independent Lean 4.33.1 verification with `-DautoImplicit=false -DwarningAsError=true` (zero `sorry`, zero warnings, axioms `[propext, Classical.choice, Quot.sound]`, reusing verified same-source ancestor `.olean` artifacts). No claim is made here regarding the full conjecture (the general dimension-three residual window remains `10 ≤ n ≤ limit3 t`).
+
+## Universal shadow-two floors up to six shattered pairs and general-$d$ maximum member size under 2-gap lower bounds
+
+* [**Sections.shat_le_one_large2_shadow**](PhiShadow.lean), [**Sections.shat_le_two_large2_shadow**](PhiShadowTwo.lean), and [**Sections.shat_le_six_large2_shadow**](PhiShadowSix.lean) prove universal (arbitrary finite ground set, arbitrary cardinality) pair-shadow floors for VC-2 antichains with `Large 2 C` ($|A|\ge 3$) and at most six shattered pairs:
+  - for $|{\rm shat}(C)|\le 1$ (without even requiring `C.vcDim ≤ 2`): `2 * |C| ≤ |shadow 2 C| + 2` (via [**Sections.vc1_card_le_shat1**](PhiShadow.lean), [**Sections.vc1_large1_used_add_eq**](PhiShadow.lean), and [**Sections.vc1_common_inter_shadow_surplus**](PhiShadow.lean));
+  - for $|{\rm shat}(C)|\le 2$: `2 * |C| ≤ |shadow 2 C| + 3` (via [**Sections.vc2_le3_card_le_shat1**](PhiShadowTwo.lean) and zero-excess edge charging [**Sections.vc2_shat_eq_one_large1_used_add_eq**](PhiShadowTwo.lean));
+  - for $|{\rm shat}(C)|\le 6$: `2 * |C| ≤ |shadow 2 C| + |shatteredPairs C| + 2`, and `2 * |C| ≤ |shadow 2 C| + |shatteredPairs C| + 1` whenever `1 ≤ |shatteredPairs C|` or `|C| ≠ 4` (via minimum-shattered-degree splitting [**Sections.vc2_le5_large1_used_add_eq**](PhiShadowSix.lean), [**Sections.vc2_le10_double_card_le**](PhiShadowSix.lean), and [**Sections.vc2_le10_common_inter_shadow_surplus**](PhiShadowSix.lean)).
+* [**Lubell.tight_gap_max_size_ge**](TwoHoleRank.lean), [**Lubell.tight_gap_max_size_one**](TwoHoleRank.lean), and [**Lubell.tight_gap_max_size_two**](TwoHoleRank.lean) prove general-dimension ($d\ge 2$) maximum member-size bounds for every minimal tight family `Tight d F` (`|F| ≥ 2`) under universal $(d-1)$-subset gap lower bounds: if every $(d-1)$-subset of `usedPoints F` misses at least $m$ extensions in `shadow d F`, then `|B| + m + 1 ≤ |usedPoints F|`, sharpened to `|B| + 3 ≤ |usedPoints F|` for $m=1$ and `|B| + 4 ≤ |usedPoints F|` for $m=2$ via Johnson-graph connectedness and `TightOneHole.tight_no_private_face`. Consequently, [**Lubell.twelve_tight_max_size**](TwoHoleRank.lean) shows every minimal tight `Failure3` family on $\le 12$ points has `|B| + 4 ≤ |usedPoints F|` (forcing all member sizes into `{4, 5, 6}` on $n=10$), and [**Lubell.ten_tight_zt_width_le_three**](TwoHoleRank.lean) forces `width F {z, t, w} ≤ 3` across the 10-point 2-hole 5-petal fan.
+
+All four modules (`PhiShadow.lean`, `PhiShadowTwo.lean`, `PhiShadowSix.lean`, `TwoHoleRank.lean`) passed clean independent Lean 4.33.1 verification with `-DautoImplicit=false -DwarningAsError=true` (zero `sorry`, zero warnings, axioms `[propext, Classical.choice, Quot.sound]`, reusing verified same-source ancestor `.olean` artifacts). No claim is made here regarding the full conjecture (the general dimension-three residual window remains `10 ≤ n ≤ limit3 t`).
+
+## Ten-point gap-one completeness/classification and 12-point single-hole exclusion
+
+* [**Sections.ten_complete**](TenGap.lean) proves gap-one pair-shadow completeness on at most ten used points: every VC-2 antichain $F$ with `Large 2 F` ($|A|\ge 3$), $|H_2(F)|\le |F|+1$, and $|\mathrm{usedPoints}(F)|\le 10$ has complete pair shadow on $\mathrm{usedPoints}(F)$.
+* [**Sections.ten_gap_one_classify**](TenClassify.lean) immediately classifies all nonempty gap-one VC-2 antichains on at most ten used points (`Layer 2 F` or a single-omission layer `U.powersetCard r \ {X}`) via `QuadraticDeficit.gap_one_classify_step`.
+* [**Sections.tight_one_hole_twins_ge_eleven**](TwelveOneHole.lean) proves that for **every** minimal tight dimension-three failure `Tight 3 F` (`Failure3 F`) of arbitrary support size $n$, every single-hole pair `missingLink F x y = {z}` satisfies $11 \le |\mathrm{usedPoints}(\mathrm{twins}\ x\ y\ F)|$. Consequently, [**Sections.twelve_tight_all_pairs_miss_two**](TwelveOneHole.lean) and [**Sections.twelve_failure_has_tight_all_pairs_miss_two**](TwelveOneHole.lean) exclude all single-hole pairs on at most twelve used points: every minimal tight `Failure3` family on $\le 12$ points has every distinct pair missing at least two third points (`2 ≤ (missingLink F x y).card`).
+
+## Universal quadratic VC-2 deficit, all-m gap-one classification step, VC-1 shadow floor, 9-point classification, and 11-point single-hole exclusion
+
+* [**Sections.vc2_ac_shat_deficit_le**](UniversalDeficit.lean) and [**Sections.vc2_ac_shat_deficit_le_four**](UniversalDeficit.lean) establish universal (arbitrary ground set, no minimum-size assumption) shattered-pair lower bounds for VC-2 antichains (`|shat1 A| + 1 ≤ |A| → |A| + 3 ≤ |shat1 A| + |shatteredPairs A|`, and `+4` at `+2`), yielding the universal gap-one nonedge laws [**Sections.nonedge_endpoint_degree_le_sub_four**](UniversalDeficit.lean) (`d(u) + 4 ≤ n`, `d(v) + 4 ≤ n`), [**Sections.nonedge_triple_disjoint_deficit**](UniversalDeficit.lean) (`shat(F_u) ⊔ shat(F_v) ⊔ shat(F_{-u,-v}) ⊆ shadow 2 (cut u v F)`), and [**Sections.nonedge_rest_deficit_ge_five**](UniversalDeficit.lean) (`|shatteredPairs C| + 5 ≤ |C|`).
+* [**Sections.vc2_ac_quadratic_deficit**](QuadraticDeficit.lean) proves the sharp universal quadratic shattered-pair deficit law for **all** $s\ge 3$ and **all** finite ground sets: `|shat1 A| + s.choose 2 ≤ |A| → |A| + s + 2 ≤ |shat1 A| + |shatteredPairs A|`, with corollaries [**Sections.vc2_ac_card_le_choose_two**](QuadraticDeficit.lean) (`|A| ≤ k.choose 2` for all $k\ge 4$, no `Large 1`), [**Sections.vc2_ac_high_density_zero_deficit**](QuadraticDeficit.lean), [**Sections.interior_ne_choose_minus_one_of_prev**](QuadraticDeficit.lean), and the uniform all-$m$ induction step [**Sections.gap_one_classify_step**](QuadraticDeficit.lean): for **every** $m\ge 7$, gap-one classification on $\le m-1$ points plus pair-shadow completeness on $\le m$ points automatically implies full gap-one classification (`Layer 2 F` or `Q.powersetCard r \ {X}`) on $\le m$ points.
+* [**Sections.vc1_exists_leaf**](NineGap.lean), [**Sections.low_shat_handshaking**](NineGap.lean), and [**Sections.vc1_large2_shadow_ge_double**](VC1Shadow.lean) establish universal low-shattering shadow floors on arbitrary ground sets: every VC-1 antichain with `Large 2 C` satisfies `2 * |C| ≤ |shadow 2 C| + 2` and `|C| ≠ 4 → 2 * |C| ≤ |shadow 2 C|` (via [**Sections.vc1_nonempty_sets_card_le_used**](VC1Shadow.lean), [**Sections.vc1_large1_used_add_shadow**](VC1Shadow.lean), and [**Sections.vc1_large2_four_max**](VC1Shadow.lean)), while every VC-2 antichain with `Large 2 C` and `|shatteredPairs C| ≤ 3` satisfies `3 * |C| ≤ 2 * |shadow 2 C|`.
+* [**Sections.nine_complete**](NineGap.lean) proves gap-one pair-shadow completeness on at most nine used points; [**Sections.nine_gap_one_classify**](NineClassify.lean) immediately classifies all nonempty gap-one VC-2 antichains on at most nine used points via `gap_one_classify_step`.
+* [**Sections.tight_one_hole_twins_ge_ten**](ElevenOneHole.lean), [**Sections.eleven_tight_all_pairs_miss_two**](ElevenOneHole.lean), and [**Sections.eleven_failure_has_tight_all_pairs_miss_two**](ElevenOneHole.lean) deduce that for **every** minimal tight `Failure3` family of arbitrary support size $n$, every single-hole pair satisfies `10 ≤ (usedPoints (twins x y F)).card`, and on at most eleven used points no minimal tight `Failure3` family has any single-hole pair (`2 ≤ (missingLink F x y).card` for every distinct pair).
+
+All six modules (`UniversalDeficit.lean`, `QuadraticDeficit.lean`, `NineGap.lean`, `VC1Shadow.lean`, `NineClassify.lean`, `ElevenOneHole.lean`) passed clean independent Lean 4.33.1 verification with `-DwarningAsError=true` (zero `sorry`, zero warnings, axioms `[propext, Classical.choice, Quot.sound]`, reusing verified same-source ancestor `.olean` artifacts). No claim is made here regarding the full conjecture (the general dimension-three residual window remains `10 ≤ n ≤ limit3 t`, with 10-point minimal tight failures reduced to 2-hole 5-petal fans and 11-point minimal tight failures free of single-hole pairs).
+
+## Eight-point gap-one classification and excluding single-hole pairs on ten points
+
+* [**Sections.eight_gap_one_classify**](EightClassify.lean) classifies every nonempty gap-one VC-2 antichain (`Large 2 F`, $|H_2(F)|\le |F|+1$) on at most eight used points as either a complete layer `Layer 2 F` or a single-omission layer `Q.powersetCard r \ {X}` ($3\le r$, $|Q|=r+2$, $X\in\binom Q r$). The interior case ($|F|=27$ on 8 points with all sizes in $\{3,4,5\}$, [**Sections.interior_eight_ne_27**](EightClassify.lean)) is ruled out by coordinate-splitting shattered-pair deficits via [**Sections.six_shat_sharp**](EightClassify.lean) and [**Sections.seven_shat_deficit_bounds**](EightClassify.lean) together with [**Sections.vc1_ac_card_le**](EightClassify.lean).
+* [**Sections.tight_one_hole_twins_ge_nine**](TenOneHole.lean) combines `eight_gap_one_classify` with `TightOneHole.tight_one_hole_no_layer` to prove that for **every** minimal tight `Failure3` family of **arbitrary** support size $n$, every single-hole pair `missingLink F x y = {z}` satisfies `9 ≤ (usedPoints (twins x y F)).card`.
+* [**Sections.ten_tight_all_pairs_miss_two**](TenOneHole.lean), [**Sections.ten_tight_five_petals**](TenOneHole.lean), and [**Sections.ten_failure_has_tight_five_petals**](TenOneHole.lean) deduce that on ten used points no minimal tight `Failure3` family has any single-hole pair (`2 ≤ (missingLink F x y).card` for every pair), so `FanNine.narrow_support_forces_fan` at $d=3, m=2$ forces a 2-hole 5-petal fan (a triple $T\in H_3(G)$ and disjoint 2-set $Z$ with `gaps 3 G S = Z` for every pair $S\subset T$ and all five 4-sets `insert i T ∈ G` for $i\in Q\setminus(T\cup Z)$) inside every minimal tight subfamily $G\subseteq F$ of any 10-point `Failure3` family.
+
+Both `EightClassify.lean` and `TenOneHole.lean` passed clean independent Lean 4.33.1 verification with `-DwarningAsError=true` (zero `sorry`, zero warnings, axioms `[propext, Classical.choice, Quot.sound]`, reusing verified same-source ancestor `.olean` artifacts). No claim is made here regarding the full conjecture (the remaining 10-point case is now reduced to 2-hole 5-petal fans, and the general dimension-three residual window remains `10 ≤ n ≤ limit3 t`).
+
+## Eight-point gap-one pair shadow completeness
+
+* [**Sections.six_seven_shat_deficit_le_four**](EightGap.lean) proves that every VC-dimension at most two antichain $L$ on at most six points with $|L|\ge 7$ shatters at least $|L|-4$ pairs, via coordinate splitting (`DenseTraces.no_common_trace`), `SevenGap.five_shattered_sharp`, Sperner split-coordinate lower bounds, and degree-sum counting.
+* [**Sections.eight_complete**](EightGap.lean) proves gap-one pair shadow completeness on at most eight used points: every antichain $F$ of VC dimension at most two with all member sizes at least three, $|H_2(F)|\le |F|+1$, and $|\bigcup F|\le 8$ has complete pair shadow on $\bigcup F$. At a hypothetical nonedge $u\not\sim v$ (`|W| = 6`), nondeletability (`SevenClassify.seven_gap_one_classify` + `NoAttach.nondeletable_of_layer_minus_one_classify`), `five_shattered_sharp`, `six_seven_shat_deficit_le_four`, and `GraphEndpoint.eight_nonedge_graph_degree_le_four` force both links to be $K_4-e$ on 4 points shattering 4 pairs each (`|N_u\cap N_v|\le 2`), yielding a contradiction on the complementary double section $C$.
+
+`EightGap.lean` passed Lean 4.33.1 verification (zero `sorry`, zero warnings, axioms `[propext, Classical.choice, Quot.sound]`, reusing verified same-source ancestor `.olean` artifacts). No claim is made here regarding the full conjecture.
+
+## Seven-point gap-one classification and excluding small/layer double sections at single-hole pairs
+
+Five new modules complete the seven-point gap-one classification and establish global structural obstructions for single-hole pairs of dimension-three failures:
+
+* [**Sections.seven_gap_one_classify**](SevenClassify.lean) proves that every nonempty gap-one VC-2 antichain (`Large 2 F`, $|H_2(F)|\le |F|+1$) on at most seven used points is either a complete layer `Layer 2 F` or a single-omission layer `Q.powersetCard r \ {X}` with $3\le r$, $|Q|=r+2$, and $X\in\binom Q r$ (ruling out interior 20-member families on 7 points via two-point cut/twin counting).
+* [**Sections.one_hole_small_twins_rigid**](OneHoleRigidity.lean), [**Sections.one_hole_no_z_in_single_outside**](OneHoleTriple.lean), [**Sections.one_hole_forces_triple**](OneHoleTriple.lean), and [**Sections.one_hole_ten_classify_of_le_seven**](OneHoleTenCases.lean) prove sharp rigidity for small double sections at a single-hole pair `missingLink F x y = {z}` of any `Failure3` family (without minimal tightness): $|U|\le 6$ forces $|Q|\le 11$, $D = U^{(r)}$, $K = U^{(2)}\cup\{\{u_0,w_0\}\}$, and unique 4-set membership $\{x,y,u_0,w_0\}\in F$; with a single outside point $w$, $z\in U$ is ruled out in every dimension-three support size $n\ge 10$ and $z\notin U$ forces a single-hole triangle `missingLink F x u0 = missingLink F y u0 = {z}`.
+* [**Sections.tight_no_private_face**](TightOneHole.lean), [**Sections.one_hole_no_full_rest_all**](TightOneHole.lean), [**Sections.tight_one_hole_no_layer**](TightOneHole.lean), [**Sections.tight_one_hole_twins_ge_eight**](TightOneHole.lean), and [**Sections.ten_tight_one_hole_full_support**](TightOneHole.lean) prove that no minimal tight family `Tight d F` with $|F|\ge 2$ has a private $d$-face; consequently, for **every** minimal tight `Failure3` family of **arbitrary** support size $n$, the double section `twins x y F` at any single-hole pair can be **neither** `Layer 2` **nor** a single-omission layer `U.powersetCard r \ {X}` on any $U$, and therefore must satisfy `8 ≤ (usedPoints (twins x y F)).card` (forcing full support `usedPoints (twins x y F) = rest x y F` at $n = 10$).
+
+These five modules passed Lean 4.33.1 checks (zero `sorry`, zero warnings, axioms `[propext, Classical.choice, Quot.sound]`, reusing verified same-source ancestor `.olean` artifacts). No claim is made here regarding the full conjecture (the dimension-three residual window remains `10 ≤ n ≤ limit3 t`, with the eight-point gap-one theory and `n = 10` exclusion in progress).
+
+## Ruling out nine-point dimension-three failures, seven-point gap-one completeness, and six-point classification
+
+Eleven new modules extend the dimension-two gap-one theory and raise the dimension-three support lower bound from nine to ten:
+
+* [**Sections.seven_complete**](SevenGap.lean) proves pair-shadow completeness on at most seven used points: any antichain of VC dimension at most two, minimum size at least three, and $|H_2(F)|\le |F|+1$ on $|\bigcup F|\le 7$ has complete pair shadow on $\bigcup F$. It builds on `five_shattered_sharp`, `five_shadow_ge`, `large_two_five_gap`, and `seven_link_le`.
+* [**Sections.six_gap_one_classify**](SixClassify.lean) proves `three_uniform_six_le_13` (every 3-uniform VC-2 family on six points has at most 13 members) and classifies every nonempty gap-one VC-2 antichain with minimum size at least three on at most six used points as either `Layer 2 F` or a single-omission complete layer `Q.powersetCard r \ {X}` with $3\le r$ and $|Q|=r+2$.
+* [**Sections.nine_no_failure**](NineNoFailure.lean) and [**Sections.dimension_three_iff_windows_ten**](TenFiniteThree.lean) rule out every dimension-three failure on at most nine used points (`Failure3.support_ge_ten : 10 ≤ (usedPoints F).card`), combining `FanNine.five_petals`, `SixClassify.six_gap_one_classify`, and `SevenGap.seven_complete` (using that `{x, t, z}` is also a hole to rule out `z` from `twins x y F`). This raises the finite-window lower bound in `FiniteThree` from `9 ≤ n` to `10 ≤ n`.
+* [**Sections.one_hole_no_full_rest**](OneHoleFullU.lean) and [**Sections.one_hole_no_minus_one**](OneHoleMinusOne.lean) rule out single-omission layers `U.powersetCard r \ {X}` (`r ≥ 3`, `|U| = r + 2`, `U ⊆ (rest x y F).erase z`) as `twins x y F` at any 1-hole pair `missingLink F x y = {z}` of a `Failure3` family (and full layers on the entire `U = (rest x y F).erase z` when `|U| ≥ 6`).
+* [**Sections.near_link_degree_le_omit**](NearDegreeLaw.lean), [**Sections.graph_shattered_deficit_le**](GraphDeficit.lean), [**Sections.nonedge_shattered_deficit**](LinkBudget.lean), [**Sections.nonedge_graph_endpoint_bound**](GraphEndpoint.lean), and [**Sections.nondeletable_of_layer_minus_one_classify**](NoAttach.lean) prove sharp gap-one local laws, graph shattered-pair deficit bounds (`|Q|-3` even, `|Q|-4` odd), endpoint degree bounds (`|N(v)|+4 ≤ |∪F|`, `+5` for odd `|N(u)|`), and non-attachability into `Layer 2` or single-omission layers (`no_deletable_into_layer_minus_one_any`).
+
+These eleven modules passed Lean 4.33.1 checks (zero `sorry`, zero warnings, axioms `[propext, Classical.choice, Quot.sound]`). No claim is made here regarding the full conjecture (the dimension-three residual window is now `10 ≤ n ≤ limit3 t`, and the seven-point gap-one classification is still in progress).
+
+## Gap-one pair shadow completeness on six points and five-point shattered pairs
+
+Let $F$ be an antichain of VC dimension at most two with every member of size at least three and pair shadow satisfying $|H_2(F)|\le |F|+1$.
+
+* [**Sections.near_degree**](NearRemoval.lean) proves a point deletion rule: if a support point $u$ is omitted by some member, then $3\le d(u)\le |F_u|$, and whenever $|F_u|\le d(u)$ deleting $u$ preserves $|H_2|\le |\cdot|+1$.
+* [**Sections.dense_four**](SmallSections.lean) proves that on at most four used points an antichain of size $\ge2$ members has $|H_2|\ge |F|+2$ (`four_gap`), and an antichain of size $\ge1$ members with $|F|>|\bigcup F|$ must use exactly four points and lie in $\binom{\bigcup F}{2}$.
+* [**Sections.dense_penalty**](DenseTraces.lean) and [**Sections.six_complete**](SixGap.lean) prove that whenever $|\bigcup F|\le 6$ and $|H_2(F)|\le |F|+1$, the pair shadow graph is complete on $\bigcup F$. At a nonedge $u\not\sim v$, an overloaded link $L=F_u$ would use four points in $L\subseteq \binom Q2$ with $|L|\in\{5,6\}$, and disjointness of shattered pairs between $L$ and $\pi_v(F\setminus F_u)$ (`no_common_trace`, `project_pair_budget`, `dense_penalty`) contradicts $|H_2(F)|\le |F|+1$; deleting both endpoints then lands on at most four points, contradicting `four_gap`.
+* [**Sections.five_shattered_pairs**](FiveShatter.lean) proves that any antichain $L$ on at most five points with $|L|\ge 6$ shatters at least $|L|-3$ pairs (requiring no VC bound or minimum-size hypothesis), via link/omission Sperner floors (`sperner_floor`, `deg_shat_ge`), pair-link bounds (`pair_sperner_bounds`, `six_link_forces_three`), and degree-sum counting (`sum_deg_shat`).
+
+These five modules passed incremental Lean 4.33.1 checks (reusing verified same-source ancestor `.olean` artifacts, zero `sorry`, axioms `[propext, Classical.choice, Quot.sound]`). No claim is made here regarding the full conjecture or the seven-point case (still under verification).
+
+## A five-petal requirement on nine points
+
+[**Lubell.five_petals**](FanNine.lean) proves that a dimension-three failure on at most nine used points must use exactly nine. Some triple $T$ has a point $z$ outside it such that every pair in $T$ has exactly the same sole missing extension $z$. **All five** sets $T+i$ for the other five points $i$ are members of the original family. Containment in a larger member does not suffice for this conclusion. This is a necessary configuration, not an example of failure.
+
+The same theorem's general form applies to every $d\ge1$. Assume each $(d-1)$-set of support points is missing at least $m$ extensions in the shadow and there are at most $2d+2+m$ used points. Then a failure forces a $d$-face whose $(d-1)$-subsets have the same $m$ missing points, with all $d+2$ possible singleton extensions in the original family. See [LocalOmissions](LocalOmissions.lean) and [NinePoint](NinePoint.lean).
+
+For the proof, charge each member $A$ a share $1/\binom{|A|}d$ at each of its $d$-faces. The width of every link is at most $d+2$. If there are $k$ singleton extensions at a face, all nonsingleton extensions avoid those $k$ points. On $u$ remaining used points they pay at most $\binom u2/\binom{d+2}2$ together, by [LinkRatio](LinkRatio.lean) and the local Lubell inequality. Since $k+u\le d+2$, the total including $k/(d+1)$ is at most one unless all $d+2$ extensions are singletons. A mixed link has strict slack. See [LinkCapacity](LinkCapacity.lean) and [FanObstruction](FanObstruction.lean).
+
+## A local rational weight test in every dimension
+
+For an actual $d$-face $T$, let $w(T)$ be the number of points in the union of the sets $A\setminus T$ over members $A$ containing $T$. Give a member $A$ total weight
+
+$$m(A)=\sum_{T\in\binom Ad}\binom{w(T)}{|A|-d}^{-1}.$$
+
+[**Lubell.mass_shadow**](MassCriterion.lean) proves both conclusions if $m(A)\ge1$ for every member. Conversely any failure has a member of weight below one and a face $T$ in that member with $w(T)>|A|$. Here $w(T)$ counts distinct extensions, not incidences with multiplicity.
+
+In [LocalMass](LocalMass.lean) each face pays at most one in total, by the Lubell inequality on its own link. A link containing different ranks pays strictly less. [StrictLubell](StrictLubell.lean) derives this strictness from the [Ahlswede–Zhang identity](https://doi.org/10.1016/0001-8708%2890%2990023-G) in Mathlib. Among the smallest link members choose one with maximum overlap with a larger member. Adding a point from the larger member leaves a nonempty intersection of all link members below the enlarged set, contributing a positive correction.
+
+A mixed minimal tight family has a face shared across a rank cut, so some member receives less than one. Passing back to the original family can only increase the local widths and decrease that member's weight. This proves the stated necessary condition without any assumption on the number of different ranks.
+
+## Explicit finite tests at a prescribed missing-degree cap
+
+[**Sections.cap_iff_window**](FiniteThree.lean) gives a finite equivalence for each $t$. Test only families on $\mathrm{Fin}(n)$ with
+
+$$9\le n\le 98t^2+84t+4$$
+
+whose union is the entire test ground set. The test additionally requires at least seven members of size above four, vertex cover number at least four for pairs sharing a four-set, at least one missing triple through each pair, and two distinct missing triples through at least one pair. All the original antichain, minimum-size and VC hypotheses remain in force.
+
+[PointRemoval](PointRemoval.lean) transfers a failure to its actual support by relabeling. It checks shattering, the actual shadow, complete layers on arbitrary subsets and the missing-degree cap. Hence no condition on unused points is imposed on the original question. The equivalence holds without passing to a minimal subfamily. There are still infinitely many possible caps, and the test ranges have not been exhaustively searched.
+
+## Improved bound from one high-incidence point
+
+[**Sections.dense_shadow**](TighterSupport.lean) proves both conclusions in dimension three when the actual support has more than
+
+$$98t^2+84t+4$$
+
+points and each pair of support points lies in at most $t$ missing triples. For example, at $t=2$ any failure has at most 564 used points. The argument does not exhaust these finite cases. The case $t\le1$ is proved without a size restriction below.
+
+We can replace the sunflower extraction in the first quadratic bound by a single high-incidence column. On the remaining $n-4$ points the second double section has at least $n-4-7t$ members, all of size at least two. If no point occurs in more than $L=14t+11$ members and the section has more than $2L$ members, the columns through a given row are nested. Otherwise the two columns realize all four patterns, since their union misses a row. A smallest such column gives a private point by incomparability. Choosing one per row leaves at most $7t$ points, which must still cover every row. This limits the section to $7tL$ members. See [HeavyPoint](HeavyPoint.lean).
+
+Beyond the displayed bound a point lies in at least $L+1$ rows. This is enough for the simultaneous-variation argument below, which needs only a common point, not equality of all pairwise intersections. This improves the constant without changing the range of missing degrees allowed.
+
+## Dimension three at bounded missing pair degree
+
+[**Sections.bounded_missing_shadow**](QuadraticSupport.lean) proves both parts in dimension three for any antichain in the question whose support size $n$ satisfies
+
+$$n>203t^2+327t+131,$$
+
+where **each pair** of distinct support points has at most $t$ third support points absent from its triple link. There is no assumption that some pair has degree zero or one in this missing-triple system. Equivalently, for each fixed $t$ any counterexample has bounded support. The cap is measured on the original family throughout, since passing to a smaller subfamily could destroy it.
+
+Here is the argument. Suppose a failure exists. Set $s=7t+4$ and $r=2s+4$. For distinct $x,y$ let $D$ be their double section. The exchange estimates below give complement degree at most $3t$ in the pair shadow of $D$. For any third point $z$, select a neighbor $w$ in that graph for which no point is a missing third point of both $xy$ and $zw$. At most $t^2$ choices are forbidden, by summing over the missing third points of $xy$.
+
+The unit-petal theorem applied to the double section at $z,w$ inside $D$ yields $r$ rows with a common point $c$. Their four lifts to the original family are genuine members. [CorePair](CorePair.lean) shows that $xyc$ must be missing. Otherwise a missing triple through $x,c$ provides a point $v$ outside $x,y$ that cannot occur with $c$ in $D$. In the $r$ rows at least $r-1$ coordinates vary, by VC dimension one. At most $s+1$ coordinates fail to vary in each of two auxiliary double sections, at $c,z$ and at $v,u$, where $u=z$ if $v,z$ are neighbors and otherwise $u$ is any neighbor of $v$. Hence one point $i$ varies in all three families.
+
+The four lifts and these two auxiliary sections now realize all traces on $c,z,i$ inside $D$, contradicting its VC dimension of at most two. See [Variation](Variation.lean). Interchanging the two pairs forces $zwc$ missing as well, contradicting the choice of $w$. See [CrossedHoles](CrossedHoles.lean).
+
+This is a quantitative necessary condition for a failure. The argument leaves open the range below the displayed bound and the case of unrestricted missing pair degrees.
+
+## A necessary grid after two exchanges, for arbitrary missing degrees
+
+Let $F$ be a residual family at $d=3$ on $n$ used points. Write $t$ for an upper bound on all missing pair degrees and $s=7t+4$. If $r\ge2$ and
+
+$$n>(r-1)(2s+3)+(t+1)(s+1)+1+s,$$
+
+then [**Sections.forced_grid**](ExchangePetals.lean) gives the following. For any distinct $x,y,z$ one can choose a fourth point $w$ and $r$ distinct petals of size one over a common nonempty core. Each core-plus-petal set lifts to four actual members of $F$ by adjoining one of $x,y$ and one of $z,w$, in all four combinations. More strongly, [four_petals](ExchangePetals.lean) works for every $w$ adjacent to $z$ in the pair shadow of the double section at $x,y$.
+
+[ExchangeDepth](ExchangeDepth.lean) proves that the first double section falls at most $t$ short of its pair shadow. Its pair shadow has at most $3t$ missing neighbors per point among the other $n-2$ points. The second double section is a VC-one antichain of size at least $n-s$. For each of its used points $i$, a missing triple through $x,i$ supplies a forbidden partner. The positive-petal bound below applies with the original ground set and these partners.
+
+## A finite bound from one pair in dimension three
+
+For distinct support points $x,y$ let $c(x,y)$ be the number of third support points not forming a shadow triple with them. Suppose $c(x,y)\le1$ and $c(x,a)+c(y,a)\le m$ for each other support point $a$.
+
+[**Sections.one_hole_shadow**](HoleSize.lean) proves both parts of Zhao–Ge 4.1 at $d=3$ if the support size exceeds $2m^2+5$. Consequently, if $c$ is globally bounded by $t$ and some pair misses at most one third point, any counterexample has at most $8t^2+5$ support points. For families where every pair misses at least two third points, the quadratic estimate at the start of this note applies.
+
+The stronger [one_hole_size](HoleSize.lean) uses only the maximum missing degree in the exchange graph of the shadow on the other points. The union of the two missing links bounds that degree, without needing to count overlaps twice. In a counterexample every pair has at least one missing third point, so the selected pair has exactly one, say $z$. Each other vertex has a nonneighbor in the exchange graph, except possibly $z$. The double section has deficit at most one if nonempty, by the strict projection allowance. Applying [near_container](ContainerSize.lean) on the remaining points proves the support estimate. The empty double section is handled directly. [SingleHole](SingleHole.lean) gives the link and projection bounds.
+
+## Dimension three with at most one missing third point per pair
+
+[**Sections.linear_missing_shadow**](LinearTripleShadow.lean) gives both conclusions in dimension three when the triples missing from the actual shadow on the support form a partial Steiner triple system. Equivalently, no two missing triples share a pair. Together with the full-codegree pair result, any residual family at $d=3$ must have at least one missing triple through **each** pair and at least two through **some** pair.
+
+It is enough to consider at least eight support points and exactly one missing third point per pair. Fix a missing triple $xyz$ and project away $x,y$. In the exchange graph $K$ of the shadow, $z$ is adjacent to all remaining vertices. On the other vertices, the two links of $x,y$ each omit a perfect matching and those matchings are disjoint. Hence every vertex there has exactly two nonneighbors. See [LinearHoles](LinearHoles.lean).
+
+Let $D$ be the original double section. Its members have at least three points, its VC dimension is at most two and $H_2(D)\subseteq K$. By the degree obstruction below and [ConeDeficit](ConeDeficit.lean), $|D|+2\le |K|$, even allowing $K$ to contain extra edges. Meanwhile the only missing projected faces of size at most one are the empty set and possibly the singleton $z$. The projected excess is at most one if $D$ is nonempty. If $D$ is empty it is at most two and $K$ has at least five edges. The projection identity in [TripleCost](TripleCost.lean) therefore gives strictness in both cases.
+
+## Dimension three with one full-codegree pair
+
+[**Sections.through_pair_shadow**](PairClassification.lean) proves both parts for $d=3$ whenever **one pair** occurs with every third point of the support. This closes the one-unit gap described below. No restriction is placed on member sizes beyond the original minimum. In any residual family at $d=3$, missing triples must therefore cover **every pair** of support points.
+
+The main step [**Sections.strict_allowance**](StrictMarks.lean) applies in all dimensions $d\ge3$. If two members differ by exchanging $x,y$, the allowance inequality below is strict. For a full-codegree pair in dimension three the only possible allowance is the empty set. The strict estimate removes that one unit.
+
+Here is the rigidity argument. In the marked Sauer bound, equality forces each low face containing no mark to be the direction set of a full cube. Indeed, at any coordinate the projection inequality, the double-section inequality and the count of lost marks must all be equalities. Removing a coordinate of an unmarked face then leaves a face in the double section. Iterating lifts the cube. See [MarkedRigidity](MarkedRigidity.lean).
+
+For a direction set of size at least $d-1$ avoiding marks, the entire cube avoids marks. If the top contained a mark, one could delete a direction outside the mark and obtain two comparable members containing it. Thus when all members have size at least $d-1$, the part avoiding every mark attains the unmarked Sauer bound on its actual low faces. Every member of size at least $d$ in that part lies in a full $d$-cube. See [MarkedExtremal](MarkedExtremal.lean).
+
+For the two-point projection, mark exactly the missing $(d-1)$-faces. A double-section member avoids these marks, has size at least $d$ and cannot lie in a three-cube. This proves strictness. With a full-codegree pair, the dimension-two result applied to the double section forces a complete link, reducing to the single-point result below. This proof uses the exact overlaps of the projected faces.
+
+## Dimension three with one complete link
+
+[**Sections.hub_shadow**](HubClassification.lean) proves both parts at $d=3$ whenever there is a point $x$ on the support such that **every triple through $x$** belongs to the actual shadow. No coverage of triples avoiding $x$ is assumed. Consequently every point of a residual family at $d=3$ must lie in a missing triple.
+
+Fix another point $y$. In the projection deleting $x,y$, every remaining singleton comes from a triple containing both endpoints and every remaining pair comes from a triple containing $x$. Every shattered triple is automatically a projected shadow face. Thus the projected Sauer bound is at most one above the projected shadow count.
+
+Suppose the family has at least as many members as shadow faces, and at least five support points are used. The exchange family on the shadow side consists of pairs and its union contains all remaining points, so it has at least two members. The projection identity therefore forces a nonempty double section on the original side. The [cube argument](TripleProjection.lean) removes the potential extra unit in the Sauer bound. Using the formalized dimension-two theorem now gives an exact complete layer in the double section, on all support points except $x,y$. See [TripleHub](TripleHub.lean).
+
+Varying $y$ fills the original layer, both for sets containing $x$ and those avoiding it. Smaller supports follow from the earlier one-interior-rank theorem. The known ambient binomial bound in dimension three goes back to [Anstee and Sali (1997)](https://doi.org/10.1016/S0012-365X%2896%2900137-9). Here the right-hand side counts only the triples actually present.
+
+### Intermediate one-unit obstruction, now excluded
+
+[**Sections.through_pair_defect**](OneDefect.lean) was a necessary condition on a residual family at $d=3$ before the strict marked estimate above excluded this case. Suppose the pair $x,y$ occurs and every third point on the support occurs with the pair. Let $D$ consist of the sets avoiding $x,y$ that can be extended with either endpoint to a member. Define $K$ in the same way from $H_3(F)$.
+
+Then $D$ is a nonempty antichain of VC dimension at most two and minimum size at least three. Its actual pair shadow equals $K$ and has exactly **one more pair than there are members of $D$**. The graph $K$ on the remaining points is incomplete and has minimum degree at least two. The projection of $F$ exceeds that of $H_3(F)$ by exactly one.
+
+Indeed the marked estimate gives $|K|\le |D|+1$. If $D$ attained its own shadow bound, the dimension-two theorem would give a complete layer and $K$ could add at most one edge to the resulting complete graph. [Two distinct neighbors at every remaining point](AlmostPair.lean) follow from tightness, so no new point could occur. Completeness of $K$ would give a complete link at $x$, which the preceding result rules out. This leaves exactly the stated one-unit gap.
+
+## A one-unit deficit in dimension two
+
+[**Sections.no_two_missing**](TwoMissing.lean) rules out a particular pair-shadow graph for a VC-two antichain of sets of size at least three with $|H_2(F)|\le |F|+1$. The graph cannot consist of a universal vertex $z$ with at least five neighbors, each of which has exactly two nonneighbors among the other neighbors of $z$.
+
+The more general [degree obstruction](DegreeObstruction.lean) uses [double counting](NearGraph.lean) to find a neighbor $a$ of $z$ in more members than its graph degree. For any neighbor $w$ of $z$ not adjacent to $a$, the common neighborhood of $z,w$ must be a clique. Otherwise the double section at $z,w$ spends the entire available unit, forcing its complementary projection to be shattering-extremal. [The section at $a$](LinkExcess.lean) inherits extremality and has no three-term inclusion chain, since $w$ cannot occur with $a$ and only $z$ is left to restore. Thus it has VC dimension at most one, contradicting the choice of $a$.
+
+### A finite obstruction at bounded complement degree
+
+[**Sections.near_size**](NearSize.lean) gives a uniform estimate. Let $U$ contain the support of an antichain of VC dimension at most two, with member sizes at least three and at most one more shadow pair than members. Suppose every point of $U$, with one possible exception, has a nonneighbor in the pair-shadow graph. If the maximum number of nonneighbors, excluding the point itself, is at most $m$, then $|U|\le 2m^2+3$.
+
+The proof uses [distance two in the complement](DistanceCover.lean). Otherwise the exceptional point has at least three neighbors. Double counting gives another point $a$ in more members than its degree. Take a nonneighbor $w$ of $a$ and a point $b$ outside the closed radius-two ball around $w$ in the complement. The edge $bw$ dominates the original graph, so the projection argument above forces its common neighborhood to be a clique. Every point except possibly the exceptional one then lies in the radius-two ball of $b$ or $w$, each of size at most $m^2+1$.
+
+## Two equivalent counting problems
+
+[**conjecture_iff_projections** and **conjecture_iff_swaps**](ProjectionReduction.lean) each reduce **both** parts of Zhao–Ge 4.1 to a single counting inequality. These are equivalences, with the new inequalities still open here.
+
+Keep the hypotheses of Conjecture 4.1. It suffices to consider $d\ge3$ and minimal tight families $F$, meaning $|F|=|H_d(F)|$ and $|G|<|H_d(G)|$ for each nonempty proper subfamily $G$. Put $H=H_d(F)$. Write $p_{xy}(F)$ for the number of distinct sets left after deleting $x,y$ from every member. Write $e_{xy}(F)$ for the number of sets $S$ avoiding $x,y$ with both $S+x,S+y$ in $F$, setting it to zero for $x=y$. The two equivalent targets separately read
+
+$$\sum_{x,y}p_{xy}(F)\le\sum_{x,y}p_{xy}(H), \qquad
+\sum_{x,y}e_{xy}(F)\ge\sum_{x,y}e_{xy}(H).$$
+
+Both sums range over ordered pairs in the ambient set. The second target compares twice the number of edges obtained by exchanging one point within the same rank. The first follows from the full conjecture by complementation on the support of a complete layer, which induces a bijection after projection.
+
+For the converse, [SwapSections](SwapSections.lean) uses the antichain identity $p_{xy}+e_{xy}=|F|$. The family $D$ counted by $e_{xy}(F)$ is an antichain of VC dimension at most $d-1$ with sizes at least $d$. Its actual $(d-1)$-shadow lies in the family counted by $e_{xy}(H)$. Induction gives the **reverse** exchange inequality separately at every pair. Therefore the desired sum bound forces equality at every pair.
+
+For a co-occurring pair the latter family is nonempty. Thus $D$ is a complete layer and its shadow is the entire exchange family on the shadow side. [SwapClosure](SwapClosure.lean) shows that the union of all members containing the pair is exactly the support of this complete layer together with the two endpoints. Replacing one endpoint by any third point of that union leaves the union unchanged. [SwapRigidity](SwapRigidity.lean) then fills a complete layer on this union. Saturation and passage to minimal tight subfamilies finish the reverse implication. This generalizes the two-point method in [Zhao and Ge, Appendix A](https://arxiv.org/pdf/2611.24505#page=10).
+
+### A bound for projections without tightness
+
+[**Sections.cut_allowance**](CutAllowance.lean) gives a quantitative bound for every two-point projection, including those outside the tight case. For $d\ge2$, put $P=\pi_{xy}F$, $V=\pi_{xy}H_d(F)$ and let $L_j(P)$ contain all faces of members of $P$ of sizes at most $j$. Then
+
+$$|P|\le |V|+|L_{d-2}(P)\setminus V|.$$
+
+In particular, for $d=3$ if every triple through the chosen pair is present on the support, the excess is at most one. This estimate alone does not eliminate the last unit in the tight case.
+
+[**Sections.face_marks_bound**](MarkedProjection.lean) formalizes the [earlier hand argument](../../partial-results-20261228/shadows/投影与跨层核对.md), generalizing Zhao–Ge Lemma A.2. In a family of VC dimension at most $d$, one can subtract a whole antichain of faces below size $d$ from the face-count version of the Sauer bound, provided each marked face occurs and the members containing it are mutually incomparable and strictly larger. Upon deleting one marked coordinate, the unextended marks stay with the projection. Marks using the coordinate can descend to its double section. The two other classes of marks use disjoint parts of the unoccupied link shadow by incomparability. See [MarkedFaces](MarkedFaces.lean).
+
+Apply this to the $(d-1)$-faces of $P$ absent from $V$. Every original member containing such a face avoids both deleted points, so its local antichain condition is inherited. This pays for the entire missing $(d-1)$-layer.
+
+### A missing face is necessary for a bad projection
+
+[**Sections.unpaid_witness**](ProjectionWitness.lean) proves the following at any $d\ge3$ for an admissible minimal tight family. Suppose $x,y$ occur together and $p_{xy}(F)>p_{xy}(H_d(F))$. The projected family must shatter some nonempty set $S$ of size strictly less than $d$ that is absent from the projected shadow.
+
+To see where the extra unit goes, suppose all nonempty shattered sets are present in the projected shadow. Pajor's bound leaves room for an excess of at most one, accounting for the empty set. Tightness ensures at least two exchanges on the shadow side, since removing a member preserves each $d$-face containing the chosen pair. Thus an excess requires a nonempty double section. Equality in Pajor's bound and coverage of every projected $d$-face by the shatterer then force each projected member of size at least $d$ to lie in a full $d$-cube.
+
+For a double-section member $R$, any strict subset present in the projection must lift with *both* endpoints, and any strict superset must lift with *neither*. Each of these two classes is therefore an antichain. Every vertex of a cube of dimension at least three has a two-step inclusion chain above or below it, a contradiction.
+
+[StrongCubes](StrongCubes.lean) includes proofs of the classical strong-shattering bound and extremality criterion. See the [shattering-extremal families literature](https://arxiv.org/abs/1710.03165). [CubeThrough](CubeThrough.lean) and [TripleProjection](TripleProjection.lean) formalize the cube and double-section argument.
+
+### Why the stronger pointwise test fails without tightness
+
+[**Sections.Control.control**](ControlProof.lean) gives an admissible family in every $d\ge3$ with $|F|<|H_d(F)|$ yet $p_{xy}(F)>p_{xy}(H_d(F))$ for a particular co-occurring pair. This refutes the **unrestricted pointwise** version. The summed test on minimal tight families remains open.
+
+Take $Q$ of size at least $2d-1$ and two new points $x,y$. For each $T\subseteq Q$ with $|T|$ successively $d-3,d-2,d-1,d$, take $Q\setminus T$ together with the respective label $\varnothing,\{y\},\{x\},\{x,y\}$. These labels prevent containment. Each member omits at most $d$ points, so the VC bound holds. The two sizes are different and the upper-rank theorem gives strictness. After forgetting $x,y$, the original family has size equal to the sum of four binomial coefficients. A projected shadow set has size between $d-2$ and $d$, so only the last three coefficients are available. See [CutControl](CutControl.lean) for the construction.
+
+## Equivalent remaining problem
+
+[**VCShadow.conjecture_iff_no_residual**](Residual.lean) reduces the full conjecture to the nonexistence of the single family described by `ResidualFamily`. This reduction retains both directions of equality. It uses the earlier [minimal tight family](../../partial-results-20261228/shadows/ShadowTight.lean) and [one-interior-rank theorem](../../partial-results-20261228/shadows/ShadowOneMiddle.lean). A failure of the inequality itself also yields such a family. No proof of nonexistence is asserted.
+
+For the statement in this directory, a **larger member** has size strictly greater than $d+1$. The residual family has all of the following properties at once.
+
+* The actual shadow and family have equal size. Every proper nonempty subfamily has strictly more shadow faces than members. Two different member sizes occur strictly between $d$ and $|\bigcup F|-d$, so at least $2d+3$ points are used.
+* At least $d+4$ members are larger. Removing any $d$ members still leaves a pair sharing a $(d+1)$-face. At the minimum size $m$, some pair of larger-than-$m$ members shares an $m$-face. Three larger members violate the fixed-differences condition below.
+* A nonempty face of size below $d$ has a nonzero signed inclusion moment while all its strict supersets up to size $d$ have zero moments. The bound on the largest member below holds for the same family.
+* The two-rank and end-rank cases split into an invertible incidence matrix or the indicated support obstructions in the code. Singularity is never required as a premise of the original question.
+
+[**VCShadow.conjecture_iff_three**](DimensionTwo.lean) now gives the equivalent problem with $d\ge3$ entirely in Lean. This uses an independent formalization of the known $d=2$ proof in [Zhao and Ge, Theorem 4.4 and Appendix A](https://arxiv.org/pdf/2611.24505#page=10). The mathematical low-dimensional result is theirs.
+
+[SectionTools](SectionTools.lean) uses Mathlib's sections and Pajor inequality. [MarkedPairs](MarkedPairs.lean) proves the marked estimate of Lemma A.2, using the unmarked points as the budget. For any shadow edge $xy$, let $K$ be its common neighborhood, and $D$ the sets $A$ avoiding $x,y$ with both $A+x$ and $A+y$ present. [PairCut](PairCut.lean) proves $|F|+|K|\le |H_2(F)|+|D|$. [PairEquality](PairEquality.lean) shows that at equality $D$ is the full codimension-one layer on $K$. A maximal clique then gives a complete layer on its own support, with no ambient-support assumption. The exact statement is [Sections.dimension_two_shadow](DimensionTwo.lean).
+
+## Two sizes with points outside the upper support
+
+[**VCShadow.two_rank_cut_injective**](TwoRankBound.lean) proves full row rank on the actual $d$-shadow for sizes $d+1$ and $b>d+1$ when every smaller member uses a point outside the union of the larger members. The outside point can depend on the member. This gives the inequality. This result alone does not classify equality. In the reverse direction, any dependence in a two-size family has a nonzero support in which **some smaller member is covered by the union of the larger ones**.
+
+Here is the proof. Write $Q$ for the upper support. Split a rational relation into bottom and upper weights $u,v$. For $|S|\le d$, sum the equations over $d$-sets containing $S$. This gives
+
+$$\binom{d+1-|S|}{d-|S|} M_u(S)+\binom{b-|S|}{d-|S|} M_v(S)=0.$$
+
+The two moments therefore vanish simultaneously. If $S$ uses any outside point both vanish. Choose an active bottom member $A$ minimizing $|U|$ for $U=A\cap Q$. Every proper subset $S$ of $U$ has zero bottom moment. Indeed its mass after excluding all outside points is zero. In inclusion-exclusion all terms involving outside points vanish through order $d$, and higher terms cannot have a contributing bottom member by minimality of $|U|$.
+
+If $M_u(U)=0$, all proper moments inside $A$ vanish and the nonzero weight at $A$ shatters it. Otherwise $U$ is minimal with nonzero upper moment inside $U$. All traces on $U$ occur in upper members, supplying the traces on $A$ avoiding the outside points. Every trace using an outside point has nonzero bottom mass by inclusion-exclusion, again shattering $A$. Both cases contradict the VC bound. Thus only the upper uniform relation remains, and it too vanishes. See [SplitMoments](SplitMoments.lean) and [ExteriorSplit](ExteriorSplit.lean).
+
+## A necessary size restriction for every candidate counterexample
+
+Write $k$ for the number of members larger than $d+1$. If $|H_d(F)|\le |F|$, **every** larger member $B$ satisfies
+
+$$\binom{q}{d+1}\le (q-d+1)k \qquad(d+1\le q\le |B|).$$
+
+Thus a violation of this numerical condition proves strictness outright. Taking $q=d+3$, if $4k<\binom{d+3}2$, the only sizes that can occur in a counterexample are $d+1$ and $d+2$. Both must occur since the uniform case is known. See [bad_rank_window, bad_forces_adjacent and rank_window_strict](RankWindow.lean).
+
+For the underlying local bound take any $Q$ containing no bottom member, where the bottom family $L$ consists of the $(d+1)$-members. Put $M_Q=(H_d(F)\setminus H_d(L))\cap\binom Qd$. Then
+
+$$|L|+|H_{d+1}(F)\cap\binom Q{d+1}|\le |H_d(F)|+|M_Q|(|Q|-d)$$
+
+for $|Q|\ge d$. Discard rows containing a face in $M_Q$. For distinct surviving rows $X,Y$, delete from $Y$ one point outside $X$. The remaining $d$-face is covered by a member of $L$ with its extra point outside $Q$. Hence the trace on $X$ is realized in $F$. Every surviving row is therefore independent of the other surviving rows together with $L$, by the vanishing-moment argument. Each discarded face in $M_Q$ costs at most $|Q|-d$ rows. See [WitnessedRows](WitnessedRows.lean).
+
+If $|H_d(F)|\le |F|$, then $|M_Q|\le k$ since $|H_d(L)|\ge |L|$. Any $q$ points of a larger member give an admissible $Q$ with every $(d+1)$-row present. Substitution gives the first display.
+
+## Arbitrarily many larger members with private omissions
+
+[**VCShadow.private_omissions_shadow**](OmissionClassification.lean) proves both conclusions when every larger member misses a point present in every other larger member. No condition of this kind is imposed on the $(d+1)$-members. In the same file, **fixed_differences_shadow** gives both conclusions under the weaker assumption that whenever $B,C$ are larger members and $|B\setminus C|\ge2$, every larger member other than $C$ contains $B\setminus C$. The latter case reduces to private omissions or a star.
+
+The quantitative step [FrameOn.shadow_defect](OmissionBound.lean) applies if on $q>d+1$ points $Q$ the larger members realize every one-point deletion, each uniquely. Let $L$ be the family of $(d+1)$-members and $M=H_d(F)\setminus H_d(L)$. Then
+
+$$|L|+\binom{q}{d+1}\le |H_d(F)|+\binom{|M|}{2}.$$
+
+Keep those $(d+1)$-subsets of $Q$ containing at most one member of $M$. Every discarded set is a union of two members of $M$. On any kept set $X$, each kept row $Y$ has a trace realized by $F$. For an adjacent pair use the one-point deletion omitting the point in $X\setminus Y$. Otherwise at least one deletion from $Y\setminus X$ leaves a $d$-face covered by a member of $L$. Its extra point must lie outside $Q$ by incomparability. This gives the desired trace. See [ManyOmissions](ManyOmissions.lean). Consequently all kept rows are independent modulo the bottom rows.
+
+For private omissions take $q$ equal to the number of larger members. In a minimal tight family with $d\ge2$ and $q\ge d+4$, one has $|M|\le q-1$ by strictness on $L$, which cannot be empty since $\binom qd>q$. The displayed bound contradicts $\binom q{d+1}\ge\binom q3>q+\binom{q-1}2$. The smaller cases follow from the results below.
+
+## At most $d+3$ larger members
+
+[**VCShadow.few_large_three_shadow**](FewLargeThree.lean) proves the actual-shadow inequality and the full equality equivalence on arbitrary support when at most $d+3$ members have size greater than $d+1$. This includes arbitrarily many $(d+1)$-members. The small parameter $d=1$ uses the earlier link result. Here are the steps for $d\ge2$.
+
+* Take a minimal tight family. The cases with at most $d+2$ larger members are treated below. Suppose there are exactly $d+3$. For a private $(d+2)$-face $U$ in a larger member $B$, another larger member $C$ cannot meet $U$ in at most $d$ points. Otherwise extend $U\cap C$ to a $d$-set $P$ in $C$. Deleting $C$ preserves coverage of $P$, giving a different member $A$ containing it. Choose $x\in C\setminus A$ and $y\in C\setminus(P+x)$. The rows $P+x,P+y$ both project onto $U$ just as $C$ does. On the first row, $A$ witnesses the trace of the second. Thus both can be adjoined before all $d+2$ facets of $U$, giving $d+4$ additional rows. See [TwoExtra](TwoExtra.lean).
+* If $B\setminus C$ has at least two elements, every other larger member except $C$ must contain that whole difference. Indeed if $D$ misses a point there, mark it and a second point of the difference. Mark one point of $B$ outside each remaining larger member. At most $d+2$ points suffice and extending to $U$ contradicts the previous step. See [SharedDrops](SharedDrops.lean).
+* [Frame](Frame.lean) shows that either the larger members are a star (excluded below), or each misses a point present in all the others. This gives $d+3$ distinct points $Q$ with all the single-point deletions of $Q$ realized as traces of larger members. Every $(d+1)$-subset of $Q$ lies in a larger member, so no bottom member is inside $Q$.
+* At most $d+3$ shadow faces are absent from the bottom shadow, by tightness. Each $d$-set inside $Q$ has $3d>d+3$ distinct one-point swaps there. Applying this twice gives two adjacent bottom-shadow faces $P,R$ inside $Q$. See [FrameCounting](FrameCounting.lean).
+* Pick $x\in Q\setminus(P\cup R)$ and $U=Q\setminus\{x\}$. This $U$ is private. The rows $P+x,R+x$ project to $P,R$ on $U$, witnessed by bottom members that leave $Q$. The larger member missing the sole point of $P\setminus R$ witnesses their mutual trace. The same two-extra-row argument contradicts tightness. See [FrameExclusion](FrameExclusion.lean).
+
+## A small vertex cover of the overlap graph
+
+[**VCShadow.overlap_cover_shadow**](OverlapCover.lean) proves the inequality and equality equivalence if removing at most $d$ members leaves pairwise intersections of size at most $d$. Equivalently, draw an edge for each pair sharing a $(d+1)$-face. This graph has a vertex cover of size at most $d$ in the case proved here. The conclusion counts the entire original family. The number of edges and the number of larger members are unrestricted.
+
+Pass to a minimal tight family and write $G$ for the retained members. If $G$ has only $(d+1)$-members, the few-larger-members result applies. Otherwise choose a larger $B$ in $G$. Pick a point in $B$ outside each discarded member and extend to a $(d+2)$-face $U$ inside $B$. Only $B$ contains $U$.
+
+Give the points of $B$ highest priority and truncate the other retained members to size $d+1$ as below. These rows are distinct and their traces on $U$ are unchanged. By tightness each $d$-face in $U$ still has a witness after removing $B$. The [facet lemma](PrivateFace.lean) adjoins all $d+2$ facets of $U$, disjoint from the chosen rows. This gives $|G|+d+1$ independent rows on the actual shadow, contradicting tightness. In particular any counterexample requires vertex cover number at least $d+1$.
+
+## No bound on the number of larger members
+
+[**VCShadow.disjoint_m_faces_shadow**](DistinctFaces.lean) proves both parts for any $m>d$ with all member sizes at least $m$, provided any two distinct members **larger than** $m$ intersect in fewer than $m$ points. There is no bound on the number or sizes of these members. In particular $m$ can be the minimum member size. Incomparability gives the same intersection condition for pairs involving an $m$-member. This case and the result with few larger members are complementary.
+
+The main ingredient [top_independent](TopRows.lean) works without the intersection assumption. Order the ground set and keep the highest $m$ points of each member. The **distinct** resulting rows on $d$-faces are independent. In the support of a dependence, take an output $X$ maximizing its smallest point. Every other output in that support has lost only points below the minimum of $X$. Thus all traces on $X$ already occur in the original family. On a uniform layer all moments through order $d$ vanish. A minimal nonzero moment inside $X$ would force a shattered set larger than $d$ in the original family. But the moment on $X$ is exactly its own nonzero coefficient. See [UniformPivot](UniformPivot.lean).
+
+For strictness pick a member $B$ larger than $m$, assuming at least two members. Give its points highest priority and truncate all the other members. The intersection bound prevents collisions and ensures all these outputs retain their whole intersection with $B$. Choose another member $A$ maximizing $|B\cap A|$ and $z\in B\setminus A$. Put $T=(B\cap A)\cup\{z\}$. Only $B$ contains $T$. Take an $m$-subset $Y$ of $B$ containing $B\cap A$ but omitting $z$, and another $m$-subset $X$ of $B$ containing $T$.
+
+First adjoin $Y$. All old rows have realized traces on $Y$, so the same moment argument preserves independence. Next adjoin $X$. All old rows have realized traces on $T$, including the row $Y$ whose trace is witnessed by $A$. Only $X$ contains $T$, so again independence persists. These are $|F|+1$ rows whose columns lie in the actual shadow. The formalized uniform result handles the remaining case. This does not require the original mixed-size incidence matrix to have full row rank.
+
+## Bound and equality when at most $d+2$ members are larger than $d+1$
+
+[**VCShadow.few_large_two_shadow**](FewLarge.lean) proves both parts of the conjecture in this range on arbitrary support. The number of $(d+1)$-members is unrestricted. The new proof finishes the boundary case left by the clique reduction below.
+
+In a minimal tight family with exactly $d+2$ larger members, each ordered pair of distinct larger members has difference of size one. If there are no bottom members this is a uniform family. Otherwise some bottom member $A$ and larger member $B$ intersect in a $d$-set $P$, by the cut property of a minimal tight family. No other larger member $C$ can contain $P$. Indeed choose $z\in C\setminus B$ and a private $(d+2)$-face $U$ in $B$. The row $P+z$ projects onto $U$ just as $A$ does. It would give an extra row in addition to all the facets of $U$.
+
+Each of the $d+1$ larger members other than $B$ therefore misses a point of $P$. Two miss the same point. Adjacency forces every larger member to contain the common core left by deleting that point from $B$. See [StarReduction](StarReduction.lean).
+
+[**VCShadow.star_strict**](ExtensionRows.lean) excludes this configuration even with arbitrarily many larger members, provided there are at least two. If these are $S+i$ for distinct $i$ outside $S$, take $W\subset S$ of size $d$ and $x\in S\setminus W$. Adjoin the rows $W+i$ for every such $i$ and also $W+x$ to the bottom rows. On $W+i$ all other new rows have trace $W$, witnessed by a different larger member. The full trace is witnessed by $S+i$. Thus a dependence using $W+i$ would shatter it in the original family. Removing these rows from consideration leaves only $W+x$ and the bottom rows, which are again independent. This proves strictness by counting the extra row. The more general `extension_bound` only requires suitable witnesses for the extensions of one $d$-face.
+
+## Intermediate clique reduction
+
+[**VCShadow.few_failure_clique**](UpperClique.lean) shows that if the full conclusion fails with at most $d+2$ larger members, there are exactly $d+2$ of them and every two distinct larger members differ by exactly one point in each direction. In particular the full conclusion holds in this range if their sizes vary, or two of them are at exchange distance greater than one. This is a necessary condition only.
+
+Suppose $B,C$ are larger members with $|B\setminus C|\ge2$ in a minimal tight family. Reserve two points of $B\setminus C$ and one point of $B$ outside each of the other larger members except $B,C$. Extend the reserved points to $U\subseteq B$ of size $d+2$. As before, $U$ is private to $B$. Now $|C\cap U|\le d$. Some $(d+1)$-subset $X$ of $C$ retains the entire intersection but is not contained in $U$. Adjoin $X$ to the original small members first. A dependence using it would shatter $X$ in the original family. Since $X$ has the same trace on $U$ as $C$, we can still adjoin all $d+2$ facets. This gives $d+3$ additional independent rows. See [ExtraProjection](ExtraProjection.lean). In a counterexample the minimal tight subfamily must already use all $d+2$ larger members by the unrestricted support theorem below.
+
+## Unrestricted support with at most $d+1$ larger members
+
+[**VCShadow.few_large_shadow**](FreeSupport.lean) proves the actual-shadow bound and the equality equivalence whenever at most $d+1$ members have size greater than $d+1$. There is **no restriction** on the support, sizes of these larger members, or number of $(d+1)$-members. This supersedes the transversal requirement in the earlier argument below.
+
+The main tool is [adjoin_facets](PrivateFace.lean). Take a $(d+2)$-set $U$ contained in a member of $F$. Suppose for each $d$-subset $P$ of $U$ there is a member containing $P$ but missing some point of $U$. Start with independent $(d+1)$-rows whose traces on $U$ occur in $F$. Adjoining all $(d+1)$-subsets of $U$ preserves independence on the $d$-columns.
+
+Indeed, in the support of a row dependence every participating facet $X$ of $U$ would be shattered by that support. Choose a missing trace on $X$ in $F$. Only another facet $Y$ in the support could supply it. Their intersection $P$ has size $d$. By hypothesis a member containing $P$ misses a point of $U$. Since it cannot have trace $P$ on $X$, its trace on $U$ must be exactly $X$. This works for every participating facet. Now all traces of the support on $U$ occur in $F$, contradicting shattering of $X$. A dependence on the initial rows alone was excluded.
+
+Apply this in an inclusion-minimal subfamily with at least as many members as shadow faces. Deleting a member preserves the shadow. If there is a larger member $B$, pick one point in $B$ outside each other larger member by incomparability. Extend these at most $d$ points to a $(d+2)$-set $U$ in $B$. Only $B$ contains $U$, so deletion of $B$ provides the required witnesses for every $P$. The original $(d+1)$-members give independent rows. Adjoining the $d+2$ facets now exceeds the size of the actual shadow, a contradiction. The uniform theorem and saturation conclude the classification. The local lemma itself places no limit on the number of larger members.
+
+## Earlier proof using external transversals
+
+**Both the inequality and the equality classification hold** if there are at most $d+1$ members of size greater than $d+1$ and all but at most one of these larger members $C$ have a set $E_C$ of at most $d+1$ points outside $C$ meeting every other member. The number of members of size $d+1$ is unrestricted. In particular, on at most $2d+3$ points the second assumption is automatic by taking $E_C=Q\setminus C$. Opposite pairs are allowed. In the general version the ground set can be arbitrarily large.
+
+Here is the proof. If a nonempty family has at least as many members as shadow faces, take an inclusion-minimal such subfamily. It has equality and deleting any member preserves the shadow. The hypotheses above pass to this subfamily. Suppose it contains a larger member $B$, choosing the exceptional one if present.
+
+For each of the at most $d$ other larger members $C$, use the indicated $E_C$. When $|E_C|=d+1$, fix a missing trace $P_C$ there. It is nonempty since $C$ realizes the empty trace. For each member $A\ne C$, mark a point in $A\cap E_C$, choosing one outside $P_C$ if $P_C\subseteq A\cap E_C$. Retaining the point when shrinking $A$ preserves both nonemptiness of the trace and avoidance of $P_C$. If $|E_C|\le d$ only nonemptiness matters.
+
+Extend the marks in $A$ to a $d$-set $W_A\subset A$. Choose a representative $Y_A$ of size $d+1$ between $W_A$ and $A$. For $B$ choose two distinct representatives $Y,Z$ extending $W_B$. All representatives are distinct by the marked points and the antichain condition. Some other member contains $W_B$ because deletion preserves the shadow. It cannot be a tested larger member, so it has size $d+1$ and meets $B$ exactly in $W_B=Y\cap Z$.
+
+The representatives have independent incidence rows on the actual $d$-shadow. Indeed, take the support of a nonzero relation. All moments through order $d$ vanish by uniformity. For each tested $C$, the mass of the empty trace on $E_C$ is zero. For $|E_C|=d+1$ this follows since a nonzero top moment would give all traces by inclusion-exclusion, including the missing one. The only representative avoiding $E_C$ is $Y_C$, so it has coefficient zero. The remaining support consists of original small members and possibly $Y,Z$. Every supported representative is shattered by the support. On $Y$ all those traces are already realized by the original family, since $B$ supplies the full trace and the member meeting $B$ in $W_B$ supplies the trace of $Z$. The same argument excludes $Z$, then the VC bound excludes a relation on the original small members alone.
+
+This gives an extra independent row, contradicting equality. The minimal family therefore has only size $d+1$. Apply the formalized uniform theorem and the saturation of a complete layer to conclude for the original family. The argument uses a different matrix from the full row rank conjecture for the original members.
+
+The exact statements are [sparse_shadow and short_sparse_shadow](SparseClassification.lean). The other modules are [Fence](Fence.lean), [Representatives](Representatives.lean) and [SparseUpper](SparseUpper.lean). This proves a sufficient condition, so in particular a counterexample on $2d+3$ points must have at least $d+2$ larger members.
+
+## A necessary condition for a row dependence
+
+Assume $|Q|>2r$ and each member has size $r$ or at least $|Q|-r$. This rank condition is automatic for $|Q|=2d+3$. The following result strengthens the [previous no-opposite-pair criterion](../../partial-results-20261228/shadows/ShadowEndRanks.lean).
+
+If the rational incidence rows on $H_d$ are dependent, **one and the same subfamily** $G$ must satisfy all three conditions below.
+
+1. Some $r$-member and its complement in $Q$ both belong to $G$.
+2. The $r$-shadow of $G$ shatters **every** $r$-member of $G$.
+3. Every $d$-face of $G$ belongs to at least two members of $G$.
+
+Take $G$ to be the support of a nonzero relation. The previous criterion gives the first condition. For the second, spread each weight $u_B$ evenly over the $r$-sets in $B$, giving each $u_B/(|B|-d)$. This preserves the vanishing moments of order $d$ and makes all lower moments vanish as well. By incomparability each original $r$-member keeps its nonzero coefficient. Inclusion-exclusion gives a nonzero signed mass at every trace on it. The third condition follows from the original equations.
+
+Consequently full row rank, hence $|F|\le |H_d|$, holds if the $r$-shadow fails to shatter the smaller member of each opposite pair. For example two disjoint complementary members of sizes $r,r+1$ with $r\ge2$ satisfy this test. The criterion also permits peeling members using conditions 2 and 3 before checking condition 1. Existence of such a subfamily by itself would establish neither dependence nor a counterexample.
+
+See [TraceCore](TraceCore.lean) and [ActiveRanks](ActiveRanks.lean), especially `VCShadow.dependence_collision`, `traceSafe_injective` and `short_traceSafe_bound`. The distinction between the rank strengthening and the cardinality problem is discussed in [Bai, §19](https://zenodo.org/records/25558364). The previously published formalization [here](../../partial-results-20261228/shadows) supplies the definitions and the disjointness argument.
+
+The results on this page are distinct from the small-shadow, asymptotic and weighted-uniform bounds discussed by [555tery](https://github.com/lefttosolve2/open-math-agents/pull/163449#issuecomment-7323737392) and the [ambient-size theorem of Ge, Wang, Xu and Zhang](https://arxiv.org/abs/2611.06860). We make no priority claim.
+
+## Unit petals from a small support excess in VC dimension one
+
+Let an antichain of VC dimension at most one have $N$ members on at most $N+s$ points, with $s\ge0$. For any $r\ge2$, if
+
+$$N>(r-1)(2s+3)+s+2,$$
+
+then [**Columns.slack_petals**](SlackPetals.lean) finds $r$ rows obtained by adding one distinct point to a common core, or by deleting one distinct point from a common set. All pairs differ by one exchange. The second orientation is a sunflower after complementation. No uniformity is assumed in the initial family. This complements the uniformity-based thresholds of [Fox, Pach and Suk](https://doi.org/10.4230/LIPIcs.SoCG.2021.37) and [OpenAI group 379](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/379.md).
+
+Fix a reference row and orient each coordinate as the set of rows differing from the reference there. These columns are laminar by VC dimension one. Assign each nonreference row a smallest column containing it. The assignments are injective. Every assigned nonsingleton column has a maximal proper assigned subcolumn. Their owners differ in at least two coordinates by incomparability. One of those coordinates is unassigned and has the original assigned column as its least strict assigned ancestor. Thus these charges are distinct.
+
+At least $N-s-2$ rows now have a private signed coordinate. After removing these private coordinates, at most $2s+2$ points remain, giving at most $2s+3$ different traces. Rows in a common trace class differ only in their own two private coordinates and must exchange them. See [RootedColumns](RootedColumns.lean), [PrivateColumns](PrivateColumns.lean) and [SinglePetals](SinglePetals.lean).
+
+### Forcing the addition orientation
+
+[**Columns.positive_petals**](OrientedPetals.lean) gives actual single-point petals with no complementation. Assume each point occurring in the rows has a forbidden partner in the given ground set, with which it never occurs. The partners can be chosen so that no point is used as a partner more than $t$ times. Under the preceding VC-one and size assumptions, it suffices that
+
+$$N>(r-1)(2s+3)+(t+1)(s+1)+1.$$
+
+Indeed a negative leaf is a point omitted just once. A point forbidden with it can only occur in the exceptional row. Its index must be unassigned, as that row was already assigned the negative coordinate. This charges at most $t(s+1)$ negative leaves to at most $s+1$ unassigned positions. The positive leaves in the same trace class have a common core, even retaining the negative coordinates. The same estimates give $|A|\le(t+2)(s+1)$ for any row taken as the reference.
+
+## A test of sunflower and cover data
+
+[**Probe.comparison**](ProbeComparison.lean) compares two *admissible* antichains. They are controls for a possible proof method. Neither contradicts the conjecture.
+
+| Statistic | First family | Second family |
+|---|---:|---:|
+| Support size, number of members, uniform size, VC dimension | 28, 8, 4, 1 | 28, 8, 4, 1 |
+| Sizes of the two nonempty pairwise intersections | 3, 1 | 2, 2 |
+| Integral and fractional expectation thresholds of the upward closure | 1/2, 1/2 | 1/2, 1/2 |
+| Actual 3-shadow | 31 | 32 |
+| Unordered single-point exchanges | 1 | 0 |
+
+[PetalProbe](PetalProbe.lean) gives the sets and exact kernel computations. [PetalPatterns](PetalPatterns.lean) proves the hypotheses and that **every** selection of at least three indices is a sunflower in the first family exactly when it is one in the second. There is no triple intersection, so only the empty-core selections qualify. [OpenAI group 379](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/379.md) guarantees a sunflower in sufficiently large uniform families for a fixed petal count. Here even the full index pattern for those petal counts fails to determine the two requested statistics.
+
+For the thresholds we use the [group 175 conventions](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/TalagrandExpectationThreshold.lean) including the empty set. The direct certificate in [CoverCost](CoverCost.lean) and [ProbeComparison](ProbeComparison.lean) works for any eight distinct four-sets with each point in at most two of them. At $p=1/2$ the eight generators cover their upward closure at cost $1/2$. For $p>1/2$, every test set $S$ lies in strictly fewer than $16p^{|S|}$ generators. Summing the eight fractional cover constraints gives cost strictly above $1/2$. This is a direct calculation on the original cover constraints. Neither comparison theorem nor any external proof placeholder is imported. The optional [exact enumeration](probe.py) uses only the Python standard library.
+
+## Checks
+
+Run `python3 replay.py` here with Lean 4.33.1 on PATH and [Mathlib](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) and its dependencies on LEAN_PATH. The script builds the local import closure in a fresh directory. The author-side build from source and the printed axiom checks use only `propext`, `Classical.choice` and `Quot.sound` for the named results. No independent review or platform acceptance is claimed.

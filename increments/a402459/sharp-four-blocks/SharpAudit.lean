@@ -1,0 +1,30 @@
+import SharpChecks
+
+#print axioms SharpFour.wt_eq_add
+#print axioms SharpFour.cat12
+#print axioms SharpFour.cut12
+#print axioms SharpFour.wt_two
+#print axioms SharpFour.wt_cross12
+#print axioms SharpFour.shifted_cross12
+#print axioms SharpFour.wt_sq12
+#print axioms SharpFour.wt_sq_binary
+#print axioms SharpFour.wt_cross_binary
+#print axioms SharpFour.middle_both
+#print axioms SharpFour.middle_both_binary
+#print axioms SharpFour.lower_binary
+#print axioms SharpFour.upper_binary
+#print axioms SharpFour.budgets_both
+#print axioms SharpFour.budgets_binary
+#print axioms SharpFour.core_opt
+#print axioms SharpFour.optimize_sharp
+#print axioms SharpFour.optimize_binary
+#print axioms SharpFour.rational_sharp
+#print axioms SharpFour.rational_binary
+#print axioms SharpFour.square_profile_sharp
+#print axioms SharpFour.square_profile_binary
+#print axioms SharpFour.dense_sharp
+#print axioms SharpFour.dense_binary
+#print axioms SharpFour.dense_digit_type
+#print axioms SharpFour.long_word_sharp
+#print axioms SharpFour.long_word_binary
+#print axioms SharpFour.first_sharp

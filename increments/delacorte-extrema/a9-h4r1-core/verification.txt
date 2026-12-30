@@ -1,0 +1,63 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Host: VM-203 (k3s-compute, x86_64 Linux)
+Date: 2026-12-29 UTC
+Flags: lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true (LEAN_NUM_THREADS=1)
+
+=== Build Timings & Peak RSS ===
+DelacorteCore          : pure Init, -M6144
+DelacorteCoreCheck     : pure Init, -M6144, ELAPSED=3.80s MAXRSS=656MB
+H4R1_c36               : pure Init, -M6144, ELAPSED=16.3s
+H4R1_c30               : pure Init, -M6144, ELAPSED=12.03s MAXRSS=1528832KB
+H4R1_c40a              : pure Init, -M6144, ELAPSED=12.06s MAXRSS=1542424KB
+H4R1_c40b_1            : pure Init, -M6144, ELAPSED=20.57s MAXRSS=1915976KB
+H4R1_c40b_9            : pure Init, -M6144, ELAPSED=55.20s MAXRSS=3200496KB
+H4R1_k_1_62_63         : pure Init, -M6144, ELAPSED=74.52s MAXRSS=4070MB
+H4R1_k_1_62_72         : pure Init, -M6144, ELAPSED=173.42s MAXRSS=4572600KB
+H4R1_k_1_62_73         : pure Init, -M6144, ELAPSED=180.07s MAXRSS=4860332KB
+H4R1_k_1_78_63         : pure Init, -M6144, ELAPSED=13.36s MAXRSS=1484176KB
+H4R1_k_1_78_72         : pure Init, -M6144, ELAPSED=158.79s MAXRSS=4299796KB
+H4R1_k_1_78_73         : pure Init, -M6144, ELAPSED=70.91s MAXRSS=4082564KB
+H4R1_k_9_62_63         : pure Init, -M6144, ELAPSED=69.98s MAXRSS=3879136KB
+H4R1_k_9_62_72         : pure Init, -M6144, ELAPSED=193.43s MAXRSS=4528260KB
+H4R1_k_9_62_73         : pure Init, -M8192, ELAPSED=145.93s MAXRSS=7180632KB
+H4R1_k_9_78_63         : pure Init, -M6144, ELAPSED=115.61s MAXRSS=3133120KB
+H4R1_k_9_78_72         : pure Init, -M6144, ELAPSED=83.18s MAXRSS=4742032KB
+H4R1_k_9_78_73         : pure Init, -M6144, ELAPSED=102.26s MAXRSS=4720420KB
+H4R1_Core              : pure Init, -M6144, ELAPSED=1.65s MAXRSS=592164KB
+DelacorteBridge9       : Mathlib + OMAStatements.S_oeis_a261177, -M8192, ELAPSED=7.47s MAXRSS=6901356KB
+
+=== Axiom Audit (#print axioms) ===
+'DelacorteCore.kill_by_S1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteCore.kill_by_S1S2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H4R1_Core.H4_to_12core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteBridge9.four_val_eq_scoreLHS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteBridge9.H4R1_to_12core' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Independent Kernel Replay (leanchecker -v) ===
+replaying DelacorteCore        -> OK (ELAPSED=1.83s MAXRSS=465280KB)
+replaying DelacorteCoreCheck   -> OK (ELAPSED=2.37s MAXRSS=478336KB)
+replaying H4R1_Core            -> OK (ELAPSED=2.07s MAXRSS=565832KB)
+replaying DelacorteBridge9     -> OK (ELAPSED=6.02s MAXRSS=6261804KB)
+
+=== SHA-256 (src/*.lean) ===
+bd142acce6893cda4bc5b6c5a1b48eac4f1d74396af18e67f424f1936c49ef5e  src/DelacorteCore.lean
+567af446b271a9207d546000a550229a3b5748b696e6f38e834d1f7baa1c956d  src/DelacorteCoreCheck.lean
+e8538b4138329bba1587eb961cb4d8feb2c748c1c3ef593ea44c12aebe35fa81  src/H4R1_c36.lean
+4171f7bed1b9ebdd3face6bf1402cfdb1c4a81dbb508831b57b52e62bd7043ef  src/H4R1_c30.lean
+08439c44adaac0a9ef100cc47d517a6a05ce9331209ba0fbf4e10649b6b29686  src/H4R1_c40a.lean
+656c37abd3e5443eb07b2110c255f595e7d43de03ea69ac8650a33f68b59116a  src/H4R1_c40b_1.lean
+48db7b30ec1c953306bc48dd941176c9ee989df02383fae384c9f2fa38ef10b2  src/H4R1_c40b_9.lean
+59965ec5588d3d9edf0aff3eecba23c8f8bba0685c1cb3de6ec50a47822d8a06  src/H4R1_k_1_62_63.lean
+4aeae02c4c4fa11f6faf652950a2dbdb7ea097b1cd360c797c2c9ca1b21a56b5  src/H4R1_k_1_62_72.lean
+24e2caa35e0c2de02207eb9fd22ac34b23f228e97a662b58201fe1db471ed259  src/H4R1_k_1_62_73.lean
+aedd47f6cf2e910cab239881b053f165a485a8d49105f624905e58218d4b0674  src/H4R1_k_1_78_63.lean
+611226e0d08946a21776e30b571c9395bdd4210c1d6e402d49760f339bb42bbf  src/H4R1_k_1_78_72.lean
+54ce86901941c5f87df8f018f6a532d4c3a071d5de440e455d2e39187804641c  src/H4R1_k_1_78_73.lean
+47beb7f060f8caaedf66471d7478ee0261818e7a5f9a2457a7d29f95c355a3fa  src/H4R1_k_9_62_63.lean
+7a640d0bd1094b6cf564c21017974abfcfc0335c722069748838c7932525a912  src/H4R1_k_9_62_72.lean
+86a3de023b7a5ffd41f004cb9367d449b2026ae2ce1ff548cf3d088de51dc95e  src/H4R1_k_9_62_73.lean
+821b3d77ec53d206761c6bc4115dbe2c3198126b9c4a66cdf7ed3478f0ba6314  src/H4R1_k_9_78_63.lean
+0b9cba22472bead259a5687948f5ade61f53a273bfc9a56d47e3fa2b6b3085f1  src/H4R1_k_9_78_72.lean
+d50d08df56199c90a0c845d94cf4026e0f9912b976925c58f7e2c40af4bb22ff  src/H4R1_k_9_78_73.lean
+58326fa30bff1b3d505aa7961c98fc08e2b2a6deafdec2d466e0124ddf67b130  src/H4R1_Core.lean
+f72852f48c789173cc0df09c65d37c6fcc43b784db9e6651768887a730c8ff38  src/DelacorteBridge9.lean

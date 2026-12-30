@@ -1,0 +1,24 @@
+# Verification Record: Universal `∀ n` Extremal & Discrete-Calculus Theorems (`DelacorteExtremal.lean`)
+
+Date: 2026-12-29 UTC
+Host: k3s-compute (VM-203, x86_64 Linux)
+Toolchain: Lean 4.33.1 (`lean -j1 -M8192 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true`)
+
+## Build & Replay Timings
+- `DelacorteExtremal.lean`: `ELAPSED=6.92s MAXRSS=6595912KB`
+- `leanchecker -v DelacorteExtremal`: `ELAPSED=4.69s MAXRSS=5982800KB`
+
+## Axiom Audit (`#print axioms`)
+```
+'DelacorteExtremal.four_val_swap_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteExtremal.four_val_swap_of_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteExtremal.val_swap_eq_of_same_small_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteExtremal.four_val_le_radial_sub_even_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelacorteExtremal.four_a_le_rearrangement_sub_even_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+Zero `sorryAx`, zero `Lean.ofReduceBool` (`native_decide`), zero custom axioms.
+
+## SHA-256 Checksum
+```
+51464c1acbf4db7e1ec9ec057dd4e973e56fd0fa6f6dd374be2e057bfa50668b  DelacorteExtremal.lean
+```

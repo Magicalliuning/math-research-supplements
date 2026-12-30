@@ -1,0 +1,13 @@
+ALL 3 FINAL FIXES APPLIED CLEANLY!
+Atomically acquired lock: /root/数学笔记/2026-12-28-Codex分层研究/新流程/执行/locks/cpu-11.lock at 21:57:09Z
+=== 1. STRICT COMPILE R3_H2_R2_H2_R1_H2_R1 ===
+7c60a6ef0bc7c7ffb364a8ac1a81fd6409334d38ac9c425d9424218ffb2ee756  /root/数学笔记/2026-12-29-Berry双臂归约/run_h2_r1/OMAReductions/R_finance_berry_two_armed_bandit_R3_H2_R2_H2_R1_H2_R1.lean
+ELAPSED=579.44s MAXRSS=7272816KB
+=== 2. AXIOM & SIGNATURE AUDIT R3_H2_R2_H2_R1_H2_R1 ===
+OMA.R_finance_berry_two_armed_bandit_R3_H2_R2_H2_R1_H2_R1.main : OMA.R_finance_berry_two_armed_bandit_R3_H2_R2_H2_R1_H2_R1.H1 →
+  OMA.R_finance_berry_two_armed_bandit_R3_H2_R2_H2_R1_H2_R1.H2 → OMA.R_finance_berry_two_armed_bandit_R3_H2_R2_H2_R1.H2
+'OMA.R_finance_berry_two_armed_bandit_R3_H2_R2_H2_R1_H2_R1.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT_ELAPSED=54.72s MAXRSS=6737688KB
+=== R3_H2_R2_H2_R1_H2_R1_PASSED ===

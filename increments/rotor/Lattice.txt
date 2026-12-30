@@ -1,0 +1,7 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+4a7b82979928352558d26820286cc75ea0ad3821dd4153a66af4c470593ac95d  Lattice.lean
+'RotorCycles.domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorCycles.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorCycles.clock_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorCycles.static_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

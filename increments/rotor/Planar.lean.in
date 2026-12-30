@@ -1,0 +1,100 @@
+import OMAReductions.R_oeis_a402155_R1_H4_R1
+import Mathlib
+
+/-!
+# Fixed nonzero targets via marginal energies of compact integer currents
+
+Credit: @Magicalliuning (Liuning Peng) with OpenAI Codex (GPT-6).
+Lean proof of H1 and H2 at
+https://github.com/Magicalliuning/math-research-supplements/tree/dfea59907d84d8b4f5e6ba4c4cd1a39194ddb58a/increments/rotor
+Source: https://oeis.org/A402155 and https://oeis.org/A402155/a402155.txt.
+Uses Ho2ru's variational principle from Left to Solve board note 2743439.
+The amplification below adapts @Zihanbubu's origin argument to all targets.
+
+Use the integer grid above a grounded line. For a dual edge (b,x,y),
+true denotes the physical south edge from (x+1,y+1), and false the
+physical east edge from (x,y+1). The admissible K have finite support
+and divergence n at (0,1), zero elsewhere above the line. P minimizes
+the energy after adding an edge vector w, keeping the constraints on K.
+M is the change for one unit of extra current on the edge at m.
+
+H1 compares M to twice the true landing count with a universal error 1.
+H2 is the square-root envelope at nonzero targets.
+H3 isolates an integer optimization problem with no walkers, real
+probabilities or fixed domain cutoff. Its bound may depend on m.
+-/
+
+namespace OMA.R_oeis_a402155_R1_H4_R1_H2_R2
+open OMA.S_oeis_a402155
+
+def H1 : Prop :=
+  let P (n : ℕ) (w : Bool × ℤ × ℤ → ℤ) :=
+    sInf {p : ℤ | ∃ K : Bool × ℤ × ℤ → ℤ,
+      ((∃ S : Finset (Bool × ℤ × ℤ), ∀ e, K e ≠ 0 → e ∈ S ∧ 0 ≤ e.2.2) ∧
+       ∀ x y : ℤ, 0 ≤ y →
+        K (false,x+1,y) - K (false,x,y) + K (true,x,y) - K (true,x,y+1) =
+          if x = -1 ∧ y = 0 then (n:ℤ) else 0) ∧
+      (∑ᶠ e, ((K e + w e)^2 - (if e.1 then 0 else 1)*(K e + w e))) = p}
+  let M (n : ℕ) (m : ℤ) := P n (fun e => if e = (true,m-1,0) then 1 else 0) - P n 0
+  ∀ (n : ℕ) (m : ℤ), |M n m - 2*(c n m:ℤ)| ≤ 1
+
+def H2 : Prop :=
+  ∀ m : ℤ, m ≠ 0 → ∃ K : ℝ, 0 ≤ K ∧ ∀ n : ℕ, ((c n m:ℝ) - n*q m)^2 ≤ K*n
+
+def H3 : Prop :=
+  let P (n : ℕ) (w : Bool × ℤ × ℤ → ℤ) :=
+    sInf {p : ℤ | ∃ K : Bool × ℤ × ℤ → ℤ,
+      ((∃ S : Finset (Bool × ℤ × ℤ), ∀ e, K e ≠ 0 → e ∈ S ∧ 0 ≤ e.2.2) ∧
+       ∀ x y : ℤ, 0 ≤ y →
+        K (false,x+1,y) - K (false,x,y) + K (true,x,y) - K (true,x,y+1) =
+          if x = -1 ∧ y = 0 then (n:ℤ) else 0) ∧
+      (∑ᶠ e, ((K e + w e)^2 - (if e.1 then 0 else 1)*(K e + w e))) = p}
+  let M (n : ℕ) (m : ℤ) := P n (fun e => if e = (true,m-1,0) then 1 else 0) - P n 0
+  ∀ m : ℤ, m ≠ 0 → ∃ D : ℕ, ∀ n : ℕ, |M (2*n) m - 2*M n m| ≤ D
+
+theorem main : H1 → H2 → H3 → OMA.R_oeis_a402155_R1_H4_R1.H2 := by
+  intro approx envAll test m hm
+  obtain ⟨K,hK,env⟩ := envAll m hm
+  obtain ⟨B,bound⟩ := test m hm
+  let D : ℕ := (B+3)/2
+  have hd (n : ℕ) : |(c (2*n) m:ℤ) - 2*(c n m:ℤ)| ≤ D := by
+    have h := abs_le.mp (approx n m)
+    have h' := abs_le.mp (approx (2*n) m)
+    have b := abs_le.mp (bound n)
+    rw [abs_le]
+    unfold D
+    omega
+  let E (j : ℕ) : ℝ := (c j m : ℝ) - j * q m
+  have step (j : ℕ) : 2 * |E j| ≤ |E (2*j)| + D := by
+    have he : |(c (2*j) m : ℝ) - 2 * (c j m : ℝ)| ≤ D := by
+      exact_mod_cast hd j
+    have eq : 2 * E j = E (2*j) - ((c (2*j) m : ℝ) - 2 * (c j m : ℝ)) := by
+      dsimp [E]
+      push_cast
+      ring
+    have ht : (2:ℝ) * |E j| = |2 * E j| := by rw [abs_mul, abs_of_pos (by norm_num : (0:ℝ) < 2)]
+    rw [ht, eq]
+    exact (abs_sub _ _).trans (by linarith)
+  refine ⟨(D : ℝ), ?_⟩
+  intro n
+  change |E n| ≤ D
+  by_contra! larger
+  let e : ℝ := |E n| - D
+  have ep : 0 < e := sub_pos.mpr larger
+  have grow (t : ℕ) : (2 : ℝ)^t * e + D ≤ |E (2^t*n)| := by
+    induction t with
+    | zero => simp [e, sub_add_cancel]
+    | succ t ih =>
+      rw [pow_succ' (2 : ℕ), mul_assoc, pow_succ' (2 : ℝ)]
+      linarith [step (2^t*n)]
+  obtain ⟨t, ht⟩ := pow_unbounded_of_one_lt (K*n/e^2) (by norm_num : (1 : ℝ) < 2)
+  have hlt := (div_lt_iff₀ (by positivity : 0 < e^2)).mp ht
+  have lo : (2 : ℝ)^t * e ≤ |E (2^t*n)| :=
+    le_trans (le_add_of_nonneg_right (by positivity : (0:ℝ) ≤ D)) (grow t)
+  have hh := pow_le_pow_left₀ (by positivity) lo 2
+  rw [sq_abs] at hh
+  have up : E (2^t*n)^2 ≤ K * (↑(2^t*n : ℕ) : ℝ) := env _
+  push_cast at up
+  nlinarith only [hh, up, mul_lt_mul_of_pos_left hlt (by positivity : 0 < (2:ℝ)^t)]
+
+end OMA.R_oeis_a402155_R1_H4_R1_H2_R2

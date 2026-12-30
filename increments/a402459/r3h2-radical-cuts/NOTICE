@@ -1,0 +1,8 @@
+Uniform radical bounds for OEIS A402459 R3.H2
+Copyright 2026 Liuning Peng
+Licensed under Apache License 2.0.
+
+PowerABC.lean, RadicalCut.lean, SquareCut.lean, Geometry.lean, Match.lean, and
+Anti.lean are reused verbatim from ../radical-cuts.
+The OAI sources are external dependencies via Magicalliuning/a402459-short-order-abc
+(67241a264059f0b31b31664fccd2479cd5b874c7) and steven-khimba/palomar936 on Lean 4.35.0-rc2.
