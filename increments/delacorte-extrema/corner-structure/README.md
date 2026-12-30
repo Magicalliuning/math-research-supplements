@@ -235,3 +235,13 @@ The proof starts from the divisor variance identity. The term for divisor 1 is e
 ## Signed rewards for geometric restrictions
 
 [UnifiedPrice.lean](UnifiedPrice.lean) gives an upper certificate for the original score plus an arbitrary sum of signed bonuses on label–cell pairs. All bonuses are in score units. If an off-corner placement earns a positive bonus, the same certificate gives a lower cap for that whole class. This permits one estimate to force several landmarks.
+
+## Both 120 and 168 must be corners at side thirteen
+
+[Marks13.lean](Marks13.lean) proves the following inequality for every arrangement of the 169 labels. Let k count how many of 120 and 168 are outside the four corners. Then
+
+    score + 1916 k ≤ 3,217,988.
+
+Thus a missing corner gives at most **3,216,072**. Reaching the lower grid at 3,216,080 already forces both corners. The exact maximum question reduces in both directions to just **two ordered frames**, with 120 at seat 0 and 168 at either 12 or 168. Every other label is free. The inequality also supplies a new unconditional bound.
+
+The proof uses the nested integer ledger, one common reward and the verified transfer of price inequalities on a triangular sector. The data, six groups of checks and the final argument are separate modules. Run the replay script on `Marks13` to check all of them. The argument proves the corner assertion independently of the earlier [corner restrictions](../a10-a13-corner-locks). No numerical solver is trusted.
