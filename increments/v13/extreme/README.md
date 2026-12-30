@@ -168,6 +168,10 @@ $$
 
 The proofs use no numerical acceptance criterion. In a separate executable smoke test, the expected outcomes were observed for a repeated-anchor simplex, for two neighboring choices of weights at a tetrahedron, and for the trivial one- and two-label meshes. Direct kernel reduction of the first two example computations did not close by definitional evaluation. [DiscreteProbe](DiscreteProbe.lean) now proves both examples using the geometric equivalences instead. The repeated anchor leaves the exact integer weight and first moment equal to 1 and $(1,1,1)$. For the coordinate tetrahedron, root zero, $k=1$, $N=2048$, and all three non-root steps pointing at the root, the trial with three weights of 1080 fails while the trial with three weights of 1081 passes. These refer to the selected certificate, not to the entire mesh. The executable smoke tests are not proof inputs.
 
+## Ordering the labels
+
+[RankOrder](RankOrder.lean) shows that the count problem on a nonempty list needs only the maps that fix label zero and attach every later label to an earlier one. Sorting by any decreasing rank preserves the generating hull, the volume integral and the simultaneous metric tests. One may set the root's own pointer to itself because no comparison is imposed there.
+
 ## Replay
 
 Prepare the Mathlib cache using [the parent project](../lakefile.toml). From that parent directory run `lake env bash extreme/replay.sh`. This compiles just the transitive source closure in [dependency order](sources.sha256). [Author checks](verification.txt) give the source hashes and transitive axioms of the new results from empty output directories using hash-matched prebuilt dependencies. Only successful module excerpts are included. There is no claim of independent review or platform acceptance.

@@ -147,3 +147,7 @@ e4560fa86fc079bd16e5f9482c805e5d19a1b343aae0601fd2ac67b4d65aaad5  DiscreteProbe.
 'V13.Orbit.Motion.Probe.anchorCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.Motion.Probe.repeatedCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.Motion.Probe.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+eb9586c74a3efc67439da19e1ded6985e7fb786924102c41ab0bf9aa7bda25dd  RankOrder.lean
+'V13.Orbit.Motion.rearrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.reindexMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.forwardCount' depends on axioms: [propext, Classical.choice, Quot.sound]
