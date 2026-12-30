@@ -4,6 +4,19 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Every exceptional point must meet the three-point core
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+The ten-point case admits a necessary restriction on the original members. In the forced configuration, $T$ is the three-point core, $Z$ consists of the two common missing extensions and $W$ consists of the five petals. Every $T+i$ for $i\in W$ is an actual member. [**TenFan.meets_core**](FanTrace.lean) proves that each point of $Z$ must occur in a member with some point of $T$. More precisely, [**TenFan.off_core**](FanTrace.lean) shows that at least one petal coordinate cannot take both values among members avoiding $T$. The precise passage to a tight subfamily is [ten_fan_obstruction](PetalBounds.lean).
+
+Write $T=\{x,y,t\}$. In the exchange family at $x,y$, point $t$ has neighborhood $W$, and the pair shadow has gap two and misses an edge within $W$. The following two lemmas use only these facts and the VC-two antichain and minimum-size hypotheses on the exchange family.
+
+* [FiveSpokes](FiveSpokes.lean) shows that at least five members contain $t$, and every coordinate in $W$ varies among them. A fixed coordinate would have zero exchanges with $t$ despite four common neighbors.
+* [FivePetalVariation](FivePetalVariation.lean) shows that if there are at most two other coordinates, at least three coordinates in $W$ vary among members avoiding $t$. The section through $t$ costs no more than its pair shadow on five points. If an outside point occurs, erasing it loses at least two edges but no rows of the antichain avoiding $t$. Erasing the second outside point loses no more rows than edges. At least five projected rows remain, requiring three varying coordinates. Without outside points three incomparable rows already suffice.
+
+Apply this to two pairs of the core sharing an endpoint. Their two subsets of at least three petals intersect. At a common coordinate the exchange lifts produce all twelve traces meeting exactly one or two core points. The petals themselves give both traces containing the whole core. If an exceptional point avoided the core entirely, the six-neighbor result would supply the last two traces, contradicting VC dimension three.
+
 ## Point and pair sections in a minimal tight family
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
