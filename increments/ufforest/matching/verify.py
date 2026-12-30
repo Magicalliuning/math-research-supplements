@@ -27,8 +27,17 @@ if len(sys.argv) > 1:
             text = text.replace('type_of% @OMA.S_'+problem.replace('-','_')+'.main','('+root+')')
         key = 'OMA' + ('Reductions/R_' if suffix else 'Statements/S_') + stem.replace('-','_').replace('.','_')
         sources[key] = text
-    sources['OldIncident'] = (base / ('proofs/' + problem + '.' + suffixes[4] + '.H1.lean')).read_text()
-for name in ['ProjectedMatching', 'Certify'] + (['MainLink','FullAudit'] + (['WordBase','WordRealize','Converse','FurtherAudit'] if '--equivalence' in sys.argv else []) if len(sys.argv)>1 else []):
+    if '--entry' not in sys.argv:
+        sources['OldIncident'] = (base / ('proofs/' + problem + '.' + suffixes[4] + '.H1.lean')).read_text()
+if '--entry' in sys.argv:
+    requested = ['Entry']
+else:
+    requested = ['ProjectedMatching', 'Certify']
+    if len(sys.argv) > 1:
+        requested.extend(['MainLink','FullAudit'])
+        if '--equivalence' in sys.argv:
+            requested.extend(['WordBase','WordRealize','Converse','FurtherAudit'])
+for name in requested:
     if name == 'WordBase':
         from assemble import word_source
         sources[name] = word_source(Path(os.environ.get('FOREST_WORDS', here.parent)))
@@ -49,4 +58,9 @@ with tempfile.TemporaryDirectory() as tmp:
         f=Path(tmp)/(name+'.lean')
         f.parent.mkdir(exist_ok=True,parents=True)
         f.write_text(text)
-        subprocess.run(['lean','-j1','-R','.', '-o',name+'.olean',name+'.lean'],cwd=tmp,env=env,check=True)
+        options = ['-DautoImplicit=false','-DrelaxedAutoImplicit=false'] if name == 'Entry' else []
+        subprocess.run(['lean','-j1',*options,'-R','.', '-o',name+'.olean',name+'.lean'],cwd=tmp,env=env,check=True)
+    if '--entry' in sys.argv:
+        report = (here/'EntryAxioms.lean').read_text()
+        (Path(tmp)/'AuditEntry.lean').write_text(report)
+        subprocess.run(['lean','-j1','AuditEntry.lean'],cwd=tmp,env=env,check=True)
