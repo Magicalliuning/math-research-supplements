@@ -1,0 +1,10 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Author checks, selected SHA-256 and transitive axioms from staged builds.
+07eb40ea18a5f2aec3849bdf19c30f704029656701ba802a2ab7eb46a68fedbe  ScreenPlane.lean
+'V13.Screen.edgeSwap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Screen.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+1a488d3a3b973d3b03410d0d9fab60a2068b4f1b75ab366fb2fe392c391f2a8b  ScreenLayer.lean
+'V13.Screen.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Screen.layerIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Screen.sumGaps' depends on axioms: [propext, Classical.choice, Quot.sound]
