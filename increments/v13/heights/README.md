@@ -31,6 +31,18 @@ $$
 
 For background see [Peng's earlier computation on a different footprint](https://gist.github.com/Magicalliuning/d5bace3e2396fb514682c5058800d821/1070d422631539b3fc62faf524254ba8e1a4bcf2) and the [projection inequalities](../projection/README.md). This proof uses a static comparison of bounds along the tree. It does not need a guessed largest height, a height grid or a convergence argument for interval propagation.
 
+## A complete exclusion on a fixed 13-point list
+
+[**BeamSpatial.noTree**](BeamSpatial.lean) rules out *every* spatial rooted parent map on the [symmetric thirteen-point list](../projection/Profile13.lean) for arbitrary real heights. The projections are in an orthonormal coordinate frame, with no symmetry conditions on the heights. The hull must be full dimensional. [BeamSpatial.noMono](BeamSpatial.lean) states the consequence with the strict boundary maximum and the actual volume centroid for a solid with those thirteen labelled extreme points. This is a restriction on the prescribed footprint. The global thirteen-vertex problem remains open.
+
+Use the scale $Q=10^{10}$ in the coordinate table. Reflect the second coordinate and relabel if necessary to arrange a nonnegative second centroid coordinate. The [pair inequality for the first coordinate](../projection/Profile13.lean) and two of [ten supporting directions](BeamWalls.lean) put the horizontal centroid in
+
+$$
+[0.02Q,0.35Q]\times[0,0.185Q].
+$$
+
+[BeamCover](BeamCover.lean) proves exclusion on all 151 closed cells. [52 cells](BeamCuts.lean) are outside a supporting half-plane. The [remaining](BeamTable0.lean) [99 cells](BeamTable16.lean) use the height barriers above, including all 13 possible roots and arbitrary parent choices. The two seed tables distinguish the front root from the other twelve. No root is fixed in the conclusion. The arithmetic data were proposed using linear programming and an integer search. The Lean kernel checks the positive denominators, height implications, supporting directions, all splits and the return to the original boundary predicate.
+
 ## Verification
 
 Use the parent's pinned Mathlib cache and run `lake env bash heights/replay.sh` there. See [dependencies and hashes](sources.sha256) and [author checks](verification.txt). Modules were checked in fresh output directories with the earlier dependencies checked by source hash. No independent review, platform acceptance or exact global minimum is claimed.
