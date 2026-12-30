@@ -4,6 +4,22 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## A fixed number of points in a block forces strictness
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+Assume the hypotheses of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7). Suppose each member meets $E$ in exactly $k$ points, with $k\ge1$ and $k\ge d-2$. If any member also uses a point outside $E$, [**High.fixed_intersection_strict**](BlockLayer.lean) proves $|F|<|H_d(F)|$. There is no symmetry assumption on either block. In dimension three this includes any set meeting every member exactly once.
+
+More generally let the distinct traces $U=A\cap E$ form an antichain with $|U|\ge d-2$. If $|U|<|V|$ assume $|U\setminus V|\ge\min(d-1,|U|-2)$, with natural subtraction. [**High.projected_antichain_strict**](BlockLayer.lean) proves strictness if some member meets both sides. In particular at $d=3$ the separation requirement is automatic when all traces have size at most four.
+
+### Counting in two directions
+
+For each trace $U$ put $G_U=\{A\setminus E:A\cap E=U,\ A\in F\}$ and $s=\max(0,d-|U|)$. The [fiber bound](BlockSection.lean) uses $H_s(G_U)$ and all the shattered sets of $G_U$ of order greater than $s$, with strict slack if any of the latter occur.
+
+Fix an outside test $T$ and put $j=d-|T|$. Every contributing $U$ has size at least $j$. At size greater than $j$, its fiber shatters $T$. If this collection of larger traces shatters $S$, then $F$ shatters $S\cup T$, so the collection [has VC dimension at most $j$](BlockShatter.lean). By cross-rank separation at least $j-1$ its cardinality is bounded by its $j$-shadow. The smaller contributing traces of size $j$ are disjoint from that shadow by incomparability. Adjoining $T$ [pays for all the contributions](BlockCount.lean) with distinct actual $d$-faces.
+
+If there is no higher shattered test in any fiber, take a member crossing the cut and retain one more of its outside points than the fiber order. Its resulting $d$-face has a proper subset of its original inside trace. [This face was unused](BlockStrict.lean), proving strictness in the remaining case.
+
 ## Correcting the order-two shadow bound by high shattered sets
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
