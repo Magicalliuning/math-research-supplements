@@ -38,7 +38,9 @@ else:
         if '--equivalence' in sys.argv or '--real' in sys.argv:
             requested.extend(['WordBase','WordRealize','Converse','FurtherAudit'])
 if '--real' in sys.argv:
-    requested.extend(['Subdivision','UniformLabels','RealWeights','WeightAudit'])
+    requested.extend(['Subdivision','UniformLabels','RealWeights','WeightAudit',
+                      'Entry','Ray','Triangle','IntervalTest','QuarticTest',
+                      'PairGrid','MarkGrid','PairAudit','JoinGrid','RealGrid','JoinAudit'])
 for name in requested:
     if name == 'WordBase':
         from assemble import word_source

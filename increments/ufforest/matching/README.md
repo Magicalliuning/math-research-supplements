@@ -58,6 +58,6 @@ To check the equivalence, keep the containing `ufforest` directory intact and ru
 
 For a local replay run `python3 verify.py UPSTREAM --entry` with the checkout specified above. This compiles the submitted file with both implicit-variable options disabled and runs [EntryAxioms.lean](EntryAxioms.lean). The separate author check also ran the upstream static linter and statement guard on the exact target. See the batch for the platform verdict.
 
-## Real activities
+## Real weights and matching grids
 
-[RealScope.md](RealScope.md) describes the transfer from the original simple graph inequality to arbitrary nonnegative real activities and the equivalence to H2_matching. To reproduce the proof, run `python3 verify.py UPSTREAM --real` with the checkout described above. [WeightAudit.lean](WeightAudit.lean) checks the nine additional declarations. See also the [finite test for two varying weights](Grid.md).
+[RealScope.md](RealScope.md) describes the transfer from the original sign to arbitrary real activities via repeated subdivision. [RealGrid.lean](RealGrid.lean) proves both the equivalence to the universal [nine-value grid test](Grid.md) and the equivalence to the second hypothesis of the fixed-order reduction by itself, when passing between arbitrary orders. To replay all these deductions run `python3 verify.py UPSTREAM --real` from this folder with the containing ufforest directory intact. The comparison with the submission imports the exact file in this folder and does not depend on the PR being merged.
