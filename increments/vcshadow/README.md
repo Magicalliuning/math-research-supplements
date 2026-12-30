@@ -4,6 +4,23 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Hitting short differences while leaving enough points in every member
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**FieldProof.protected_shadow**](ShieldedEquality.lean) proves both conclusions of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7) when some set $Z$ satisfies the following two conditions.
+
+* Every member has at least $d-1$ points outside $Z$.
+* If $|A|<|B|$ and $|A\setminus B|<d$, then $Z$ meets $A\setminus B$.
+
+There is no bound on $|Z|$. In particular any two-point hitting set suffices under the original minimum-size assumption. These conditions allow one-point differences, so they cover cases beyond a uniform distance bound.
+
+Keep the points of $Z$ until the end of the section recursion. [ShieldedTraces](ShieldedTraces.lean) checks that a retained set containing $Z$ cannot display an offending rank increase. Once only points of $Z$ are retained, an offending smaller row would have lost both its $d-1$ outside points and a point of $Z$. This is too many. Thus all pairs of points outside $Z$ satisfy the projection bound, and the hypothesis descends on their exchange families.
+
+In a minimal tight family any such pair with a common shadow exchange has a complete exchange layer by induction. [ShieldedPairs](ShieldedPairs.lean) first fixes the rank of all members containing that pair. To compare ranks across a common $d$-face, use a pair of outside points, one in each member. Exchange lifts over a common $(d-1)$-face link the two members even if the pair itself does not co-occur. This yields [uniformity by tightness](ShieldedEquality.lean).
+
+The further [**Retained.bound**](ShieldedLast.lean) needs the hitting property only for differences of size below $d-1$. It gives the one-unit estimate on projections retaining $Z$.
+
 ## Both conclusions at cross-rank distance d-1 in every dimension
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
