@@ -144,3 +144,9 @@ Compile after `F387/LocalTrace.lean`, including `OAI.NumberTheory.BirchSwinnerto
 `F387/Coefficient.lean` uses the comparison in `BSD.Common.RealizationTate` for a semiabelian group scheme. The full-image hypothesis now has the matrix shape of F387's coefficient representation. The trace hypothesis is evaluated on arithmetic Frobenius in those coordinates. The comparison does not prove that an elliptic curve outside the thirteen values has full image.
 
 Build the above upstream module, compile `F387/Coefficient.lean` after `Intrinsic` and run `AuditCoeff.lean`.
+
+## Count polynomial
+
+`F387/PointFactor.lean` verifies that a model with unit discriminant is minimal over the local discrete valuation ring. Translating the residue fields using Mathlib's p-adic equivalence gives F387's `FromReduction` predicate for the polynomial with constant term 1, linear coefficient −aₚ and quadratic coefficient p, for all but finitely many primes. This supplies a point-count input for a comparison with Frobenius. It does not by itself compute a Galois trace.
+
+Build the upstream `BSD.Comparator.Elliptic.Factors` module, compile `F387/PointFactor.lean` against the Mathlib library and run `AuditFactor.lean`.
