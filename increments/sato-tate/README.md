@@ -138,3 +138,9 @@ Use the [numerical compatibility patch](Port434/README.md) to reproduce the D01 
 `F387/Intrinsic.lean` identifies the compatible sequences in the F387 marking with the integral Tate module in the group scheme library. The comparison is linear and intertwines the two Galois actions. It preserves traces and transfers surjectivity onto integral automorphisms to the full matrix image in any marking. Thus `of_tate_image_and_trace` needs only intrinsic arithmetic statements on that Tate module in addition to the two upstream goals. It does not prove either arithmetic input.
 
 Compile after `F387/LocalTrace.lean`, including `OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.GS.GS` among the upstream dependencies. Then run `AuditIntrinsic.lean`.
+
+## Coefficient systems
+
+`F387/Coefficient.lean` uses the comparison in `BSD.Common.RealizationTate` for a semiabelian group scheme. The full-image hypothesis now has the matrix shape of F387's coefficient representation. The trace hypothesis is evaluated on arithmetic Frobenius in those coordinates. The comparison does not prove that an elliptic curve outside the thirteen values has full image.
+
+Build the above upstream module, compile `F387/Coefficient.lean` after `Intrinsic` and run `AuditCoeff.lean`.
