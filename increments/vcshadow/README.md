@@ -4,6 +4,16 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Recovering a trace from a small set of avoided points
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**FieldProof.two_layer_trace_bound**](LayerTraces.lean) is a counting lemma for any family of VC dimension at most $k+1$. Suppose $|Q|=m+k$, $m\ge k+2$, the traces on $Q$ include every $m$-subset and no trace has size above $m$. The number of distinct traces is at most
+
+$$\binom{m+k}{k}+\binom{m+k}{k+1}.$$
+
+In fact each trace $X$ is the largest trace avoiding a specified set of just $k$ or $k+1$ points. Start with $D=Q\setminus X$. If $|D|\ge k+2$, take any $U\subseteq D$ of size $k+2$. Every pattern of size at least two on $U$ is realized by an $m$-set. The empty pattern is realized by $X$. Hence some singleton is missing by the VC bound. Delete that point from $D$, since any member avoiding the other points of $D$ already avoids it. Iteration preserves the entire class of members avoiding $D$.
+
 ## A mixed adjacent-rank theorem and a projection estimate for arbitrary ranks
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
