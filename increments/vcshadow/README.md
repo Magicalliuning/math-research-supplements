@@ -4,6 +4,18 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Testing connectivity on one member is equivalent to the full conjecture
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**FieldProof.conjecture_iff_connected**](ConnectedReduction.lean) gives the following equivalence. For a minimal tight family in dimension at least three, draw an edge $xy$ whenever projecting off $x,y$ leaves no more distinct traces of the family than of its actual shadow. It is necessary and sufficient to show that **some member induces a connected graph**. Only the edges of a spanning tree on that member need to be certified. Establishing this existence in general remains open here.
+
+In particular, in the least failing dimension, **each** member of a nonlayer family with $|F|\ge|H_d(F)|$ splits into two nonempty parts with strict projection excess for every cross pair. This consequence does not require minimality of the family.
+
+To prove sufficiency let $B$ be a member with connected graph. By induction in dimension each positive test in $B$ gives an exact exchange layer. Two such layers on incident edges have the same support after their endpoints are put back, by [ExchangeSpace](ExchangeSpace.lean). Connectivity propagates a common support $Q$ with $|Q|=r+d$ and $d<|B|\le r$. Every $r$-subset of $Q$ not containing $B$ splits $B$ nontrivially. An edge across that split [lifts the set](ConnectedMember.lean) to a genuine member of the family.
+
+[TruncatedLayer](TruncatedLayer.lean) proves that these sets together with $B$ exhaust the family. Any $(d+1)$-subset of $Q$ meeting $B$ has all nonempty traces. Indeed, if a trace from the complete layer comes from a removed superset of $B$, use $B$ itself when it gives the same trace. Otherwise the trace has size at least two, leaving space to exchange a point of $B$ outside the test for an unused point outside the test. An additional member missing a point of $B$ would now either shatter such a test or contain an already present $r$-set. The earlier one-middle-rank theorem finishes the classification on $Q$.
+
 ## A weighted count doubling the adjacent-rank range
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
