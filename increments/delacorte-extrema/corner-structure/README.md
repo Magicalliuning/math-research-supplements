@@ -133,3 +133,9 @@ The starting point is the divisor variance identity used by @thehalvo and the [e
 [DiagonalPair.lean](DiagonalPair.lean) proves H2 of [the diagonal reduction](https://github.com/lefttosolve2/open-math-agents/pull/407095) with fewer assumptions and stronger conclusions. In row-major order, fix 60, 72 and 80 at 0, 80 and 8. Placing 30 at 62 gives **at most 298,824**. Placing 30 at 78 gives **at most 298,819**. These bounds place no restrictions on 36, 40 or 48, and exclude ties. Only the nested prefix inequalities, assignment prices and the original objective enter the proof.
 
 Earlier [order-nine diagonal work](../a9-h4r2-core) had already excluded those positions as part of the reduction to 24 cases. This version gives two short certificates for the proposed H2 target, with the stronger explicit bounds above. It does not close the diagonal H1 case. The checked parent has Git blob ID `a423937e44ee3379454f3d1cbecd76bfffdec04d`.
+
+## All three landmarks are forced even at equality
+
+[TieCorners.lean](TieCorners.lean) proves that every order-nine board scoring **at least 298,864** places each of 60, 72 and 80 at a corner, including on the original board before normalization. This is a necessary condition. It does not give an upper bound of 298,864.
+
+With 60 at seat 0 and 72 at seat 8, the new [seat 1](NearAll1.lean) and [seat 9](NearAll9.lean) certificates for 80 give upper bounds **298,811** and **298,817**. These require no other fixed cells. Earlier exclusions for the other edge positions are used with a score-preserving board isometry.

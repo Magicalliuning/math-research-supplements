@@ -185,3 +185,15 @@ DiagonalPair.Pack.Nested.cap [propext, Classical.choice, Quot.sound]
 DiagonalPair.Pack.Skip62.cap [propext, Classical.choice, Quot.sound]
 DiagonalPair.Pack.Skip78.cap [propext, Classical.choice, Quot.sound]
 leanchecker replayed the guarded source
+
+3f41acf6547c83e758738e646f2b8bc013391e87a9786cdc9d60c4789ee50e03  NearAll1.lean
+DelacorteRadialBound.Pack.NearAll1.cap  [propext, Classical.choice, Quot.sound]
+leanchecker replayed NearAll1
+93662ccf4f2f84802c260feada1030760acf3ea96a721a142202ba0fecb977d1  NearAll9.lean
+DelacorteRadialBound.Pack.NearAll9.cap  [propext, Classical.choice, Quot.sound]
+leanchecker replayed NearAll9
+d9a404b2a8c316cc92aba8a72bae3e1a30f1983eadd480749fff4ae58a768249  TieCorners.lean
+DelacorteRadialBound.Nine.west_strict  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Nine.threshold_representative  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Nine.tie_corners  [propext, Classical.choice, Quot.sound]
+leanchecker replayed TieCorners
