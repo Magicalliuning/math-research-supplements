@@ -1,0 +1,17 @@
+OEIS A402155, Lean 4.33.1. OMA guard and local axiom checks.
+Exact file SHA-256 follows each entry. The dependencies were checked on upstream main.
+
+reductions/oeis-a402155.R1.H4.R1.H1.R1.H1.R1.H2.R2.H3.R1.lean
+c141788bd6057c9738d7dd2fece49402a3532f440060b361e8ae65799439b2c6
+Official static lint: ok. OMA guard: ok. Lean exit 0.
+'OMA.R_oeis_a402155_R1_H4_R1_H1_R1_H1_R1_H2_R2_H3_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+proofs/oeis-a402155.R1.H4.R1.H1.R1.H1.R1.H2.R2.H3.R1.H1.lean
+62c31770337c8d18cd094635384b8b782a063dde84b4a51baf8ed9f631ad3094
+Official static lint: ok. OMA guard: ok. Lean exit 0.
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+proofs/oeis-a402155.R1.H4.R1.H1.R1.H1.R1.H2.R2.H3.R1.H2.lean
+edb5a9f2aa0703055898f62809cdadb2339bab689217e862ef051fb9f1378cda
+Official static lint: ok. OMA guard: ok. Lean exit 0.
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
