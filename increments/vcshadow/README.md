@@ -4,6 +4,18 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## An equivalent condition using intervals of lift sizes
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+On retaining the coordinates $Q$, each trace $X$ has an interval of permissible sizes, from $\max(d,|X|)$ to the largest size of an original member with trace $X$. A pair of deleted coordinates passes the test if the following process can reduce the projected family to at most the empty trace. At a used coordinate where the intervals of all incident traces have a common integer, remove those traces. Repeat with the remaining traces.
+
+[**FieldProof.conjecture_iff_intervals**](IntervalBridge.lean) proves an equivalence for the original problem. For every minimal tight candidate in dimension at least three it suffices, and is necessary, that some member be connected by pairs passing this test. Finding this member in general is open here. The formal test excludes a subsystem in which every used point sees two conflicting intervals. This is equivalent to the deletion process by the interval intersection property and finiteness.
+
+[IntervalPeel](IntervalPeel.lean) chooses a common size separately at each deletion. [IntervalTransfer](IntervalTransfer.lean) lifts each trace to the chosen size inside a preimage, and projects the inclusion row of that lift onto the actual projected shadow. The earlier successive deletion argument proves independence. Thus each passing pair has the projection bound. A complete layer passes at every pair.
+
+For adjacent ranks $m,m+1$, [IntervalOverlap](IntervalOverlap.lean) gives the following necessary obstruction to strict projection excess. There is a nonempty $R\subseteq Q$ covered by upper members contained entirely in $R$. The same $R$ is the union of lower traces with no upper preimage. In dimension three, [**three_split_common**](IntervalBridge.lean) requires a split of every member of a nonlayer failure with this obstruction for every cross pair.
+
 ## An exponential restriction from distinct two-point covers
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
