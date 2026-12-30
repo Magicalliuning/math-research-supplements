@@ -124,3 +124,12 @@ f05a8de5be71b2a238d0a0c1afb3c1e4764480793d502122d504ab490a5e0960  SupportCover.l
 'V13.FanCover.smallWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.FanCover.window.intermediateBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.FanCover.window.supportBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+f8797a264738bfadeb81dcfe2e89870c92304deb53ccf538e1205613f13c03df  TransverseMark.lean
+'V13.FanCover.payFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.FanCover.nonnegativeSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.FanCover.negativeSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.FanCover.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+0b955391c0026240bf4f428119ab2045736e5cbdf83c4acdb06b7f63e4f7c33b  EightWindow.lean
+'V13.FanCover.mustUse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.FanCover.requiredMark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.FanCover.windowOfCorners' depends on axioms: [propext, Classical.choice, Quot.sound]

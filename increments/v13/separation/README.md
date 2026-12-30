@@ -102,6 +102,16 @@ In a passing observation with the volume support property and a nonzero root, th
 
 This is a continuous restriction and does not exclude the three windows at eight labels. No sampled moment calculation forms part of the proof.
 
+## The terminal mark cannot be axial
+
+For a passing observation with at most eight true corners choose the marked position $B$ as in the three cases above. Let $R$ be its root vector, $r=\|R\|$, and subtract the projection of $B$ on the root line to obtain $B_\perp$. [TransverseMark](TransverseMark.lean) and [EightWindow](EightWindow.lean) give the joint bounds
+
+$$
+\|B\|\ge r/3,\qquad \|B_\perp\|\ge r/36,\qquad R\cdot B\ge0\ \Longrightarrow\ \|B_\perp\|\ge r/6.
+$$
+
+A point with axial dot product at most $-r^2/3$ cannot be reached in three steps directly from the root. Therefore the marked branch must reach such a point. The predecessor of the mark lies within three steps of the root. Combining these comparisons forces a nonzero transverse coordinate even for highly singular observations. This removes the collinear mark from the remaining continuous parameter regions.
+
 ## Scope and replay
 
 For the earlier result with eleven points and a much smaller separation threshold measured in the difference body, see [Peng, Eleven separated vertices](https://hexagonmath.org/2612.01593v1). The present proofs use the support inequality directly. They do not require a ten-label exclusion. The [earlier reach argument](../Reach.lean) and [integer pivot method](../Pivot.lean) are reused or adapted. See [the parent formalization](../README.md) and [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) for the setting. No priority claim is made.
