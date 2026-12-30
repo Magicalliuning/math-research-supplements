@@ -40,6 +40,10 @@ For a probability distribution on a three-sphere invariant under rotations mixin
 
 `Semicircle.lean` defines the probability measure using the semicircle density. It proves the exact closed interval mass for every pair of ordered real endpoints, including singleton intervals and intervals outside the support. It derives the moment recurrence by integrating the derivative of a monomial times the three-halves power of one minus the square.
 
+## Determination by moments
+
+`MomentLaw.lean` uses polynomial approximation on the unit interval from −1 to 1 and the uniqueness of finite measures tested on bounded continuous functions. Thus the moment calculation identifies the complete pushforward law.
+
 ## Reproduction
 
 Use Lean 4.34.1 and the Mathlib revision in `lakefile.toml`. Run the following in this directory.
@@ -49,6 +53,7 @@ lake update
 lake exe cache get
 lake build
 lake env lean AuditTransfer.lean
+lake env lean AuditMoment.lean
 lake env lean AuditSemicircle.lean
 lake env lean AuditRotation.lean
 lake env lean AuditLinear.lean
