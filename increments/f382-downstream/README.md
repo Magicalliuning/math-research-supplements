@@ -23,3 +23,11 @@ Use Lean 4.34.1 and the Mathlib revision in the Lake file. In a fresh checkout r
 [PeriodComparison.lean](F382/PeriodComparison.lean) proves equality of the iterated integrals by induction on the list of forms. This identifies the generated fields and then the exponent statements. The second definition is extracted from the published [OpenAI solution module](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean).
 
 Run `python3 verify_refs.py > current.json` and compare it with [reference-hashes.json](reference-hashes.json) to check the pinned external evidence. The script checks agreement of each of the five OpenAI challenge files with the copy used by MIT. It checks the named solution declarations against the published verified comparison reports and the axiom sets for all nine targets. This reads the reports without recompiling the OpenAI proofs.
+
+## Gamma values and Fermat curves
+
+The unconditional part constructs a smooth affine chart with equations
+`X^m + Y^m = 1` and `Y Z = 1`. Its Jacobian minor `m Y^m` is a unit. The path has
+`X = 2^(-1/m) s` for 0 ≤ s ≤ 1. The other coordinate stays positive, so this path requires no derivative at a singular endpoint. Symmetry of the beta integral supplies the other half. For all integers m ≥ 2 this gives membership of B(1/m,1/m) in the curve-period field. The specializations give Γ(1/4)^4 and Γ(1/3)^3 in the same field.
+
+The bounds 8 and 6 then follow under the explicit real curve-period exponent premise. The proof transports approximations to powers and treats rational elements separately. See [OpenAI's solution module](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean) and [Sutherland's checks](https://math.mit.edu/~drew/leopoldt/#CurvePeriodApproximation). [Sean Litsey](https://hexagonmath.org/pdf/2612.01831v1) gives the more general 2q bound for denominator q. The present contribution is a downstream Lean formalization. It makes no numerical record claim.
