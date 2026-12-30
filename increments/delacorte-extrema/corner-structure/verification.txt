@@ -172,3 +172,7 @@ leanchecker replayed NestedBundle
 d5ffdcc01a5ee63eba620b0d4ee114ad0b2eca5521301f0ea8c5ec63a109f286  FrameTransfer.lean
 DelacorteRadialBound.Nine.bound_by_corners  [propext, Classical.choice, Quot.sound]
 leanchecker replayed FrameTransfer
+
+abc01f49af5c3e8f957f721325c4b48fec115c09515474e306ec489f69311cc2  Duo63k73.lean
+DelacorteRadialBound.Pack.Duo63k73.cap  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Duo63k73

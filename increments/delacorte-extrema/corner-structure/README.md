@@ -123,3 +123,7 @@ The two tables at each prefix give upper bounds before and after the charges. Ev
 The starting point is the divisor variance identity used by @thehalvo and the [earlier single-group checks](../axis/PackedAxis.lean). See also [Cameron-Lyons's independent treatment of nested divisor costs](https://github.com/Cameron-Lyons/open-math-agents/tree/3c94c1b0f60a63faa4ebe3cb82d5c340f7d9f430/supplements/delacorte-max-a261177). The contribution here is the checked prefix construction and its composition with the original score.
 
 [FrameTransfer](FrameTransfer.lean) permits the order-nine bound to be transferred from the three corner frames at **any** common threshold at least 298,864. This includes intermediate upper bounds.
+
+## One diagonal orientation cannot tie
+
+[Duo63k73.lean](Duo63k73.lean) fixes the printed labels (60,72,80,40,48) at seats (0,80,8,63,73) and proves an upper bound of **298,844**, with every other label unrestricted. Thus four of the [24 seven-label cases](CornerCases.lean) cannot tie, independently of the choices for 36 and 30. Swapping the two last positions is a different case. The integer certificate uses 20 chains for the 32 divisors from 9 through 40.
