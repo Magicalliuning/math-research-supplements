@@ -128,6 +128,22 @@ Conversely [VertexGrid](VertexGrid.lean) rounds raw labels at error at most $1/N
 
 The search over lists, supports, weights and direction tests is finite for fixed $n,k,N$. The definitions here still evaluate the centroid of each lattice hull by its geometric definition. The theorem does not give one value of $N$ for every $k$, a practical runtime, or a successful thirteen-label cover. A failed search at a single mesh size would not yield a witness. The reversal in [pathGrid](GridReduction.lean) requires failure at **every** mesh size for one fixed $k$ and one path.
 
+## Computing the volume centroid from the labels
+
+[LexCenter.detCenter_eq](LexCenter.lean) removes the volume integral from evaluation at a finite full-dimensional hull. Take a label at the origin. Process it first and then use the sorted list of all labels. This fixes the tie breaking at repeated positions and coplanar faces.
+
+For each four-set containing the root, take its other three labels $a,b,c$ in increasing order. Discard zero determinants. Write each $v_i$ in the resulting affine coordinates $B_i$, including the root coordinate and extending by zero outside the four-set. Keep the tetrahedron exactly when the first nonzero coordinate of $e_i-B_i$ in the specified order is negative for every $i$ with a nonzero difference. Here $e_i$ is the vector supported on label $i$ with value one there. For thirteen labels this visits at most $\binom{12}{3}=220$ tetrahedra per rooted list.
+
+[LexTest](LexTest.lean) proves that these individual exchanges suffice. Every feasible infinitesimal change at an interior barycentric vector is a sum of nonnegative multiples of the outside exchanges. The exchange of a label belonging to the tetrahedron is zero. [ExchangeFrame](ExchangeFrame.lean) implements the affine coordinates by cofactors. [LexTetra](LexTetra.lean) proves that a selected full cell cannot have determinant zero. [LexCenter](LexCenter.lean) proves exact coverage and null overlaps in this explicit order, using the earlier [pulling argument](../Pull.lean).
+
+For each kept four-set let $D=|\det(v_a,v_b,v_c)|$. The true centroid is
+
+$$
+G=\frac{\sum D(v_a+v_b+v_c)}{4\sum D}.
+$$
+
+The denominator is strictly positive. [IntegerExchange](IntegerExchange.lean) multiplies each exchange by the square of its determinant to obtain an integer test on integer inputs. This retains ties and works for either orientation. The formula requires no external list of faces.
+
 ## Replay
 
 Prepare the Mathlib cache using [the parent project](../lakefile.toml). From that parent directory run `lake env bash extreme/replay.sh`. This compiles just the transitive source closure in [dependency order](sources.sha256). [Author checks](verification.txt) give the source hashes and transitive axioms of the new results from empty output directories using hash-matched prebuilt dependencies. Only successful module excerpts are included. There is no claim of independent review or platform acceptance.
