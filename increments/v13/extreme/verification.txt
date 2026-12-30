@@ -75,3 +75,26 @@ fe7f80142ff0f8b565fa61f2fa1c8f5add8c9cdc6111da2d8fbee9bafbc4129f  FiniteBoxes.le
 'V13.Orbit.Motion.fourteen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.Motion.failedCover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.Motion.pathFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+100c95b6270d3a319ad316e2e6fbca9fe7fd55bc6e395243df5b874a71816e7f  IntegerRows.lean
+'V13.Orbit.Motion.rowMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.localInteger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.integerUniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.integerRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+bb2e1153af270c92b621862942477f78954d4a04107749c9ec0c85647f4056ae  VertexGrid.lean
+'V13.Orbit.Motion.gridNear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.grid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.gridEventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.lowerGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.grid13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.grid14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.fromGridFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+9d75f67b7563bf27ac922c22a345e568b90b5a28dd34e7a6fb80057071c10f38  ScalarPivot.lean
+'V13.Orbit.Extreme.pairTest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Extreme.tripleTest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Extreme.finitePSD_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+24271b09c126df1a1e1c72b1164f8bb947c6edb56ae553082ccb8e9433cfd123  GridReduction.lean
+'V13.Orbit.Motion.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.tests13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.tests14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.originalCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.pathGrid' depends on axioms: [propext, Classical.choice, Quot.sound]

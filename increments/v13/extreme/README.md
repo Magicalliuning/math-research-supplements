@@ -4,6 +4,8 @@ Liuning Peng · 30 December 2026 · Lean 4.33.1 · AI-assisted with OpenAI Codex
 
 This is a reduction for the [homogeneous mono-unstable vertex problem](https://lefttosolve.com/physics/p/fewest-vertices-homogeneous-mono-unstable-polyhedron). The exact minimum remains open here.
 
+For the exact count criteria see [the two branches](#exact-statement) and [the lattice version](#integer-weights-and-a-raw-lattice). The [previous thirteen-vertex projection example](../CloudView.lean) and the [separate five-vertex example](../shadow-probe/README.md) test different types of lost projection information.
+
 ## The positive definite branch
 
 Fix a finite list of points in three-space, a root and a parent map. Center at the uniform **volume** centroid of their convex hull. With centered child vector $x_i$ and child-minus-parent difference $d_i$, retain the non-strict inequalities $x_i^T M d_i\le 0$ at all non-root labels. Equality is allowed because the question uses strict boundary maxima.
@@ -105,6 +107,26 @@ the certificate excludes the specified map at this $k$ on the **entire closed bo
 [FiniteBoxes](FiniteBoxes.lean) proves necessity of finite covers as well. For any fixed root, rooted map and integer $k$, nonexistence of a passing list in the normalized domain at this $k$ is equivalent to the existence of a finite collection of these certificates whose open boxes cover that domain. Strict separation gives positive local radii. Compactness takes a finite subcover. The open boxes avoid any problem at adjoining faces.
 
 In particular $n<V_U$ iff for **each** rooted map on $n$ labels and **every** $k$ there is such a cover. Failure of the existence of a cover at one $k$ and one rooted map yields a genuine solid with at most $n$ vertices. Failure of an attempted search for a cover does not imply this. The statement applies to each of the seven thirteen-label path roots. The covers in this theorem may have real data and the quadratic-form test ranges over all directions. No cover for the full thirteen-label domain is supplied here.
+
+## Integer weights and a raw lattice
+
+[GridReduction.originalCount](GridReduction.lean) proves the following statement with the actual vertex, volume and strict boundary predicates expanded. A solid with at most $n$ vertices exists if and only if the test below fails.
+
+* For each root and rooted map on $n$ labels and each integer $k\ge 0$, there is a positive integer $N$ for which every normalized list with coordinates in $\{-N,\ldots,N\}/N$ passes the following check.
+* At a given list use its true volume centroid. Select at most six off-root tests, with integer weights $q_i$ between 0 and $N$. Write $C=225(k+1)$. Require the quadratic form
+
+$$
+\sum_i q_i\left(k L_i(u)+\|u\|^2 x_i\cdot d_i\right)
+-(6C+1)\|u\|^2
+$$
+
+  to be positive semidefinite. [ScalarPivot](ScalarPivot.lean) converts the direction quantifier to polynomial comparisons on six scalar entries, with explicit zero-pivot cases.
+
+[IntegerRows](IntegerRows.lean) multiplies a positive local margin by a sufficiently large integer and rounds the weights down. The per-row cost of rounding is at most $C\|u\|^2$. The same integer weights work throughout the box. A finite cover therefore gives a uniform integer bound. In fact **all sufficiently large** $N$ pass at fixed $k$ when there is no solution at that $k$.
+
+Conversely [VertexGrid](VertexGrid.lean) rounds raw labels at error at most $1/N$ while preserving the root and all three coordinate anchors. The worst loss in the quadratic form is at most $6C\|u\|^2$. This leaves a positive margin even when some selected tests have zero coefficients. The centroid itself is never rounded.
+
+The search over lists, supports, weights and direction tests is finite for fixed $n,k,N$. The definitions here still evaluate the centroid of each lattice hull by its geometric definition. The theorem does not give one value of $N$ for every $k$, a practical runtime, or a successful thirteen-label cover. A failed search at a single mesh size would not yield a witness. The reversal in [pathGrid](GridReduction.lean) requires failure at **every** mesh size for one fixed $k$ and one path.
 
 ## Replay
 
