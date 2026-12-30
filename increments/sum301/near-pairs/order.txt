@@ -75,6 +75,10 @@ AuditHarmonicBoundary
 AuditLimitedWindows
 NineCounter
 AuditNineCounter
+NineGrowth
+AuditNineGrowth
+PairError
+AuditPairError
 PairInventory
 AuditPairInventory
 TenCriterion

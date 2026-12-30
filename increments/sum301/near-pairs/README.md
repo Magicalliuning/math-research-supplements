@@ -98,3 +98,15 @@ For any finite set of positive attained values x that fail to start a run of h+1
 [DirectPairs.lean](DirectPairs.lean) targets the complete permutation statement. Let B count ordered pairs with positive difference from 1 through 9 and C those with difference exactly 10. Use the same cutoff for the smaller endpoint as above. An eventual upper limit at most 9 for 10ⁿ B / H(n)² and a lower limit at most 1 for 10ⁿ C / H(n)² suffice. Indeed these give the combined estimate at arbitrarily late common cutoffs. Both numerical hypotheses remain open.
 
 The [formal statement by Sudharsan Rajendiran](https://github.com/lefttosolve2/open-math-agents/blob/5b4d50160b318e22fd60dfdd5b76787d2473aa62/statements/oeis-a301743.lean) is expanded literally at the final target in the local file. The Left to Solve submission uses its required type reference. Validity is from [@qxy2003](https://github.com/lefttosolve2/open-math-agents/pull/173010). The seed and guard adapt [PR 400065](https://github.com/lefttosolve2/open-math-agents/pull/400065) after [@bjquinn, PR 385781](https://github.com/lefttosolve2/open-math-agents/pull/385781), @brennanmceachran and @qxy2003. The right-deficit count follows [StuckTransfer](../StuckTransfer.lean) by Liuning Peng with Antigravity. See [the standalone audit](AuditDirectPairs.lean).
+
+## Summable discrepancy, including the zero-density case
+
+[PairError.lean](PairError.lean) proves the following unconditionally for A301743. For n ≥ 1 put X = 10ⁿ. The excess
+
+    10 H(n)² / (X J(n)) − H(n)/X
+
+is nonnegative, and all finite initial sums are at most 600,000,000. The large constant serves only as a uniform bound. The seed guarantees that J(n) is nonzero. In particular the inverse pair statistic tracks the actual decimal density even along extremely sparse scales.
+
+When H(n) ≤ 13 J(n), the discrepancy is charged directly to the short-pair deficit. Otherwise take the earliest width m at which the prefix count reaches J(n). At that width the prefix count is at most 10 J(n), and either missing neighbours or missing right extensions pay for it. Propagating the two growth bounds from m to n introduces the summable factor (961/1000)ⁿ⁻ᵐ after squaring and normalizing. See [the audit](AuditPairError.lean).
+
+[NineGrowth.lean](NineGrowth.lean) finishes the sharpness test for the guarded class. In the exact-seed example, at most 216 pairs have differences 1 through 9. Across four extra digits the auxiliary sparse dictionary grows by a factor of at least 109. Hence even the normalized short-pair count for these nine distances can be arbitrarily small at arbitrarily late cutoffs while 5 is omitted. The tenth distance cannot be dropped in a theorem using the common seed and the guarded rule alone. See [the growth audit](AuditNineGrowth.lean).
