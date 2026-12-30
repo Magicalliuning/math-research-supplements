@@ -92,3 +92,9 @@ For any finite set of positive attained values x that fail to start a run of h+1
 ## Keeping the initial seed in a test of the guard
 
 [NineCounter.lean](NineCounter.lean) constructs a positive injective stream with the same first twelve terms as A301743. After the seed take, in increasing order and skipping terms already used, positive multiples of ten with no adjacent nonzero digits. Every guarded prefix appears earlier, but the stream misses 5. This checks the limits of the guarded rule alone. It does not refute the OEIS conjecture. See [the audit](AuditNineCounter.lean).
+
+## Two complementary short-pair estimates
+
+[DirectPairs.lean](DirectPairs.lean) targets the complete permutation statement. Let B count ordered pairs with positive difference from 1 through 9 and C those with difference exactly 10. Use the same cutoff for the smaller endpoint as above. An eventual upper limit at most 9 for 10ⁿ B / H(n)² and a lower limit at most 1 for 10ⁿ C / H(n)² suffice. Indeed these give the combined estimate at arbitrarily late common cutoffs. Both numerical hypotheses remain open.
+
+The [formal statement by Sudharsan Rajendiran](https://github.com/lefttosolve2/open-math-agents/blob/5b4d50160b318e22fd60dfdd5b76787d2473aa62/statements/oeis-a301743.lean) is expanded literally at the final target in the local file. The Left to Solve submission uses its required type reference. Validity is from [@qxy2003](https://github.com/lefttosolve2/open-math-agents/pull/173010). The seed and guard adapt [PR 400065](https://github.com/lefttosolve2/open-math-agents/pull/400065) after [@bjquinn, PR 385781](https://github.com/lefttosolve2/open-math-agents/pull/385781), @brennanmceachran and @qxy2003. The right-deficit count follows [StuckTransfer](../StuckTransfer.lean) by Liuning Peng with Antigravity. See [the standalone audit](AuditDirectPairs.lean).

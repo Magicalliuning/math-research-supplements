@@ -64,6 +64,8 @@ AuditBlockApproximation
 TenPairs
 BoundaryCost
 AuditBoundaryCost
+DirectPairs
+AuditDirectPairs
 Displacement
 AuditDisplacement
 TenGrowth
