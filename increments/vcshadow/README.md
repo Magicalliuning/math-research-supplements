@@ -4,6 +4,16 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## A necessary trace configuration on arbitrary mixed ranks
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+Fix $m>d$ with every member of size at least $m$. For a nonempty coordinate set $Q$ consider the following condition. For **each** $z\in Q$ there are two actual traces on $Q$ of the form $T$ and $T\cup\{z\}$, with $z\notin T$ and $|T|\ge m$. The pair and $T$ may depend on $z$. This is the predicate [TallCore](TraceCoreObstruction.lean).
+
+[**FieldProof.shared_core_shadow**](CorePoint.lean) proves both conclusions of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7) whenever all coordinate sets with that condition contain a common point. The [empty collection case](CoreCriterion.lean) is sufficient as well. Equivalently, any nonlayer family with at least as many members as actual $d$-faces must have, **for every specified point**, such a configuration on a subset of its support avoiding the specified point. There is no minimality hypothesis on the family and no restriction on the number of ranks. The condition is necessary for failure. It does not give a counterexample.
+
+To prove this, take an inclusion-minimal projection where the member traces outnumber the shadow traces. Every one-coordinate double section must have the same strict excess, so every coordinate admits a pair of traces as above by [DoubleStep](DoubleStep.lean). Hence all projections without such a subset obey the required inequality. Moreover an obstruction at threshold $m-1$ in an exchange family lifts to **two** obstructions at threshold $m$ in the original family by adjoining either endpoint. See [CoreLift](CoreLift.lean). This proves the empty collection case by induction. If all obstructions contain $x$, every pair through $x$ has the desired projection bound and its exchange family has no obstruction, since one lift would avoid $x$. The [one-point rigidity theorem](Anchor.lean) concludes the proof.
+
 ## Two points covering the upper rank in dimension three
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
