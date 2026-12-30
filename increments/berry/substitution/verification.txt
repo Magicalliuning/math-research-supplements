@@ -1,0 +1,11 @@
+Lean 4.33.1. Author checks of both new modules against the clean ray build.
+See ../ray/verification.txt for the dependency replay.
+
+d73dffef3436e4e9d7fba654e5cc3ddbb46d80893d3567e7e4c9fcfce25e02ce  Substitution.lean
+9008dcac9de7409ace472427f5d25ae502a59cfbb3b6c2e65cb4876d3056b8ec  Premium.lean
+
+'BerryInteractions.value_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryInteractions.commitment_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryInteractions.observation_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryInteractions.uniform_sensitivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
