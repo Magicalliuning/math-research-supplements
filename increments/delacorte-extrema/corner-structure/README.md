@@ -171,3 +171,9 @@ The theorem `large_placement` also shows that any score above 298,986 must come 
 [Force84.lean](Force84.lean) proves that if the printed label 84 misses all four corners, the score is at most **593,368**. All other labels are free. This forces the corner even at equality with the known score of 593,378.
 
 The same file proves the exact [upstream H2](https://github.com/lefttosolve2/open-math-agents/blob/b73c5ac52ad10a98dac565d3e749394f6c72ac60/reductions/oeis-a261177.R1.H1.R1.H4.R2.H2.R1.H1.R1.lean). It passes from a full-board bound to the required cover on canonical composite placements via Hall duality. The other child remains separate. The coefficients and the nested prefix calculation are checked over integers. Reflection and coordinate exchange preserve each price entry and the exclusion mask, so 15 representative cells cover all 100 positions.
+
+## Corner exclusion at order 11
+
+[Force60.lean](Force60.lean) proves that if the printed label 60 misses all four corners, the score is at most **1,101,631**. All other labels are free. This forces the corner even at equality with the known score of 1,101,739.
+
+The same file proves the exact [upstream H2](https://github.com/lefttosolve2/open-math-agents/blob/1ce75bacc93475f210eecc2360c95d7fa0f6b8ad/reductions/oeis-a261177.R1.H1.R1.H4.R2.H2.R1.H2.R1.lean). It passes from a full-board bound to the required cover on canonical composite placements via Hall duality. The other child remains separate. The coefficients and the nested prefix calculation are checked over integers. Reflection and coordinate exchange preserve each price entry and the exclusion mask, so 21 representative cells cover all 121 positions.

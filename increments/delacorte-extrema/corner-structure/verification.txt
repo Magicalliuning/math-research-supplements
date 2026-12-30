@@ -245,3 +245,13 @@ Force84.outside [propext, Classical.choice, Quot.sound]
 Force84.forced [propext, Classical.choice, Quot.sound]
 Force84.solved [propext, Classical.choice, Quot.sound]
 leanchecker replayed the guarded source
+
+5037b198f9171c17c7c657f920767f37deababecd0dd3e3e7dcd2ee909439ef4  Force60.lean
+OMA guard: ok oeis-a261177.R1.H1.R1.H4.R2.H2.R1.H2.R1.H2
+OMA.solution [propext, Classical.choice, Quot.sound]
+Force60.Pack.Nested.cap [propext, Classical.choice, Quot.sound]
+Force60.Pack.SymForce11k60d22.cap [propext, Classical.choice, Quot.sound]
+Force60.outside [propext, Classical.choice, Quot.sound]
+Force60.forced [propext, Classical.choice, Quot.sound]
+Force60.solved [propext, Classical.choice, Quot.sound]
+leanchecker replayed the guarded source
