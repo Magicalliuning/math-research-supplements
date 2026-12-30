@@ -16,3 +16,17 @@ For the proof, minimize the integer part of a scaled prefix density over a tail 
 ## Verification
 
 The [six theorem checks](AuditBlockApproximation.lean) used Lean 4.33.1 and only propext, Classical.choice and Quot.sound. Run `lake env bash /path/to/near-pairs/replay.sh` from a matching Mathlib project. The script imports the earlier [residue argument](../dec30-residue/ResidueEscape.lean) with its parent import renamed to the local Window module. See [the upstream sources and credits](../README.md), [LICENSE](../LICENSE) and [NOTICE](../NOTICE).
+
+## Counting only the first ten differences
+
+[TenPairs.lean](TenPairs.lean) gives an unconditional two-level inequality. Let H(n) count the attained values below 10ⁿ and A(n) the post-seed prefixes below 10ⁿ. Let J(n) count pairs of attained values x < y with x < 10ⁿ and 1 ≤ y−x ≤ 10. There is no cutoff on the right endpoint.
+
+For every j+2 ≤ n,
+
+    H(j+2) ≤ A(j) + 5 H(j) + 112 + 2 J(n).
+
+Remove the first twelve values and the values below 100. Mark each left endpoint with a forward neighbour at distance at most ten. Discard marked values and then values whose parent under division by ten was marked. The two rounds cost at most J(n) each because survivors of the first round have distinct parents.
+
+In a block of one hundred, at most one remaining value has nonzero units. Otherwise the two distinct parents would be attained, unmarked and at distance at most nine. The remaining multiples of ten occupy at most five positions by separation. If the hundred-prefix is absent as a value, the tens digit must be zero, leaving at most one survivor in the entire block. This gives one label per prefix and five more per attained prefix.
+
+The [audit](AuditTenPairs.lean) checks the finite estimates and their application to the actual sequence. The optional script [near_checks.py](near_checks.py) accepts the original [table by Lars Blomberg](https://oeis.org/A301743/b301743.txt). It replays the queue and checks the bounds at 56 finite scales. The sparse family in the script only tests the guarded-cut hypothesis.
