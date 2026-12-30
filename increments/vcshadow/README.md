@@ -4,6 +4,21 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## A missing exchange even among the third points of a two-hole pair
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+In the notation of the exact-gap theorem below, [**TwoHole.missing_exchange**](TwoHoleExchange.lean) shows that some distinct $i,j\in W$ fail to occur together in a member of the exchange family $D$. By the equality $H_2(D)=K$, at least one of $xij,yij$ must be absent from the original shadow. The missing edge is internal to $W$.
+
+If all these exchanges were present, a point $i\in W$ would occur with $x$ and each of the other ordinary points, and with $x,y$. Each pair must miss at least two third points. Hence $x,i$ misses exactly the same two points as $x,y$. The same holds for $y,i$. Since every member has size at least four, neither exceptional point can occur with either endpoint.
+
+Two additional results give the counting argument.
+
+* [**projected_pair_bound**](ProjectedLink.lean) applies to any antichain $L$ of minimum size three, with no VC assumption on $L$. Every VC-two subfamily $G$ of its projection deleting one point has $|G|\le |H_2(L)|$. In the marked counting bound, equality at one above this target would force a square through an unmarked pair. A projection of an antichain contains no strict three-term inclusion chain.
+* [**two_omissions**](DoubleOmission.lean) applies to any VC-three family $P$ and distinct $z,w$ whose member sections are antichains of minimum size three. Forgetting both points loses at most $|H_3(P)|-|H_3(P|_{-z,-w})|$ rows. The first double section at $z$ avoids $w$ and pays with triples containing $z$ but avoiding $w$. The second pays with triples containing $w$ by the preceding result.
+
+Apply this to the projection of $F$ off $x,y$. After both exceptional points are removed, every singleton and pair on $W$ is already in the projected shadow. The [remaining budget](CutBudget.lean) permits an excess of at most one, contradicting the required excess of two.
+
 ## A two-hole pair forces exact gap two in the exchange family
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
