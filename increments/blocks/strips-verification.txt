@@ -1,0 +1,10 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2a2098f5b2c909929492e7cc4aeb9ae1e4144f87609259c8512d9725b1a75a1b  Fill.lean
+25119283eeca9dd63e2243f8b3d39ccd74f886a0da58c5826605c7d7a3a4e41d  UniformBatches.lean
+'UniformStrip.near_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformStrip.far_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformStrip.pooled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformStrip.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformStrip.strip_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformStrip.plateaus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformStrip.peel' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,5 +1,7 @@
 # Equal-size equal-sum integer blocks
 
+**Uniform batches.** [An explicit family and an inventory-preserving descent](strips.md) · [Lean proof](UniformBatches.lean).
+
 **Bounded exchange.** [Positive groups can be rearranged to lengths within K−1 of each other](trades.md). A stock of (K−2)(m−1) zeros suffices for padding and is sharp without monotonicity.
 
 - **Small block count (unrestricted `n, K, c`).** [All `m ≤ 4`](four-blocks.md), unconditionally for all `n ≥ 2`, `K ≥ 1`, `c ≥ K` and arbitrary nonincreasing inventories (extending [All `m ≤ 3`](three-blocks.md)). [Lean theorem](FourBlocks.lean) · [clean replay](four-blocks-verification.txt).
