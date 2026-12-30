@@ -12,6 +12,6 @@ lean --version | grep -F 'version 4.34.1,'
 for m in Regulators FixedCounts Fields; do
   lean -j1 -R "$PROOF" -o "$out/$m.olean" "$PROOF/$m.lean"
 done
-for m in Defs RealRows RowAudit; do
+for m in Defs RealRows RowAudit Separation Pair CoreAudit; do
   lean -j1 -R src -o "$out/$m.olean" "src/$m.lean"
 done

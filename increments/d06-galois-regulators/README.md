@@ -20,3 +20,11 @@ Set `PROOF` to the absolute path of its `Proof` subdirectory. Set `LEAN_PATH` to
 ## Checked scope
 
 The row formula in `src/RealRows.lean` has no transcendence hypothesis. Lean reported only `propext`, `Classical.choice` and `Quot.sound` for `trace_formula` and both key lemmas in `src/RowAudit.lean`. The three imported regulator modules were checked from source against an existing Mathlib build. This stage does not assert a checked application of F382.
+
+## Pair and family reductions
+
+In `src/Separation.lean` the row recovers the subgroup fixing K ∩ ℝ. Conversely, equality of real parts gives equality of the two rows because each has mean zero. A positive-rank row is positive at the identity and attains −1. Proportional positive-rank rows must therefore be equal.
+
+In `src/Pair.lean`, `family_test` reduces joint algebraic independence to linear independence of these rational rows for a finite family inside a common Galois extension. The pair specialization `pair_of_logarithms` gives the exact equivalence from Theorem 1.1 with one explicit premise, `RegulatorRelations.LogarithmTheorem`. This is the universe-zero complex-logarithm statement of [OpenAI F382](https://math.mit.edu/~drew/schanuel/). It is stronger than the positive-real logarithm premise used in the original paper.
+
+The Lean audit in `src/CoreAudit.lean` reports only the three standard axioms for both reductions and the real-part comparison lemmas. The premise is an argument of the two reductions and remains visible in their types.
