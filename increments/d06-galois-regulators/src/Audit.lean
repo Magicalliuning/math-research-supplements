@@ -1,0 +1,16 @@
+import Unconditional
+
+open GaloisRegulators
+#print GaloisRegulators.maximalRealPart
+#print RegulatorRelations.LogarithmTheorem
+#check OAI.NumberTheory.Transcendence.MixedTate.algebraicIndependent_logarithms
+#print axioms OAI.NumberTheory.Transcendence.MixedTate.algebraicIndependent_logarithms
+#print axioms GaloisRegulators.trace_formula
+#print axioms GaloisRegulators.rational_of_real_eq
+#print axioms GaloisRegulators.family_test
+#print GaloisRegulators.galois_pair_regulators_algebraicIndependent_iff
+#print axioms GaloisRegulators.galois_pair_regulators_algebraicIndependent_iff
+#print GaloisRegulators.galois_pair_regulator_ratio_transcendental_iff
+#print axioms GaloisRegulators.galois_pair_regulator_ratio_transcendental_iff
+#print GaloisRegulators.galois_pair_regulator_ratio_irrational_iff
+#print axioms GaloisRegulators.galois_pair_regulator_ratio_irrational_iff

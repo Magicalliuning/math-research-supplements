@@ -1,0 +1,7 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+MIT SHA256 2a0d61e55e74b4db84b2a4803384fc4fc0654ffc3912e96d6af113aa0e8462c9
+Reading solution declarations
+Read 134166 exported declarations
+Replaying 21958 declarations against Mathlib
+Kernel accepted OAI.NumberTheory.Transcendence.MixedTate.algebraicIndependent_logarithms
+Wrote CheckedLogarithms

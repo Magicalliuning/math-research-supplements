@@ -1,0 +1,38 @@
+def GaloisRegulators.maximalRealPart : IntermediateField ℚ ℂ → IntermediateField ℚ ℂ :=
+fun K => K ⊓ realSubfield
+def RegulatorRelations.LogarithmTheorem : Prop :=
+∀ (ι : Type) (ℓ : ι → ℂ),
+  (∀ (i : ι), Complex.exp (ℓ i) ∈ algebraicClosure ℚ ℂ) →
+    LinearIndependent ℚ ℓ → AlgebraicIndependent (↥(algebraicClosure ℚ ℂ)) ℓ
+OAI.NumberTheory.Transcendence.MixedTate.algebraicIndependent_logarithms.{u} (ι : Type u) (ℓ : ι → ℂ) :
+  (∀ (i : ι), Complex.exp (ℓ i) ∈ algebraicClosure ℚ ℂ) →
+    LinearIndependent ℚ ℓ → AlgebraicIndependent (↥(algebraicClosure ℚ ℂ)) ℓ
+'OAI.NumberTheory.Transcendence.MixedTate.algebraicIndependent_logarithms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GaloisRegulators.trace_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisRegulators.rational_of_real_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisRegulators.family_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem GaloisRegulators.galois_pair_regulators_algebraicIndependent_iff : ∀ (K₁ K₂ : IntermediateField ℚ ℂ)
+  [inst : NumberField ↥K₁] [inst_1 : NumberField ↥K₂] [IsGalois ℚ ↥K₁] [IsGalois ℚ ↥K₂],
+  0 < NumberField.Units.rank ↥K₁ ∧ 0 < NumberField.Units.rank ↥K₂ ∧ maximalRealPart K₁ ≠ maximalRealPart K₂ ↔
+    AlgebraicIndependent ℚ ![NumberField.Units.regulator ↥K₁, NumberField.Units.regulator ↥K₂] :=
+fun K₁ K₂ [NumberField ↥K₁] [NumberField ↥K₂] [IsGalois ℚ ↥K₁] [IsGalois ℚ ↥K₂] => pair_of_logarithms K₁ K₂ logarithms
+'GaloisRegulators.galois_pair_regulators_algebraicIndependent_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+theorem GaloisRegulators.galois_pair_regulator_ratio_transcendental_iff : ∀ (K₁ K₂ : IntermediateField ℚ ℂ)
+  [inst : NumberField ↥K₁] [inst_1 : NumberField ↥K₂] [IsGalois ℚ ↥K₁] [IsGalois ℚ ↥K₂],
+  maximalRealPart K₁ ≠ maximalRealPart K₂ ↔
+    Transcendental ℚ (NumberField.Units.regulator ↥K₁ / NumberField.Units.regulator ↥K₂) :=
+fun K₁ K₂ [NumberField ↥K₁] [NumberField ↥K₂] [IsGalois ℚ ↥K₁] [IsGalois ℚ ↥K₂] => ratio_of_logarithms K₁ K₂ logarithms
+'GaloisRegulators.galois_pair_regulator_ratio_transcendental_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+theorem GaloisRegulators.galois_pair_regulator_ratio_irrational_iff : ∀ (K₁ K₂ : IntermediateField ℚ ℂ)
+  [inst : NumberField ↥K₁] [inst_1 : NumberField ↥K₂] [IsGalois ℚ ↥K₁] [IsGalois ℚ ↥K₂],
+  maximalRealPart K₁ ≠ maximalRealPart K₂ ↔
+    Irrational (NumberField.Units.regulator ↥K₁ / NumberField.Units.regulator ↥K₂) :=
+fun K₁ K₂ [NumberField ↥K₁] [NumberField ↥K₂] [IsGalois ℚ ↥K₁] [IsGalois ℚ ↥K₂] =>
+  irrational_of_logarithms K₁ K₂ logarithms
+'GaloisRegulators.galois_pair_regulator_ratio_irrational_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
