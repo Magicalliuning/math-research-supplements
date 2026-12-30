@@ -261,3 +261,7 @@ Each row gives an unconditional bound on the score plus the bonus times the numb
 | [12](Marks12.lean) | 120 and 144 | 1,084 | 1,937,184 | 1,936,100 | 11 or 143 |
 
 The threshold includes ties at the contest scores. These are two unrestricted residual frames per order. [Force84](Force84.lean) gives a stronger bound when 84 alone is known to be off a corner. Earlier geometric restrictions are credited in [the previous four-order work](../a10-a13-corner-locks). Each row here is a single assignment inequality using a common reward.
+
+## A shorter file for H1
+
+[OneEdge.lean](OneEdge.lean) packages the 298,811 certificate as a single proof for H1 of [this reduction](https://github.com/lefttosolve2/open-math-agents/pull/407672). It checks all 78 remaining labels without any placement split. It supersedes the longer H1 proof for submission purposes. The proposed parent has Git blob ID `4e545506480d212627949fde87739cd62b620745`.

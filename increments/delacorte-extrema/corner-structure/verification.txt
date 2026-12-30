@@ -618,3 +618,9 @@ DelacorteRadialBound.Pack.Marks12.frames  [propext, Classical.choice, Quot.sound
 DelacorteRadialBound.Pack.Marks12.miss  [propext, Classical.choice, Quot.sound]
 DelacorteRadialBound.Pack.Marks12.force  [propext, Classical.choice, Quot.sound]
 leanchecker replayed Marks12
+
+8a4c68a785e7d8d4aa81ea0796fbddf57d17c060e7da5465d1bed5c4d1ce38a2  OneEdge.lean
+OMA guard: ok oeis-a261177.R1.H1.R1.H4.R2.H1.R1.H3.R1.H4.R1.H1
+OMA.solution [propext, Classical.choice, Quot.sound]
+OneEdge.Pack.NearAll1.cap [propext, Classical.choice, Quot.sound]
+leanchecker replayed the guarded source
