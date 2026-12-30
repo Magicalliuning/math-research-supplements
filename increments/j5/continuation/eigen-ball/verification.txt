@@ -1,0 +1,31 @@
+Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Author checks. Build, replay and axiom lines extracted from successful module runs.
+
+Building WeakProjection
+ae42f061fb54086e27965756aeaee05afa6dba8e97ac6774f262890e0b9c5276  WeakProjection.lean
+'Qutrit.WeakProjection.Test.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WeakProjection.pay_compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WeakProjection.kernel_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WeakProjection.simultaneous_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WeakProjection.strict_of_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying WeakProjection
+replaying WeakProjection
+verified WeakProjection
+Building ConditionalBall
+9e9698b78295fc3e967faf8598c4673260978d6adcce64e1bde3924e6a7d8de4  ConditionalBall.lean
+'Qutrit.ConditionalBall.diagonal_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.ConditionalBall.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.ConditionalBall.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.ConditionalBall.qutrit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ConditionalBall
+replaying ConditionalBall
+verified ConditionalBall
+Building EigenBall
+132bbf358c56f3dc551dfcce44f6a1d4acdaa0a3af9a657fd57732dc2456ad54  EigenBall.lean
+'Qutrit.ConditionalBall.zero_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.ConditionalBall.scaled_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.ConditionalBall.eigen_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.ConditionalBall.eigen_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying EigenBall
+replaying EigenBall
+verified EigenBall
