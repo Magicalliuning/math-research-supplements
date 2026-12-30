@@ -1,0 +1,50 @@
+Author clean build. Fresh output directory. All local imports compiled from source.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+21 Lean sources, 77 distinct declarations reporting dependencies. Exit code 0.
+
+Source SHA-256 in build order
+8295ff23ff17bb44a2d867964c6993efe611749ee0fcc33e2b84d802c4fc6456  Core.lean
+9061fdca1dfe3952504c92e5d9b14b4947e5150612b936ba19a506346b37b0d8  OriginalHalf.lean
+4f6c61d03fbb027052b70cfa9fcebdb89efb91681c90bcab089ea4a7f7e18a25  Assembly.lean
+6f1d0756c0a444204d194699b3e7e0d56bc11a4343057bb56b690028d641b7a0  Prune.lean
+52feca075408a574b97c0327737b18872491000e030b534b9f930cb783384247  RootLabels.lean
+892656fd50885682cdb6af3c0a230ae9c960562a4f97f43667339f2464ad9617  DyadicTune.lean
+4cd39ca5eb5fbe577bcfa24846dd2b9904be0ce431bd612a3fecc83be147d57a  FrontierProduct.lean
+33b8dfa6fc2674cd98d0b1f15cb52f0275f773350cec6d08484a9028ac4a252e  EdgeBundle.lean
+6aa8aaaf15e3931d57f6e51cc13a8790a561c353a8d07ed1d51adb982f055df3  FairStates.lean
+cbc7f543c86413836815cb0177dab27b21bbe106547b2fdadff11a1e851f4648  BlockFrontier.lean
+72a4616ed950dd55a5e4768d66d9d81d09716782376b597d1ba0a72447dcd5f2  FrontierBound.lean
+f76ac218af609739da9646ff59f7bda6190a1164b472f3e9a5714bb4c5c2c89f  DegenerateBound.lean
+dc5f4fab61769318d45cb4041404a177858c2adc6b975b0a90c0ea35126fcdf4  DegreeEnvelope.lean
+352e07579850382c52ab1255522d7437308a9e76dcc626a72d746b617c19ef76  BlockDegree.lean
+b561b6414683b3903527ce97b0ab4d505b413d90f607bdc40bcbb026841df745  CutMass.lean
+83ef92a935f4cbd27048e618bcb22734c7cf9bbca62d01ea93b4b4bd44d7daeb  RootLoss.lean
+ffd0b8b94fd0f52e6caedf9ca6a6a04a2b88eb96ca8ff8aa6a4f97a70779a5f7  RootFactor.lean
+4deca294b25d3feebcb811482f727213a8eb261d3d2cbae9c756a0eff8cc9885  SquareLoss.lean
+599b1ee4f63f8d81290961c8e0a735bf37a027d92cc4af0f932486cc8bd649b8  LogLoss.lean
+bd45595a19ddfa7f77aaf0b35771b6d40ee84627ce5a888891c781b09f54c2dd  SmallMax.lean
+2a0b4dd7431aa4542424861be575de5f314913849584aeefa7b88809c503c2ee  AllSlopes.lean
+
+Axiom audit for the added files
+OMA.S_half_connected_spanning_subgraphs.Isolation.root_size  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Isolation.root_step  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Isolation.root_lower  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Isolation.small_vertex  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Isolation.high_mass  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Isolation.combine  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Isolation.correction_factor  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Isolation.plain_factor  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Isolation.vertex_bill  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Isolation.total_bill  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Isolation.strict_bill  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Isolation.log_quadratic  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Isolation.log_sum  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Isolation.large_max  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Isolation.clustered  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Isolation.small_max  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Isolation.log_limit  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Isolation.half_log  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Isolation.slope_line  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Isolation.edges_log  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Isolation.edges_floor  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Isolation.planar_budget_half  [propext, Classical.choice, Quot.sound]
