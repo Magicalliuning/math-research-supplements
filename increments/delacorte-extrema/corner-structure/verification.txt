@@ -20,3 +20,23 @@ d0030ca01599fc1d801f7781a48a39695b792126181f8c604e8e26cbfe6c7e29  CornerCases.le
 DelacorteRadialBound.Nine.first_room  [propext, Classical.choice, Quot.sound]
 DelacorteRadialBound.Nine.remaining_three  [propext, Classical.choice, Quot.sound]
 leanchecker replayed CornerCases
+
+86ad14d6dad64b44ec6d1bf3bc4695997c4125da0d89c1fd1bf38aaa8bf0842f  PrimeExchange.lean
+PrimeExchange.Peers.weight  [propext, Classical.choice, Quot.sound]
+PrimeExchange.Peers.invol  [propext, Classical.choice, Quot.sound]
+leanchecker replayed PrimeExchange
+6b06aecd632224a4677860bce913881c815274f8729d870c63fad9761af0b346  BoardCost.lean
+PrimeExchange.twice  [propext, Classical.choice, Quot.sound]
+PrimeExchange.decomposition  [propext, Classical.choice, Quot.sound]
+leanchecker replayed BoardCost
+860402c1e55d163e3b08a8a421df7bad9cb701a4bb8f52b8eddfeb15c5d77cf9  PrimeOrder.lean
+PrimeExchange.Peers.delta  [propext, Classical.choice, Quot.sound]
+PrimeExchange.best_in_family  [propext, Classical.choice, Quot.sound]
+PrimeExchange.restricted_iff  [propext, Classical.choice, Quot.sound]
+PrimeExchange.upper_iff  [propext, Classical.choice, Quot.sound]
+leanchecker replayed PrimeOrder
+c4022c3fb94c11ddc448bf26184dd84c7d369b9660b59008b15a1de63f7586a9  Completion.lean
+Completion.free_permutation  [propext, Quot.sound]
+Completion.maximum  [propext, Classical.choice, Quot.sound]
+Completion.return_cost  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Completion
