@@ -4,6 +4,14 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Testing only larger members on faces of one fixed size
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+Fix a lower bound $m>d$ on the member sizes. [**FieldProof.fixed_size_obstruction**](MovingFaces.lean) gives a necessary condition for any nonlayer failure. After excluding **any** specified point, some actual $(m+1)$-face $R$ remains such that each $z\in R$ can be changed separately. That is, some two members of size greater than $m$ share at least $m$ points and have traces on $R$ differing exactly at $z$. They may depend on $z$. Only members larger than $m$ enter this test. It follows by selecting $m+1$ retained points from a large trace in the configuration below.
+
+For adjacent sizes $m,m+1$, join two ground points when two upper members differ precisely by exchanging them. The necessary condition becomes the existence, away from any specified point, of an upper member **every** vertex of which has a neighbor outside that member. Indeed two distinct upper members sharing $m$ points differ by a single exchange. [**closed_vertex_shadow**](ExchangeCore.lean) proves both conclusions if every upper member avoiding one fixed point contains a vertex whose neighbors all stay in that member. The vertex can vary with the member and can have positive degree.
+
 ## A necessary trace configuration on arbitrary mixed ranks
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
