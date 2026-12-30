@@ -76,3 +76,9 @@ The local verification used the pinned Lean binary, existing dependency artifact
 `F387/RankTwo.lean` works with the original `Sato.ClassAt`, `Envelope` and `HasLaw` declarations. It identifies the multiplier from the alternating form, descends real half trace to conjugacy classes and removes the auxiliary residue characteristic. It uses `Law.Goal canonical` as a hypothesis.
 
 To check this module, also build `OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sato.Sato` and `OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Law.Law` in the pinned upstream checkout. In the environment used for `RationalFrame`, compile `RankTwo` and check `AuditRank.lean`. This module uses the upstream specifications. No axiom for either goal has been added.
+
+## Maximal order and quadratic radicand
+
+`F387/PlateDiscriminant.lean` uses F387's oriented integral basis from `BSD.P6.Prim.Plate`. For D = −(gB² + 4gA) = k² m with m squarefree, integrality of (2gQa − gB)/k forces k to divide 2. If k = 2 and m ≡ 3 (mod 4), the integral half-translate would instead force 4 to divide 2. This proves the exact discriminant conversion. The field-list corollary requires a principal ideal ring and the forward implication of [the tenth-discriminant authors' CN1 classification](https://github.com/DrMurphyIsIn/boundaries-of-class/blob/9078b2bbf205e494b659035465b73e3451738463/determinant/formalization/ELEM/Main.lean) as explicit premises. No proof code from that project is included.
+
+With the same F387 setup, build `OAI.NumberTheory.BirchSwinnertonDyer.BSD.P6.Prim.Plate`, compile `F387/PlateDiscriminant.lean` and run `AuditPlate.lean`.
