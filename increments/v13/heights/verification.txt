@@ -1,0 +1,20 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Author checks, selected SHA-256 and transitive axioms from staged builds.
+fd130caa64253f3abf883d8564ba437711feca522a57f598aeb819fbccdc0e00  HeightBarrier.lean
+'V13.Barrier.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Barrier.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Barrier.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Barrier.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+121e6847c46dab09ec851ffe1e649e90beb8ba2e1f824a5e22b3dd9eb2f31d53  HeightBox.lean
+'V13.Barrier.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Barrier.frame.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Barrier.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+875c7585568c4f483cc821f1f372e766c486694ebf9c3b6e1fa78f957963d6a1  HeightSides.lean
+'V13.Barrier.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Barrier.tilted' depends on axioms: [propext, Classical.choice, Quot.sound]
+94e1f1717a71867cb08c186465bc96827fcb6232de80666402c6786e9d9d4d65  HeightProof.lean
+'V13.Barrier.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Barrier.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Barrier.splitX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Barrier.splitY' depends on axioms: [propext, Classical.choice, Quot.sound]
