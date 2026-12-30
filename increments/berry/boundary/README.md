@@ -16,6 +16,10 @@ $$J_{k+1}(C^-,A)\le J_k(B^-,A^-)$$
 
 when `Row (k+1) i j r X Y A B C` holds, $i=\lfloor1/r\rfloor$, $j\ge1$ and $k+1+j\le i$. This compares two positive parts, each with the actual horizon at its state. The proof keeps the failure contribution even at a crossing.
 
-The last inequality is open here. The file proves the conditional propagation and the boundary index restriction. See the [integral shift](../offset/README.md), [R3](https://github.com/lefttosolve2/open-math-agents/pull/386835) and [JonRad2001's low-mean proof](https://github.com/lefttosolve2/open-math-agents/pull/405248) for the underlying comparisons.
+The last inequality is open here. The file proves the conditional propagation and the boundary index restriction.
+
+## Restoring the original problem
+
+[BoundaryMain.lean](BoundaryMain.lean) proves that LastTest suffices for the entire range $nr\le 2$, where $r$ is now the smaller initial mean. At a first reversal the one-success record would have $G_m(Y^-,B)>0$ and $G_{m+1}(C,Y)>0$. Strong induction settles the case where the updated smaller prior has no more mass than the failed larger one. Otherwise the record satisfies Row with $j=0$. The coupled inequality would give $0<G_m(Y^-,B)\le G_{m+1}(Y,C)<0$. This proves the implication for arbitrary positive real priors, including unequal means. The remaining higher-mean reversal condition H3 of [the submitted reduction](../contacts/Gate.lean), together with LastTest, implies the full conjecture by `last_and_late`. No necessity claim is made for LastTest. See the [integral shift](../offset/README.md), [R3](https://github.com/lefttosolve2/open-math-agents/pull/386835) and [JonRad2001's low-mean proof](https://github.com/lefttosolve2/open-math-agents/pull/405248) for the underlying comparisons.
 
 With Lean 4.33.1 and matching Mathlib on the search path run `bash check.sh fresh-directory` here. The [author replay](verification.txt) lists the exact inputs and axiom checks.
