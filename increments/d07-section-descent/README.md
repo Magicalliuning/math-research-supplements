@@ -10,7 +10,8 @@ geometrically connected curve of genus at least two has a rational point.
 It also gives a fixed point in the fibre for a rational lift.
 
 The inherited Lean name `HasFiniteEtaleDescent` refers to this global system.
-One still has to show how to obtain it from independent finite tests. The
+See [the finite descent tests](Descent.md) for the passage from separate finite
+tests to a single compatible family. The
 last theorem on local sections constructs restrictions of global sections.
 Its negative implication only needs the absence of rational points. It does
 not compare adelic points with points on twisted covers.
