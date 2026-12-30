@@ -49,3 +49,7 @@ The key step compares two identical endpoint heights using the increments on the
 [QueueSpectrum.lean](QueueSpectrum.lean) uses the exact finite seed and queue quantifiers from [PR 385781](https://github.com/lefttosolve2/open-math-agents/pull/385781). Under that reduction's original growth premise and the one-sided dyadic upper bound for the same streams, it proves the full second-nonzero suffix premise, even with an arbitrary lower time bound. The same inputs imply the earlier insertion statement. Existence of a common positive limit for the interval-count ratios gives an independent route to the suffix premise. None of those numerical inputs is proved for the actual queue.
 
 See [the general audit](AuditGuardedCounts.lean) and [the queue audit](AuditQueueSpectrum.lean).
+
+## Bounded gaps between upward deviations
+
+[Jumps.lean](Jumps.lean) shows that, under positive lower prefix density, a permanent omission forces a fixed L for which every sufficiently late interval of some bounded length contains j with L H(2ʲ⁺¹) > (2L+1) H(2ʲ). Thus it suffices to have arbitrarily late, arbitrarily long intervals without such a jump for each L. The same conclusion holds with any of the three [density inputs](../dec30-residue/README.md) and that interval condition. See [the audit](AuditJumps.lean). This result does not establish density.
