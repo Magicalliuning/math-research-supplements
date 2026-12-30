@@ -1,0 +1,33 @@
+Author clean build. Fresh output directory. All local imports compiled from source.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+11 Lean sources, 36 distinct declarations reporting dependencies. Exit code 0.
+
+Source SHA-256 in build order
+8295ff23ff17bb44a2d867964c6993efe611749ee0fcc33e2b84d802c4fc6456  Core.lean
+9061fdca1dfe3952504c92e5d9b14b4947e5150612b936ba19a506346b37b0d8  OriginalHalf.lean
+4f6c61d03fbb027052b70cfa9fcebdb89efb91681c90bcab089ea4a7f7e18a25  Assembly.lean
+6f1d0756c0a444204d194699b3e7e0d56bc11a4343057bb56b690028d641b7a0  Prune.lean
+33b8dfa6fc2674cd98d0b1f15cb52f0275f773350cec6d08484a9028ac4a252e  EdgeBundle.lean
+6aa8aaaf15e3931d57f6e51cc13a8790a561c353a8d07ed1d51adb982f055df3  FairStates.lean
+bf8a92aff0febdec4b3587b9a4c4fb77bebc63b11b9bf84acae2eabf71af66f2  CliqueEstimate.lean
+03383581258700b64eb8156c80025a9a384e94dd359702be5f05d13250f28978  IndependentStars.lean
+787cf9588e6349c8234a93567b7f81bb7ab382343e9105f9307655283bd14bd2  Opposite.lean
+2fc5ac0298037cca0a2b426dfc952754716a804f80a1fa62bea3e3b194564799  TreePair.lean
+18173d7bbb58df00cfbc0dffa848d50ec91f36579eef0591e935ac1403f9807c  CrossingRank.lean
+
+Axiom audit for the added files
+OMA.S_half_connected_spanning_subgraphs.check_count  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.check_half  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.check_unbounded  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Opposite.balance  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Opposite.exact_count  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Opposite.half_iff  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Opposite.split_lower  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Opposite.nonedge_lower  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Opposite.complete_pair  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Opposite.connected_pair  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Opposite.two_trees  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Opposite.rank  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Opposite.completion  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Opposite.partition_floor  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Opposite.component_floor  [propext, Classical.choice, Quot.sound]
