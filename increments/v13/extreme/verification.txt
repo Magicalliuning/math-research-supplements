@@ -151,3 +151,8 @@ eb9586c74a3efc67439da19e1ded6985e7fb786924102c41ab0bf9aa7bda25dd  RankOrder.lean
 'V13.Orbit.Motion.rearrange' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.Motion.reindexMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Orbit.Motion.forwardCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+c92a240f66bc331e769206709128be73967d5833b4961d4ba113daffb0d9601c  FilteredGrid.lean
+'V13.Orbit.Motion.separatedI_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.fromFiltered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]

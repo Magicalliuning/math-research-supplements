@@ -172,6 +172,16 @@ The proofs use no numerical acceptance criterion. In a separate executable smoke
 
 [RankOrder](RankOrder.lean) shows that the count problem on a nonempty list needs only the maps that fix label zero and attach every later label to an earlier one. Sorting by any decreasing rank preserves the generating hull, the volume integral and the simultaneous metric tests. One may set the root's own pointer to itself because no comparison is imposed there.
 
+## A spacing filter for the integer test
+
+[FilteredGrid](FilteredGrid.lean) gives an equivalent version for lists of length $n+1$. Check only forward parent maps, fix the root at zero, and require a mesh size $N>12000$. Skip a lattice center unless it has an ordered choice of eight labels beginning at the root with
+
+$$
+N<2000\left(\|a_i-a_j\|_1+6\right)
+$$
+
+for every distinct pair of selected indices. Here $a_i$ is the integer lattice point before dividing by $N$. The allowance of six covers a change of one per coordinate at both endpoints. The [spacing result](../separation/SpacingFilter.lean) shows that no actual witness can be hidden in the skipped region. The converse uses the earlier result for all sufficiently fine grids. Thus `V13.Orbit.Motion.fourteen` keeps the same two outer quantifiers, with `filtered 12` as its thirteen-label test. This is an exact filter, and literal enumeration remains far too large for practical use.
+
 ## Replay
 
 Prepare the Mathlib cache using [the parent project](../lakefile.toml). From that parent directory run `lake env bash extreme/replay.sh`. This compiles just the transitive source closure in [dependency order](sources.sha256). [Author checks](verification.txt) give the source hashes and transitive axioms of the new results from empty output directories using hash-matched prebuilt dependencies. Only successful module excerpts are included. There is no claim of independent review or platform acceptance.
