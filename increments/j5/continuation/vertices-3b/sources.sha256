@@ -1,0 +1,7 @@
+4dd073bd41e2a794cb5f455d326c4c72c661d0608b257e98c016e00df7a346fc  ../../../2026-12-30/two-qutrits/BernsteinCore.lean
+ba249bef1b08d6fe6e0b7d32ab843f60b115b4a9ad43f5ed20c76664ad042d72  CertificateLiterals.lean
+2e6b2e63457df3fc46fab9f22f4ea2387079fac355531ebe3083aef1e3761576  LiteralExamples.lean
+e58e49f5886189bed77197496e6e01a810c4fb65cc6758f603b2fd7f366c4be6  ../../../2026-12-30/two-qutrits/BernsteinCoreExt.lean
+8cf44bdb34f9526d22a90b50e2f243843cc705831ff332d5e00e69af6c403185  ../stored-six/PrefixesSixK3Entries.lean
+8f43a57033c91d72bd617c9a535d6b4e6ac64a1f4092f275af4e2aa4dbfde050  @packed/PrefixesSixK3Corners1.lean
+250524b66d9e2952542724e99c3436fddff508f741a1603629fa4119694e5073  VertexPage31.lean
