@@ -1,0 +1,35 @@
+Author clean build. Fresh output directory. All local imports compiled from source.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+11 Lean sources, 47 distinct declarations reporting dependencies. Exit code 0.
+
+Source SHA-256 in build order
+8295ff23ff17bb44a2d867964c6993efe611749ee0fcc33e2b84d802c4fc6456  Core.lean
+9061fdca1dfe3952504c92e5d9b14b4947e5150612b936ba19a506346b37b0d8  OriginalHalf.lean
+4f6c61d03fbb027052b70cfa9fcebdb89efb91681c90bcab089ea4a7f7e18a25  Assembly.lean
+6f1d0756c0a444204d194699b3e7e0d56bc11a4343057bb56b690028d641b7a0  Prune.lean
+52feca075408a574b97c0327737b18872491000e030b534b9f930cb783384247  RootLabels.lean
+892656fd50885682cdb6af3c0a230ae9c960562a4f97f43667339f2464ad9617  DyadicTune.lean
+4cd39ca5eb5fbe577bcfa24846dd2b9904be0ce431bd612a3fecc83be147d57a  FrontierProduct.lean
+72a4616ed950dd55a5e4768d66d9d81d09716782376b597d1ba0a72447dcd5f2  FrontierBound.lean
+f76ac218af609739da9646ff59f7bda6190a1164b472f3e9a5714bb4c5c2c89f  DegenerateBound.lean
+dc5f4fab61769318d45cb4041404a177858c2adc6b975b0a90c0ea35126fcdf4  DegreeEnvelope.lean
+7640d2363f0ac7fcfa8a62d52bddf3b2cb4686bc75ea33190d439a143079bfef  DegreeFloors.lean
+
+Axiom audit for the added files
+OMA.S_half_connected_spanning_subgraphs.Frontier.trim  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Frontier.frontier_step  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Frontier.rooted  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Frontier.one_root  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Frontier.half_product  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Frontier.majorant  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Frontier.tangent  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Frontier.average_half  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Frontier.integer_average_half  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Frontier.fail_threshold  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Frontier.avg4  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Frontier.avg5  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Frontier.avg6  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Frontier.avg7  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Frontier.avg8  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Frontier.avg10  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Frontier.edge_floor  [propext, Classical.choice, Quot.sound]
