@@ -1,0 +1,9 @@
+# Pairwise tests for gaps 1, 7 and 8
+
+Liuning Peng (Magicalliuning), 30 December 2026. OpenAI Codex assisted with the mathematical derivation, Lean development and checks. Compare the affine-endpoint treatment of the 1611 family by [Pei Li and Bang-Hai Wang](https://zenodo.org/records/25472047). The underlying spectral test is due to Hildebrand. The simultaneous price comparison is also used by [a22886](https://github.com/a22886/low-dim-ASEP-APPT/tree/8bce4aa18923421a66d54f15960fe44b25f22a13) and [Yi Yu](https://zenodo.org/records/25777180). No priority claim is made.
+
+[ListEnd.lean](ListEnd.lean) uses one-based gap numbers in this description. The Lean indices start at zero. For any eight real prices the test on gaps {1,7,8} is equivalent to the three pair tests. Use the median of their three scalar parameters. Each of the three price constraints holds between its two supplying parameters. The resulting common parameter supplies a single comparison for all nonnegative gap weights on this face. The theorem `face_pairwise` transports the equivalence to absolute separability on the corresponding APPT faces, with all complex orientations.
+
+In addition, for any increasing (nonstrict) real vector w whose second entry is nonnegative, validity of its negative prefix sums on {1,7,8} suffices for all eight gaps. This uses a triple with third coordinate zero and monotonicity of the remaining prefix sums. No block positivity assumption is needed in `one_negative`. Neither the three pair tests for arbitrary physical witnesses nor the full conjecture is asserted here.
+
+Run `bash replay.sh` from this directory in a full checkout with Lean 4.33.1, leanchecker and [Mathlib 0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) and dependencies on LEAN_PATH. See [verification.txt](verification.txt) for author-side checks.
