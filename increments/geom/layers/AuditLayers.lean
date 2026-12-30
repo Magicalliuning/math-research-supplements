@@ -1,0 +1,51 @@
+import SpindleLaw
+import PaddedHull
+import SharpBounds
+
+#print axioms Wang.AsymmetricBicone.biconeProfile_cont
+#print axioms Wang.AsymmetricBicone.spindleProfile_cont
+#print axioms Wang.AsymmetricBicone.biconeProfile_eq_left
+#print axioms Wang.AsymmetricBicone.biconeProfile_eq_right
+#print axioms Wang.AsymmetricBicone.biconeProfile_zero
+#print axioms Wang.AsymmetricBicone.spindleProfile_zero
+#print axioms Wang.AsymmetricBicone.biconeProfile_mem_Icc
+#print axioms Wang.AsymmetricBicone.spindleProfile_mem_Icc
+#print axioms Wang.AsymmetricBicone.biconeProfile_le_spindleProfile
+#print axioms Wang.AsymmetricBicone.biconeProfile_lt_one_of_ne_zero
+#print axioms Wang.AsymmetricBicone.spindleProfile_lt_one_of_ne_zero
+#print axioms Wang.AsymmetricBicone.biconeProfile_concave
+#print axioms Wang.AsymmetricBicone.spindleProfile_concave
+#print axioms Wang.AsymmetricBicone.bicone_eq_spindle_one
+#print axioms Wang.AsymmetricBicone.spindle_body
+#print axioms Wang.AsymmetricBicone.spindle_asymmetric
+#print axioms Wang.AsymmetricBicone.beta2_prob
+#print axioms Wang.AsymmetricBicone.beta2_ae
+#print axioms Wang.AsymmetricBicone.beta2_integral
+#print axioms Wang.AsymmetricBicone.beta2_eq_pairSum
+#print axioms Wang.AsymmetricBicone.beta2_weighted
+#print axioms Wang.AsymmetricBicone.layerTri_compact
+#print axioms Wang.AsymmetricBicone.etaUT_prob
+#print axioms Wang.AsymmetricBicone.etaUT_ae
+#print axioms Wang.AsymmetricBicone.etaUT_weighted
+#print axioms Wang.AsymmetricBicone.etaUT_snd
+#print axioms Wang.Grid.pad_compact
+#print axioms Wang.Grid.hull_subset_pad
+#print axioms Wang.Grid.pad_body
+#print axioms Wang.Grid.extra_meas
+#print axioms Wang.Grid.extra_real
+#print axioms Wang.Grid.extra_subset
+#print axioms Wang.Grid.extra_disjoint
+#print axioms Wang.Grid.pad_volume
+#print axioms Wang.Grid.digit_error
+#print axioms Wang.Grid.digit_log
+#print axioms Wang.spatial_179
+#print axioms Wang.five_2013
+#print axioms Wang.adaptive_count_partial
+#print axioms Wang.alternate_prefix_partial
+#print axioms Wang.Symmetric.symmetric_weighted_two
+#print axioms Wang.Symmetric.symmetric_mix
+#print axioms Wang.Symmetric.symmetric_exact_all
+#print axioms Wang.Symmetric.lp_ball_mix
+#print axioms Wang.Symmetric.zonotope_mix
+#print axioms Wang.Symmetric.monotone_strip_thick_mix
+#print axioms Wang.Symmetric.trapezoid_mix
