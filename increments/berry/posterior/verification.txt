@@ -1,0 +1,16 @@
+Lean 4.33.1. Clean author replay.
+
+cfef88d7043b19679edfb1013869ab7761d3356118cae93683e0897290b19a98 Kernel30.lean
+9bf8b66282fdd176c1519a7d350942d43866db79626307d32e0cbdc6e001a865 Trial30.lean
+
+'OMA.r3_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.r3_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryLow.uniform_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryConnect.high_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryConnect.both_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryConnect.low_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryBuffer.Room.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryBuffer.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryBuffer.delayed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryBuffer.pair_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
