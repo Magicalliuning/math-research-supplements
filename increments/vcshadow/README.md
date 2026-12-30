@@ -4,6 +4,19 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Every point forces an excess with distinct negative extensions
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+This strengthens the necessary structure of a least failure in the [matching reduction](WidthMatch.lean) of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7). Fix any used $x$ and put $k=d-1$. Select the positive tails of a matching larger than the shadow budget at $x$, and pass to an [inclusion-minimal subfamily](CriticalTails.lean) $R$ with $|R|>|H_k(R)|$. Each $U\in R$ still has its own distinct negative target $f(U)$ strictly containing $U$, with both $U\cup\{x\}$ and $f(U)$ actual members.
+
+* The excess is exactly one. After leaving out **any** one matched pair, [CriticalFaces](CriticalFaces.lean) matches all $k$-faces bijectively to the remaining tails containing them. Their distinct negative targets contain those same faces.
+* For every $s$-set $P$ contained in some tail, $0\le s\le k$, the [link in $R$](CriticalStar.lean) is strictly larger than its own $(k-s)$-shadow. It must therefore shatter $d-s$ points by lower-dimensional induction (with order zero handled directly). At least $2^{d-s}$ distinct negative targets contain $P$.
+* Take a shattered $d$-set $T$ of $R$. [CriticalTrace](CriticalTrace.lean) finds a proper trace $P\subsetneq T$ absent from all members avoiding $x$. All possible negative extensions of a tail with this trace must gain a point of $T$. At least $2^{d-|P|}$ distinct negative targets have traces strictly above $P$.
+* [**Least.paired_test**](CriticalCollision.lean) forces a collision. Take a trace containing $P$ of maximum size among those enlarged by a matched extension. The enlarged trace already occurs on another positive tail. By maximality its own target keeps that trace. Thus two distinct negative targets agree on $T$ while their matched positive traces are strictly ordered. The positive tails have a reverse difference outside $T$, and both negative differences are outside $T$.
+
+These conditions apply simultaneously at each used point. The matching can differ with the point.
+
 ## Subtracting lost shadow faces from the joint Hall test
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
