@@ -4,6 +4,30 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Both conclusions at cross-rank distance d-1 in every dimension
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**FieldProof.last_distance_shadow**](LastAll.lean) proves both parts of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7) under the sole extra hypothesis
+
+$$|A|<|B|\quad\Longrightarrow\quad |A\setminus B|\ge d-1.$$
+
+There are no bounds on support size, the number of ranks or intersections within one rank. Equality gives the full layer of some rank $r>d$ on $r+d$ used points. Any nonlayer failure must have unequal sizes with $1\le |A\setminus B|\le d-2$ on the smaller side. Those closer pairs remain open here.
+
+### One-unit stability
+
+[**FieldProof.gap_one_full_distance**](GapOneInduction.lean) proves that, for $d\ge2$, under the stronger separation $d$ the condition $|H_d(F)|\le |F|+1$ forces a complete layer on the actual support with at most one omission. In particular [**uniform_gap_one**](GapOneInduction.lean) applies to uniform families, for which the separation condition is vacuous. Compare the exact equality classification of [Zhao and Ge](https://arxiv.org/abs/2611.24505).
+
+### Common proof
+
+Write $d=k+1$ with $k\ge2$. Use the earlier dimension-two gap-one classification to start the induction. [NearCutGeneral](NearCutGeneral.lean) treats two settings together. In the stability theorem the original gap is at most one and projection has no extra allowance. In the main theorem pass to a minimal tight family with gap zero and use the one-unit projection estimate below. In either setting every nonempty proper subfamily is strictly smaller than its shadow. The number of exchange faces in the shadow at a pair exceeds the number of member exchanges by at most one.
+
+At each co-occurring pair there are two shadow exchanges, at least, since deleting one member can remove at most one shadow face. The [exchange family](NearSupportGeneral.lean) inherits full separation for dimension $k$ and is therefore a complete layer with at most one omission by induction.
+
+[NearOutside](NearOutside.lean) excludes points of a joint member outside this exchange support. Such a point would spend the entire one-unit allowance and force the exchange family to be complete. The unique extra exchange face gives two shadow faces by adjoining either endpoint. At least one of these has a second containing member. It cannot contain both endpoints by uniqueness and incomparability, and the [crossed trace bound](TwoGapLayer.lean) excludes the other possibility.
+
+Two points of the exchange support still occur on a common exchange lift. This [propagates the support](NearPropagation.lean) across every pair within it. Since every nontrivial split of the family has a shared shadow face, this support with the endpoints restored is [the entire set of used points](NearGlobal.lean). Each member is within one point, on the smaller side, of a lift of the common exchange rank. Separation forces the sizes to agree. All shadow faces on the support are present, so cardinality gives the required number of omissions.
+
 ## The empty trace pays the entire projection excess at separation d-1
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
