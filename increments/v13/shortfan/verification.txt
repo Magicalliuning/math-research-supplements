@@ -1,0 +1,66 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Author checks, selected SHA-256 and transitive axioms from staged builds.
+631eb2a472fb3b8e8d7d68c0628bb4b78dbf4c4af895ae294fe9106844f954cc  ShortPacket0.lean
+'V13.ShortFan.C0.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+d10dfdb396507c48d0fcc3bda63bd9c187a823a9c9f7bcd0b6e231409d169448  ShortPacket1.lean
+'V13.ShortFan.C1.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+b04a8b262222e57b711e3059f3a3d8ce632d9d429c05915ffb4c32a07e87ed57  ShortPacket2.lean
+'V13.ShortFan.C2.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+05d1ded33fc4d2ffb100b1dee66f5c12e32d42bbd5e658ce6e9412eaada46cef  ShortPacket3.lean
+'V13.ShortFan.C3.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+39a6283530345a65e48f1429f09eb4a2b142d4a97b4eb6620081207f66eb19c2  ShortPacket4.lean
+'V13.ShortFan.C4.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+0f5114cf0d4e2a98f74e97bf0736d40af0229715a76c72ffb0cf6e2b1c99fed1  ShortPacket5.lean
+'V13.ShortFan.C5.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+b17028625e233a8fe05e4659979f4feca1af50f0a1dbdced421adc4fc9bb1c6a  ShortPacket6.lean
+'V13.ShortFan.C6.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+d018a9a4e92a9e85927f0d73c20dd820db7e28cee5618975ea1e3350c1302abf  ShortPacket7.lean
+'V13.ShortFan.C7.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+b37ca517c7c76dbcb70fb75d644b9a4e8e6aa4076dcd3832a4e61191f5af2d7b  ShortPacket8.lean
+'V13.ShortFan.C8.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+1e1509cf468f942f8ce8e1da1dbba1ce87d363385a22b9422cf29d82fa486a65  ShortPacket9.lean
+'V13.ShortFan.C9.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+cfcf62645f088179f9ca98400b2f4e19cb94ecd4ea2596889087107d106c267b  ShortPacket10.lean
+'V13.ShortFan.C10.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+f1e278c80ec90f8cbfea8d7d59ca0093f4b54cbbe124c451303845b243628aec  ShortPacket11.lean
+'V13.ShortFan.C11.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+1af722d8e47352702dfb20f9a4a0e2b49ee2196f8dab1eab633e8a9077c1e1e7  ShortPacket12.lean
+'V13.ShortFan.C12.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+8c59b80a69e61679eea004a8177eb390aa3730d2e0f16dfce7bb8925bfb11c60  ShortPacket13.lean
+'V13.ShortFan.C13.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+47ffc7da411c779e85fac21e4fc540d8c5e7ee8d2061a86f9a36302c334ff519  ShortPacket14.lean
+'V13.ShortFan.C14.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+22e83d8eb8fefc52401d97517a424a75d51aaf92f6eaf745206ee36b7d981de8  ShortPacket15.lean
+'V13.ShortFan.C15.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+5ff0580bf9e754602e20caefb7084c7162c6db0686d7057aa0120fb3ec9410a5  ShortPacket16.lean
+'V13.ShortFan.C16.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+212b56522c092a3d14b3d6b415ec5900a5ef92a997322d93dcc764741640e474  ShortRect.lean
+'V13.ShortFan.linearTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.integerTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.included' depends on axioms: [propext, Classical.choice, Quot.sound]
+929cae5c6e56c2f7665b1b26baff223e4810f8b3039836614a0221047cc86ca1  PacketAudit.lean
+'V13.ShortFan.C0.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.C1.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.C2.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.C3.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.C4.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.C5.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.C6.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.C7.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.C8.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.C9.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.C10.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.C11.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.C12.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.C13.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.C14.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.C15.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.C16.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+dba922c1aae62bc596af7454c7633aa0656574cf6cb6b3f7d6bd262e821d434b  CapBalls.lean
+'V13.ShortFan.capTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.capThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+8ddc6f2c9e4895ac14b2930aadf13fadaffd575a7f096bb0725fbbae0e81893a  ShortAxes.lean
+'V13.ShortFan.wholeRect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.safeBall' depends on axioms: [propext, Classical.choice, Quot.sound]
