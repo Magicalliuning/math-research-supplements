@@ -4,6 +4,16 @@ Liuning Peng (@Magicalliuning), with OpenAI Codex (GPT-6) for mathematical devel
 
 [OEIS A286297](https://oeis.org/A286297) asks whether every column and both diagonal families are permutations of the nonnegative integers. The full conjecture remains open in this work.
 
+## Cesàro-average early bound + upper-slope-free two-sided `Φ`-energy on merged `R1.H2.R2.H2` (`R1.H2.R2.H2.R2`)
+
+[UnifiedFluxCesaroPhi.lean](UnifiedFluxCesaroPhi.lean) (guard: [UnifiedFluxCesaroPhiGuard.lean](UnifiedFluxCesaroPhiGuard.lean); standalone Lean 4.33.1 check against full `Mathlib` and the merged upstream parent `OMAReductions.R_oeis_a286297_R1_H2_R2`, zero `set_option`, default 200,000 heartbeats; [PR #407603](https://github.com/lefttosolve2/open-math-agents/pull/407603)) directly strengthens `R1.H2.R2.H2.R1` (`#407181`) on the **already-merged** unified single-omission flux step `OMA.R_oeis_a286297_R1_H2_R2.H2` (`#403564`), weakening both open hypotheses simultaneously:
+
+* **Unconditional window-generalized Cesàro flux-slope `Φ`-cost theorem (`flux_slope_ge_one_log_cost_cesaro`)** and refutation (`flux_slope_ge_one_cesaro_phi_refuted`), paired with `least_omission_log_cost_cesaro`.
+* **`H1` (Pure Cesàro-average early bound — zero pointwise bound)**: `∃ C : ℝ, ∀ s ≥ 2, ∑_{i < s, i < r i} max 0 (√2 (r i - i) - i) ≤ (log s / √2 + C) * s`.
+* **`H2` (Constant-free, shift-free, upper-slope-free two-sided `Φ`-energy)**: `∀ ε > 0, ∀ M₁, ∃ M ≥ M₁, (∑_{i < M, 1 ≤ i < r i} log(1 + (i - √2 (r i - i))² / ((r i - i) * i))) + (∑_{g ∈ Icc g₀ M, 1 ≤ x g} log(1 + (x g - √2 g)² / (g * x g))) ≤ ε * log M`.
+
+All four exported declarations (`least_omission_log_cost_cesaro`, `flux_slope_ge_one_log_cost_cesaro`, `flux_slope_ge_one_cesaro_phi_refuted`, `main`) pass live upstream `tools/lint.py` (`ok: true`), compile cleanly in `125.40s` (`7.15 GiB` peak RSS) under `-DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true` with default heartbeats, and depend only on `[propext, Classical.choice, Quot.sound]`. Both `H1` and `H2` remain open.
+
 ## 2×-relaxed window-free hole-only reduction for merged `R1.H2.R1.H1.R3.H1` (`R1.H2.R1.H1.R3.H1.R1`)
 
 [ZeroHoleOnlyR3.lean](ZeroHoleOnlyR3.lean) (guard: [ZeroHoleOnlyR3Guard.lean](ZeroHoleOnlyR3Guard.lean); standalone Lean 4.33.1 check against full `Mathlib` and the merged upstream parent `OMAReductions.R_oeis_a286297_R1_H2_R1_H1_R3`, zero `set_option`, default 200,000 heartbeats; [PR #407519](https://github.com/lefttosolve2/open-math-agents/pull/407519)) directly reduces the **already-merged** `ZeroFloor 2` zero-label step `OMA.R_oeis_a286297_R1_H2_R1_H1_R3.H1` (`#403559`) — which doubles the admissible zero-label logarithmic slack to `(1 - 1/2) * Nat.log 4 j` — to two completely decoupled, window-free pure-`ℕ` hole bounds that are **2× weaker** than `R1.H2.R1.H1.R1.H1.R5`:

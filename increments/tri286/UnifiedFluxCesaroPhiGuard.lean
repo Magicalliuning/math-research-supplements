@@ -1,0 +1,10 @@
+import OMAReductions.R_oeis_a286297_R1_H2_R2_H2_R2
+
+#check @OMA.R_oeis_a286297_R1_H2_R2_H2_R2.least_omission_log_cost_cesaro
+#check @OMA.R_oeis_a286297_R1_H2_R2_H2_R2.flux_slope_ge_one_log_cost_cesaro
+#check @OMA.R_oeis_a286297_R1_H2_R2_H2_R2.flux_slope_ge_one_cesaro_phi_refuted
+#check @OMA.R_oeis_a286297_R1_H2_R2_H2_R2.main
+#print axioms OMA.R_oeis_a286297_R1_H2_R2_H2_R2.least_omission_log_cost_cesaro
+#print axioms OMA.R_oeis_a286297_R1_H2_R2_H2_R2.flux_slope_ge_one_log_cost_cesaro
+#print axioms OMA.R_oeis_a286297_R1_H2_R2_H2_R2.flux_slope_ge_one_cesaro_phi_refuted
+#print axioms OMA.R_oeis_a286297_R1_H2_R2_H2_R2.main

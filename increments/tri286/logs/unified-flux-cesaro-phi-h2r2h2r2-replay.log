@@ -1,0 +1,17 @@
+# Clean Independent Replay Log — oeis-a286297.R1.H2.R2.H2.R2 (UnifiedFluxCesaroPhi)
+- Date: 2026-12-30
+- Host: vm203 (k3s-compute, cpu-8.lock, Lean 4.33.1 + full Mathlib)
+- Target: OMA.R_oeis_a286297_R1_H2_R2.H2 (merged #403564)
+- File: oma/reductions/oeis-a286297.R1.H2.R2.H2.R2.lean (UnifiedFluxCesaroPhi.lean)
+- Lines: 3,692 | UTF-8 Bytes: 214,420 (209.4 KiB)
+- SHA256: 156c4c36106ae4858f48b3dbfd0de42f1c13cd1b52ff2187fb71859f89cdfcaa
+- Upstream tools/lint.py: ok: true, errors: []
+- Flags: lean -j1 -M8192 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true (default 200,000 heartbeats, zero set_option, zero sorry, zero warnings)
+- Elapsed: 125.40s | Peak RSS: 7,492,760 KB (7.15 GiB)
+- Guard: UnifiedFluxCesaroPhiGuard.lean (-M8192, -DwarningAsError=true): PASSED
+
+# Print Axioms Audit
+- OMA.R_oeis_a286297_R1_H2_R2_H2_R2.least_omission_log_cost_cesaro: [propext, Classical.choice, Quot.sound]
+- OMA.R_oeis_a286297_R1_H2_R2_H2_R2.flux_slope_ge_one_log_cost_cesaro: [propext, Classical.choice, Quot.sound]
+- OMA.R_oeis_a286297_R1_H2_R2_H2_R2.flux_slope_ge_one_cesaro_phi_refuted: [propext, Classical.choice, Quot.sound]
+- OMA.R_oeis_a286297_R1_H2_R2_H2_R2.main: [propext, Classical.choice, Quot.sound]
