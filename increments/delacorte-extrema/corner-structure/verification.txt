@@ -135,3 +135,28 @@ OMA guard: ok oeis-a261177.R1.H1.R1.H4.R2.H1.R1.H3.R1.H4.R1.H1
 OMA.solution [propext, Classical.choice, Quot.sound]
 WestStep.strict_room [propext, Classical.choice, Quot.sound]
 leanchecker replayed the guarded source
+
+66e1ff52ba44407499d1ad2f3c60620789a3bba63375e3492d2be3b067208d18  Orbits8.lean
+Orbits8.different  [propext, Classical.choice, Quot.sound]
+Orbits8.attain  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Orbits8
+fb1e66c5ca728cf6b92de93438e4618c2fa232d289bbe52f2b9aa4ff80bf8067  Orbits9.lean
+Orbits9.different  [propext, Classical.choice, Quot.sound]
+Orbits9.attain  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Orbits9
+31d65d76cc8c17530e4704b053e4cb1789d4875afe109e04fc1bad783ac4e50e  Orbits10.lean
+Orbits10.different  [propext, Classical.choice, Quot.sound]
+Orbits10.attain  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Orbits10
+317eee67c160da1c95c67432f035177333d1abcd26401497b5de0323eea2a95b  Orbits11.lean
+Orbits11.different  [propext, Classical.choice, Quot.sound]
+Orbits11.attain  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Orbits11
+595945ad76c6ae5a7f0ceca44c547bda30c2d59905e2c30249968b7d13232c9e  Orbits12.lean
+Orbits12.different  [propext, Classical.choice, Quot.sound]
+Orbits12.attain  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Orbits12
+f4ddd084a40a93694022e2a8d29befd790aec76db2c00f86347c0dee88e1ce62  Orbits13.lean
+Orbits13.different  [propext, Classical.choice, Quot.sound]
+Orbits13.attain  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Orbits13

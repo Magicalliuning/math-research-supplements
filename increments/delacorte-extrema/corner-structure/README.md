@@ -98,3 +98,18 @@ The certificate is either an integer assignment cover on the retained edges or t
 [WestStep.lean](WestStep.lean) is a standalone proof of H1 of [the proposed order-nine split](https://github.com/lefttosolve2/open-math-agents/pull/407672). It places 60 at seat 0, 72 at 8, 80 at 1, 36 at 72 and (30,40,48) at one of (71,79,80), (71,80,79), (79,71,80) or (79,80,71). The theorem `WestStep.strict_room` bounds every completion by **298,863**, which excludes a tie with the contest score. Its proof checks the threshold for 298,864 or higher during domain pruning as well as during the final inequality. Reusing the old 298,865 pruning threshold would leave a gap.
 
 The upstream-ready declaration has the exact weaker H1 type. The author-side check used the proposed parent with Git blob ID `4e545506480d212627949fde87739cd62b620745`. It includes the official statement guard and an independent kernel replay. Use `--extra` as described above if this reduction is missing in the supplied upstream checkout.
+
+## Multiple inequivalent layouts at the listed scores
+
+The following counts are lower bounds on the number of orbits at a **specified score**, under fixed label and cell permutations preserving every board's score. They neither count all optimizers nor assume the full extremal assertions. These are constructive examples based on the [contest grids encoded in R1](https://github.com/lefttosolve2/open-math-agents/blob/6e465b48d2cfc7ffe9b22b0a9505328df9a7a2c2/reductions/oeis-a261177.R1.lean).
+
+| Side | Score | At least this many orbits | Movable prime labels |
+|---|---:|---:|---|
+| [8](Orbits8.lean) | 137,617 | 2 | 29, 31 |
+| [9](Orbits9.lean) | 298,864 | 2 | 29, 31 |
+| [10](Orbits10.lean) | 593,378 | 2 | 17, 41 |
+| [11](Orbits11.lean) | 1,101,739 | 6 | 41, 43, 47 |
+| [12](Orbits12.lean) | 1,936,342 | 4 | 53, 59 and 67, 71 |
+| [13](Orbits13.lean) | 3,216,080 | 12 | 59, 61 and 67, 71, 73 |
+
+In the order-ten example only the two primes move. In every other row, exchange each prime together with its double inside a group of equal squared lengths. The gain formula proves that the score stays unchanged. To separate the resulting layouts we use squared distances between labels with singleton divisor profiles. Those labels must be fixed by every simultaneous symmetry. The theorem `different` verifies all pairs of examples at the given order.
