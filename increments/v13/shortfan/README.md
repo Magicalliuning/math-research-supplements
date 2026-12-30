@@ -31,7 +31,11 @@ The 17 files from [ShortPacket0](ShortPacket0.lean) to [ShortPacket16](ShortPack
 
 [ShortCheck](ShortCheck.lean) verifies the integer bounds on all the relevant corners. [ShortCover](ShortCover.lean) proves `allClosed`, ruling out a State on the entire rectangle $[-1,1]\times[0,1]$ in normalized coordinates. The proof splits into 57 closed rectangles. In 27 the mark cannot be reached, 13 violate one-third support, and 17 are ruled out by the integral tests above. Every cut retains its common boundary. The proof covers each rectangle continuously.
 
-This is a contradiction for the specified data. An application to a particular weak tree also needs a derivation of the four requirements from the tree and the true centroid.
+## Exclusion on the full solid
+
+[ShortBridge.escape](ShortBridge.lean) discharges the four requirements. Let $K$ be a full-dimensional compact convex solid in three-space, $G$ its volume centroid, $L$ any linear map, and $X$ a finite family with convex hull $L(K-G)$ and the one-third support property. Choose a nonzero root $R$ in $X$. For **every** label $B$ reachable within two weak steps from $R$, some label is outside both the two-step region of $R$ and the three-step region of $B$. The paths may use intermediate points anywhere in the observed convex hull, and repeated positions are allowed. Thus even this enlarged pair of regions cannot cover $X$. The one-third property follows for a linear image of the centered generating list by [SupportSample](../separation/SupportSample.lean) and [CornerSpread](../separation/CornerSpread.lean).
+
+If such a cover existed, support in the root direction would force the mark to have nonzero transverse coordinate. [ShortFrame](ShortFrame.lean) puts that coordinate on the positive side and supplies an equal-length orthogonal frame in the normalized domain. Both starting points have preimages in the original body. Convexity gives the triangle, the weak walks give the plane inequalities, and one-third support supplies both upper bounds. The chart is pulled back through $L$ before applying the shell integrals. In particular no planar area centroid is substituted in a singular image.
 
 ## Verification
 

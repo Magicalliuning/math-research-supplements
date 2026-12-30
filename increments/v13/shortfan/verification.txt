@@ -76,3 +76,13 @@ dba922c1aae62bc596af7454c7633aa0656574cf6cb6b3f7d6bd262e821d434b  CapBalls.lean
 'V13.ShortFan.cutY' depends on axioms: [propext, Classical.choice, Quot.sound]
 faa1c6c83cfbf0da9a73550ea65bd0ed434757a826f1a9521102d63b29d472b7  ShortCover.lean
 'V13.ShortFan.allClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+aad6405b965e1fa671226942bd865dc21ef62d3a9134a20d2c9e0f6c595e67a5  ShortFrame.lean
+'V13.ShortFan.offAxis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.axesOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.heightPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.markFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ae79631002b22a6bfdb3c4ee5bce3b83f876eb99342422ccd82bf293e449b944  ShortBridge.lean
+'V13.ShortFan.bothHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.upperBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.realizeState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.ShortFan.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
