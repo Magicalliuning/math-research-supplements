@@ -4,6 +4,29 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Hitting only the differences below d-1, in every dimension
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**FieldProof.retained_shadow**](LocalInduction.lean) proves both parts of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7) under the following sufficient condition. There is a set $Z$ with
+
+* $|A\setminus Z|\ge d-1$ for every $A\in F$,
+* $Z\cap(A\setminus B)\ne\varnothing$ whenever $A,B\in F$, $|A|<|B|$ and $|A\setminus B|<d-1$.
+
+The bound uses the actual $d$-shadow and equality gives a full layer on its own support. The number of ranks and the size of $Z$ are unrestricted. In particular one may meet all such differences with two points. By [necessary_concentration](LocalInduction.lean) a nonlayer failure forces **every** such hitting set to contain all but at most $d-2$ points of some member, hence at least three of its points.
+
+Under the stronger hitting condition with threshold $d$ and the same outside requirement, [**protected_gap_one**](LocalInduction.lean) proves that $d\ge2$ and $|H_d(F)|\le |F|+1$ force a complete layer on the actual support with at most one omission. This proves the induction hypothesis needed by [Retained.step](LocalLower.lean) at all dimensions.
+
+### Expansion used to close the induction
+
+For any antichain with sizes $r$ or at least $r+m$, $m\ge1$, with a member larger than $r$, suppose every $r$-face has link width at most $w\le r+m$. Width counts points outside the face occurring in any member containing it. Then [upper_expansion](TopExpansion.lean) proves
+
+$$|F|+\binom{r+m}m\le |H_r(F)|+\binom{w}m.$$
+
+Indeed on the larger members $G$ the [local Lubell estimate](TopRatio.lean) gives $|G|\binom{r+m}m\le |H_r(G)|\binom wm$ by factoring off $m$ elements in the binomial weights. Also $|H_r(G)|\ge\binom{r+m}m$. Incomparability permits restoring the $r$-members on both sides. These estimates need no VC bound.
+
+For $r>d\ge1$ and support of size at most $r+d$, take $m=1,w=d$. The $r$-shadow has VC dimension at most $d$ by the empty trace, so the uniform theorem gives [**top_expansion**](TopGap.lean), $|H_d(F)|\ge |F|+r+1-d$ if any member is larger than the minimum rank $r$. In the local induction step [the support bound](LocalLower.lean) now excludes all mixed ranks at gap at most one. Uniform stability completes that step.
+
 ## Dimension three with a hitting condition only on singleton differences
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
