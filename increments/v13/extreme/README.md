@@ -240,6 +240,8 @@ In fact the second condition then holds for every sufficiently large $N$. The tw
 
 The closed problem includes passing projections which cannot be lifted. Failure of the diagonal tests alone does not certify a three-dimensional example. The earlier two-quantifier and compact-volume criteria retain exact equivalence to the original question without any extra assumption.
 
+[DiagonalBoundary](DiagonalBoundary.lean) identifies the precise exception. Failure at every positive diagonal denominator is equivalent to the disjunction of (i) a genuine solid at or below the label count and (ii) a normalized rooted list with a trace-one projected pair, two independent tight tests, and a vertical certificate on at most five active steps preventing a lift for this list and map. The two alternatives may coexist at different configurations. The second alone cannot be used as a spatial witness. Equivalently, one successful diagonal test exists exactly when the desired nonexistence assertion holds **and** there is no such singular-only configuration.
+
 ## Replay
 
 Prepare the Mathlib cache using [the parent project](../lakefile.toml). From that parent directory run `lake env bash extreme/replay.sh`. This compiles just the transitive source closure in [dependency order](sources.sha256). [Author checks](verification.txt) give the source hashes and transitive axioms of the new results from empty output directories using hash-matched prebuilt dependencies. Only successful module excerpts are included. There is no claim of independent review or platform acceptance.
