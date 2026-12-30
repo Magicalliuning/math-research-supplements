@@ -17,6 +17,10 @@ This directory does not prove the full conjecture.
 
 The conductor theorem assumes the field list, the local bounds and the stated covering property. Proving these inputs from complex multiplication, and evaluating the singular moduli, are separate tasks.
 
+## Elliptic fixed points
+
+`EllipticPoints.lean` proves modular invariance for the classical function E₄³/Δ and computes its values at the order-three and order-two elliptic points. The proof uses the stabilizers and the weight-four and weight-six transformation laws. It does not compute the other eleven rational CM values.
+
 ## Reproduction
 
 Use Lean 4.34.1 and the Mathlib revision in `lakefile.toml`. Run the following in this directory.
@@ -26,6 +30,7 @@ lake update
 lake exe cache get
 lake build
 lake env lean AuditTransfer.lean
+lake env lean AuditJ.lean
 lake env lean AuditConductor.lean
 ```
 
