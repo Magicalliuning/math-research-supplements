@@ -1,0 +1,87 @@
+Author clean build. Fresh output directory. All local imports compiled from source.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+50 Lean sources, 194 distinct declarations reporting dependencies. Exit code 0.
+
+Source SHA-256 in build order
+8295ff23ff17bb44a2d867964c6993efe611749ee0fcc33e2b84d802c4fc6456  Core.lean
+9061fdca1dfe3952504c92e5d9b14b4947e5150612b936ba19a506346b37b0d8  OriginalHalf.lean
+15e46f142433616aa99385f59e4c389d86fa22118c1a5bec81b1a3bb991ebc0f  PowerTable.lean
+2669c3a391fdd44d998dadc2a519880118d589f8ce89de8f8338550f76e30331  PowerCertificate.lean
+07c7377f47dcc7a0cbda24b0b5b7ca5b13e985a4590de276083fcf9406402bc8  PowerGap.lean
+22d5fe5a507bfe699a332fc628e06e48976c53b560154c0bfd4679790f59e9b9  PowerSize.lean
+892656fd50885682cdb6af3c0a230ae9c960562a4f97f43667339f2464ad9617  DyadicTune.lean
+9658f5783b44fe26f95eda0aa38480cd68069de55d542b173aaee8ef9590328e  PowerBarrier.lean
+4f6c61d03fbb027052b70cfa9fcebdb89efb91681c90bcab089ea4a7f7e18a25  Assembly.lean
+6f1d0756c0a444204d194699b3e7e0d56bc11a4343057bb56b690028d641b7a0  Prune.lean
+33b8dfa6fc2674cd98d0b1f15cb52f0275f773350cec6d08484a9028ac4a252e  EdgeBundle.lean
+d08f29e61d38967942bcce7d992149c23bb3664ade0fd6a2a6a4188c841d09f2  PartitionColors.lean
+b02f9cb95a67cc1f7f4da4f4261cb2f05c4344bc70f6b92a0a338dec24a61ae8  StarExtension.lean
+a66b7abcbeaaa9c86640cb2823c1ebd2a0f0938c7b4825f7d69af2028641b9b9  ColorResidue.lean
+0a84dd8e745c71c71f9b4c56c40a2ec3e0997fda8a81eea572912aa355e51f03  StarWeights.lean
+aede266c673b68f9deea555063c48454cb3246467ce49c6683c05df59ecb3eec  ColorBudget.lean
+aff51448ec2c0db52fb1dc7d96fe09536e51c11887c0c1f282b1a4533f19ed36  FactorCost.lean
+3f8118ed589679441761ee7c1bda6100de060756bb43385adafeb90c69356492  FirstBit.lean
+c46cc8300a27bffe07f2e9d408bc4ee6abb2408f09bf0f83c9212c83c8254e4c  StarFormula.lean
+7432f705e06e0db6559db907b1d3ee02b7633797224ac0b10d4611871d842234  StarPacking.lean
+79cebdd3137bf407798c94193432e6f70867f9bd0e64b1cfb12624cfdc96031e  Multipartite.lean
+b74096c80a80b4612dbfb34e9ee5cc66ba8c2323e2a8a529888c33f51e5068e6  WideResidue.lean
+f0a1496d43d7a7af70388f5e088a99225a64b9b88d058de305b2be04690d21ab  FanDesign.lean
+4d1871d878e57161462961a012e18f08024c9ebfbca201e72878bde9289f25f3  FreeDigits.lean
+6aa8aaaf15e3931d57f6e51cc13a8790a561c353a8d07ed1d51adb982f055df3  FairStates.lean
+bf8a92aff0febdec4b3587b9a4c4fb77bebc63b11b9bf84acae2eabf71af66f2  CliqueEstimate.lean
+03383581258700b64eb8156c80025a9a384e94dd359702be5f05d13250f28978  IndependentStars.lean
+96bbb6827593e35e69a5c14fee78e21394213875dfbe42fedaa286118632e83b  StarProbability.lean
+c7502df356bfb8d49a661982b330e806ca4e8030d8a726270c7871e566fe09a0  JoinWindow.lean
+f02c71ecfd3441d6c8c0fe88441db2266519c5ca727730f1f80e999d553a9cbb  TipCut.lean
+03e965598829abf8f5348a9d0b077d10733d01b9cdc2274ebb0b2018d60b0875  JoinCuts.lean
+1c5c4376857a5967c069a4e626a6f5a6ebb808496db415011dc36970d710a15d  FixedPower.lean
+8542c29c31b4e9441daf1477cea13112f718b1883e407d8e18e9c96e27d55d3a  FinitePowerTest.lean
+1d85601ab77a884e46c6cce96cdbad344ca647cf603c177d3646ed31d656adee  CutBands.lean
+42b5d06c03a9d644783fbcfaf5145b5d28b17200bf35f84cb416fb2b073e23e7  SmallJoinBands.lean
+1e7fbf803f018ace24c9dc9414d8acf0e9de4fea77c8d94ec54c2b72e5001601  NeighborhoodBag.lean
+57afa2aefde003cf7eff40e490707988565e759c601bb03f3d5a2a1f76dad27b  IntegerArray.lean
+f76ac218af609739da9646ff59f7bda6190a1164b472f3e9a5714bb4c5c2c89f  DegenerateBound.lean
+86832403d175b09ba2f38cb6a746a90cd36e87c117381193949760bc5feebcff  GeneralStructure.lean
+2b18bb183466005306c836e956933531d4b4ba77d01a6ebd94c43d193eb8ae9a  ReliabilityMonotonicity.lean
+92cf37e8c9a29442d242f317cf55ed8e52fc57d259ae2580d5e97d3b2b210a79  TinyJoins.lean
+088cf10af4f82a82fb204b00259d662000aea7986f5b0b94787b838c621bacda  JoinCases.lean
+787cf9588e6349c8234a93567b7f81bb7ab382343e9105f9307655283bd14bd2  Opposite.lean
+2fc5ac0298037cca0a2b426dfc952754716a804f80a1fa62bea3e3b194564799  TreePair.lean
+18173d7bbb58df00cfbc0dffa848d50ec91f36579eef0591e935ac1403f9807c  CrossingRank.lean
+adddb24038292d781a24f0d4560d4a47d90048c3210ab6049a666860c93b0de2  JoinObstruction.lean
+3890c00caef43acced9aa334b4b97d34a72995a35868a8a7811e98a003edc47c  IndependentSide.lean
+daaf162092d97557cb11fa0cc4fedcb65261d3166e7e3907448807cdd20fc28b  SplitClique.lean
+d0f4444bee8fae2c021a153257131c968cf53169e1d3f0f1e5ae5ae6ddf88611  SplitMod24.lean
+6cd0141e3f9c80a16dfd35c97c863734148fbd46f304014927c7bc276cf64b3d  AllSplit.lean
+
+Axiom audit for the added files
+OMA.S_half_connected_spanning_subgraphs.PowerTable.block_rate  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.singleton_rate  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.middle_rate  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.find_block  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.cut_lower  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.bounds_sound  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.below_band  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.above_band  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.test2  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.cut_band  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.test3  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.base4  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.base5  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.base6  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.base7  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.base8  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.base9  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.base10  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.table_value  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.table_half  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.four_table  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.four_four  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.triple_edges  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.triple_table  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.three_more  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.large_independent  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.two_more  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.independent_majority  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.independent_side  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.PowerTable.split_exclusion  [propext, Classical.choice, Quot.sound]
