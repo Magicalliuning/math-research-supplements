@@ -5,7 +5,7 @@ The target is the [Formal Conjectures statement](https://github.com/google-deepm
 The classical theorem is due to the work culminating in [Barnet-Lamb, Geraghty, Harris and Taylor, Corollary 8.9](https://virtualmath1.stanford.edu/~rltaylor/cy2fin.pdf).
 This directory does not prove the full conjecture.
 
-The strongest result is [of_arithmetic](F387/Reduction.lean). Given the two F387 goals, a rank-two abelian-variety marking, one full integral image and the expected arithmetic trace off a finite set, it derives the exact interval limit. [The Haar half-trace law](SatoTateElliptic/HaarTrace.lean) is proved from left invariance, with no density formula assumed. The remaining inputs are listed in the final section.
+The strongest result is [of_image_and_trace](F387/Curve.lean). Given the two F387 goals, a full integral Galois image at one auxiliary prime for a non-CM curve and the cofinite Frobenius trace comparison, it derives the interval limit for the original equation. The rank-two condition is proved from the period basis. The [Haar half-trace law](SatoTateElliptic/HaarTrace.lean) follows from left invariance with no density formula assumed.
 
 ## Counting transfer
 
@@ -111,3 +111,9 @@ Compile `F387/Marked.lean` after `RankTwo` with the same pinned environment, the
 `F387/Reduction.lean` assembles the group and measure calculations with the F387 marking. In `of_arithmetic` the remaining upstream inputs are `Sato.Goal canonical` and `Law.Goal canonical`. For a given rational elliptic curve one must still provide abelian-variety data and a marking of rank two such that one integral realization has full image and its arithmetic Frobenius trace agrees with the affine point-count trace away from a finite set. In particular there is no proof here that excluding the thirteen listed j-invariants supplies all these inputs.
 
 Compile `F387/Reduction.lean` after `Marked` with the optional F387 environment and the Mathlib modules built, then run `AuditReduction.lean`.
+
+## Specialization to the given curve
+
+`F387/Curve.lean` uses the original Weierstrass equation via `Cubic.ec`. The comparison of Lie bases and the real dimension of the period basis prove the rank of any F387 marking is twice the dimension of its abelian variety. In particular the rank for this curve is two. The Sato–Tate specification supplies a marking. The local arithmetic hypotheses in `of_image_and_trace` require full integral image at some prime for each non-CM marked curve, and agreement of the arithmetic Frobenius trace with the affine point count at all but finitely many places for each auxiliary prime.
+
+For the optional check, build `OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Cubic.Basic` and `OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Abelian.Lie` as well, then compile `F387/Curve.lean` after `Reduction` and run `AuditCurve.lean`.
