@@ -217,3 +217,17 @@ This is the congruence version of the classical constant-value condition for ass
 [Coarse.lean](Coarse.lean) compresses each coordinate modulo 2m. For every layout the score on these positions, with collisions allowed in the compressed table, agrees with the original score modulo 4m. This gives a formula to round an upper bound down to the permitted residue. In particular, the row and column parities of each printed label fix the score modulo four.
 
 The modulus four is sharp even with each label's squared radius supplied as well. The two explicit 3-by-3 boards agree in all these data, but score 144 and 148. No claim is made that the compressed coordinates always determine the actual score.
+
+## Every weighted sum can pass locally while the joint test fails
+
+[ResidueGap.lean](ResidueGap.lean) uses six rows and six seats, split into two groups of three. Count matches that stay in their own group. Each edge belongs to a permutation with count 2 and another with count 4. The count is always even, so the demands “at least 3” and “at most 3” are incompatible. Yet for **each** linear combination of the two tests, even with arbitrary real weights, every edge is supported by a matching. Thus even repeated pruning by all integral combinations keeps the full graph. The example concerns the assignment filter. It is not a counterexample to A261177.
+
+## Checkerboard parity of the original score
+
+For **every side and every layout**, the Delacorte score has the parity of the number of even printed labels on cells whose row plus column is odd. [Checkerboard.lean](Checkerboard.lean) proves this for the original natural score. It also proves that four times the score plus the doubled-coordinate penalty for divisor 2 is divisible by eight. This holds on both even and odd grids.
+
+The proof starts from the divisor variance identity. The term for divisor 1 is even by transposing the full square. The totients above 2 are even. The even-label class has even size for every square, so the only contribution modulo two comes from its two coordinate sums. This concerns the parity of the score itself and complements the earlier even-side centroid bounds.
+
+## One unit of rounding with an unused divisor class
+
+[SparePenalty.lean](SparePenalty.lean) keeps the full cost of any uncharged divisor classes when turning the prefix calculation into an assignment test. If 2 is uncharged, the side is at least two and T is even, it suffices to exclude the linear test at T + 1 to prove the actual bound T. Indeed four times the score plus the uncharged penalty is a multiple of eight and cannot lie strictly between 4T and 4(T + 2).

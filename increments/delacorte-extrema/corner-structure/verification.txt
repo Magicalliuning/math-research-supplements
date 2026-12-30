@@ -305,3 +305,23 @@ DelacorteRadialBound.Coarse.same_cells  [propext, Classical.choice, Quot.sound]
 DelacorteRadialBound.Coarse.tighten  [propext, Classical.choice, Quot.sound]
 DelacorteRadialBound.Coarse.sharp  [propext, Classical.choice, Quot.sound]
 leanchecker replayed Coarse
+
+11d5877ce2e398ddd692fe1dbb8002f35c9f3ed93a6deecb9b18253da4b42a2d  ResidueGap.lean
+DelacorteFilter.Balance.balance  [propext, Classical.choice, Quot.sound]
+DelacorteFilter.Balance.placements  [propext, Classical.choice, Quot.sound]
+DelacorteFilter.Balance.no_common  [propext, Classical.choice, Quot.sound]
+DelacorteFilter.Balance.survives_all  [propext, Classical.choice, Quot.sound]
+DelacorteFilter.Balance.real_weights  [propext, Classical.choice, Quot.sound]
+leanchecker replayed ResidueGap
+fea9e73edf4714e160d990c3b09c4844f3d0bd0ee5ff1c405ceb9b0805040877  Checkerboard.lean
+DelacorteRadialBound.Checkerboard.expansion  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Checkerboard.parity  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Checkerboard.multiple_eight  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Checkerboard.black_even  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Checkerboard
+17f1dbe01c00e03aae31f204bd15104941328e9e39983d24720caa6d56111076  SparePenalty.lean
+DelacorteRadialBound.Checkerboard.four  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Checkerboard.bump  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Nested.Projection.reserved  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Nested.Projection.improved  [propext, Classical.choice, Quot.sound]
+leanchecker replayed SparePenalty
