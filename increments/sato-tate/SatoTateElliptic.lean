@@ -6,3 +6,4 @@ import SatoTateElliptic.Rotation
 import SatoTateElliptic.Semicircle
 import SatoTateElliptic.MomentLaw
 import SatoTateElliptic.HaarTrace
+import SatoTateElliptic.GoodModel

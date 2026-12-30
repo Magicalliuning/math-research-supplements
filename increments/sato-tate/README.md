@@ -5,7 +5,7 @@ The target is the [Formal Conjectures statement](https://github.com/google-deepm
 The classical theorem is due to the work culminating in [Barnet-Lamb, Geraghty, Harris and Taylor, Corollary 8.9](https://virtualmath1.stanford.edu/~rltaylor/cy2fin.pdf).
 This directory does not prove the full conjecture.
 
-The strongest result is [of_image_and_trace](F387/Curve.lean). Given the two F387 goals, a full integral Galois image at one auxiliary prime for a non-CM curve and the cofinite Frobenius trace comparison, it derives the interval limit for the original equation. The rank-two condition is proved from the period basis. The [Haar half-trace law](SatoTateElliptic/HaarTrace.lean) follows from left invariance with no density formula assumed.
+[of_image_and_local_trace](F387/LocalTrace.lean) uses the trace formula at good reduction to discharge the comparison in [of_image_and_trace](F387/Curve.lean). Given the two F387 goals, a full integral Galois image at one auxiliary prime for each non-CM curve and the good reduction trace formula, it derives the interval limit for the original equation. The rank-two condition is proved from the period basis. The [Haar half-trace law](SatoTateElliptic/HaarTrace.lean) follows from left invariance with no density formula assumed.
 
 ## Counting transfer
 
@@ -50,6 +50,10 @@ For a probability distribution on a three-sphere invariant under rotations mixin
 
 `HaarTrace.lean` proves the pushforward identity directly for any compact subgroup of the complex general linear group given by determinant one and unitarity. It uses left translations by three explicit families of matrices to rotate the first column, then identifies the half trace with its first real coordinate.
 
+## Good integral models
+
+`SatoTateElliptic/GoodModel.lean` compares the affine count in the target with the number of points over the residue field including the point at infinity. It constructs a p-adic integral lift of the supplied rational equation with unit discriminant outside a finite set. The equation is not assumed to be minimal. No trace of a Galois representation is computed in this module.
+
 ## Reproduction
 
 Use Lean 4.34.1 and the Mathlib revision in `lakefile.toml`. Run the following in this directory.
@@ -59,6 +63,7 @@ lake update
 lake exe cache get
 lake build
 lake env lean AuditTransfer.lean
+lake env lean AuditModel.lean
 lake env lean AuditHaar.lean
 lake env lean AuditMoment.lean
 lake env lean AuditSemicircle.lean
@@ -123,3 +128,7 @@ For the optional check, build `OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.C
 `F387/CMTable.lean` combines the two elliptic fixed points with the eleven signed Fourier-parameter bounds from D01. The conclusion for a primitive form uses an already listed absolute order discriminant and an integer value of the modular function. These hypotheses are important. The table does not classify all rational values on the upper half-plane.
 
 Use the [numerical compatibility patch](Port434/README.md) to reproduce the D01 dependencies. This file only needs the Mathlib project and the D01 modules on the search path. Compile `F387/CMTable.lean` and check `AuditTable.lean` in that environment.
+
+## A pointwise trace input
+
+`F387/LocalTrace.lean` takes the trace formula only at a good integral model and an auxiliary prime distinct from the residue characteristic. It supplies the finite-exception argument and the passage to the point count on the original equation. It does not prove the good reduction trace formula itself. Compile after `F387/Curve.lean` and the Mathlib project, then run `AuditLocal.lean`.
