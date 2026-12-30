@@ -1,0 +1,15 @@
+dd58a74fc508d7dbf60868f6cda58abd5885400de3ecab7580da6c9600d46f83  ../quadratic-probe/QuadraticProbe.lean
+14b05d4a387d0a04a90d1e8fd4e0d1a366f6274a806b664e08130d3ab68a5c8d  ../one-root/OneRoot.lean
+827a96b8e25d8e589270a256bdeb096f450751a8d7bc7ffd7a6dfc99ffbec837  ../two-weights/TwoWeights.lean
+926edefc5d79c1b24c14787bf8897fa3ff96edfc7b10a96563af497315b49cc5  ../../Qutrit.lean
+1977bd47de1ae8bb8a43f2c15fc0441f5046a585fcb9c02fd1fb565650c18723  ../common-list/CommonList.lean
+383b62022c942b69083ec85276c13a34bf23645df5e6d4b2e639180b42389a8d  ../pencil-lists/ListPencils.lean
+cd94e0a29e84eff2ccaf3b0493f47dd781a9859d75246f993c462c9a0c891d13  ../list-collapse/ListCollapse.lean
+73b33e7197fb3077835fdeba74d924cd9e79e344482fc7807fc7e17b7d6b1491  ../list-dual/ListDual.lean
+e6c50f40ffe16047b480b26a453bd9619c76bf00d80b8dc8ecd7e2f0dcb82869  ../list-ordered/ListOrdered.lean
+6ed6087f2769dc048ac58e24f64e027430e66beff3ab06bfa06279aa649bff11  ../list-balance/ListBalance.lean
+9368093ca968baaee24666c094b0ea56f8bd94bd7966a7d6b20d82922790eec0  ../list-chart/ListChart.lean
+8f6d7a1dd0e3b35a44469d380581f77a9f26bd79d04fbbb52160d7f9cc2ca356  ../three-variable/ListEliminate.lean
+4b25cc478ed836c3c14e23bb14cf4474d039d46cd68a570d4d035eaa42bec3af  ../two-variable/OrientedPairs.lean
+b2bd4b996c18176c7cd318f662ff2e9de4b66b58268511fc7af1b395cc9241cf  ../two-variable/ListSlice.lean
+162f619ee8d42e090174fd989c697245aa7249bd5b9d29f4d34bf7ea866102ad  ActiveRoots.lean
