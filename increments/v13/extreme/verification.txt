@@ -61,3 +61,17 @@ eaec27c21d9d417a7a775f2ad26bf8f3bfabcc1045644c07f535aef19c1b22a0  Conditioned.le
 'V13.Orbit.Motion.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
 dc251b9b6fca35f3f829d3da566a795b1637f01fb9864a0cc62b398e0eca47fd  RowMotion.lean
 'V13.Orbit.Motion.lossBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ed9edaceeb2af628ac893b9dfc803846c4ce08157f850e01f3908c6c4e6ef3f2  RobustRows.lean
+'V13.Orbit.Motion.dotBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.rowBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.excludesNear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.localCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+fe7f80142ff0f8b565fa61f2fa1c8f5add8c9cdc6111da2d8fbee9bafbc4129f  FiniteBoxes.lean
+'V13.Orbit.Motion.compactBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.cover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.allCovers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.thirteen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.fourteen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.failedCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Orbit.Motion.pathFailure' depends on axioms: [propext, Classical.choice, Quot.sound]

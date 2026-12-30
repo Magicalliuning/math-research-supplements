@@ -92,6 +92,20 @@ $$
 
 This gives a strict six-row test at each fixed $k$, without assuming one bound on the condition numbers of all possible witnesses. Excluding only finitely many values of $k$ cannot by itself prove nonexistence. For earlier work on contact conditions and continuous local exclusions see [Peng's note](https://gist.github.com/Magicalliuning/72354fcae2eb0a5ca2c8aecd1af86920/7620b7af23a4d33502eed80f55148e8950d662e4).
 
+## What a finite box calculation can decide
+
+[RobustRows](RobustRows.lean) bounds the change of each conditioned rank-one row by $225(k+1)\delta\|u\|^2$ when the raw vertex coordinates change by at most $\delta$. The dot-product error for the identity term is estimated directly in the ambient Euclidean norm. At a center, choose at most six non-root rows with nonnegative weights $q_i$ and prove that for every $u$ the weighted sum dominates $m\|u\|^2$. If
+
+$$
+m>225(k+1)\delta\sum_i q_i,
+$$
+
+the certificate excludes the specified map at this $k$ on the **entire closed box** of radius $\delta$ within the normalized domain. The supporting labels and weights are held fixed on that box. The spatial centroid varies with the solid.
+
+[FiniteBoxes](FiniteBoxes.lean) proves necessity of finite covers as well. For any fixed root, rooted map and integer $k$, nonexistence of a passing list in the normalized domain at this $k$ is equivalent to the existence of a finite collection of these certificates whose open boxes cover that domain. Strict separation gives positive local radii. Compactness takes a finite subcover. The open boxes avoid any problem at adjoining faces.
+
+In particular $n<V_U$ iff for **each** rooted map on $n$ labels and **every** $k$ there is such a cover. Failure of the existence of a cover at one $k$ and one rooted map yields a genuine solid with at most $n$ vertices. Failure of an attempted search for a cover does not imply this. The statement applies to each of the seven thirteen-label path roots. The covers in this theorem may have real data and the quadratic-form test ranges over all directions. No cover for the full thirteen-label domain is supplied here.
+
 ## Replay
 
 Prepare the Mathlib cache using [the parent project](../lakefile.toml). From that parent directory run `lake env bash extreme/replay.sh`. This compiles just the transitive source closure in [dependency order](sources.sha256). [Author checks](verification.txt) give the source hashes and transitive axioms of the new results from empty output directories using hash-matched prebuilt dependencies. Only successful module excerpts are included. There is no claim of independent review or platform acceptance.
