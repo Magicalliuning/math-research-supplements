@@ -1,0 +1,69 @@
+Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Author checks. Build, replay and axiom lines extracted from successful module runs.
+
+Building Qutrit
+926edefc5d79c1b24c14787bf8897fa3ff96edfc7b10a96563af497315b49cc5  Qutrit.lean
+'Qutrit.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Qutrit
+replaying Qutrit
+verified Qutrit
+Building CommonList
+1977bd47de1ae8bb8a43f2c15fc0441f5046a585fcb9c02fd1fb565650c18723  CommonList.lean
+'Qutrit.CommonList.pure_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.edge_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.region_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.fits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.edge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.separate_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying CommonList
+replaying CommonList
+verified CommonList
+Building ListPencils
+383b62022c942b69083ec85276c13a34bf23645df5e6d4b2e639180b42389a8d  ListPencils.lean
+'Qutrit.CommonList.halfForm_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.gaps_fromGaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.halfForm_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.score_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.envelope_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ListPencils
+replaying ListPencils
+verified ListPencils
+Building ListCollapse
+cd94e0a29e84eff2ccaf3b0493f47dd781a9859d75246f993c462c9a0c891d13  ListCollapse.lean
+'Qutrit.CommonList.charge_rms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.envelope_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.one_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.positive_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ListCollapse
+replaying ListCollapse
+verified ListCollapse
+Building ListDual
+73b33e7197fb3077835fdeba74d924cd9e79e344482fc7807fc7e17b7d6b1491  ListDual.lean
+'Qutrit.CommonList.envelope_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.gap_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.return_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.exact_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.all_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.absent_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ListDual
+replaying ListDual
+verified ListDual
+Building ListOrdered
+e6c50f40ffe16047b480b26a453bd9619c76bf00d80b8dc8ecd7e2f0dcb82869  ListOrdered.lean
+'Qutrit.CommonList.sorted_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.best_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.ordered_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.ordered_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ListOrdered
+replaying ListOrdered
+verified ListOrdered
+Building ListPrune
+5e4e12b52d514c6a931909ff04a64193688ed1f1e0062feef6fb96b00ce0d717  ListPrune.lean
+'Qutrit.CommonList.score_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.restrict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.prune34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.prune3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.CommonList.prune4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ListPrune
+replaying ListPrune
+verified ListPrune
