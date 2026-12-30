@@ -71,3 +71,18 @@ DelacorteRadialBound.Nine.closed_corner  [propext, Classical.choice, Quot.sound]
 DelacorteRadialBound.Nine.ranked_corners  [propext, Classical.choice, Quot.sound]
 DelacorteRadialBound.Nine.nine_family_values  [propext, Classical.choice, Quot.sound]
 leanchecker replayed RankedCorners
+
+be91544ef0959d896bb5c3916e4551023d09fb50d44306bb23d5c761102ae756  Moments.lean
+Completion.edge_eq  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Moments
+85d84ba8e1e2c32eb196e23e2a5c8505650d9d020bca86083bb1fbb45865752d  Record9.lean
+Record9.value  [propext, Classical.choice, Quot.sound]
+Record9.w_check  [propext, Classical.choice, Quot.sound]
+Record9.classify  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Record9
+ab463822322016f6ae5df8f9e6df94925983e102bba82792460f231917bb699a  BlockPrices.lean
+PrimeExchange.decomposition  [propext, Classical.choice, Quot.sound]
+PrimeExchange.overtake  [propext, Classical.choice, Quot.sound]
+PrimeExchange.price_or_exchange  [propext, Classical.choice, Quot.sound]
+PrimeExchange.exact_nine  [propext, Classical.choice, Quot.sound]
+leanchecker replayed BlockPrices

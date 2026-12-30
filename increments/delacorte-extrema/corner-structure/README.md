@@ -57,3 +57,9 @@ For each of the three unordered pairs of marks compute
 The exact remaining test is **B + 16 max F(i,j) ≤ 597,728** on all placements of the remaining labels. The absolute value takes the better orientation of the two endpoints. The third mark goes at the bend. The [two-way transfer](AnchorReduction.lean) constructs the corresponding boards without moving any of the other 78 labels after orientation. Fixing one ordering and omitting the maximum would discard possible improvements. No bound on all remaining assignments is assumed in the proof of this equivalence.
 
 [RankedCorners.lean](RankedCorners.lean) verifies separately that all three normalized corner families allow the prime-family sorting rule.
+
+## Optimal completions of the order-nine record
+
+Fix only the composite labels at the [order-nine contest positions](https://github.com/lefttosolve2/open-math-agents/blob/6e465b48d2cfc7ffe9b22b0a9505328df9a7a2c2/reductions/oeis-a261177.R1.lean). The maximum of this family equals **298,864**. At equality, every prime through 40 is at its recorded location. The label 1 and the primes greater than 40 can be permuted freely on their recorded set of seats. [Record9.lean](Record9.lean) proves the exact equivalence. [Moments.lean](Moments.lean) evaluates every entry of the assignment problem by a row of four integer moments.
+
+[BlockPrices.lean](BlockPrices.lean) supplies an additional way of eliminating an entire composite placement. Take integer prices bounding all completions and one candidate completion. If the gain from a prime-family exchange makes that candidate exceed the **full price bound**, the new board strictly beats every completion of the original placement. Neither the cover nor the candidate needs to be optimal. The all-order theorem gives the precise closure condition, and the order-nine theorem specializes to the three surviving corner frames.
