@@ -1,0 +1,464 @@
+D02 stage 2 · Lean 4.34.1 · incremental author checks
+Public source revision 1d82ad23ac838a31a52096a1b0df62847716a9a2
+
+PCurvatureLinearODE/Affine.lean · 20261230T091839_Affine.log
+sha256 96279cb8f086172213175ba5e219684e1642e30ba482f7ba07a398617a59f558
+PCurvatureLinearODE.Transfer.affine_evaluation [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.affine_polynomial [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.affine_omega [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.affine_integral [propext, Classical.choice, Quot.sound]
+time=19.22 RSS=2745912KB exit=0
+
+PCurvatureLinearODE/AnyFieldRatio.lean · 20261230T101208_AnyFieldRatio.log
+sha256 f6bf3727b2b047e07ea9a86db46e0a341aba8e0096e3d8208b29a27f9bedc19f
+D02Euler.proportional_of_wronskian [propext, Classical.choice, Quot.sound]
+D02Euler.algebraic_of_log_ratio [propext, Classical.choice, Quot.sound]
+time=18.05 RSS=2759148KB exit=0
+
+PCurvatureLinearODE/BlockCriterion.lean · 20261230T033615_BlockCriterion.log
+sha256 4769f635b33b860c3eb5463903ee943dc31cf9ca5c90e62e94a1db1327369c64
+PCurvatureLinearODE.block_necessary [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.block_unique [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.polynomial_block_iff [propext, Classical.choice, Quot.sound]
+time=11.82 RSS=1956148KB exit=0
+
+PCurvatureLinearODE/Blocks.lean · 20261230T025122_Blocks.log
+sha256 1fc2e0044edab09fb41333b37bc45af8cf75d76a1de9c2d2996f716548a27d1c
+PCurvatureLinearODE.polynomial_block [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.wronskian_of_blocks [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.two_blocks [propext, Classical.choice, Quot.sound]
+time=16.27 RSS=1965172KB exit=0
+
+PCurvatureLinearODE/ChallengeAudit.lean · 20261230T035203_ChallengeAudit.log
+sha256 43180a8e08141709b597ae3fc1b0121e950ac360e15b4f5de67fa96d0be7e752
+D02Audit.PCurvatureLinearODE.zeroCurvature_of_omegaIntegral_system [propext, Classical.choice, Quot.sound]
+D02Audit.PCurvatureLinearODE.hypergeom_mod_p_basis_of_interlacing [propext, Classical.choice, Quot.sound]
+D02Audit.PCurvatureLinearODE.fuchsian_euler_mod_p_basis [propext, Classical.choice, Quot.sound]
+D02Audit.PCurvatureLinearODE.linear_lam_litt_full_rank_system_omega [propext, Classical.choice, Quot.sound]
+D02Audit.PCurvatureLinearODE.linear_lam_litt_full_rank_scalar_omega [propext, Classical.choice, Quot.sound]
+D02Audit.PCurvatureLinearODE.linear_lam_litt_order_one_omega [propext, Classical.choice, Quot.sound]
+D02Audit.PCurvatureLinearODE.linear_lam_litt_order_one_integrality [propext, Classical.choice, Quot.sound]
+D02Audit.PCurvatureLinearODE.linear_lam_litt_order_one_algebraic_ode_omega [propext, Classical.choice, Quot.sound]
+D02Audit.PCurvatureLinearODE.linear_lam_litt_order_one_algebraic_ode_integrality [propext, Classical.choice, Quot.sound]
+D02Audit.PCurvatureLinearODE.rational_linear_ode_algebraic_of_mod_p_solutions [propext, Classical.choice, Quot.sound]
+D02Audit.PCurvatureLinearODE.fuchsian_euler_algebraic [propext, Classical.choice, Quot.sound]
+D02Audit.PCurvatureLinearODE.hypergeometric_algebraic_of_mod_p_truncations [propext, Classical.choice, Quot.sound]
+D02Audit.PCurvatureLinearODE.gauss_hypergeometric_interlacing_algebraic [propext, Classical.choice, Quot.sound]
+D02Audit.PCurvatureLinearODE.schwarz_dihedral_algebraic [propext, Classical.choice, Quot.sound]
+D02Audit.PCurvatureLinearODE.schwarz_tetrahedral_algebraic [propext, Classical.choice, Quot.sound]
+D02Audit.PCurvatureLinearODE.schwarz_octahedral_algebraic [propext, Classical.choice, Quot.sound]
+D02Audit.PCurvatureLinearODE.schwarz_icosahedral_algebraic [propext, Classical.choice, Quot.sound]
+time=29.00 RSS=2751912KB exit=0
+
+PCurvatureLinearODE/Clearing.lean · 20261230T034205_Clearing.log
+sha256 3aee21938e157b2729ca51be3a7834b98a9ed640d6230c51724759fc50487052
+PCurvatureLinearODE.Transfer.clear_family [propext, Classical.choice, Quot.sound]
+time=13.60 RSS=2403708KB exit=0
+
+PCurvatureLinearODE/Companion.lean · 20261230T034124_Companion.log
+sha256 8b4d56a29e95096352cada57b08390da7de979aeb5aa8dacaf272155d9adb5d8
+PCurvatureLinearODE.Transfer.scalar_singular [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.scalar_full_rank [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.order_one_curvature [propext, Classical.choice, Quot.sound]
+time=19.79 RSS=2454024KB exit=0
+
+PCurvatureLinearODE/ConstantCoefficients.lean · 20261230T091623_ConstantCoefficients.log
+sha256 ff61b597c327e53d34f42578d193c30c0daec3ad73848fa6d2b4bd7ca7617038
+PCurvatureLinearODE.Transfer.constant_coeff_vanish [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.trunc_of_derivative_zero [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.trunc_conclusions [propext, Classical.choice, Quot.sound]
+time=17.97 RSS=2744168KB exit=0
+
+PCurvatureLinearODE/DihedralAudit.lean · 20261230T102459_DihedralAudit.log
+sha256 01bc0e1adf2cb18c319a1d4564844c36248fec33c6ade79325e676f089be329d
+D02Audit.Unconditional.schwarz_dihedral_algebraic [propext, Classical.choice, Quot.sound]
+time=17.26 RSS=2761484KB exit=0
+
+PCurvatureLinearODE/DihedralSystem.lean · 20261230T102201_DihedralSystem.log
+sha256 180bfb5af586691bfcacd8ca2b5b242587757692e8f6c9bb4e1e552cdababd4e
+D02Quadratic.system_of_scalar [propext, Classical.choice, Quot.sound]
+time=16.92 RSS=2748488KB exit=0
+
+PCurvatureLinearODE/Euler.lean · 20261230T034822_Euler.log
+sha256 544f5d01bc7708d151cde6bca83b8f061a42d92937cfe274783d053d58e85e22
+PCurvatureLinearODE.fuchsianEulerCoeff_top_ne_zero [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.evalDiffOp_eulerStep [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.evalDiffOp_fuchsianEuler_pow [propext, Classical.choice, Quot.sound]
+time=22.94 RSS=2486244KB exit=0
+
+PCurvatureLinearODE/EulerAudit.lean · 20261230T101622_EulerAudit.log
+sha256 4549c4aa799ce1b9481ea6f025643722fa2b55524d322c891504a02682bcca25
+D02Audit.Unconditional.fuchsian_euler_algebraic [propext, Classical.choice, Quot.sound]
+time=13.60 RSS=2738900KB exit=0
+
+PCurvatureLinearODE/EulerBasis.lean · 20261230T034932_EulerBasis.log
+sha256 1a2266c888cc0383abdcc0a16a467d1cf8458f7f0fa597f37f79102770712714
+PCurvatureLinearODE.powers_wronskian [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.fuchsian_euler_mod_p_basis [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.fuchsian_euler_algebraic [propext, Classical.choice, Quot.sound]
+time=19.72 RSS=2479424KB exit=0
+
+PCurvatureLinearODE/EulerEigen.lean · 20261230T101227_EulerEigen.log
+sha256 e5b16e3d3701a3d981a83f610de4e40c290a0503013ca61d400786d33e2a3704
+D02Euler.euler_eigen_algebraic [propext, Classical.choice, Quot.sound]
+time=16.41 RSS=2749896KB exit=0
+
+PCurvatureLinearODE/EulerProof.lean · 20261230T101605_EulerProof.log
+sha256 8566757ecf05d2f1d7c0bb35c9c48abbde50c2d38bae5fd34b0f4af803bbda84
+D02Euler.euler_split [propext, Classical.choice, Quot.sound]
+time=16.99 RSS=2749900KB exit=0
+
+PCurvatureLinearODE/FiniteTests.lean · 20261230T034143_FiniteTests.log
+sha256 48ee6c4fdcc5cac99cd62b3ab2a8c1fccb397b8bb3f98ffc5610983c4d2c986c
+PCurvatureLinearODE.finite_test [propext, Quot.sound]
+PCurvatureLinearODE.tetrahedral [propext, Quot.sound]
+PCurvatureLinearODE.octahedral [propext, Quot.sound]
+PCurvatureLinearODE.icosahedral [propext, Quot.sound]
+time=13.75 RSS=2183556KB exit=0
+
+PCurvatureLinearODE/FirstOrderAudit.lean · 20261230T092652_FirstOrderAudit.log
+sha256 b90478f5fb8c6aefcebf228ef5ecaafedcae167ad70fbb66110020f0cec17198
+D02Audit.Unconditional.linear_lam_litt_order_one_omega [propext, Classical.choice, Quot.sound]
+D02Audit.Unconditional.linear_lam_litt_order_one_integrality [propext, Classical.choice, Quot.sound]
+D02Audit.Unconditional.linear_lam_litt_order_one_algebraic_ode_omega [propext, Classical.choice, Quot.sound]
+D02Audit.Unconditional.linear_lam_litt_order_one_algebraic_ode_integrality [propext, Classical.choice, Quot.sound]
+time=17.86 RSS=3751700KB exit=0
+
+PCurvatureLinearODE/FormalEuler.lean · 20261230T101243_FormalEuler.log
+sha256 afeb1968317df933a1dd42068fdf8ff4fd1c1ec518a149ab8b381f900e3f01bb
+D02Euler.op_step [propext, Classical.choice, Quot.sound]
+D02Euler.act_succ [propext, Classical.choice, Quot.sound]
+time=16.80 RSS=2474392KB exit=0
+
+PCurvatureLinearODE/GaussBlocks.lean · 20261230T033501_GaussBlocks.log
+sha256 b0ac9209f24ad121cf83cb6a35cfb14c073bdaab400a549f2c14c7faba7c6dcb
+PCurvatureLinearODE.coeff_hypergeomOp [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.exists_two_hypergeom_sols_mod_p [propext, Classical.choice, Quot.sound]
+time=21.89 RSS=2198968KB exit=0
+
+PCurvatureLinearODE/GaussScalar.lean · 20261230T034043_GaussScalar.log
+sha256 cfb3f9d3cde30763d8ed2eb62d729088b35f15312e4a9f41bb79efdd95c64e18
+PCurvatureLinearODE.hypergeometric_algebraic_of_mod_p_truncations [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.gauss_hypergeometric_interlacing_algebraic [propext, Classical.choice, Quot.sound]
+time=15.38 RSS=2367660KB exit=0
+
+PCurvatureLinearODE/Higher.lean · 20261230T033700_Higher.log
+sha256 c3fb81c1413f23bb76453b755f58c17aea1d437e3c1fed08970a65a3a66f9e4a
+PCurvatureLinearODE.Transfer.higher_solves [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.natDegree_higher_le [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.higher_map [propext, Classical.choice, Quot.sound]
+time=20.76 RSS=2032072KB exit=0
+
+PCurvatureLinearODE/HondaBridge.lean · 20261230T092518_HondaBridge.log
+sha256 43cfeedfa69673129ebc2fb84e063fd3183f3259ae06527b5ea247d160dc3ab0
+PCurvatureLinearODE.Honda.power_log [propext, Classical.choice, Quot.sound]
+time=20.96 RSS=3777468KB exit=0
+
+PCurvatureLinearODE/HondaCounting.lean · 20261230T091915_HondaCounting.log
+sha256 76ef26367764de3d5fd83b15ad9ae2cba069cb3ea995e1830844969c894f3d1a
+PCurvatureLinearODE.Honda.exists_prime_not_two_ideals_of_absNorm [propext, Classical.choice, Quot.sound]
+time=53.08 RSS=3711648KB exit=0
+
+PCurvatureLinearODE/HondaFractions.lean · 20261230T092009_HondaFractions.log
+sha256 72df568a9572fcd7fc9dd212dcc57f6df3da1ffb4808bab67db980c51931fc53
+PCurvatureLinearODE.Honda.partial_fraction_logDeriv [propext, Classical.choice, Quot.sound]
+time=61.98 RSS=3733092KB exit=0
+
+PCurvatureLinearODE/HondaRationality.lean · 20261230T092342_HondaRationality.log
+sha256 49fcb6f0de74390db959edb47d026780773f731e311b8f01e509d5f1adf9b6be
+PCurvatureLinearODE.Honda.rat_of_cofinite_prime_subfield [propext, Classical.choice, Quot.sound]
+time=42.05 RSS=3755260KB exit=0
+
+PCurvatureLinearODE/HondaReduction.lean · 20261230T092424_HondaReduction.log
+sha256 5d6cbc16dbbbb9d4104bafa32b0ea2cd69c34151ff82b127b4732b5c76171889
+PCurvatureLinearODE.Honda.natDegree_lt_of_logDeriv [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Honda.squarefree_of_goodLog [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Honda.residue_rat_of_goodLog [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Honda.exists_reduced_integral_pair [propext, Classical.choice, Quot.sound]
+time=53.63 RSS=3819424KB exit=0
+
+PCurvatureLinearODE/Interlacing.lean · 20261230T033932_Interlacing.log
+sha256 aeb678c8a5baf89f5fae45ceb72dae11c4b27a0f4ddcc65237a4dcea80d168d3
+PCurvatureLinearODE.interlacing_lifts_mod_p [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.hypergeom_mod_p_basis_of_interlacing [propext, Classical.choice, Quot.sound]
+time=25.88 RSS=2236520KB exit=0
+
+PCurvatureLinearODE/JetMatrix.lean · 20261230T033643_JetMatrix.log
+sha256 079fac76ff09e1dc605d2b8fda7d76096b01de653f68d0e22450c5f9bfc7fb25
+PCurvatureLinearODE.Jets.right_cancel [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Jets.single_column [propext, Classical.choice, Quot.sound]
+time=16.44 RSS=2370284KB exit=0
+
+PCurvatureLinearODE/JetTransfer.lean · 20261230T033831_JetTransfer.log
+sha256 93e15f818d7501ccbe18271cf1e83b8f6f6ada9819ca0bf8e7b55b3d2023430a
+PCurvatureLinearODE.Transfer.full_rank [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.one_column [propext, Classical.choice, Quot.sound]
+time=16.17 RSS=2371232KB exit=0
+
+PCurvatureLinearODE/Jets.lean · 20261230T033627_Jets.log
+sha256 bef9378a374af27e3c9ed2788be08a7c97282a90477fd0c98125a05ee3d01bf7
+PCurvatureLinearODE.Jets.of_coprime [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Jets.Bounded.derivative_p [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Jets.cancel [propext, Classical.choice, Quot.sound]
+time=16.14 RSS=2302256KB exit=0
+
+PCurvatureLinearODE/Linear.lean · 20261230T034509_Linear.log
+sha256 3dab579266f7606c8abed2238bb80435635c1527fac3e4ee88f4d8216ca87258
+PCurvatureLinearODE.Transfer.lowering_integral [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.linear_lam_litt_full_rank_scalar_omega [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.linear_lam_litt_order_one_omega [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.linear_lam_litt_order_one_integrality [propext, Classical.choice, Quot.sound]
+time=17.76 RSS=2737520KB exit=0
+
+PCurvatureLinearODE/LocalLog.lean · 20261230T091732_LocalLog.log
+sha256 bc9be87866935f3116b51cecfcd49ef80307150bd7a89e273893adfa36dabfe1
+PCurvatureLinearODE.Transfer.cofinite_log_of_flat [propext, Classical.choice, Quot.sound]
+time=19.88 RSS=3740940KB exit=0
+
+PCurvatureLinearODE/Logarithmic.lean · 20261230T091641_Logarithmic.log
+sha256 6b3c38995a597d2782985dae7a1a243a36279df25b538fef20d63555187dcfec
+PCurvatureLinearODE.Transfer.log_ratio_of_vanishing [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.log_ratio_mod_prime [propext, Classical.choice, Quot.sound]
+time=16.23 RSS=2742808KB exit=0
+
+PCurvatureLinearODE/Lowering.lean · 20261230T033741_Lowering.log
+sha256 6e08da8f675211a63ff622e9edb0ce840899a559d4dab57bf8f30c8013ea6a22
+PCurvatureLinearODE.Transfer.polynomial_of_lowering [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.algebraic_of_lowering [propext, Classical.choice, Quot.sound]
+time=22.45 RSS=2455624KB exit=0
+
+PCurvatureLinearODE/Obstruction.lean · 20261230T033958_Obstruction.log
+sha256 0466e6790ea6238778f1cc630358b5f5b2c1e637c9c9255260754a8ee1bfd9c4
+PCurvatureLinearODE.Transfer.Example.integral [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.Example.solves [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.Example.singular_not_zero [propext, Classical.choice, Quot.sound]
+time=20.21 RSS=2365372KB exit=0
+
+PCurvatureLinearODE/Omega.lean · 20261230T033916_Omega.log
+sha256 d271228d8ee10a994db8bc6fce4765d59e9897b8d54222eaf9813467656539fb
+PCurvatureLinearODE.Transfer.zero_curvature_of_fundamental_matrix [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.singular_curvature_of_one_solution [propext, Classical.choice, Quot.sound]
+time=16.57 RSS=2451528KB exit=0
+
+PCurvatureLinearODE/OrdinaryEquivalence.lean · 20261230T101345_OrdinaryEquivalence.log
+sha256 6a3b2183c0fd3a0679796bd09cda1fd57b0b9b62c9aa6068155d4919c2869c39
+PCurvatureLinearODE.Transfer.linear_rhs_iff_ordinary [propext, Classical.choice, Quot.sound]
+time=17.71 RSS=2743432KB exit=0
+
+PCurvatureLinearODE/OrdinaryPoint.lean · 20261230T101303_OrdinaryPoint.log
+sha256 18750de45948045ce11797ee25c6420868a3436aea8f03cb09c4970cb9a09312
+PCurvatureLinearODE.Transfer.ordinary_presentation [propext, Classical.choice, Quot.sound]
+time=20.17 RSS=2754176KB exit=0
+
+PCurvatureLinearODE/Precision.lean · 20261230T033537_Precision.log
+sha256 2ee916e24a0ccc67841be5db76b5b92ccb89445a3a29e73fab7f9bc03f6a7dd5
+PCurvatureLinearODE.Transfer.eventually_ge_linear [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.unit_large [propext, Classical.choice, Quot.sound]
+time=17.71 RSS=2372368KB exit=0
+
+PCurvatureLinearODE/QuadraticAlgebraic.lean · 20261230T102328_QuadraticAlgebraic.log
+sha256 47fe463d4c46eb7da1e88cb025a1e6d55354e1af57b24dab0bfa8d444e3b6b14
+D02Quadratic.Pair.cancel [propext, Classical.choice, Quot.sound]
+D02Quadratic.integer_witness [propext, Classical.choice, Quot.sound]
+D02Quadratic.Pair.rational [propext, Classical.choice, Quot.sound]
+time=16.11 RSS=2751228KB exit=0
+
+PCurvatureLinearODE/QuadraticDescent.lean · 20261230T102145_QuadraticDescent.log
+sha256 2dcb33a89e6b850d91faccafd7913e925a2d1a6d666fe93dd11148365fbf05c6
+D02Quadratic.dickson_degree [propext, Classical.choice, Quot.sound]
+D02Quadratic.dickson_eval [propext, Classical.choice, Quot.sound]
+D02Quadratic.Pair.descend [propext, Classical.choice, Quot.sound]
+time=15.52 RSS=2743048KB exit=0
+
+PCurvatureLinearODE/QuadraticPair.lean · 20261230T102019_QuadraticPair.log
+sha256 19b571a03815c048e7d08c9dd2fef481851b189796c1a246c78e8b07fa3598fc
+D02Quadratic.Pair.mul [propext, Classical.choice, Quot.sound]
+D02Quadratic.Pair.power [propext, Classical.choice, Quot.sound]
+D02Quadratic.Pair.conserved [propext, Classical.choice, Quot.sound]
+D02Quadratic.trace_recurrence [propext, Classical.choice, Quot.sound]
+time=16.32 RSS=2753584KB exit=0
+
+PCurvatureLinearODE/RHS.lean · 20261230T034649_RHS.log
+sha256 910330b0f51b6d6cee554ed127056e5f2d6f3777a46b5047264921e191385ca6
+PCurvatureLinearODE.Transfer.isSolutionOfLinearODE_of_algebraicODE [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.linear_lam_litt_order_one_algebraic_ode_omega [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.linear_lam_litt_order_one_algebraic_ode_integrality [propext, Classical.choice, Quot.sound]
+time=27.10 RSS=2746104KB exit=0
+
+PCurvatureLinearODE/RankOne.lean · 20261230T092616_RankOne.log
+sha256 8b739136582ab5b1c1ecbe65fddfdde9eadeb4d5086853ab07f527995d3f4bf6
+PCurvatureLinearODE.Transfer.rank_one_integer [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.rank_one_omega [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.rank_one_homogeneous_rhs [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.rank_one_localized [propext, Classical.choice, Quot.sound]
+time=25.66 RSS=3774368KB exit=0
+
+PCurvatureLinearODE/RatioWitness.lean · 20261230T091858_RatioWitness.log
+sha256 c423736e209fa1374ab767d03a3bda8272d8f18c5f2373ce9f811133e063117f
+PCurvatureLinearODE.Transfer.proportional_of_wronskian [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.algebraic_of_power_ratio [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.algebraic_of_log_ratio [propext, Classical.choice, Quot.sound]
+time=17.37 RSS=2752424KB exit=0
+
+PCurvatureLinearODE/Rational.lean · 20261230T034451_Rational.log
+sha256 b4d32a669e2182b8e901ce20e6222c7d889c1589b4b083919cc5a7e649fec1f3
+PCurvatureLinearODE.Transfer.clear_operator [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.clear_at_zero [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.rational_linear_ode_algebraic_of_mod_p_solutions [propext, Classical.choice, Quot.sound]
+time=18.19 RSS=2611768KB exit=0
+
+PCurvatureLinearODE/RationalSystem.lean · 20261230T034716_RationalSystem.log
+sha256 095921a90dee1206ccda1ede04fab798e8bba40385c788b251eeb59ff955cd60
+PCurvatureLinearODE.Transfer.linear_lam_litt_full_rank_system_omega [propext, Classical.choice, Quot.sound]
+time=17.28 RSS=2729140KB exit=0
+
+PCurvatureLinearODE/RegularOperator.lean · 20261230T101323_RegularOperator.log
+sha256 63ac097baf40573d4be1e14c0a9be22ce2173367bfc0a5de7b6e8d7132a27b47
+PCurvatureLinearODE.Transfer.common_ordinary_operator [propext, Classical.choice, Quot.sound]
+time=22.08 RSS=2749656KB exit=0
+
+PCurvatureLinearODE/Residues.lean · 20261230T033727_Residues.log
+sha256 fc5172592db686fa1b135c89ad6435019553b51b6d5a701bce1aab00ced2240d
+PCurvatureLinearODE.Residues.lift [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Residues.compare [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Residues.inverse [propext, Classical.choice, Quot.sound]
+time=13.26 RSS=1861796KB exit=0
+
+PCurvatureLinearODE/ScalarTransfer.lean · 20261230T035346_ScalarTransfer.log
+sha256 7856f46278966473ca67310c44e15ace539bea3168604365d19a7e29c29252ae
+PCurvatureLinearODE.Transfer.scalar_modular_curvature [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.scalar_of_system [propext, Classical.choice, Quot.sound]
+time=22.02 RSS=2737880KB exit=0
+
+PCurvatureLinearODE/Schwarz.lean · 20261230T035039_Schwarz.log
+sha256 c5cefd439863b3659f96b62dd766f86acd0ce9fa46fd1e172be62292fdc03a7a
+PCurvatureLinearODE.dihedral_interlaces [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.schwarz_dihedral_algebraic [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.schwarz_tetrahedral_algebraic [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.schwarz_octahedral_algebraic [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.schwarz_icosahedral_algebraic [propext, Classical.choice, Quot.sound]
+time=17.45 RSS=2373008KB exit=0
+
+PCurvatureLinearODE/System.lean · 20261230T034254_System.log
+sha256 ef036da3d4830e874d3d94c8f4347a41aa0bb4c165361a09efd2dd87932aef55
+PCurvatureLinearODE.Transfer.zeroCurvature_of_omegaIntegral_system [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.integer_system [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.integer_scalar [propext, Classical.choice, Quot.sound]
+time=18.96 RSS=2728900KB exit=0
+
+compatibility/AllCenters.lean · 20261230T101051_AllCenters.log
+sha256 66e5e1859ee184bce7a9a65c4469b7e302808df930e9d22e10a93891557c0422
+D02Ordinary.system_all_centers [propext, Classical.choice, Quot.sound]
+D02Ordinary.scalar_all_centers [propext, Classical.choice, Quot.sound]
+time=20.20 RSS=3817668KB exit=0
+
+compatibility/Almost.lean · 20261230T094136_Almost.log
+sha256 112f3262d0a9ff1e9377d4aa4a396d8c8dcbab0059f942ec0cc1e48bcb87638f
+D02Ordinary.scaled_flat [propext, Classical.choice, Quot.sound]
+D02Ordinary.almost_column [propext, Classical.choice, Quot.sound]
+time=17.26 RSS=3335036KB exit=0
+
+compatibility/CompleteSystem.lean · 20261230T095401_CompleteSystem.log
+sha256 24e3cdaea6bed41a8190d644b4788e9895c7e2a5d443c0d5f238e0aa2dec038a
+D02Ordinary.common_window [propext, Classical.choice, Quot.sound]
+D02Ordinary.ordinary_complete [propext, Classical.choice, Quot.sound]
+time=18.77 RSS=3824772KB exit=0
+
+compatibility/ConstantRelations.lean · 20261230T101522_ConstantRelations.log
+sha256 2a73c638fb3711a74502a76a16234d4ab466c2f75a026d056b5f5a0361497204
+D02Ordinary.free_initial_jets [propext, Classical.choice, Quot.sound]
+D02Ordinary.single_with_auxiliaries [propext, Classical.choice, Quot.sound]
+D02Ordinary.second_order [propext, Classical.choice, Quot.sound]
+D02Ordinary.second_order_rhs [propext, Classical.choice, Quot.sound]
+time=21.00 RSS=3822232KB exit=0
+
+compatibility/Determinant.lean · 20261230T095204_Determinant.log
+sha256 73d6c00ed1378e965f016154880c238cdd7cd2c85374d85480bc42247d986c15
+D02Det.determinant_integral [propext, Classical.choice, Quot.sound]
+D02Det.determinant_algebraic [propext, Classical.choice, Quot.sound]
+time=21.38 RSS=3773040KB exit=0
+
+compatibility/Family.lean · 20261230T091221_Family.log
+sha256 f8b2dbf1659f28909a43880d6931c7084a9b5c8f106771e967e90645a20ce3f7
+D02Audit.PCurvatureLinearODE.matchSystem [propext, Classical.choice, Quot.sound]
+D02Audit.PCurvatureLinearODE.family_of_upstream [propext, Classical.choice, Quot.sound]
+time=17.68 RSS=2747596KB exit=0
+
+compatibility/Independent.lean · 20261230T101111_Independent.log
+sha256 d74f4b5ab5fc0354389c702809e1784c1cee03dc3377b22cadbdf4c8ca893099
+D02Ordinary.ordinary_independent [propext, Classical.choice, Quot.sound]
+D02Ordinary.scalar_independent [propext, Classical.choice, Quot.sound]
+time=23.57 RSS=3817248KB exit=0
+
+compatibility/Irreducible.lean · 20261230T101135_Irreducible.log
+sha256 8725983b195f1d3574484ab35889971133cf4c1c687d9bc55047aef7c46a3783
+PCurvatureTheory.IrreducibleCase.grothendieck [propext, Classical.choice, Quot.sound]
+D02Audit.PCurvatureLinearODE.family_of_irreducible [propext, Classical.choice, Quot.sound]
+time=33.49 RSS=6875780KB exit=0
+
+compatibility/Iterated.lean · 20261230T094215_Iterated.log
+sha256 1bb96c59e79a92b68eaada43a1cd4e96a2468c8fd838c7d8beaf8eaa47f82284
+D02Primitive.algebraic_of_iterate [propext, Classical.choice, Quot.sound]
+D02Primitive.top_two_integral [propext, Classical.choice, Quot.sound]
+D02Primitive.step_H2 [propext, Classical.choice, Quot.sound]
+time=18.81 RSS=3806232KB exit=0
+
+compatibility/LittCompletion.lean · 20261230T101403_LittCompletion.log
+sha256 0f2faa612c04049be1bd0116f79a959776f2ed7d6d27772b500a4171de4aa64d
+D02Ordinary.litt_omega_of_complement [propext, Classical.choice, Quot.sound]
+D02Ordinary.litt_integral_of_complement [propext, Classical.choice, Quot.sound]
+time=19.11 RSS=3807804KB exit=0
+
+compatibility/Localize.lean · 20261230T101442_Localize.log
+sha256 aa0333b7d851a598b0ce01bccc7aba7212f0236c049d2f3c106ac18b05972984
+D02Ordinary.localized_of_algebraic [propext, Classical.choice, Quot.sound]
+D02Ordinary.localized_derivative [propext, Classical.choice, Quot.sound]
+time=15.69 RSS=3323668KB exit=0
+
+compatibility/OneColumn.lean · 20261230T095303_OneColumn.log
+sha256 2c6f9699ac36ae03000f01953f6fe24248612c298cd331bfa5bc77b436b22ca0
+D02Ordinary.complete_column [propext, Classical.choice, Quot.sound]
+time=23.88 RSS=3826468KB exit=0
+
+compatibility/Primitive.lean · 20261230T091603_Primitive.log
+sha256 18b75b390dc15f3b02c4abd9c0bbe230c7248b382060a0759e6e0a79b44a6e82
+PCurvatureTheory.AlmostIntegral.isAlgebraic [propext, Classical.choice, Quot.sound]
+D02Primitive.coefficient_bound [propext, Classical.choice, Quot.sound]
+D02Primitive.cancel_index [propext, Classical.choice, Quot.sound]
+D02Primitive.primitive_algebraic [propext, Classical.choice, Quot.sound]
+time=19.12 RSS=3590116KB exit=0
+
+compatibility/Residual.lean · 20261230T101543_Residual.log
+sha256 1d166c4071083404e08c3d91c00ef60c0a7a4563c7e8cfa138718cfe2fa844db
+D02Ordinary.remaining_or_algebraic [propext, Classical.choice, Quot.sound]
+D02Ordinary.window_iff [propext, Classical.choice, Quot.sound]
+D02Ordinary.integral_iff [propext, Classical.choice, Quot.sound]
+time=19.29 RSS=3813572KB exit=0
+
+compatibility/ScalarCompletion.lean · 20261230T095507_ScalarCompletion.log
+sha256 abb332b1b25bc4d22aa990ef660e4879db14535648e8dbc191f3cae5a2997cc2
+D02Ordinary.derivative_alg [propext, Classical.choice, Quot.sound]
+D02Ordinary.single_scalars [propext, Classical.choice, Quot.sound]
+time=23.16 RSS=3824348KB exit=0
+
+compatibility/TopTwo.lean · 20261230T094255_TopTwo.log
+sha256 9eaab928d571ffc2376864843d52d0c92c0027b319e6008ed7f1d0f581056d53
+D02Ordinary.top_two_omega [propext, Classical.choice, Quot.sound]
+time=21.12 RSS=3816648KB exit=0
+
+compatibility/Upstream.lean · 20261230T035408_Upstream.log
+sha256 acac917ecb2cf3cc7060186599b636fc2d84b04598c04843ff596344f9754051
+PCurvatureLinearODE.Transfer.system_iff_upstream [propext, Classical.choice, Quot.sound]
+PCurvatureLinearODE.Transfer.scalar_of_upstream [propext, Classical.choice, Quot.sound]
+time=16.58 RSS=2735396KB exit=0
+
+compatibility/Variants.lean · 20261230T094233_Variants.log
+sha256 2d97c63e765479ad993a33f482813fb637eb3de07e205b1f3e5824135b9d55e8
+PCurvatureTheory.Grothendieck.scalarForm [propext, Classical.choice, Quot.sound]
+D02Audit.exact_scalar [propext, Classical.choice, Quot.sound]
+D02Audit.via_local_transfer [propext, Classical.choice, Quot.sound]
+D02Audit.via_original_transfer [propext, Classical.choice, Quot.sound]
+time=17.33 RSS=3765064KB exit=0
+
+Number of local source files 70
+Number of axiom reports 179
