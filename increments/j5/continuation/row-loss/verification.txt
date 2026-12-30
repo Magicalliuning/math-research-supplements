@@ -1,0 +1,12 @@
+Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Author checks. Build, replay and axiom lines extracted from successful module runs.
+
+Building RowLoss
+832ce4ea1cf10c8850c87f3ea06e9141f2ad5e7efde8d984591bff7d2abb282e  RowLoss.lean
+'Qutrit.RowLoss.Trial.small_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowLoss.Trial.phase_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowLoss.Trial.link_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.RowLoss.Trial.truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying RowLoss
+replaying RowLoss
+verified RowLoss
