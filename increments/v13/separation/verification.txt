@@ -1,0 +1,29 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Author checks, selected SHA-256 and transitive axioms from staged builds.
+51b4aadf9103a104cfc9379020059d7fff1682a630067ef9e222277fc6bdd5e4  GreedyHull.lean
+'V13.Separation.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Separation.growDistance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Separation.greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+21dd5079fa37870360e70ac19426dd94ae64c2b1cca0210404befea62eef15d7  SupportSample.lean
+'V13.Separation.projectedSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Separation.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Separation.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+d23d40cf4d2a6fbaffc07f7407871f3f1e695d23914761b17439ee7b4d33d6b1  SlackReach.lean
+'V13.Separation.recur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Separation.reach3' depends on axioms: [propext, Classical.choice, Quot.sound]
+34112f95e36cece4e5a7740bc4213396f01d2ae6a9dc16cb564f904ce10bd49e  SevenOrder.lean
+'V13.Separation.disjointArms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Separation.longArm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Separation.chainLeaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+bb29465e5403f8c00b5d531a4d4e842c4b47d8956b58be89df4d44b3c6cad717  SlackGram.lean
+'V13.Separation.fits_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Separation.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Separation.ruleOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+b3989fb41f15068a30b6d8021a6a24979db62bdd5ba447f13599b7728dce294a  ShortSlack.lean
+'V13.Separation.directThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Separation.noFourSample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Separation.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+de56e21083652b6f0fcea99ee016bc843c5663808d52c51e94c43aaf1647112c  TwoStarts.lean
+'V13.Separation.escapeSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Separation.sevenPath' depends on axioms: [propext, Classical.choice, Quot.sound]
