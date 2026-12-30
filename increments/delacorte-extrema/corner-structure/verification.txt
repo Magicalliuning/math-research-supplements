@@ -113,3 +113,19 @@ PrimeExchange.invariant  [propext, Classical.choice, Quot.sound]
 PrimeExchange.two_terms  [propext, Classical.choice, Quot.sound]
 PrimeExchange.equal_pair  [propext, Classical.choice, Quot.sound]
 leanchecker replayed BlockPairs
+
+aef91295fab397455ffae64ea6cb94522346f5cfebd51db52b9dd37cf82f67eb  Record11.lean
+Record11.value  [propext, Classical.choice, Quot.sound]
+Record11.w_check  [propext, Classical.choice, Quot.sound]
+Record11.classify  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Record11
+d01d2accf02ac935f4368cbe88503127330f308145c1673903ed5d312e36a0ef  Record12.lean
+Record12.value  [propext, Classical.choice, Quot.sound]
+Record12.w_check  [propext, Classical.choice, Quot.sound]
+Record12.classify  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Record12
+c81d0a9772a45a515ab3c0e48991eb3106e2d1d6e4e1e46c5bc9b96e07b0ba87  Record13.lean
+Record13.value  [propext, Classical.choice, Quot.sound]
+Record13.w_check  [propext, Classical.choice, Quot.sound]
+Record13.classify  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Record13

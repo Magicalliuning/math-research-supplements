@@ -88,3 +88,7 @@ The last entry is an exact family maximum. Swapping 11 and 31 attains it. Two co
 The certificate is either an integer assignment cover on the retained edges or the strict exchange bound of [BlockPrices.lean](BlockPrices.lean). This gives an equivalence for every order and threshold, including a specialization to the three order-nine corner frames. For the difficult direction choose a best board over the entire invariant family. The shortlist transfer cannot decrease the score, so the resulting board remains globally best and passes every weak ordering check. The proof does not require each separately frozen placement to admit a sorted optimum.
 
 [BlockPairs.lean](BlockPairs.lean) specializes the exchange to two-multiple classes. The block value in ordered units is twice the squared distance of the two labels. An equal-length exchange preserves the score of the given board, without asserting invariance on unrelated boards.
+
+## Orders 11, 12 and 13
+
+[Record11.lean](Record11.lean), [Record12.lean](Record12.lean) and [Record13.lean](Record13.lean) give exact maximum scores of **1,101,739**, **1,936,342** and **3,216,080** in the respective families with every composite label fixed as in the contest witness. Every optimal completion fixes every prime up to half the number of cells. It may permute 1 and the larger primes freely on the remaining sites. The theorem checks all permitted edges and characterizes equality in both directions. No unconditional upper bound for those orders follows from fixing the composite locations.
