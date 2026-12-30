@@ -64,3 +64,12 @@ ba7b67ab3516cbcbc8bfdb9af8180cba44d4e252c42c1906678d1a04dc0338af  ScreenPair.lea
 'V13.Screen.checkedLower' depends on axioms: [propext, Classical.choice, Quot.sound]
 691e6099a12db2970d0b49f1a713cd7170736ab4182dd7995344bde44ee42810  Profile13.lean
 'V13.Screen.Profile.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+a3ccb19ae138b0c84f375b7dc74908e9824286ae5fce3896276b60ec416fa37a  ProfileRows.lean
+'V13.Screen.Profile.exitCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Screen.Profile.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+06b7417c1bea771cdec70d8cbf1dd6b7fdc78f63df7180b60a0410711531db84  ProfileTree.lean
+'V13.Screen.Profile.atCentroid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Screen.Profile.rootCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Screen.Profile.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Screen.Profile.noPlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Screen.Profile.height' depends on axioms: [propext, Classical.choice, Quot.sound]

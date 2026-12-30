@@ -73,6 +73,10 @@ To see the sign take $g(X)=\det(e,h,X)$ for an off-edge generator $h$ with $f(h)
 
 For any full-dimensional lift of this list, the actual uniform centroid has first coordinate **at least $Q/50$**. The bound requires neither symmetry of the heights nor a specified face lattice. It applies only to this projected list. Adding even one extra label requires another certificate. This lower bound alone does not exclude a spatial mono-unstable lift.
 
+[ProfileTree](ProfileTree.lean) checks all root choices and all rooted parent maps on these projected positions. Every such map has some non-root comparison with a planar deficit of at least $Q^2/625$. The root at the front is handled by a subset of one arm selected by the sign of the second centroid coordinate. A label of minimal rank in that subset has to leave it. With a different root the front label itself supplies the deficit, using one-third support. Thus the pure planar weak inequalities fail for every lift.
+
+For three spatial coordinates satisfying the orthonormal frame identity, an actual passing tree would require a vertex at vertical distance at least $2Q/25$ from the true centroid. Indeed the parent of the deficient label has to pay the deficit in the third coordinate. Completing a square gives the stated bound. This does not exclude all spatial heights. For an earlier computation on a different fixed projection see [Peng, all-height exclusion](https://gist.github.com/Magicalliuning/d5bace3e2396fb514682c5058800d821/1070d422631539b3fc62faf524254ba8e1a4bcf2).
+
 ## Prior work and replay
 
 The pair expression comes from Peng's earlier stress-field work. See the [existing formalization of equilibrium and stress margins](https://github.com/Magicalliuning/math-research-supplements/blob/7321f2e5e1cc30a63c5a3e77cd8847db32f04a6c/increments/v13-core/StressField.lean). The relation between planar stresses and polyhedral lifts is classical. See [Rote and Schulz, Theorem 3](https://people.csail.mit.edu/schulz/papers/LoadResolving-long.pdf#page=8) for background. No priority claim is made.
