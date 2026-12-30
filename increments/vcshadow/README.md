@@ -4,6 +4,30 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## A weighted count doubling the adjacent-rank range
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+Write $U_j=\{A\in F: |A|>j\}$. Suppose every member has size at least $m>d$. [**FieldProof.weighted_upper_shadow**](WeightedUpper.lean) proves both the inequality and the full equality criterion of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7) under the sufficient condition
+
+$$|U_m|+|U_{m+1}|\le 2m+2.$$
+
+In particular, for adjacent ranks $m,m+1$ there can be up to $2m+2$ upper members, with no bound on the number of lower members or on the support. This theorem and the previous $|U_m|\le m+2$ result are complementary for general mixtures.
+
+### Proof of the weighted bound
+
+Let $c=|U_m|+|U_{m+1}|$. By the earlier results it suffices to treat $d\ge3$ and $|U_m|>m+2$. Suppose $|F|\ge |H_d|$. The two lifts of each exchange allow the $m+2$ theorem to be applied one dimension down. By [SparseMinimum](SparseMinimum.lean), the cost of an exact exchange now forces a strict projection excess at every pair in an upper member.
+
+Choose a smallest nonempty coordinate set $Q$ satisfying the double-trace condition below and write $q=|Q|>m$. Let $W(Q)$ consist of the members of $U_m$ retaining at least $m$ points on $Q$. The column argument [applies inside this subfamily](CoreRows.lean), giving $|W(Q)|\ge q+1$. For any pair in an upper member, a second configuration $P$ avoids the pair. Any row through that pair in $W(P)$ has size at least $m+2$, so the number of upper members through the pair is at most $c-q-1$.
+
+[Counting pairs](CoreCounting.lean) on $Q$ gives
+
+$$(q+1)\binom{m}{2}+m\le(c-q-1)\binom{q}{2}.$$
+
+The extra $m$ comes from a member retaining at least $m+1$ points. Under the assumed budget, this forces $q=m+1$ and $c=2m+2$. The central row and the $m+1$ rows omitting one point each already supply $m$ upper members through every pair of $Q$. Thus [every upper member meeting $Q$ in at least two points](CrowdedPair.lean) belongs to these $m+2$ rows.
+
+Choose a pair in $Q$. Some upper member of size exactly $m+1$ contains it since $|U_{m+1}|<m$. The second configuration $P$ avoiding the pair must also have size $m+1$. Its family $W(P)$ and $W(Q)$ have a common row of size $m+1$ by the budget, so $|P\cap Q|\ge m-1$. Every member of $W(P)$ therefore retains at least $m-2\ge2$ points of $Q$. These at least $m+2$ rows must all come from the $m+2$ rows just identified, although the chosen row of size $m+1$ cannot occur in $W(P)$. This gives the contradiction.
+
 ## At most m+2 members above any lower size bound m
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
