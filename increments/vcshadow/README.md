@@ -4,6 +4,25 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Exact aggregation of the Hall cuts and a joint numerical test
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**Descent.conjecture_iff_joint**](ClassGlobal.lean) reduces both parts of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7) to one aggregate bound. Let $n=|\bigcup F|$ and $d\ge3$. For a selected subfamily $G\subseteq F$ define
+$$J_G(B)=\{x:\exists A\in G,\ A\setminus B=\{x\}\}.$$
+It suffices, and is necessary, that each minimal tight admissible family admit a selection with
+$$\sum_{A\in F\setminus G}|A|+\sum_{B\in F}|J_G(B)|<d|H_d(F)|+n.$$
+
+In a layer take $G=F$. At a least failure the [reverse weak inequality](ClassSum.lean) holds for every $G$. At each point $x$ the positive tails of $G$ give a Hall cut. The sum counts a negative row once per distinct point $x$ through which it is reached. Multiple witnesses for the same $(B,x)$ contribute just once. The matchings at different points may overlap. Establishing the required selection in general remains open.
+
+### Merging classes without losing the cut obstruction
+
+The transfer-class idea was prompted by [ivillar's A224168 proof](https://github.com/lefttosolve2/open-math-agents/blob/36cbb3baebc6a86367ea94a1370d1c741461e5f4/proofs/oeis-a224168.lean). For general linear-program reduction by equitable partitions see [Grohe, Kersting, Mladenov and Selman](https://arxiv.org/abs/1307.5697). We give a separate finite counting proof for Hall cuts.
+
+Require every vertex of a class to have the same number of neighbors in each opposite class, on **both** sides. Replace a chosen left set and its right neighborhood by their within-class densities. [Counting edges](ClassEdges.lean) shows the left density never exceeds the right density across an edge. [Thresholding at a common level](ClassAverages.lean) and summing proves that some whole-class cut has at most the original capacity. Thus [minimum capacity and maximum deficiency](ClassCapacity.lean) are preserved exactly. [ClassQuotient](ClassQuotient.lean) computes them with class multiplicities and class adjacencies alone.
+
+[ClassPoint](ClassPoint.lean) specializes the result to the singleton-difference graphs, and [ClassProfile](ClassProfile.lean) gives a canonical choice of labels from the actual neighborhoods and point budgets. The total budget is exactly $d|H_d(F)|$. A least failure forces **each** point's cut to exceed its own budget by at least one.
+
 ## A single matching bound is equivalent to the full conjecture
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
