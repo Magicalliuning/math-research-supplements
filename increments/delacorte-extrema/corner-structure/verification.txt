@@ -97,3 +97,19 @@ Record9.two_seats  [propext, Classical.choice, Quot.sound]
 Record9.best_sorted  [propext, Classical.choice, Quot.sound]
 Record9.price_obstruction  [propext, Classical.choice, Quot.sound]
 leanchecker replayed NineObstruction
+
+7a629c90f7eb960a67f2e222ab08febd683427499054c3165d8a31a72af998da  Compatible.lean
+PrimeExchange.candidate_at  [propext, Classical.choice, Quot.sound]
+PrimeExchange.realize  [propext, Classical.choice, Quot.sound]
+PrimeExchange.passes  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Compatible
+9b6dca211a88789ef0c1fd0e62f3c0748cc248a1138e4a4b652346a354d8a14c  ScreenBound.lean
+PrimeExchange.trimmed_maximum  [propext, Classical.choice, Quot.sound]
+PrimeExchange.screened_nine  [propext, Classical.choice, Quot.sound]
+PrimeExchange.screened_all  [propext, Classical.choice, Quot.sound]
+leanchecker replayed ScreenBound
+4c0c6b240217ff5ec2deac059478b2e6ed3047dfa5f800b669b53af9ea9bc8c6  BlockPairs.lean
+PrimeExchange.invariant  [propext, Classical.choice, Quot.sound]
+PrimeExchange.two_terms  [propext, Classical.choice, Quot.sound]
+PrimeExchange.equal_pair  [propext, Classical.choice, Quot.sound]
+leanchecker replayed BlockPairs

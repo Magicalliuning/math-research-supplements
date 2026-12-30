@@ -80,3 +80,11 @@ In the order-nine witness the pairs (29,58) and (31,62) both have squared length
 | Best completion of the original composites satisfying the two-block sorting rule | 298,854 |
 
 The last entry is an exact family maximum. Swapping 11 and 31 attains it. Two columns of return costs show that a better completion would have equal squared lengths and the wrong seat order. This explains why sorting a whole board before choosing its composite placement is valid, while imposing the same tie-break within a prescribed placement can reduce its maximum.
+
+## Screening groups without the fixed-placement error
+
+[Compatible.lean](Compatible.lean) and [ScreenBound.lean](ScreenBound.lean) prove a different use of the ordering rule. For a fixed composite placement, take the earlier [lists of m best holes for each live prime](../duality/PrimeLists.lean). For each quotient class retain a proposed edge only if it participates in an injection of that class into its lists with nondecreasing block scores. Use weak inequalities, allowing ties. Each block value needs just the proposed seat of its prime and the fixed locations of the other multiples, which are composite.
+
+The certificate is either an integer assignment cover on the retained edges or the strict exchange bound of [BlockPrices.lean](BlockPrices.lean). This gives an equivalence for every order and threshold, including a specialization to the three order-nine corner frames. For the difficult direction choose a best board over the entire invariant family. The shortlist transfer cannot decrease the score, so the resulting board remains globally best and passes every weak ordering check. The proof does not require each separately frozen placement to admit a sorted optimum.
+
+[BlockPairs.lean](BlockPairs.lean) specializes the exchange to two-multiple classes. The block value in ordered units is twice the squared distance of the two labels. An equal-length exchange preserves the score of the given board, without asserting invariance on unrelated boards.
