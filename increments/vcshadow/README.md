@@ -4,6 +4,18 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Successively deleting all members through a point of one rank
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**FieldProof.peel_shadow**](RankPeeling.lean) proves both conclusions of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7) whenever, until only one rank remains, one can repeatedly find a used point occurring in just one of the **current** ranks and delete every member containing it. The points need not have been restricted to one rank in the original family. [**Peel.rank**](RankPeeling.lean) also proves ordinary rational inclusion rank, allowing minimum size $d$ and requiring no antichain for this rank conclusion.
+
+Equivalently, a nonlayer failure must contain a nonempty subfamily in which **each used point lies in two members of different sizes within the subfamily**. For two ranks this requires nonempty subfamilies, one of each size, with identical unions. See [MixedCore](MixedCore.lean). These are necessary conditions. The subfamily need not itself be a failure.
+
+Here is the key change to the linear argument. It suffices to test the inclusion moments only at **shattered sets**, with arbitrary nonzero multipliers depending on rank and test. Let $x$ be a point used at one size and let $G$ be the remaining family. For $S$ shattered by $G$, the unweighted moment at $S+x$ must vanish. Otherwise take a smallest such $S$. All proper subtests containing $x$ have zero moment, so inclusion-exclusion supplies every trace on $S+x$ containing $x$. The other traces come from $G$. Thus $S+x$ is shattered and its weighted equation gives a contradiction since the rows through $x$ have a common multiplier. This transfers the required equations to $G$. See [PeelTests](PeelTests.lean) and [PeelInduction](PeelInduction.lean).
+
+For equality choose a member $B$ of the last rank surviving this process. The chosen deletion points avoid $B$. Thus [the test argument still works](PeelTransfer.lean) on projections deleting any two coordinates in $B$, and [the exchange families inherit the deletion property](PeelTerminal.lean). Induction and the connected-member theorem finish the proof.
+
 ## Arbitrarily many ranks with one exceptional size
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
