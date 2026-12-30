@@ -4,6 +4,21 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Reducing to antichains with no suitable proper projection
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**High.conjecture_iff_no_core**](BlockScope.lean) gives an equivalent form of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7). It suffices to exclude minimal tight residual families having the hitting-set obstruction above and no cut of the following kind.
+
+* Take a nonempty proper subset $E$ of the actual support. The distinct traces on $E$ must form an antichain.
+* For any such trace $U$ with $|U|+2<d$, require only that the family $\{A\setminus E:A\in F,\ A\cap E=U\}$ have VC dimension at most $d-|U|$.
+
+There is no restriction on distances between trace sizes. The [proof](BlockMixed.lean) descends on the number of used points, possibly reducing the dimension. The outside fibers and the families of inside traces attached to each outside test occupy strictly smaller supports. Thus the required numerical bounds follow in that descent. The original ambient type never changes.
+
+In dimension three the second condition is vacuous. [**solves_three_iff_no_projection_core**](BlockScope.lean) reduces the whole dimension-three problem, including equality, to excluding residual families whose projection onto **every nonempty proper subset** of the support contains a strictly comparable pair.
+
+Equivalently, for every nonempty proper deletion set $D$ there must be members $A,B$ with $A\setminus B\subseteq D$ but $B\setminus A\not\subseteq D$. [**Core.crossing**](BlockSimple.lean) proves the same obstruction in all dimensions whenever $|D|\le7$. Indeed, a trace with remaining target $j=d-|U|\ge3$ has outside fiber of minimum size $j+1$ on at most seven points, so every complement has size at most $j$. These are necessary conditions on the reduced family.
+
 ## A fixed number of points in a block forces strictness
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
