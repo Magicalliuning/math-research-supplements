@@ -1,0 +1,178 @@
+{
+  "A303462Constant": [
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/erase303/A303462Constant.lean"
+  ],
+  "ActiveGroups": [
+    "https://github.com/Magicalliuning/planar-six-body-five-equal-masses-finiteness/blob/main/increments/j9/ActiveGroups.lean"
+  ],
+  "AffineParity": [
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/erase303/AffineParity.lean"
+  ],
+  "BiFast": [
+    "https://github.com/Magicalliuning/convex-body-complete-mixability-bounds/blob/main/increments/pent/BiFast.lean"
+  ],
+  "BirkhoffShared": [
+    "https://github.com/Magicalliuning/convex-body-complete-mixability-bounds/blob/main/increments/pent/BirkhoffShared.lean"
+  ],
+  "CrossResidue": [
+    "https://github.com/Magicalliuning/planar-six-body-five-equal-masses-finiteness/blob/main/increments/j9/CrossResidue.lean"
+  ],
+  "CycleFive": [
+    "https://github.com/Magicalliuning/matching-pennies-five-player-exact/blob/main/increments/mp7/sparse-five-cycle/CycleFive.lean"
+  ],
+  "FluxSlopeLogCost": [
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/tri286/FluxSlopeLogCost.lean"
+  ],
+  "HubDumbbellAtomHoms": [
+    "https://github.com/Magicalliuning/random-cluster-series-parallel-positivity/blob/main/increments/rc/dumbbell/HubDumbbellAtomHoms.lean"
+  ],
+  "HubUltraCore": [
+    "https://github.com/Magicalliuning/random-cluster-series-parallel-positivity/blob/main/increments/rc/ultra-core/HubUltraCore.lean"
+  ],
+  "KLEffective": [
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/erase303/KLEffective.lean"
+  ],
+  "KLMixing": [
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/erase303/KLMixing.lean"
+  ],
+  "LightActiveGroups": [
+    "https://github.com/Magicalliuning/planar-six-body-five-equal-masses-finiteness/blob/main/increments/j9/LightActiveGroups.lean"
+  ],
+  "LightProjection": [
+    "https://github.com/Magicalliuning/planar-six-body-five-equal-masses-finiteness/blob/main/increments/j9/LightProjection.lean"
+  ],
+  "LimitEnergy": [
+    "https://github.com/Magicalliuning/planar-six-body-five-equal-masses-finiteness/blob/main/increments/j9/LimitEnergy.lean"
+  ],
+  "MilmanPajor": [
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/geom/src/MilmanPajor.lean"
+  ],
+  "Moments": [
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/formal-archive-202612/schmidt-seven/Moments.lean",
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/berry/Moments.lean",
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/v13/Moments.lean",
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/two-qutrits/lean/Moments.lean",
+    "https://github.com/Magicalliuning/planar-six-body-five-equal-masses-finiteness/blob/main/increments/j9/Moments.lean"
+  ],
+  "NoTwoOnes": [
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/tri286/NoTwoOnes.lean"
+  ],
+  "OMAReductions.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1": [
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean"
+  ],
+  "OMAReductions.R_oeis_a261177_R1_H1_R1_H3_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H4_R1": [
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.lean"
+  ],
+  "OMAReductions.R_oeis_a261177_R1_H1_R1_H4_R2_H1_R1_H3_R1": [
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/oeis-a261177.R1.H1.R1.H4.R2.H1.R1.H3.R1.lean"
+  ],
+  "OMAReductions.R_oeis_a266191_R1_H2_R1": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/400984"
+  ],
+  "OMAReductions.R_oeis_a266191_R2": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/344571"
+  ],
+  "OMAReductions.R_oeis_a266191_R2_H1_R1": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/403792"
+  ],
+  "OMAReductions.R_oeis_a266191_R2_H2_R1": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/403794"
+  ],
+  "OMAReductions.R_oeis_a266191_R4": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/403770"
+  ],
+  "OMAReductions.R_oeis_a303462_R1": [
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/oeis-a303462.R1.lean"
+  ],
+  "OMAReductions.R_oeis_a303462_R1_H2_R2_H2_R1_H3_R1": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/407681"
+  ],
+  "OMAReductions.R_oeis_a303462_R1_H2_R2_H2_R3": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/407082"
+  ],
+  "OMAReductions.R_oeis_a303462_R1_H2_R3_H2_R1": [
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/oeis-a303462.R1.H2.R3.H2.R1.lean"
+  ],
+  "OMAReductions.R_oeis_a303462_R1_H2_R3_H2_R2": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/406283"
+  ],
+  "OMAReductions.R_oeis_a303462_R1_H2_R4": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/407073"
+  ],
+  "OMAReductions.R_oeis_a303462_R1_H2_R5": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/407609"
+  ],
+  "OMAReductions.R_random_cluster_connectivity_positive_correlation_R2_H2_R1": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/404236"
+  ],
+  "OMAReductions.R_random_cluster_connectivity_positive_correlation_R4_H2_R1": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/399222"
+  ],
+  "OMAReductions.R_two_ququint_maximal_stabilizer_entropy_R1_H3_R1_H1_R1": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/407597"
+  ],
+  "OMAStatements.S_oeis_a266191": [
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/oeis-a266191.lean"
+  ],
+  "OuterPair": [
+    "https://github.com/Magicalliuning/planar-six-body-five-equal-masses-finiteness/blob/main/increments/j9/OuterPair.lean"
+  ],
+  "ParityCounts": [
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/erase303/ParityCounts.lean"
+  ],
+  "PrefixCone": [
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/erase303/PrefixCone.lean"
+  ],
+  "RayFamilies": [
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/erase303/RayFamilies.lean"
+  ],
+  "Repunits": [
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/erase303/Repunits.lean"
+  ],
+  "RowBounds": [
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/j5/RowBounds.lean"
+  ],
+  "SharpLength": [
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/erase303/SharpLength.lean"
+  ],
+  "ShiftFreeL1": [
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/tri286/ShiftFreeL1.lean"
+  ],
+  "SixForms": [
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/j5/SixForms.lean"
+  ],
+  "SixKernel": [
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/j5/SixKernel.lean"
+  ],
+  "SkewOutCore": [
+    "https://github.com/Magicalliuning/convex-body-complete-mixability-bounds/blob/main/increments/pent/SkewOutCore.lean"
+  ],
+  "Tauberian": [
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/rotor/Tauberian.lean"
+  ],
+  "TermDensityDichotomy": [
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/sum301/TermDensityDichotomy.lean"
+  ],
+  "TermLengthLaw": [
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/erase303/TermLengthLaw.lean"
+  ],
+  "TriMatch": [
+    "https://github.com/Magicalliuning/matching-pennies-five-player-exact/blob/main/increments/mp7/sparse-five-cycle/TriMatch.lean"
+  ],
+  "TwoPhaseBlock": [
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/j5/TwoPhaseBlock.lean"
+  ],
+  "UnconditionalOddCountTradeoff": [
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/odd266/UnconditionalOddCountTradeoff.lean"
+  ],
+  "UnequalGaps": [
+    "https://github.com/Magicalliuning/planar-six-body-five-equal-masses-finiteness/blob/main/increments/j9/UnequalGaps.lean"
+  ],
+  "WeightedAntitone": [
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/geom/src/WeightedAntitone.lean"
+  ],
+  "ZeroSparse": [
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/erase303/ZeroSparse.lean",
+    "https://github.com/Magicalliuning/math-research-supplements/blob/main/increments/sum301/ZeroSparse.lean"
+  ]
+}

@@ -1,0 +1,3146 @@
+{
+  "a266191/UnconditionalDoorDichotomyAndCarryGraph.lean": {
+    "delivery": "supplement",
+    "scope": "Author builds for unconditional counting, dyadic rays and compatibility lemmas",
+    "sha256": "7f552b034dec99a1d17145948c07ac1281b5ac350509afbd56a05649efc73f20",
+    "topic": "a266191"
+  },
+  "a266191/UnconditionalDyadicRayCauchySchwarz.lean": {
+    "delivery": "supplement",
+    "scope": "Author builds for unconditional counting, dyadic rays and compatibility lemmas",
+    "sha256": "0a9008afa4162236431abb36f63c51f95ffb939cf4f74984f8fc6f4a1d4563e3",
+    "topic": "a266191"
+  },
+  "a266191/UnconditionalFibbinaryCosetsAndMod16Obstruction.lean": {
+    "delivery": "supplement",
+    "scope": "Author builds for unconditional counting, dyadic rays and compatibility lemmas",
+    "sha256": "3116993910a4ac96839effb778811c63292a2c83304dbc79bcbc4717efcb12be",
+    "topic": "a266191"
+  },
+  "a266191/UnconditionalNearExpDichotomy.lean": {
+    "delivery": "supplement",
+    "scope": "Author builds for unconditional counting, dyadic rays and compatibility lemmas",
+    "sha256": "8ec2582847d83b7510f4ce003934302c4aa253bebc0db758d693c49355869feb",
+    "topic": "a266191"
+  },
+  "a266191/UnconditionalRaySumConvexity.lean": {
+    "delivery": "supplement",
+    "scope": "Author builds for unconditional counting, dyadic rays and compatibility lemmas",
+    "sha256": "4e6ddc66559fb2d14c858c3e73ccd66bd293995f82c39aa92796c90b84580218",
+    "topic": "a266191"
+  },
+  "a266191/UnconditionalValuationEnergyIdentity.lean": {
+    "delivery": "supplement",
+    "scope": "Author builds for unconditional counting, dyadic rays and compatibility lemmas",
+    "sha256": "52f969e2761432da16f16734dcf3968d30b5e044cb6725e28d6342ac6e131302",
+    "topic": "a266191"
+  },
+  "a286297/CesaroPhi.lean": {
+    "delivery": "supplement",
+    "scope": "Selected axioms checked in the author build for the Cesaro and rigidity arguments",
+    "sha256": "1a7f239737add52bddf16d1574799b4872b664c90f26b65eed2e4139b1ddbd96",
+    "topic": "a286297"
+  },
+  "a286297/NoTwoOnesRigidityHead.lean": {
+    "delivery": "supplement",
+    "scope": "Selected axioms checked in the author build for the Cesaro and rigidity arguments",
+    "sha256": "a0bd062215bcbab174ffe6f8c891a02e85ea49eaa650c78ab802f27666fa96a2",
+    "topic": "a286297"
+  },
+  "a301743/AuditCesaroDensityBridge.lean": {
+    "delivery": "supplement",
+    "scope": "Author builds and axiom checks for density and significant-part results",
+    "sha256": "67e6f8ae8985cc8b677e1719ed199769690f15d868f2ed025ca9c76abdbeeadb",
+    "topic": "a301743"
+  },
+  "a301743/AuditHarmonicLogDensity.lean": {
+    "delivery": "supplement",
+    "scope": "Author builds and axiom checks for density and significant-part results",
+    "sha256": "bf115301b43e6900a841a6477cc3bfbf6096b0aeb6801de3f01cf393b2dc3a68",
+    "topic": "a301743"
+  },
+  "a301743/AuditSigPartClosure.lean": {
+    "delivery": "supplement",
+    "scope": "Author builds and axiom checks for density and significant-part results",
+    "sha256": "a5afc1f30d3403327920c453dfb6fa4d089423619e8eb774163e7087b31bcf0a",
+    "topic": "a301743"
+  },
+  "a301743/CesaroDensityBridge.lean": {
+    "delivery": "supplement",
+    "scope": "Author builds and axiom checks for density and significant-part results",
+    "sha256": "36a2227ff018c93acb97882caf7942b7e00d67fb973413233794948096951c41",
+    "topic": "a301743"
+  },
+  "a301743/HarmonicLogDensity.lean": {
+    "delivery": "supplement",
+    "scope": "Author builds and axiom checks for density and significant-part results",
+    "sha256": "44af48c9de79542c94a92b07194ba750c3ed480ccd6bd1e24dfb8ca39b879979",
+    "topic": "a301743"
+  },
+  "a301743/SigPartClosure.lean": {
+    "delivery": "supplement",
+    "scope": "Author builds and axiom checks for density and significant-part results",
+    "sha256": "65e11d063ba81b2718d4a9c1c38d1fda58ff23a49539e8d8800cf460fe3ce3ed",
+    "topic": "a301743"
+  },
+  "a303462/AllNinesParityLock.lean": {
+    "delivery": "supplement",
+    "scope": "Author Lean checks for density, prefix, mixing and missing-value lemmas",
+    "sha256": "d8c802113fb7e07855c3a1fb73f3ea1bb5080694ea08acc2b30cde5b0c609bfb",
+    "topic": "a303462"
+  },
+  "a303462/FiberMonotonicity.lean": {
+    "delivery": "supplement",
+    "scope": "Author Lean checks for density, prefix, mixing and missing-value lemmas",
+    "sha256": "c426cef33fbb006c67d862b68bfb9431c730f044b2b0ef4cfe27191df548162f",
+    "topic": "a303462"
+  },
+  "a303462/HalfCutWindow.lean": {
+    "delivery": "supplement",
+    "scope": "Author Lean checks for density, prefix, mixing and missing-value lemmas",
+    "sha256": "aa8d4f87c611f6b67f533fe197086a88c0b0f901867a40b7a8c38d8ab8b3cdaf",
+    "topic": "a303462"
+  },
+  "a303462/JoinObstructions.lean": {
+    "delivery": "supplement",
+    "scope": "Author Lean checks for density, prefix, mixing and missing-value lemmas",
+    "sha256": "e16f89324f48b19202252c767b3a05b210de33562b893a186184c8f47b87ea1f",
+    "topic": "a303462"
+  },
+  "a303462/KTupleMixing.lean": {
+    "delivery": "supplement",
+    "scope": "Author Lean checks for density, prefix, mixing and missing-value lemmas",
+    "sha256": "e1342e74f03bacd2ca606bdf58e1adebbc097913ca361408701bc1e05ad05d50",
+    "topic": "a303462"
+  },
+  "a303462/MissingForest.lean": {
+    "delivery": "supplement",
+    "scope": "Author Lean checks for density, prefix, mixing and missing-value lemmas",
+    "sha256": "6b2508c2306e0593690ec93d47e413ffeca1c47390b9c3d2f823179781a7ae7a",
+    "topic": "a303462"
+  },
+  "a303462/ModularDensity.lean": {
+    "delivery": "supplement",
+    "scope": "Author Lean checks for density, prefix, mixing and missing-value lemmas",
+    "sha256": "614f78f4981d64d6120e00a7232c9e9b0cb75c109f3e63cd4e5354b313b7749b",
+    "topic": "a303462"
+  },
+  "a303462/OrbitAutocorrelation.lean": {
+    "delivery": "supplement",
+    "scope": "Author Lean checks for density, prefix, mixing and missing-value lemmas",
+    "sha256": "297e0fe8c689034e9a36f1199a5531123d6f3819282bbe3c33477a6e7921febd",
+    "topic": "a303462"
+  },
+  "a303462/PrefixParityLock.lean": {
+    "delivery": "supplement",
+    "scope": "Author Lean checks for density, prefix, mixing and missing-value lemmas",
+    "sha256": "5c6c47721976e606f5d2ac4b17aed5e3643f90b0788105863a0c4818c9c41ace",
+    "topic": "a303462"
+  },
+  "a303462/ShellDensityLock.lean": {
+    "delivery": "supplement",
+    "scope": "Author Lean checks for density, prefix, mixing and missing-value lemmas",
+    "sha256": "565655f62142d4bc948b89ba152698386740178dea5b114badfe6f4fa4dffb0c",
+    "topic": "a303462"
+  },
+  "a303462/StuckDensity.lean": {
+    "delivery": "supplement",
+    "scope": "Author Lean checks for density, prefix, mixing and missing-value lemmas",
+    "sha256": "243333de3f25852dbab75ad1a0b810f70a18573cb7b8805605ea8248380bf0e6",
+    "topic": "a303462"
+  },
+  "a303462/TotalCorrelation.lean": {
+    "delivery": "supplement",
+    "scope": "Author Lean checks for density, prefix, mixing and missing-value lemmas",
+    "sha256": "e21621df393b36891f714a83cb3ea43d91130a1939d46dd195d7dff38d427ecd",
+    "topic": "a303462"
+  },
+  "a303462/WeylFourier.lean": {
+    "delivery": "supplement",
+    "scope": "Author Lean checks for density, prefix, mixing and missing-value lemmas",
+    "sha256": "d23da67c2232861a6b1d9db4230cc02617fe1d2e209f0aaa17f6cded9d6b90f3",
+    "topic": "a303462"
+  },
+  "a303462/ZeroRunCorridors.lean": {
+    "delivery": "supplement",
+    "scope": "Author Lean checks for density, prefix, mixing and missing-value lemmas",
+    "sha256": "500cb1a4aa64826b50d3862d500bab930af55e1fc8f553159b79f3cfcdae86ff",
+    "topic": "a303462"
+  },
+  "a303462/ZerolessMonotonicity.lean": {
+    "delivery": "supplement",
+    "scope": "Author Lean checks for density, prefix, mixing and missing-value lemmas",
+    "sha256": "91270176be831cdf37c1ee1df3456ef794e7c60295f57430dc7a371b94d17e2f",
+    "topic": "a303462"
+  },
+  "a303462/oeis-a303462.R1.H2.R2.H2.R1.H3.R1.H1.lean": {
+    "delivery": "pending prerequisite",
+    "scope": "Author Lean checks for steps of reductions outside upstream main",
+    "sha256": "19b253099d46fba5c080c841a93969892fdc24ed23d74d6c3ea83b4d3665da92",
+    "topic": "a303462"
+  },
+  "a303462/oeis-a303462.R1.H2.R2.H2.R3.H1.lean": {
+    "delivery": "prerequisite outside upstream main",
+    "scope": "Lean build and OMA.solution axiom check against the staged reduction",
+    "sha256": "c045ca6a5cc92a9b90f306a1b280f4a1d0040f188c3ec9fffde819368d9957c2",
+    "topic": "a303462"
+  },
+  "a303462/oeis-a303462.R1.H2.R2.H2.R3.H2.lean": {
+    "delivery": "prerequisite outside upstream main",
+    "scope": "Lean build and OMA.solution axiom check against the staged reduction",
+    "sha256": "3193034f95f59f5a2856a43907ac73a101b730295bdaea48d6d3b68796ee89aa",
+    "topic": "a303462"
+  },
+  "a303462/oeis-a303462.R1.H2.R3.H2.R2.H1.lean": {
+    "delivery": "prerequisite outside upstream main",
+    "scope": "Lean build and OMA.solution axiom check against the staged reduction",
+    "sha256": "f00f1fae08008ec5766fc16312019ce7d963b9a8578b22ae17ccb1d4349c9e10",
+    "topic": "a303462"
+  },
+  "a303462/oeis-a303462.R1.H2.R3.H2.R2.H2.lean": {
+    "delivery": "prerequisite outside upstream main",
+    "scope": "Lean build and OMA.solution axiom check against the staged reduction",
+    "sha256": "374fba9a999f589a53a4df17322984d799014f44913a48d57007963df358d3d0",
+    "topic": "a303462"
+  },
+  "a303462/oeis-a303462.R1.H2.R4.H1.lean": {
+    "delivery": "prerequisite outside upstream main",
+    "scope": "Lean build and OMA.solution axiom check against the staged reduction",
+    "sha256": "5d5c004f7b8a2cb9cc4450398faf4e862cf1738efc718b93e5e392fa6007ab78",
+    "topic": "a303462"
+  },
+  "a303462/oeis-a303462.R1.H2.R5.H1.lean": {
+    "delivery": "pending prerequisite",
+    "scope": "Author Lean checks for steps of reductions outside upstream main",
+    "sha256": "96981f9da696add79a81ee1365e25610a338b1305286358492898d368ae09b69",
+    "topic": "a303462"
+  },
+  "a303462/oeis-a303462.R1.H2.R6.H1.lean": {
+    "delivery": "pending prerequisite",
+    "scope": "Author Lean checks for steps of reductions outside upstream main",
+    "sha256": "b345983904ad3095b07359fe7f8547cf5707a474dd1007abd9fbac82cdc4c95c",
+    "topic": "a303462"
+  },
+  "a303462/oeis-a303462.R1.H2.R7.H1.lean": {
+    "delivery": "pending prerequisite",
+    "scope": "Author Lean checks for steps of reductions outside upstream main",
+    "sha256": "c2c4d682913e865f4a86e01c2f5a5d75fed4de45b7a386bef09f6589daf8d343",
+    "topic": "a303462"
+  },
+  "a402459/UnboundedCoveringM21.lean": {
+    "delivery": "supplement",
+    "scope": "Lean theorem and axiom check for offsets from 2 through 21 in the zero-remainder branch",
+    "sha256": "a762092c27df046c6416875dfc35bfd2e2ddc0c3a5526442133921457eeed8a9",
+    "topic": "a402459"
+  },
+  "convex/SharpBounds.lean": {
+    "delivery": "supplement",
+    "scope": "Lean build artifacts matched to the source on the author machines",
+    "sha256": "af8856d1c96886294350e748ea00e9f475476db569b43c8d17bac4f3e4991b48",
+    "topic": "convex"
+  },
+  "convex/SymmetricFamilies.lean": {
+    "delivery": "supplement",
+    "scope": "Lean build artifacts matched to the source on the author machines",
+    "sha256": "5b8a1967d9510a8b8eaefd967b367f59b9c11d8a5c1deee599d2df7bed45a7fe",
+    "topic": "convex"
+  },
+  "convex/SymmetricWeighted.lean": {
+    "delivery": "supplement",
+    "scope": "Lean build artifacts matched to the source on the author machines",
+    "sha256": "2fc6fa8e26bae61a2474b44330332824899d7416c69d4cd185cf178f9788f866",
+    "topic": "convex"
+  },
+  "delacorte/order-eight/oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.lean": {
+    "delivery": "existing upstream solution, no new submission",
+    "scope": "Author axiom check and SHA-256 receipt for a separate certificate",
+    "sha256": "1df36e75b265a5fb0b72e571cad54343e3a6914c41d2eaed774646969cb5facc",
+    "topic": "delacorte"
+  },
+  "delacorte/order-eight/oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.lean": {
+    "delivery": "existing upstream solution, no new submission",
+    "scope": "Author axiom check and SHA-256 receipt for a separate certificate",
+    "sha256": "73a5e3dc17cc15ff4bfbfdb3485df2fd982ba09f29e495dda669dd81d76d6f2a",
+    "topic": "delacorte"
+  },
+  "delacorte/order-eight/oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.lean": {
+    "delivery": "existing upstream solution, no new submission",
+    "scope": "Author axiom check and SHA-256 receipt for a separate certificate",
+    "sha256": "df8bcdcf53dbcd60c36a7cd2663ee31f38ce8c1a1112db3df6c08137e4718367",
+    "topic": "delacorte"
+  },
+  "delacorte/order-eight/oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H1.lean": {
+    "delivery": "existing upstream solution, no new submission",
+    "scope": "Author axiom check and SHA-256 receipt for a separate certificate",
+    "sha256": "3502b3555ad46f1343777955a60eb00e89c76b88a65e6d015027fff1870e3b53",
+    "topic": "delacorte"
+  },
+  "delacorte/order-eight/oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H2.lean": {
+    "delivery": "existing upstream solution, no new submission",
+    "scope": "Author axiom check and SHA-256 receipt for a separate certificate",
+    "sha256": "a83e19866da10afccab3253622838f9f70a339021c82208ef4521b7263112474",
+    "topic": "delacorte"
+  },
+  "delacorte/order-eight/oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H3.lean": {
+    "delivery": "existing upstream solution, no new submission",
+    "scope": "Author axiom check and SHA-256 receipt for a separate certificate",
+    "sha256": "18267d509ae039770e1046f07d5fac2c5b3bb0ff693a0c1296e2f941868d3a89",
+    "topic": "delacorte"
+  },
+  "delacorte/order-eight/oeis-a261177.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H4.lean": {
+    "delivery": "existing upstream solution, no new submission",
+    "scope": "Author axiom check and SHA-256 receipt for a separate certificate",
+    "sha256": "e019c88f24a1720fd5169a0143c643c472d7961b9ce375198cc3f76217f7d63f",
+    "topic": "delacorte"
+  },
+  "oma/proofs/oeis-a261177.R1.H1.R1.H4.R2.H1.R1.H3.R1.H2.lean": {
+    "delivery": "PR #408041",
+    "scope": "Lean build and axiom check, upstream static checker",
+    "sha256": "2ea1a38233bed875cdabd2bf454965fe11f69cb5dd4349b035df7d9ab054a9f6",
+    "topic": "delacorte"
+  },
+  "oma/proofs/oeis-a303462.R1.H2.R3.H2.R1.H1.lean": {
+    "delivery": "PR #408041",
+    "scope": "Lean build and axiom check, upstream static checker",
+    "sha256": "0490c6d770e1088f478a2e6a314b2bbbb12f5cd8f920d1e2377b63ef98752f6a",
+    "topic": "a303462"
+  },
+  "oma/proofs/oeis-a303462.R1.H2.R3.H2.R1.H2.lean": {
+    "delivery": "PR #408041",
+    "scope": "Lean build and axiom check, upstream static checker",
+    "sha256": "628724589c3c537633f8de5ef36ace791752be564e30b89fc2dca98b724d86c6",
+    "topic": "a303462"
+  },
+  "oma/reductions/oeis-a266191.R1.H2.R1.H1.R3.lean": {
+    "delivery": "PR #408041",
+    "scope": "Lean build and axiom check, upstream static checker",
+    "sha256": "871fecb654c1a6ab7accf2d25c247511eff42bceca7cb27b61e0aa92b56bc4e8",
+    "topic": "a266191"
+  },
+  "oma/reductions/oeis-a266191.R12.lean": {
+    "delivery": "prior PR #407042",
+    "scope": "Lean author replay",
+    "sha256": "acd3d39bb83d8160afce9375775582733d759190824239ca6f9cf028d2d722f9",
+    "topic": "a266191"
+  },
+  "oma/reductions/oeis-a266191.R13.lean": {
+    "delivery": "prior PR #407044",
+    "scope": "Lean author replay",
+    "sha256": "b56b3ad2364970d145982decadea700283a4feafd516b71b1e1f4cc2c2450d03",
+    "topic": "a266191"
+  },
+  "oma/reductions/oeis-a266191.R2.H1.R1.H1.R2.lean": {
+    "delivery": "PR #408041",
+    "scope": "Lean build and axiom check, upstream static checker",
+    "sha256": "2759b1bc5ff99b7dcb88e98e70bad7f0a8f810a016f9becbc67199f88373730c",
+    "topic": "a266191"
+  },
+  "oma/reductions/oeis-a266191.R2.H2.R1.H1.R2.lean": {
+    "delivery": "PR #408041",
+    "scope": "Lean build and axiom check, upstream static checker",
+    "sha256": "c0bd07c7d48c13f69f5cc7e719b3a518963dafd4e7122bdc3169e98234660b08",
+    "topic": "a266191"
+  },
+  "oma/reductions/oeis-a266191.R25.lean": {
+    "delivery": "supplement only, existing reduction count",
+    "scope": "Lean build and axiom check, upstream static checker",
+    "sha256": "872b3d68d313a046aa412ddd2b2ca09721c5bb1957fddbb852f65cb38acb417f",
+    "topic": "a266191"
+  },
+  "oma/reductions/oeis-a266191.R26.lean": {
+    "delivery": "supplement only, existing reduction count",
+    "scope": "Lean build and axiom check, upstream static checker",
+    "sha256": "3a7b4e798b86638cb0612974101d1e763d5e1cd9fa010d3480a5b252c08a0791",
+    "topic": "a266191"
+  },
+  "oma/reductions/oeis-a266191.R27.lean": {
+    "delivery": "supplement only, existing reduction count",
+    "scope": "Lean build and axiom check, upstream static checker",
+    "sha256": "f8cabff56332f451bcb2c27fa06aedca54ba21498d9cbf34b641ed4c280e462d",
+    "topic": "a266191"
+  },
+  "oma/reductions/oeis-a266191.R28.lean": {
+    "delivery": "supplement only, existing reduction count",
+    "scope": "Lean build and axiom check, upstream static checker",
+    "sha256": "31c15ce2fce9ce0cabe1bdc9d2455fcf7b25ebf15092d7f08ef858988e0ae86f",
+    "topic": "a266191"
+  },
+  "oma/reductions/oeis-a266191.R29.lean": {
+    "delivery": "supplement only, existing reduction count",
+    "scope": "Lean build and axiom check, upstream static checker",
+    "sha256": "04ff7360ffdb5c3ce3ba116c0361fa1cf0dd8e94d845fe54dbdbef936ca51c30",
+    "topic": "a266191"
+  },
+  "oma/reductions/oeis-a266191.R4.H1.R3.lean": {
+    "delivery": "PR #408041",
+    "scope": "Lean build and axiom check, upstream static checker",
+    "sha256": "9acf19aa5685a2a5314320f85bfd2a4bdbafddfc74229c1b6ff287c0f346f7e0",
+    "topic": "a266191"
+  },
+  "oma/reductions/oeis-a266191.R4.H2.R2.lean": {
+    "delivery": "PR #408041",
+    "scope": "Lean build and axiom check, upstream static checker",
+    "sha256": "5fa7579efaf16f9efddfa94358a7e6f27e21c0f35ad0e9f4a50c1743f69dfaf2",
+    "topic": "a266191"
+  },
+  "oma/reductions/oeis-a303462.R1.H2.R6.lean": {
+    "delivery": "supplement only, existing reduction count",
+    "scope": "Lean build and axiom check, upstream static checker",
+    "sha256": "24ca1fa185f26025ed18ebd470d20b31a6525654837af75a241e88cd83f32f35",
+    "topic": "a303462"
+  },
+  "oma/reductions/oeis-a303462.R1.H2.R7.lean": {
+    "delivery": "supplement only, existing reduction count",
+    "scope": "Lean build and axiom check, upstream static checker",
+    "sha256": "ce184d074b1859fb87b2f8300d5dde18c0f6e6f3a3b7883e388abb0000b301ed",
+    "topic": "a303462"
+  },
+  "oma/reductions/oeis-a303462.R1.H2.R8.lean": {
+    "delivery": "supplement only, existing reduction count",
+    "scope": "Lean build and axiom check, upstream static checker",
+    "sha256": "8a60e2031af4091bda0de80686438294a04a1d5d41f528fa04849ad799fba58f",
+    "topic": "a303462"
+  },
+  "oma/reductions/random-cluster-connectivity-positive-correlation.R2.H2.R1.H1.R1.lean": {
+    "delivery": "PR #408041",
+    "scope": "Lean build and axiom check, upstream static checker",
+    "sha256": "4f0d4a7750d1dea563c1e91060711adb40a874aab4cd546a80e8ca789149e9c2",
+    "topic": "random-cluster"
+  },
+  "oma/reductions/random-cluster-connectivity-positive-correlation.R2.H2.R1.H2.R1.lean": {
+    "delivery": "PR #408041",
+    "scope": "Lean build and axiom check, upstream static checker",
+    "sha256": "19c0ca3f97d46090bda6345a810a7a9fd081d38af895dd23fe3d19116433d78f",
+    "topic": "random-cluster"
+  },
+  "oma/reductions/random-cluster-connectivity-positive-correlation.R4.H2.R1.H1.R1.lean": {
+    "delivery": "PR #408041",
+    "scope": "Lean build and axiom check, upstream static checker",
+    "sha256": "368026f0df6d8f7323f192a7d2adec42546dcd38ff0aa5fbdef2bdf3e49737db",
+    "topic": "random-cluster"
+  },
+  "oma/reductions/random-cluster-connectivity-positive-correlation.R4.H2.R1.H2.R1.lean": {
+    "delivery": "PR #408041",
+    "scope": "Lean build and axiom check, upstream static checker",
+    "sha256": "f5bb12f1faa7aa2a689037eb723a83a7c45e99916144ce09a21791f855009c4d",
+    "topic": "random-cluster"
+  },
+  "pentagons/SkewFiveBase.lean": {
+    "delivery": "supplement",
+    "scope": "Lean build for the five-copy auxiliary lemmas",
+    "sha256": "a54cd458a42858e4bd6d155e3a1f9a551ec7ad7ca434c4aa05eef96d147e2976",
+    "topic": "pentagons"
+  },
+  "ququint/P_R1H3R1H1R1_H1.lean": {
+    "delivery": "parent PR #407597 pending",
+    "scope": "Lean build and OMA.solution axiom check for the Wigner moment subproblem",
+    "sha256": "f2db8603f03664fe633b85827d2858b68f6a080f08f0fc9be39b0cdcf9bfe15f",
+    "topic": "ququint"
+  },
+  "random-cluster/HubDumbbellCertsA.lean": {
+    "delivery": "supplement",
+    "scope": "Lean source bundle for the six-vertex result, checked in the author replay",
+    "sha256": "347b1e29dcd02cc0b2b7bf50e6f000fe4b80362f3a94c8b262fd6e6a61b8f921",
+    "topic": "random-cluster"
+  },
+  "random-cluster/HubDumbbellCertsB.lean": {
+    "delivery": "supplement",
+    "scope": "Lean source bundle for the six-vertex result, checked in the author replay",
+    "sha256": "bf38eddf24cac6cdf9ad4f08fcea30985936758b0a81b2d245fda88ef5c6b525",
+    "topic": "random-cluster"
+  },
+  "random-cluster/HubDumbbellCross.lean": {
+    "delivery": "supplement",
+    "scope": "Lean source bundle for the six-vertex result, checked in the author replay",
+    "sha256": "b728e719a1ea1c21ab61fef727109105e4bc9767838845ae44524e9e24036aff",
+    "topic": "random-cluster"
+  },
+  "random-cluster/HubDumbbellExt.lean": {
+    "delivery": "supplement",
+    "scope": "Lean source bundle for the six-vertex result, checked in the author replay",
+    "sha256": "03d980b8ecd163c5c0d3d704ca64af36d306dd1d07b6f234669fa90d39d1b9fc",
+    "topic": "random-cluster"
+  },
+  "random-cluster/HubDumbbellOrbits.lean": {
+    "delivery": "supplement",
+    "scope": "Lean source bundle for the six-vertex result, checked in the author replay",
+    "sha256": "bb2319255e99e41f357f373eee7522628167749a1a9bc2492e8abed3fa80febd",
+    "topic": "random-cluster"
+  },
+  "rotor/BilinearRefinement.lean": {
+    "delivery": "supplement",
+    "scope": "Lean build for bilinear refinement and checked rectangle lemmas",
+    "sha256": "36522f77d17560686ce31d6ea3cbfdb2b802363867a8c9943da5971425b6afa4",
+    "topic": "rotor"
+  },
+  "rotor/GreenRect.lean": {
+    "delivery": "supplement",
+    "scope": "Lean build for bilinear refinement and checked rectangle lemmas",
+    "sha256": "b5f87875dc731f804c65dd409ad05fb767fba85dfb93aa4fde63e8fe8aef97e5",
+    "topic": "rotor"
+  },
+  "shared-dice/CheckSeven.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for the six-edge and seven-edge cases, audited in the author project",
+    "sha256": "155a6af4f1691b278ef213fa58ecb0369b50f05be24ea641ccef879db1882dc4",
+    "topic": "shared-dice"
+  },
+  "shared-dice/CheckSix.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for the six-edge and seven-edge cases, audited in the author project",
+    "sha256": "7aa42b58c108e6399fea7a3941aa2165225761fe143abcaad6266718680726b5",
+    "topic": "shared-dice"
+  },
+  "shared-dice/EightEdgeCerts.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for auxiliary eight-edge certificates, without the open EightEdge7 argument",
+    "sha256": "c4c8a9929c6736331b4177873faa5afde13c2451356aa0d1a5d03c636e6de02d",
+    "topic": "shared-dice"
+  },
+  "shared-dice/EightEdgeK3.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for auxiliary eight-edge certificates, without the open EightEdge7 argument",
+    "sha256": "de0db162dc984e9e29ecd8015b9abae33df5281452893b42f53a06adb9cc7702",
+    "topic": "shared-dice"
+  },
+  "shared-dice/EightEdgeKron.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for auxiliary eight-edge certificates, without the open EightEdge7 argument",
+    "sha256": "0c3742fcaf491918aa4627e7520fc1e9d575fdfda8353b7b87f329a722f770a5",
+    "topic": "shared-dice"
+  },
+  "shared-dice/EightEdgeWitData.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for auxiliary eight-edge certificates, without the open EightEdge7 argument",
+    "sha256": "fb05621ae994e4a3dbf11cd7f90ba7bc5350af6f440c848b5fafdcf8deb1b8d4",
+    "topic": "shared-dice"
+  },
+  "shared-dice/K3WGM.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for the six-edge and seven-edge cases, audited in the author project",
+    "sha256": "f2261dbdfb758175cb0a36b28967ef39f30a24455bc435e6001ef6e0f4d24667",
+    "topic": "shared-dice"
+  },
+  "shared-dice/OddConnected.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for the six-edge and seven-edge cases, audited in the author project",
+    "sha256": "a8f3622eb46c0d1210f264de41189729c646da43ab613ad197711d2bf6e3ec3a",
+    "topic": "shared-dice"
+  },
+  "shared-dice/SevenEdge5.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for the six-edge and seven-edge cases, audited in the author project",
+    "sha256": "2987c4d04a9252db1b53d66955fa2325434d4c0c5a5b494253738a2a4b807abf",
+    "topic": "shared-dice"
+  },
+  "shared-dice/SevenEdgeBern.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for the six-edge and seven-edge cases, audited in the author project",
+    "sha256": "52ceaa9949151686c8bdf532a423fccec00007e7ab115be1251967ceab6e3600",
+    "topic": "shared-dice"
+  },
+  "shared-dice/SevenEdgeCertsG0.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for the six-edge and seven-edge cases, audited in the author project",
+    "sha256": "9a4ca265cc94eb1569c495cb21806cd6efbb01bbb97de229de6644fb6fc264c7",
+    "topic": "shared-dice"
+  },
+  "shared-dice/SevenEdgeCertsG1.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for the six-edge and seven-edge cases, audited in the author project",
+    "sha256": "e74dbf03d22fdf2870d86d66195aa2ebc6034bbef3e1d16370935490cdb65071",
+    "topic": "shared-dice"
+  },
+  "shared-dice/SevenEdgeK3.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for the six-edge and seven-edge cases, audited in the author project",
+    "sha256": "789ee91c999b24700badace0608163428b8e75826076a0265910ba09f80c48f4",
+    "topic": "shared-dice"
+  },
+  "shared-dice/SevenEdgeKron.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for the six-edge and seven-edge cases, audited in the author project",
+    "sha256": "0434517d17b5235ed6a268f494cf7612a452022c95f9dbb4bd726bb97e8d83ca",
+    "topic": "shared-dice"
+  },
+  "shared-dice/SevenEdgeWitData.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for the six-edge and seven-edge cases, audited in the author project",
+    "sha256": "046103a197cce76545685056fde678f6a509c090e14bf14c42ba68681dea3872",
+    "topic": "shared-dice"
+  },
+  "shared-dice/SixEdge.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for the six-edge and seven-edge cases, audited in the author project",
+    "sha256": "8b723a9521ebba8cd75b792e8a679cb88a6d6ebd6dfad7760cfd6af82a67f052",
+    "topic": "shared-dice"
+  },
+  "shared-dice/SixEdgeBase.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for the six-edge and seven-edge cases, audited in the author project",
+    "sha256": "29123c26c7756e446b00bab9fdd3f50f4df7191c4777e6e09909bb5fa768d183",
+    "topic": "shared-dice"
+  },
+  "shared-dice/SixEdgeBern.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for the six-edge and seven-edge cases, audited in the author project",
+    "sha256": "a462726784f78dc7e6081d0e2b5dfa934868f0359f580efe96aed6d56edd5d49",
+    "topic": "shared-dice"
+  },
+  "shared-dice/SixEdgeFive.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for the six-edge and seven-edge cases, audited in the author project",
+    "sha256": "4721901240739fde4366052080ca3b13bf3e8a806dc176f010c9f3470c4169ba",
+    "topic": "shared-dice"
+  },
+  "shared-dice/SixEdgePoly.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for the six-edge and seven-edge cases, audited in the author project",
+    "sha256": "ae5e624c0184d9279a52f1a8a6c949426134eec06008dacf69ad5622063872c1",
+    "topic": "shared-dice"
+  },
+  "six-body/EqualGrid.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds and selected axiom checks for the radial and equal-grid cases",
+    "sha256": "54c4ee60fd38cd854fb046edd25fd3848bd2845c6f16d20460a8ce18b0e5bfcc",
+    "topic": "six-body"
+  },
+  "six-body/LightGtQuarterTriples.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds and selected axiom checks for the radial and equal-grid cases",
+    "sha256": "19512df62ca396de0bd23207d27740b9d65d8afa4eefb6582ece836a57e84a1a",
+    "topic": "six-body"
+  },
+  "six-body/LightLargeActive.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds and selected axiom checks for the radial and equal-grid cases",
+    "sha256": "a2c18ddcb5a3de59375f32ece391588118850e8f44ab79ef724c7df58792959d",
+    "topic": "six-body"
+  },
+  "two-qutrits/BernsteinBridge.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for conditional certificate infrastructure and bounds",
+    "sha256": "e1b8d481ebfcb1f83b04bfde71019f9c61b39d8edb46c004707bebbd5f47d5b6",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/BernsteinBridgeCore.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for conditional certificate infrastructure and bounds",
+    "sha256": "4b827ef567eec30e6c4f74114a3d84f5a52d830be1647ccefbcfbe70594dbac8",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/BernsteinCore.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for conditional certificate infrastructure and bounds",
+    "sha256": "4dd073bd41e2a794cb5f455d326c4c72c661d0608b257e98c016e00df7a346fc",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/BernsteinCoreExt.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for conditional certificate infrastructure and bounds",
+    "sha256": "e58e49f5886189bed77197496e6e01a810c4fb65cc6758f603b2fd7f366c4be6",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/BernsteinEntriesEq.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for conditional certificate infrastructure and bounds",
+    "sha256": "3beff347a815685c2e83218315b0d2bac460e237d55219887e1f1414a9da1321",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/BernsteinPoly.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for conditional certificate infrastructure and bounds",
+    "sha256": "df5d608a9c2ccb0370294970d142923654c8c884112130072ecd0976bb1409bc",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/BernsteinSoundness.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for conditional certificate infrastructure and bounds",
+    "sha256": "9678fa3846b64894e4202b61e661f7ccd322f4c906211d063b746358ba0fab12",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/ConditionalBlocks.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for conditional certificate infrastructure and bounds",
+    "sha256": "096fd223d6e5b946a5c73966586bd037623daf88347432de3f6dd0196aa673e3",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/ConditionalCertAll.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for conditional certificate infrastructure and bounds",
+    "sha256": "a60d7b27a7beabad15f944bd5ee00a869f4dd77ce8709cd2daf9a85d9793ad1a",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/ConditionalChecker.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for conditional certificate infrastructure and bounds",
+    "sha256": "6270df8ffd35f104133a3b790369b9f956239f60544c858dde9ed0447b1db49a",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/ConditionalMatrixBridge.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for conditional certificate infrastructure and bounds",
+    "sha256": "7b4146fe6c8261ad64e898aa7a306f3897f287c3cbd7b8853e1b2681e08d7fb8",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/ConditionalSoundness.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for conditional certificate infrastructure and bounds",
+    "sha256": "a9fae93b5bbf05f125b9851e59ced50707028c6f59c914adc001dec66eb02865",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/PrefixesPoly.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for conditional certificate infrastructure and bounds",
+    "sha256": "89114384b712c515e7fc182cd3c8f7abd01503e7620437b8ed3c11d650c9357a",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/ScalarBounds.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for conditional certificate infrastructure and bounds",
+    "sha256": "f501c87c9302881631758f7a5c91d3ae1e376d0ed7c58f39241dbc3ec0abd85e",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/TiltChecker.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for conditional certificate infrastructure and bounds",
+    "sha256": "9ebce2cd3e7c98d3327814d07eb575d95d39e7f6bbafaa9ea59f854795c94750",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/TiltSoundness.lean": {
+    "delivery": "supplement",
+    "scope": "Lean builds for conditional certificate infrastructure and bounds",
+    "sha256": "e50ad9f627ba3dd98bf2a65b7ff542fa16380458b1878d2dd48a28c3774288a5",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR01.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "631c3d6c3fc65fc14ec494aa4f7457c31b597c95ac4b4bceb1b42f8bcfd7d2b3",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR02.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "90b343f6bf8d64b55e5fc7f15db1dcd1bd55bfb907726facda1ff4051096f026",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR03.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "9b92f3df8e3522a022e133f1ab3ef8f3db0b30acba1e75efbf994fb4cbb99028",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR04.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "df6be7f16f1a724db180c5f3dcabb190a10cf304fb048d17a0f61d557073e9e6",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR05.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "eb10e85f08deff6d37b78e6467023025bed25929a5d9b81e8f695187ab077bce",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR06.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "60e8f353956fb6d72d17e490479539366e198c75221cc92465ebd81227af9788",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR07.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "6e06e634de523f609abfd0ffbd772edd2cfc052d6a349df7fbee0cadd8cff40b",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR08.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "97d3c09e32edb41a26926535c74990c4aca0679706b94ffd17a1231020b2caf4",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR09.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "ad856f5765c8195446b8c5956e190ac6e8ec827564bb2688e7ae28031eddc424",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR10.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "1e853835170c0cdcb8dc28ae863887ce807810c4153b7a65f5505a8bcf28f712",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR11.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "3f046998b45d83db6ee60ddc88fed397526dcdf7800e3ef4b2228a8d748965b7",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR12.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "f7a3fccb9d442ae707cde1502e5c404547df39d876200ae50a7bb278de73fc56",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR13.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "175d6fb4d41a0f3561d884353f97ac3ccc057b016a800092bcd8e3394d4a0eaf",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR14.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "5bcbeb40ca814736befe589ab3a5528978562d4983c16ea4a7baad374bf93708",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR15.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "3cdf05243c9a001e506c6eb7707c94b8f0d1dc9c84f1b7b7fa92acf3b1290786",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR16.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "b95ea0aa06daf315b708195dde52f9756e2d89de198640033c3bebd3a423b14e",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR17.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "3540608c5f4fda6d645d2c6fc06caa90b8b01d9864ef75ec122674471efac2b6",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR18.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "7484b5cef3fe2f2619ded7ac42ec4c5810dba2901bca2e4cec7057f33dd11e1c",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR19.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "c57d309d2699ed767cc08faca112efd051786be4cefc7ff9bd0911a1062d1713",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR20.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "5bbf599793078d1c829ecfc23362631f05c1527d02ca06e8f07b6d8a594c9b3a",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR21.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "f17b31bf1628390f6c056c813abb6ef16586e45b39cf0f8120226530bf88a3a2",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR22.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "dbbd217d4faa214c21704d7add21d55e897900e842e744d5bdcc80c7099f04f5",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR23.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "8b5f62d2c1760ae8b2104daf5a9598f01672327a8cffe505d5b56b1acf9f636f",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR24.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "433de215abc9907bda4fac70b4975aa061ed7ac8aa2c0e55dd3650c2a3306793",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR25.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "3083b11aeae7bf2159e7dc62a947cc55e6b3b541e564ce11bb68fa9eff95ede5",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR26.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "7e64e8f119130cdbf868204ae620396bfe3100d876a43e370be0e4e9f3bfb05b",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR27.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "46294c73092a0cb1ce02b3adeaa556c43537339389cd621baa89f8fe010c38e1",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR28.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "d6527f3d1263f5e218b35ec5df9895e32a70ef823a85765659795f94bc84a619",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR29.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "2eb357914023ceb9869a314977d3aea1db7b605bed4cbb0d560fc469fe3c57f9",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR30.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "46631e780f4e4a2b27a186e97970d4be325a8cc44d14fceff6c3a9a1e112296d",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR31.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "7f68bcb365ed03fbb2337525227256fada988e3987f2f48a0c642cfb3dacfb1e",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertR32.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "f72b7aa72f56d9f82574146ac75ebd4a008c674c46e5d05a10289ffecb56e1fa",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertTilt.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "cdf37b803ff4a9c1278fe7bac0c17f98312898c2e78a34c0224e5289773daf15",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/ConditionalCertTilt2.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "50f6a8a46f600fcd40862ba94fe12cc36f7ee7b281e9cb3892bc9dfd18160181",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368All.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "4317fb1d0971d37373ad23477e4bb0a3cf970caaa62500383f7747ad55150377",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Corners0.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "781f8a85c67dc650c44870f3ed14967d6cf7bee3d92083cb2f8d772df86455df",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Corners1.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "29c364a5298f3add6c81086a65f36ce54a34944a0c6e6aa81028db9726bbc140",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Corners10.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "5ca50f6145e44ddbf8e6f8b3dcd5f49193d0e2f52f94123156483eaaa1cd3261",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Corners11.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "4f45b873d0766409ff3f138945507fbf5db69699c140b450a3838538144a80db",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Corners12.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "77c77ef1778309358863eb5de8e9ccec47642463f79f5a1ed392413f53879f61",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Corners13.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "eeaa0e6e9d1b5691b3e5a0fce748e0c730b7379777fd199783069e7e543224c0",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Corners2.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "8996af8a218af95b49bc2e73ca42239ee2f4918d4ad5181e58939cc81cf1383d",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Corners3.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "69b9678658830b620c3a0bbb9ecd071eb077301790c1bcb9e713c80f2d117787",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Corners4.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "df18dcec2cf6ded6cc3b4891ab2c6a1b6bdbe30aca175b374dff9adc55bdf854",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Corners5.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "ab8d7c0a5227b4689bb39dd3f2106e0ba754136378ec45f5cd8e73f012ea08a4",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Corners6.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "1a8040af4f6b7fc8a2a2441f2ae3a0729b6a592b081f26f550c92f075ee00f89",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Corners7.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "91bb181272fde6de3090f86868aad9a7ba148f5ec82e802c84c8540354d75220",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Corners8.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "2038b092b27cac1e82d41baf97cb16a51a849d0bb33f538f31ceb25232171a8b",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Corners9.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "efdc274eeb6bc93a5cf1211b148602a9c821b8529147d768585023ccf6390aed",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Entries.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "a1318b74143a20d5eadbd67e94ba17cb369d783933ebf9e183c7ece48a1865ab",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq000.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "0577c40b40148c6fe8a2e5401f91bcee8a0c1e416432ea27b128dfe998418e68",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq001.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "98e81579245b295c638a65ff07a53b55669e0aaa26bf879aa60073ae63461b4b",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq002.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "b1919437ff3c8f10d6d07c9a54fcc167d1c0e7ba524333362911f838be693f0a",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq003.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "075258fc33720a6a0c7dface5f51bffae652b9f8c29fbae6b13eab336431651a",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq004.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "1e476930de31cb9e2cda8769d9f0658bc4545eb6da22a6b4fc1359eff5811d2f",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq005.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "29b8df154254764f6d6b0ecf474ab9e67196a6b7a2898f1575e9ff0f4e9acc67",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq006.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "d18908ff89bd917acf66a436db42404a0120f966b083dea7f0bc9f6005ff398d",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq007.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "81494ec588beef4b7616ebb249edc4d3d9aba78b5003c18234619d8a6780bd53",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq008.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "abccd16f4ce1b52517f883b531a8b51d16e7f9797f0323c82adb2298bc572241",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq009.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "92378eaf17f3dcddb051ea025c078e2aefc7676c744ec533f678c7778d893236",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq010.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "12038f64cb44c448462f5ba7445eccaa077a3d4f509f8f79cb70c591f909144e",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq011.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "2eb1e5af1a4961268b7a29441c20a3d83c6988bcc38395d1a1080ab6bf7123a4",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq012.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "27cedbba372c1ded538ac9f292707c1563d51a1a18ee08f4a88926574cad292e",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq013.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "4c47c9f5cc926a18b54c7cbfb5d506afd9ed1358b0811e529af4fd168a64d6f2",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq014.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "0e1c454436be7b7c8fb6e3db4d45bfa958eb3c2daffed86e986707108a145688",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq015.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "4254c518f5d3cc28ddb60bd6ac90846a2c556578da16f5d2b3832fabd1e55c29",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq016.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "d2e29a2b046e224ca12c3be1194b0d9ea3a12781cb66d65251948ec2630b77b3",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq017.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "288fd092d053857a824380c72b9de4681073380e5cebad56a51afc26547a6b43",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq018.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "e39f8fd944be1e8691c0d228978e88453f8f07b64e0053b541bfb9a5e6c36f4f",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq019.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "bf45250a957f36b87e6a2dba5e615e332f293de6f9c71cbb34fdb5dcca4365df",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq020.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "e1333e27e644729a8c60532d915449ac369144a007bf7af4e6bf0f6b583452c9",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq021.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "0c137efdb1a84fa5a254622d4ff217627835b05a247c43f15cb22487135cc737",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq022.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "bafba1d3b6ce431a3ba5bc1f2c5d902505073d3ed215051c7a5c84617ac2c4ca",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq023.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "43851cb25b2793dc2ffe6afbd53191c4823bacc75d0ebf423f48dd01b7284470",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq024.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "540fef409539750545214b337a9877fc4bbf96a3541eed8284320f69b7777000",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq025.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "7dc297f76254aaef70f5611c7832d0f5738f228e0db328efd654600cb878a2b6",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq026.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "0fc1a6cf272f7f23bddb39c31c7050526e4c8956617f8eaaaa078b8be63da131",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq027.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "8ea5c7027fb337f2998867476bab78877ac8d8dae565424ba511a48d5b2eacab",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq028.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "07369cbb891e0cdcff1ba0fe690c1ea0ee368d1ddd293d91e8d88855df00b358",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq029.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "8cd24cf3aa44ef5676d81b15cd629efe5c1843c52f777ea0c407da0396b20054",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq030.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "bfeeeb880465f0f7bee58d180268f69af9bd04485d7e34f7d341a775f546a300",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq031.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "8af97a899c9d8a5cd25f3f03f14f193ece8537acb72b78ee3c10b95e0479c428",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq032.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "5a61737cf4ee25a1f89ee9135d601a34ded9e6ee8540ef613196a54a715d32ed",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq033.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "df2226bae74a3464800a79d616b9b32a0d623ddb275447fdf48f3e7592970296",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq034.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "1f6b7c767f78e64e9024e2fd18877e191b464e3bab488f1175f23f287db9f896",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq035.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "998d376b6bce5be083c18b88ed92972869ed1150cbb0d815d29784887ea69d55",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq036.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "e1490356366266c4aa9d3a52294dc0b1b33309447b94aaf61cc182295ccf437e",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq037.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "9fd15913ac85ecdb03a5840d77baf750d402e552f91caa554bf9b1fcaf0a68e2",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq038.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "c06b33f16462c13f548866fba8330a0597a83e81bc568ebc2c4c8bb9b198ad5f",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq039.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "503577b7f89925816e8367ff139b988a987c6dcff8632912eb27d499c34b6c6e",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq040.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "8ef5d838411f5742c3ed1d8256808d58aa8cdf0812814b3603d88499ac3cb506",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq041.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "5a5edfb97ec69f48ce9748870b738f56ce6cbdc77d40fdd0c97ef8f9a7ea25fc",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq042.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "a12421772aea924cc71c761dad999aaac931417f2f6daf7c8dd43c91a61f4a3f",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq043.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "0bd03183ec5e2dbd2d8a91b402deafef7728cb1bdaf9eaf16444fb4975b180e2",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq044.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "10dbb4af3fe0d4e0ad327dfa8fad5c671b821bb5e135d3a806cf0ccea6e6ad98",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq045.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "890e0d579fafb43db052d4d0bfba0b1a4f67c4622c819a01b7a7201652fd8060",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq046.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "145ef6c977510babea5edd67db1b26197b1f0df023ef9f23e434676725dafd2a",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq047.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "b525d61d222263c9f331bfabd998e9678f19c7e1a4a1bdd501cfe40d0c99d481",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq048.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "8590d7de6849bd19d3f68901e360160d2204066e82da56083689907251cc7ba0",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq049.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "1d30585f948a52b3e9511080321940467896c86ee442214ca8486e0288f5052b",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq050.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "a847290c760f8c215c91f1f4df7c52bda3bf0a85e8f15e6ac523ce468fe20ade",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq051.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "ebac30ea6dab004a82b6ebcaf7b10bcfa3d2c996fd80b285803df210ab2cf9aa",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq052.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "11b2874fc25580116b33bf04373b558948cf5ab6dc99b252b9297cf5b564c176",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq053.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "ea29dbbc73007cb7f82e568e1f7bdf609c5faafb9198c52293ee8c4fbe84ff6f",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq054.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "4bb8ee198d5ce45343d78689a86ce885f861cb4a9fc4866b32f771dad65e0fea",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq055.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "51ac0775f018b863b1a05407db2502b98088aa7eb59f92c593d7decdeea6d1a2",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq056.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "4e48d40d27cfa9377d6d2e252848ad18345d0a966901f83e9edc9848f6a578ff",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq057.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "a191d0c734ec89cf8be9f1eeab0ec80e690661ab95e04d6ad61848f4aea12942",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq058.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "cf958abe40296322f863d1ce9dc4cb82868ed6dbf219c400b0959d7d444edceb",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq059.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "8f3af5a23e2a42ac395bcf11f87048224aedd46dfe5365653fc829a5a2eab36a",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq060.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "4749598c7a73db35854abe6c92be5bc54c07b99c9ec6782b95f39f5e27692873",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq061.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "b2e9b9e7a5ba204c0614a4a97bc3b8725e6ae199bbb3495ccd6b9a1b2ae45c81",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq062.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "46fe50a9fa82d690fca508d01797bf5070bb4ef597dfddb58e789bd0f230cc41",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq063.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "6c5b0463b7ebe1d3ae871e819287b8aecf5c141447578440b5fe91bca0a947fa",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq064.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "d73c3f5e4a630706cb42ca9027d237f330fa601fc7cbee9f33906b5e1b53c5c0",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq065.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "ade871c538f1409f599029b2095402bf50716302601875488f30338a250f357b",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq066.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "8642020a1b146f6d9d4092c8b6bb4d4fa2489e767c802e8c95f8838ba35a36b4",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq067.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "4f3861049d9d3c6c1e17b80a59158ca363fc01cf137470f00dbb1ed861deb8da",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq068.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "0b315ad59cc9d75e4588f725f9cebe6f2dfeb2f7d473e4dce0c01d6a8f3b8fbd",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq069.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "d6d4045d262a93e6539c7043262528921a1bf7dd01f077aaf0d36bfa56a11929",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq070.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "901d664ec8af5984aa71e667bfb6aeb0cf6625a01014b7710558b5e688309761",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq071.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "6ae5dee46bc702bf72448ce02323b8101c2f1d41afe85cccbf620160193dc10e",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq072.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "261e564e091ebad8bb84604a9aeccfc3f6f7a5494e9a8dcceb93173a818b2671",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq073.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "2d88e74135a6cf547b10da06e28ea1db1b8ace9aa64f29c87b7a7588bd401579",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq074.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "79a1cbcd85a3d2e34891d673bc774970032801f6ce46aa1bf7470b6cfceb39c4",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq075.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "21c6895afa621d57772543776c54066a8866fe80306ab747fd6e2276fe851049",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq076.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "95aa817522093e5b95d686f5c70ddbeb0e06ea3b8fbfc02ba62614b04a2f22e5",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq077.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "7ec00872cdc9d1ab9ba6dd8343b85bebb8f002f3dbc0d4aed79771874c8d24bf",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq078.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "869651053453ee27852c795a8571b24e61a570bc401b7ab0c1ccf424ebb6789d",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq079.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "07605ba68da8d8b0bdd1f35cb6d9f73c68ac618b1ca4730b43e1dc0f9cf56a39",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq080.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "98e5ef8d3ac57ef762214da03579cae5554b969c527f9e1a8ae851c42546530f",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq081.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "3e5a91a87674e374180f73ccd2b32084f96775822b412140f30e52e8397b6329",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq082.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "b7593949c230f9132a229d0745f4d5033e199278055227a125d0838d2ecc6313",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq083.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "7396c58fd89fab19d620231d8dde6e9a61b703f443d7efd454a4366d69371b99",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq084.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "b635d1b9da3034256896b77010db12b493792724f5054055a352e91fc2cecc32",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq085.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "b3be428aecb1596549eb63019471c65f319c2422869bda30edfe4a9ac10f29c4",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq086.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "3a862faea03c8031aab1093699f1bd2f6f979363197a3060d5f7e257a0d58224",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq087.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "6389d0e48ecedbf431fbd76e007a66339d676a6b49d05654058cd4a1444e3e44",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq088.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "4a1cdcb0469d51d7a3a55eb6e22fa3736b3e853a59a26d2839ee9a899a2731d5",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq089.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "cddb752459801f1abb4e58ac5ae0786fab1cf77c9410521bf08403fea83c2470",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq090.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "bdf7658850a362291924099b01d2444a0f4fe6b6284b6335e173a995ba77e2e9",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq091.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "4337795a9ac6c74712bdc48c274192441af3ce2110dc76942ec7aaff7c39d25c",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq092.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "f76ecfa912898754263a1ff9d11c864ae538426ba09a3d4bbac67a763e0e32d4",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq093.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "796427cef84fb733c8b49efc7e89135a8895a0339f0e65aa217d3791b33bc219",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq094.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "a0120a966a7c8a032be6b6095ea9b5e4434c323b8f982a67b02dee8caef15c5a",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq095.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "1ec12593ca2d3bdf87562772ed66e2e2475d939b6207d62edd5d8a9d163bd2c0",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq096.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "fd3b15a1201f82124873d3fcfc76229305bfdc882b06f0840fecffd2af4da71a",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq097.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "331fc3187a404155d43dd4bc9464756e56f718000b849dec52d1ae7c8c0965f7",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq098.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "c5a970653cd95b5b8a60f1cabaa574cbeba4b258c8136dd804e908916eb94df7",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq099.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "db3a2939916ad561827c1ee327becb21bef3960b263242bb0666cdbdf7980c8e",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq100.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "de7b416bc987ea865a610eee9a5fe582ed39f09d90f0409292a74c9b11eeebf5",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq101.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "c36ae66a21ff09cf0fbda936eeba67515a3cf72ea7686ffb4e9b7f60dddec97c",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq102.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "c3b096849c7c9d5aec96690d7f6f3e8e828fef71435faa1dd42c88ca9360b514",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq103.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "5db0e210c7d0d96d307e3cccea36091ac86682af2ab541c2d0c367ccacd340bc",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq104.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "36c205299a9e384e47fecf767e2e60526d17f0828d94f1f2a2edae7e0f80071c",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq105.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "12c66b9552cbfcab644772aa51fa9a36c9dd11151e811353676b121fb19426fc",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq106.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "60925e6bd15eb73067b51d006a89d91820e3cf9246dc5f73639fd5c839709f7d",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq107.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "6e931d28c88f4cafdac6e5d5bdaaafc506444c9e52291edd5df2446c4fc3f9c2",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq108.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "b82a1049c24e0b75ddd3e736a6328627cf3eb5e9a285e49ed65ad8d6a69ed6f6",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq109.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "8bd261217d46ddfc6d631dc5cc478d61786c47979cc91e31ca440e01dec6e449",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq110.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "80e0d1b04265a5a3043f2e78b4ea27ac7e8e6eb92e3a282520c6f6c02d2a96b6",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq111.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "af30ff4285a0e289bb80126aaf3f2ef231fb02bfc5a0c505e5add16c39316e35",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq112.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "1e66455d3c30a342fbbb48f8c54d982af1c068720fe390fdeb4ddbf99b21c40f",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq113.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "9ddb27e2f60f31b1cdb6e43f79f59cb96f4e3e0e436123e9eef767c73c57fb13",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm368Sq114.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "738e77ecce66312247805b454bae3790b3303812028fade7ea9f33aab0f87715",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402All.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "4976cb486481169f4bf4da0f5eb51df8a5be28575a9a219a21ff03656e9428b8",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Corners0.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "d172aa57db4ad7d1341e0c630821cb5f913753b3280b018cf1288d8d342e2c23",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Corners1.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "72087b3fae2d132f4ec220bcc052f671ef1a21d6fb6f88cedf7591f6b4451b77",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Corners2.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "fa4bfa31ace1a6b098764bddbdafc8dc015b9ba21b5a0f452479d63d8b107eac",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Corners3.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "6680d28c4c7b19c44766d091da36bdbb4e3c41eb798c95f8e5e80e6e2583718d",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Corners4.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "95385c9307f2c8304dc529811a427f955f44dfad8c495cc61ced413e236fce0b",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Corners5.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "486771ce750edd84b8bd84605c8b06ccebd9e2d1b33f8c85a465316c940db4ee",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Corners6.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "192bd1465d5249e5fbdc1b27eaeb1b08c85ae50cdb6ec4f08f35961d149fea1a",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Corners7.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "26a8af1f662fbf26c69ec96e30472c7156695ec8d85a53171be528a4c82e4b62",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Entries.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "835d3276c2e6ac6e9150a9bcfc6e27e0d2ace209e7f2d55b6b9a9a01d518eb69",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq00.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "3c86261731b0c9a061e55783e383a4e0edf36034283e880ea9bc58f581e38914",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq01.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "75fd361e42845f2ac3b91087dccf07b96723a186cfb64596be38696623103636",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq02.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "cb10dd32dc67f1a388f579b9fee0663bfbad5c0c0da119706c25f6b686515523",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq03.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "b242e0d682fcd7b4089de42a28bba7daa06cf06bc69ca2da90fc9f05e0c7a6c9",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq04.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "fa0cc774a12aab6d89242ac8b026ea78e715478c44482f2e7fa4bb4b3633582a",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq05.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "277b09c4f33b0ad7d30152340982d85e64ce77affc3995f44345232f1bcbe3da",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq06.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "7d3bd33fd2a63b8dc1caf8c9447ecce7ccab7f72e52f3b6701b8feed9959fc35",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq07.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "2d67e17f785eb4ddbaf25cdac583ede62d76f78474ab3b777cba0fab89f4dc11",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq08.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "d2a2027e08737a58d84fd6a702095ecbe62909b4059312ec4471c8c451d4f9d9",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq09.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "75228c3051534968fd3355aaf4ad0aa2614e9282abc9176658fd502be2b66719",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq10.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "2db9f6e81580b8cc505f5427142f908b5a55db8eb368449a14740f22c6ecba02",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq11.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "1b958c5ee656cee7dc2c4f853c69131a375a024e2e1914bcf0937d8b5a81609c",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq12.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "3568b2aa3a50eaf25fc49a18fa989b5051eaff9fd631a7680fb2e5c65ede7dcf",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq13.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "0abca8494cb04281a04b077f48e7680d715a0b94bf4eac5f64170892504a1d0d",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq14.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "72a70398045f976b20f1bbf73b194d85c4b2e712296b807a8aed27510bed46a6",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq15.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "3ef1ccf6e6991023072d41a9d0eb04f7d88309a941c388c4c9359cb5309163a0",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq16.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "05f06ac9852ce38e1c9681984001229c221a64ed316a1a45fe61a68f632690ce",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq17.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "290108c326196ba0fa7134af83a9a4b121a169f869d2174c4cc34aa39c526c96",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq18.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "cb04ade9d398f8552423b7529f86617c92635ecbf5f145fc4d66ea5180c79b41",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq19.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "63258845b3578ecb98793f8d585d76ad538ecea9edac26a40c9190d6e0e62890",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq20.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "74b29863ae77255b2a036b36840d85d1b8450f80d034083504b3b2543d0e2d91",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq21.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "db82569039deb483fbdcac7aba6c4a21ebdabfe9252c816f0954cf4d82915d48",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq22.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "ab5b4e60e2816b2d3eb8aeb30c136f5f710aa87667958bc5891d5b2e2d40f9b0",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq23.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "fdc2e8be06a61b4856ae2788937ab3361707ba3bab753a33aeed0d000e40d48c",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq24.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "c71fe30e5625996fe979992b44e44a2554832b3691729959820f836e8fbef8fc",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq25.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "db2a1d8078e2a6b2866cc591393defe03e9f9ed4b4a392d94ec5eede87658919",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq26.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "5bfcfe123c99716b5f623b0895c2eb49c5b906f227276691ddc45109670d909a",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq27.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "cf00590e40e68cadbdd69094eb1790a8e31a9871f465616047a699699c94c6b0",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq28.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "a29799e4b549db8355bb8db0bb280db97bab36f71c104bf185c9dad3c41fa1de",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq29.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "f1e2a82005026e6eca13f683d42fc0dbed02ae8575dbdef174253f0397fbf4aa",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq30.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "1105d434f510a0fa7988c1550265501670a84511ba6fef2b8b262492fbfb5f4c",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq31.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "3488c4503240981415237f8bc01dd9731c3255ca18575bb540513d68e5e9698a",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq32.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "2cd5fe210f2d4e1344f355e7fe88d37a0fe3bbe1454040a9798b9d71f683fe27",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq33.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "901106ece143ff07bb74077b9d9c572fd96ce0145d011baac3cea6316353551b",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq34.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "e7c1bb79f172b036445288714f650fd6489f371eafac503a915839884ae26de6",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq35.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "3b276817809b4b982309d98419cdd5b2c03f62db1a09ea2d2762091fcd13f3b2",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq36.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "9eaf9012ea174779bb09be722e6b4829265692bcc631ee2b32866c7e0b50b1ec",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq37.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "90a68d51b1db3873a9833420f6acf76c923e068025594b1479a8a17843fc0ea2",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq38.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "9a7f923d6ec72318650bc601e281f85968f7a89a259fecb59efeebf67fd108c1",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq39.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "a12f4c745adbf5504c479f9fc73ca85edf29014274d5b7a8885f6b574127895c",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq40.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "c94bce5796a9e6eaade8ac9fd2252621408f6f4b30a90cf7e5dfc754b89d32cc",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq41.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "9f43fe8c61bbe414bc95f8495bd7c9d28272e75381d633de5a75094ab72fc11b",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq42.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "afc83e1ba03a2d608790d72539de1e4b24f1d2e03264c7da05281d349ffce0e2",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq43.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "53ea097c26edb2e28465a15c7f7dd5d8bf38ca6a0ab042ac529bfdf1668d2b13",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq44.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "a9473ceaefd38710a56482f7b9dacba2829616ba306d109f466a979b689ed210",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq45.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "9aee802bb93d7a3d4749ea1e233cc0b4df89c921dd076db26e7a7b7ec18eaa25",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq46.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "e3cdd3f150e6f501d7284af847c25f5155891b4f167e54714f39f94e8b637b59",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq47.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "9e36f9c6f806aa7891edf5e54d4eef7302eb2c4c5733bb9c7a1ddadff1da1fb7",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq48.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "5bec86c7fbcef87bdff40d5b0e12c6eab052fc6c990d4adf02ce350280a5547f",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq49.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "a20b9a9d8dc6dee0c8e8948ac4a26f8998728b9cfc1832527c2d2ec278116b5c",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq50.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "4df86e3f9c63a96976d5c2d684ccbbeca1ec7a32149afd3c3676413f168514ba",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq51.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "ebb793f9bc9bdd6d4bbaa11a93687d1451c327c334f1012f5cecb89efb4b3026",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq52.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "cb44e51a2e3a1ab22ee2cf504cf50a3b5d5a419c14c3f86d3ca29434fd65aea3",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq53.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "e7d1556b1a73704378a76dca607195bf257036a86365dd17b105a8acf3542bd2",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq54.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "f268b186514f9153e0781f14cdf064b31953dd7ce8bac7cd620f16e3e19ade82",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq55.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "412c8ff9833575d05275a9bfebd2a7003435b2ef9547b1fb91539b6646407232",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq56.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "cfdb43ba7021cbfa7954ff9aee05f886da7129fff26f4d943ed06a49610467a1",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq57.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "e289370a1db7c0fcfd29ec91375cee544fe3be1b362401c8c6ed8a15d76a93b3",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq58.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "2537bd7834986bb0b729d9d7483ffef69db039fd17de853a239905225ffe76d9",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq59.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "3eb8bf556e5e114cb749f6b846d53dac60cf19e5b882ea9d947297e678fb1453",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq60.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "e773fd9db6b67858b41f2b26264e8d3cd511af43f913885e2ce60223ecd262da",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq61.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "cccfd747e132f50279f95c2c9051b2ccd3d20ab880515ca9dfa54caa2a14202e",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/Norm402Sq62.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "d687191ccf130d61886d6bec8242c425fc2b59b073018a6d8ff44c330125d8c0",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1All.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "07e28f0eca7432c70c67403faa1fe015a09fda6c78a4a89787e96aed4f7c07c5",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Corners0.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "8a2ea72423c32ec6ec3f86085ef58a687a4b883b93dfcad683198cdd0d830b82",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Corners1.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "a5ae4e9b425e00f70c08440ca8df6963ae4ca44cf75b8aef4143f54504ca609e",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Entries.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "bc506d386c5a7b798e89472f7b0816e444ee49fb4f9ee2e354c2b71b094b09a3",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq00.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "901bc63c668c7595fc04467709b5da1396b80aaa4fe908d0ee4dcf23a27d4436",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq01.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "845e297a774ddb221a91f0e1598340484c4c3715cc3a2c2e90938e613542b90f",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq02.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "f90bc614249c3241a362765fffda51ce9ac78e6d5e1a136d51e02de827990a33",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq03.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "0edf01fb3fa30927eab744c2ea2369bfbc087eccda3b3ce825968cbe7b272541",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq04.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "22b4646e24fbe54df6106016339b6199aaad5d0cc0b3ab395e73573c8123731d",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq05.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "9dc6add8686f7fd249b17c6fab8203c598cadb939b43ca1fe6545257fe203a74",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq06.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "5dde4238b7786847a2e1861345795e62ec10ed8d0aaa04ac4595cc6586fe9f5c",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq07.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "eebaaddd8e69ce3f345fdda8955ea64d186d6ed1d13668bc87dd22aaebe296a6",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq08.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "afdb838f42b161ed7b58bb5e4da1ebef0cb32d9d6900890811061a40dcd9ef31",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq09.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "d09640ab5c198a06a4809d41e43aed28debc4eddd15578fbe8617af649c06f15",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq10.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "05328fec75bb921b42624f8d7e06f48c5eface0f16ae97f65216330bbe1ce543",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq11.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "441891f0b811704c58b73279008166002322b01f8ba7b0167fa6762bbf6eb1f8",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq12.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "bc8f1d88acf84c068f13bed95d3be8abe2c418b9f3a81689547942dc183c6214",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq13.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "c412051da1a24bc70a44bce37ad12085728ee925413c2cd15b207cc006da911b",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq14.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "497a3cf8b91e826cba9c9ed76d0276973303910eafae0e74716f6c9540ff7a76",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq15.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "ee484dd653f1710bbb57a771245ba924db0fb8098d99f26cfcf25a1742a62858",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq16.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "4b96d8f223c86659774a8ab07dd6ad618a07ce111cc1713926cdf2278f24f3a7",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq17.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "8d3dc00f62059f6e903ec312be1737060b37659e8ce8cf5ef62c7e5fde00c6ff",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq18.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "66c6cfe754ddf4ab4a17fe7fe6b0b370daaf6bbff759679d5f03390c1fa41e5d",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq19.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "45ad059218314c113843f1b718867636875550fbf66a21037b6ed18aa6e33be4",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq20.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "96e06fee37c89b6269eb443144762b961455d7b487d55d94993132cf78ac557e",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq21.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "62a3a5a461c455a7c165ba796a37ba309af0861b5e0626096d6db69e38992f05",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq22.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "2411a70f38ec3aad04e0ba2b00b39efc0f1189b080a6966ffe111c02236f143b",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq23.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "d349176facebae956673dbd125b0964f7d3e0c50c10ba6e7fe7e36ec7e623a71",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq24.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "b46def29306b6a94dbd217528394cf3aab778fb693a4085eeff8f5fd4e029123",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq25.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "92fff57e6a104675558c3c449949442d8e77debcf9b54eda76a4cee8c39c2196",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq26.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "58f56500804727ef7bdbd1208bfd77f033a7d3449ce0ca503f41f88793d15728",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq27.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "266fc3ad9f7cab790d662aef9920fcdf7c33d1e59422c65a5ed4eda4cf7ce5d1",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq28.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "d304c8ae24b2b0873672052f8323c02857b949dd709455d44485b387712dc95e",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq29.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "5cd9f3b1fef36d6db5c952355c2b4bfc8caef4da80a2d971d8962188fefe5af9",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq30.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "b5c6e4ca728e3f6233a8612e24e6fb5364dd910de6f19ed13c3f295b0ea69a4a",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq31.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "cc8d916197071762697a642575c6da75a75fc8093107dcbbbf52e716c63cdb4c",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq32.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "3b8700c68a47f5c3c18ed60e34631a6234188296aba17981b49f8ca5ae0abdb3",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq33.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "a0d311e79a237ac227464d3708c082eb35e234b9f08bf20a2a5e24250e270180",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq34.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "482dcdf8c4495fea2ed0a8e42aa71f9fef81b1b96e0cdfc4a4bd8e6c9dde3c4c",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq35.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "4b66c014a8bbd87f910af36a001f3dc70de1ea3bdc1ddc1c02ef754d177a6807",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq36.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "6b4cf017a32ae49cfaaf7aa68b1af54500fa72124a76cea2cd19635c4877694a",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq37.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "7ff93624286bda76396d06f49265b1b623d15e3b7708eeef85cf18fafe69dc80",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq38.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "876285fbb952890e734fe3f20a2d442b6c4dcb5516e84ba67aa44f626317100a",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq39.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "6a1d78bed26765b9509ffbade0b7dc46d9de422639aa56e93ffeecc3eb7a8057",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq40.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "0bef85ae16df14dd009a19c4d05aa4a969d7ffe7480830ab1f5e98817fbfbbc8",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq41.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "79ea51201c479015b048ebdae8ae31b880e4d361ef5dea15cc6c9a179c70ec34",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq42.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "d6e56fbb63d7dd9d2e1e10d935de93813f15d130a17e44771bcccd7401d6f0c8",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq43.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "709ad24035bd76bece2f5d90de1f6c9921f11af24c511da99781b46a2111767e",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq44.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "a6ffa8b3ea5584f35a55c7f41b9cd1e0ceec889772fca9edb7f0518ad14c05f8",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq45.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "ef8952aff021d29ce50a197e2cf1ac8f739d7006600634a0cfdbab2614fef4b6",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq46.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "c9f4ca3170f732c6a4477b17d99c2eba2cb5f79673731793a2bb49281f087f18",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq47.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "7439eeb0990da15ec2a28039a9bc85c037c805d2562084eedadbbf6060f48209",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq48.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "c04a5a44518c0d96eb33cd04ce376e3083d39a459818d2e7c6d58f611b23c213",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq49.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "754d8b457f90ee00064eb9ba59ac99142d68a75ff5c0e3f17c1bdcad2b16c1a4",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq50.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "5e0c83222dddd699a18e54ce31db3549252062543a0278d68d9a1faf2197bf8b",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq51.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "5fc644f0bcb7eb7c5ffc96d9a7ed1add45e0f1505717635372d1a15f1f6260e2",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq52.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "d5a3751bffd289c6b9343a4d2e9c3e233657e681c789d19329743abc5785bc01",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq53.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "9defca00c5bb9220152edc9c8ff9448de588b58966bbbe47f36020e95ea36724",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq54.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "ef689f0b560587a33c02d9a5f0e2befaf70c7c4ede00e85de8ae88f556f72502",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq55.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "69100b3d021154ee0e0b6f565c3d02154f89d53dcac73f762aa136a0dd46df9e",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq56.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "e4f51efad7bbc8307807bcb42dc99715e74875fa784dfe1a04825166eebace93",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq57.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "3846b33563739e747d134b4b0635b75a73f35a3f40419edf863786ced7b0a8af",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq58.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "2a98053ec9b93c4f265f1d6ef2c5c19e1f341cf91274959a855cfeb47d4fcbc7",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq59.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "3ab2401257e482103a6a6392370821e8f6f196716a238a6fb3e2561db6ac9097",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq60.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "8f3da1901a9f80f7d8c8e36e493b0d8546b4821905f58be965c075f9a6fa4bff",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK1Sq61.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "649bb49a259c4b0438598998acb3a6cd6247bc9b3fdda47b53c05b57a107a92d",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4All.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "2aec791c5dd3bd216efa7774af89a01ca525b069d60c13cb4ffc2547bb2c1077",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Corners0.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "9001ac05bdad87c2c55ad4ad8284584184daeebfdb22308bc77c9f7542a4c1b7",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Corners1.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "59c98d0dabf76321a94fb50b2c75ec764b0047985d3afa1299d7613231f89ff7",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Entries.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "e69cf9bee6cd03c75b85698f2bad0e08426957159be72ed47ae23bf7ed696998",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq00.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "1cd0b0f5a2c5b2221cd3dcdd68a9fdfcef595da52926902d9a873fe69f01ba01",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq01.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "b99305b6f46dbf292d6b095d7ab026c933c052396a28ce26542a2a88c7b82357",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq02.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "adcb90e592d524553ed5499446c9b02a9fddd03a668c208aa3695b5a6b5d230b",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq03.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "44fdc7e6800763c2838c5775ad9d4fa545d488336e01962ccb82b52e0528829e",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq04.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "ee95c860ddc2478ed91f3e6977ba628e40d96fc0d381e685ff39d1dd51c4f01f",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq05.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "8534fe8f8d141319a0b76bb9fa5107b83200270aa2b00d8d7067990dfccdd420",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq06.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "219d7eaa4ae4617e266f4ee2589682670fe3518e04b8f461272060f3e9f7a8ec",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq07.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "5916fbf43349f90cd73e844c1ea077227aae039f5c18ccda28f7f87ed2e0bb96",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq08.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "ed3baf9ba9aa3088ecffdb80d25383caff13fc211337946eb7a5fcaac9b074be",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq09.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "46167255f644d8a4465b8feaaa8c9d414df757598139321417d7e207eb5e93a6",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq10.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "7482656ac22c8c7cd80261c27e25926816af0675e90e1f1c729f5fff13113007",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq11.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "443e9fee1847a37093ca427ecd44c88e4054557666314cfb3fc96206ff8d1f1f",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq12.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "4bc4d359778cf820fe1b115480641785332c140cb74d2bb5d2c3e4204c72ded5",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq13.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "71b3da52dded1907c146385d227f5317ec41950b4f1e1a75568b55bac003f734",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq14.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "a5079ba935a8df6f2ce1a96b3d79c38f7c270bf29ab6cd39dbc10314ee646bdc",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq15.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "18aecdc0316a94d5b16d483e1db3db438446a64ba6dcb079458333fcefd5f903",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq16.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "d045b47223cde55e3e034d38f64900ebc6c4e9fc6fb4d1e9424c3b51ad48cd99",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq17.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "702f4237b52154dc3cc4027d4b47571c2ae082dfc713155d5fce09f29b4214c7",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq18.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "766f0167972ab7d6d537a5b19ee4b43fa304cc11ecf65ad7d06e9347a47113ff",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq19.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "9ad161b5b318483eeb1058834381fee7e7e3b8d25d906fa0e20e54870c816cb3",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq20.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "464bed8b2cb18763dfc4ba2cf2d4331b87480a89e71ab347860b20ee60643563",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq21.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "e055e83b82ed3fbad2c6e34d86f717664266bb6f121c77bb0f8b7a98a3db93c5",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq22.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "c989db5b56a5e59b666c807dda9fd773dca62c0ea3e3a683c03bdb8606c65f1c",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq23.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "79be103ea1d35dd99f66e6d62e057a17368ee658880559863c03b9d52e549a09",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq24.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "5a326923c930df0dd3f49fe3f24b6b1c80f7db0aa04bd0acbb25841d28bca5a1",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq25.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "283fad483564047e395bf4488b0b20086df58c779faa106b6b4f4f8f330c02a6",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq26.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "b16f7b80ae42a985106be741470e0e88b82fdcd194759cb43f6ec6fece84434d",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq27.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "4f936a1ec7fa6e92e8b655f3f3400b93f7f71bcd992fd4a3b8df480ed76416f5",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq28.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "fef088db76cadadef4ec7d4b660cd3cabad4e55c8a4fab9fd65d1f70cc14338e",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq29.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "a796f80361662aa20420c9be56df634ef49f6f46a4daa6cdde2e4c4d98d7050f",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq30.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "b26f15dcd106202c7f2af97f08d8066cf73d60ce908d75515455644b96b0d479",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq31.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "92d16973841726cc234650b12d610fbcdefeed9cd61d34d05df7d9cb9bb1987b",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq32.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "4e55203406f52c6fdc9798e714e479ff17ce8f2483b04dd60396e1124befe697",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq33.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "717c4f258a1055cfba84987d66d917dc27217cb207c763a4a36d5de82f884a81",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq34.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "98d28a9e75fe7ede970f6ab4b8c829c447306c352da47d2fe9437f0716a0b838",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK4Sq35.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "a152ab5a5bc92e8a6ff877bb03ab35468c1b379a69e47fb8d4173086d27d1c60",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5All.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "8ee519ab012770fb789670b291f64e3e568db5292ebc28dfaa40408954f3e067",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Corners0.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "7b8e0724d8e65662e0223de9791d9c33ba9e872257c50916f5da87257e7783b8",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Corners1.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "f749b96c98534bce2fce130d9d761a632b1fea39ee35ac3c6f6416735c9764b9",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Entries.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "386f375a51be108b343ce2daaf47a03c2bca9468f189d68d26dd4fb460bedba3",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq00.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "6adfaf19571fba7fbbe74454f2220ed1df32aaf1bcc7339f749b189628cce970",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq01.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "63bc94083f0210bcf9bd457c7f2f22b66556f0d1ab4cefd9f3e5aaa31c7f3301",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq02.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "dc8adb873c7cd55b87925cb94b441ca423078f828d8f0dc54583083f803d1a79",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq03.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "b8effb1d1860385a6b3d18fa6d75adf44d91d45dd2c68d58636599519cff40b1",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq04.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "4e9080653ad96465c8deb5ef448079ca21eba71a5f36630af6c5566ca8cf2f1c",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq05.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "04e86035b4ebc4fc8326a77e0c1364b15423ae419f1e55ebfa1115f59abcd063",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq06.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "60d1f25a40384472a11184fc7c05c79f1a192180aa50b93b154e192968cb306e",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq07.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "9eec1fec47c14f33fb5c2d09b6d152640a4ad6939aec814bf6252d59154acc1f",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq08.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "becadbdeb73545c322b2f4cc418b7ad09837401e0dbb1ec0066f11be41f52f96",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq09.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "7da882686789939bf4cbe3979f343280209c1da0fbbdc8cd6112226d9235759a",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq10.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "5a06cdbf9eb048e9688abdad647abaa15c0e61f76fef9ec9aff01e737ed91f5f",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq11.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "1c39dd4cc63d5ebe12ff7ede6dc0dbf788ff6c7c294549fb08b2dcf1716c610f",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq12.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "082860beae63b19b040b9702d2177e9ce74bb2550da71ad1e630221e1fde1d55",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq13.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "2f0182deacc202e77ed62730b9360a83f681f45ad31b2968e4c1364070f6284a",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq14.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "cec07257c7178e30e9f46f30139c2a998bb8b043fd62cd09b9b1ff14d9e2d598",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq15.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "85cbcff8dc1f81800dfffc710baa0e75c77f6f4d9910c594171fb9ef83d952f2",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq16.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "ee15d15a016673718e42646f9803def05bbf004f4261ad1aa66363e4ff43b80c",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq17.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "d70082ccaea59261ec8970691225b811b0abd96425d7c30791648c49ed45b2d8",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq18.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "9462f6c11758193da51e85a32d54e1cc78e7f53bfd40cad530310fb44999ddd4",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq19.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "812a851196f86cadd13d45424add144a0226f4d890ecb3bc4598414beddf30a3",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq20.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "edff1d95eef75721263e896227eab5964ee7e3f41d92baf6915b5854509c12a1",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq21.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "c42b4211c231dfbd527c5813a8c83e95119d77beb6c70f1a2d89c51aaaf6de00",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq22.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "66830a092686811e7880d47e87f27043bf862ec74c546979883d867b01c2be72",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq23.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "3c225050464cf81daddce71ee2d3c33e4f1184eeecf78e247dbd5b22ec5c8bfc",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq24.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "da7125aba3cf3e8df061eaf64297f1e11cd22069512b43f8046ff6edfb7a26a9",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq25.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "bbe19ba6993e5549712d0682fd68f8834d1c3c28fc17daf933c8d9719dfbdd9c",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq26.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "383348d701c9dd30d2cea716eb47da89c0c8fe14af04167398e4466717213c33",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq27.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "bbef17665bad3bcc9f39f84a2527121f2122955a782bd311aa1cfe061bddf896",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq28.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "d73143f7f2956cd5bf8e7f5c3d05e8ec41d01a7fa16435fcca3c4f692edd4786",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq29.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "a092e125581a7bf2317b8106fd2ab48a0ca23c06e30e632fd0fcbd305752ad3c",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq30.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "87be8dabad27f8a6ed2a92ddc41910aabd3cd5f797159639935726d19eb3bd21",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq31.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "a0f25ba59e33b04d9a2750afca968a3c5933fc5420328534c6c365b744addc41",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq32.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "de25e285762c3c27ef585a2da12e9fcb6aebb256365a6594434c481136f10f67",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq33.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "7911e1d5ebacdf54d330e8b2feb5099de6e58e3af4144bff65a4c1467f9390d0",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq34.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "20fbca112bc9c4ae7c5fc70c568a61faee42c45c898c50a3ff70848581880499",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq35.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "0359f709ae1a817f558d44906d7ea3e7fadec7ef9d4f3d28d4ea006b77b7113a",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq36.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "c5f76bc48450ba70db052200f38f640daac05fb7a12d3e6b37bac310be14c370",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq37.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "fc0820772a8829ac9f4de507e55ca2259af152fe36cca62b9560bbd92dfb618a",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq38.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "5df3bd23e0fcde89092139b38751ad3fcbeb2aee01956e7ffce0ffc1dbb0c6e2",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq39.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "19ee33388cf8c1a2ed85f2b62f0a78c6d5cecef4cf972b88a3c73a5e89e27901",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq40.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "066d60a48d697112a056eeb8c04b96176a9cf70cae38494e35a468f472a1c0db",
+    "topic": "two-qutrits"
+  },
+  "two-qutrits/certificates/PrefixesSixK5Sq41.lean": {
+    "delivery": "supplement",
+    "scope": "Generated Lean dependency of checked norm, conditional, or prefix certificates",
+    "sha256": "e525688f1319cc6bd37168551456fafc5060d1c1563e37de22feec08ca25c45a",
+    "topic": "two-qutrits"
+  },
+  "uniform-forests/BadoMatching.lean": {
+    "delivery": "supplement",
+    "scope": "Lean build artifacts for the stability and matching arguments with selected theorem audits",
+    "sha256": "756a155fb52454113f25abf91be6195c12e855d27b709966df781907f1333360",
+    "topic": "uniform-forests"
+  },
+  "uniform-forests/CentenoMatrix.lean": {
+    "delivery": "supplement",
+    "scope": "Lean build artifacts for the stability and matching arguments with selected theorem audits",
+    "sha256": "2112548222f78d6b8b5e4e0c543132f5bfa04781b3137c7c6b8babd1cf3b8f21",
+    "topic": "uniform-forests"
+  },
+  "uniform-forests/CentenoRemove.lean": {
+    "delivery": "supplement",
+    "scope": "Lean build artifacts for the stability and matching arguments with selected theorem audits",
+    "sha256": "cdbcafe137db017391959595d1ae8cac2ef10d32e0624271a9886baafcabcce1",
+    "topic": "uniform-forests"
+  },
+  "uniform-forests/CentenoTheorem.lean": {
+    "delivery": "supplement",
+    "scope": "Lean build artifacts for the stability and matching arguments with selected theorem audits",
+    "sha256": "0d3e2544f6976b493c83fc4be8718223745a669c06eb3e80ef7cd67124996b44",
+    "topic": "uniform-forests"
+  },
+  "uniform-forests/ForestPoly.lean": {
+    "delivery": "supplement",
+    "scope": "Lean build artifacts for the stability and matching arguments with selected theorem audits",
+    "sha256": "3c28722f66dc342f58799e0b66bf6402a849dcf8751e84bbeb3a32e4e58fcaa1",
+    "topic": "uniform-forests"
+  },
+  "uniform-forests/ForestStable.lean": {
+    "delivery": "supplement",
+    "scope": "Lean build artifacts for the stability and matching arguments with selected theorem audits",
+    "sha256": "eb17cbd2215c6f32475cde337bfc6d3fa05bfb8659c6ceabb994e444e4cca3aa",
+    "topic": "uniform-forests"
+  },
+  "uniform-forests/ForestTheorem.lean": {
+    "delivery": "supplement",
+    "scope": "Lean build artifacts for the stability and matching arguments with selected theorem audits",
+    "sha256": "f629695a928af8f54f6e93ac1e1da035c74aa0d7a03c54d87bcb470f90822073",
+    "topic": "uniform-forests"
+  },
+  "uniform-forests/GraphFour.lean": {
+    "delivery": "supplement",
+    "scope": "Lean build artifacts for the stability and matching arguments with selected theorem audits",
+    "sha256": "a258330805c4bd8a58558328d61b906220cb8a794ddb9e11633e9cb941396e51",
+    "topic": "uniform-forests"
+  },
+  "uniform-forests/MatrixStable.lean": {
+    "delivery": "supplement",
+    "scope": "Lean build artifacts for the stability and matching arguments with selected theorem audits",
+    "sha256": "5c8bf842f7a77d54725ca2b91605a8670c9e435d8326d4c42b1ecd14939c4047",
+    "topic": "uniform-forests"
+  },
+  "uniform-forests/SeparatedFour.lean": {
+    "delivery": "supplement",
+    "scope": "Lean build artifacts for the stability and matching arguments with selected theorem audits",
+    "sha256": "61e1e0c6e9eb6ad97b04e87e0130cdcff11ec55c0f7c481537de0688349ee3a5",
+    "topic": "uniform-forests"
+  },
+  "uniform-forests/StablePoly.lean": {
+    "delivery": "supplement",
+    "scope": "Lean build artifacts for the stability and matching arguments with selected theorem audits",
+    "sha256": "514e994bb3942901335359bef66af666badc789f0d151e31a28eaf0f6a10683a",
+    "topic": "uniform-forests"
+  },
+  "uniform-forests/ThreeTermMain.lean": {
+    "delivery": "supplement",
+    "scope": "Lean build artifacts for the stability and matching arguments with selected theorem audits",
+    "sha256": "881a80edf25f502b8469fbcdd29d09ea5da284f4a9ca83e6f957be9c93a98247",
+    "topic": "uniform-forests"
+  },
+  "uniform-forests/ThreeTerminal.lean": {
+    "delivery": "supplement",
+    "scope": "Lean build artifacts for the stability and matching arguments with selected theorem audits",
+    "sha256": "90a658963395acf884af5df0ee48298e3366595de7419478c6ce6858f0adab6d",
+    "topic": "uniform-forests"
+  },
+  "uniform-forests/TitovReduction.lean": {
+    "delivery": "supplement",
+    "scope": "Lean build artifacts for the stability and matching arguments with selected theorem audits",
+    "sha256": "b7e59aa47c2f256eb6ec28f499815c2a422ce662772d08658901fa3c0e774946",
+    "topic": "uniform-forests"
+  },
+  "uniform-forests/UniversalBpoly.lean": {
+    "delivery": "supplement",
+    "scope": "Lean build artifacts for the stability and matching arguments with selected theorem audits",
+    "sha256": "887c06c24b6e12d3dbf507ce9f7408e1023cfbe4813a46ed5ffe7247af305e6a",
+    "topic": "uniform-forests"
+  }
+}
