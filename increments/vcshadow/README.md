@@ -4,6 +4,22 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Simultaneous shortening and all singleton differences at a least failure
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+[**Descent.conjecture_iff_no_barrier**](LeastAnchor.lean) is an equivalent reduction of the full [Zhao–Ge Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). The new conditions below hold together in one reduced family. They are necessary constraints in the descent, not an exclusion of that family.
+
+Minimize the dimension of a failure, the number of used points, then the sum of member sizes among the minimal tight failures. [LeastFailure](LeastFailure.lean) proves existence of this choice in the original finite ambient type. At a point $x$ call $A\ni x$ free if $A\setminus\{x\}$ is contained in no other member. Shorten any nonempty selection of free members at $x$. [DropRows](DropRows.lean) preserves the count, minimum size and antichain condition, and the shadow can only shrink. [DropSupport](DropSupport.lean) rules out a complete layer after shortening. Indeed the shadow would be unchanged, and another layer member through $x$ would be contained in a shortened member's original set.
+
+Thus the VC bound must fail after **every** such simultaneous shortening. [DropCube](DropCube.lean) gives the exact certificate. There is a $d$-set $T$ away from $x$, shattered both by the untouched positive tails and by the union of the old negative members and the moved tails. [DropRelays](DropRelays.lean) extracts a trace missing on the old negative side that is shared by a moved row and an untouched positive row.
+
+In particular, at **each used point** $x$, the family
+$$\{A\setminus\{x\}: A,B\in F,\ A\setminus B=\{x\}\}$$
+[shatters a set of size $d$](DropBlocked.lean). This follows by moving every free member. If there are no free members, strictness on the subfamily avoiding $x$ and the lower-dimensional conjecture force the same conclusion. The singleton differences here may join equal or unequal ranks. At some proper trace $P\subsetneq T$, all corresponding alternative extensions must introduce a point of $T\setminus P$.
+
+Finally, in every member there is a nontrivial cut with strict projection excess on **every** cross pair. The earlier simultaneous-pattern obstruction can avoid both endpoints, including on the double coordinates. This uses induction in dimension and the connected-member theorem. The remaining task is to contradict the joint conditions or exhibit a genuine failure.
+
 ## Reducing to antichains with no suitable proper projection
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
