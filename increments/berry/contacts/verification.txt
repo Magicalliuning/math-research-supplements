@@ -1,0 +1,18 @@
+Lean 4.33.1. Clean author replay.
+
+83a0db0ce8dd1b86d8b3da60fa4114aec8b87184139b0a96920f2cd904e556be OMAStatements/S_finance_berry_two_armed_bandit.lean
+0402b67f947abac549104d83ec2760ad5bc0105cb945e9047c2121d5513cd598 OMAReductions/R_finance_berry_two_armed_bandit_R3.lean
+2f1d57e6420367429c1bb5ac74d1b6f7980af557cec32306bc5920bf88785883 OMAReductions/R_finance_berry_two_armed_bandit_R3_H2_R1.lean
+e69545fc2046bdfda9f352e0908fc0a8a502ce0756213ae6dd3c9820bdfd270b OMAReductions/R_finance_berry_two_armed_bandit_R3_H2_R1_H2_R3.lean
+0c0f76fd5dc34782db8d0c8d20e705a005092a4bd23c22da72257131cdba4911 Low.lean
+e0c6cb0799e0837c6050bc0ba6856e76f534323e4b26f254cbb11724f7a31d76 R3Edge.lean
+38121ab37189f103f1b8509c2962a3cec40f5f4e9cfc4049117dc45863734f22 GateProof.lean
+4ec666fb589bef920b60d2c82ccff3230c463ac347895d35ac86cb72c2ff4b55 GateGuard.lean
+
+'OMA.R_finance_berry_two_armed_bandit_R3_H2_R1_H2_R3.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryFirstContact.BerryBuffer.interval_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryFirstContact.BerryBuffer.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'closed_early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'gate_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
