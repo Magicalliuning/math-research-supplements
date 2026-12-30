@@ -43,6 +43,8 @@ $$
 
 [BeamCover](BeamCover.lean) proves exclusion on all 151 closed cells. [52 cells](BeamCuts.lean) are outside a supporting half-plane. The [remaining](BeamTable0.lean) [99 cells](BeamTable16.lean) use the height barriers above, including all 13 possible roots and arbitrary parent choices. The two seed tables distinguish the front root from the other twelve. No root is fixed in the conclusion. The arithmetic data were proposed using linear programming and an integer search. The Lean kernel checks the positive denominators, height implications, supporting directions, all splits and the return to the original boundary predicate.
 
+[BeamBoundary.anyHeight](BeamBoundary.lean) removes the assumption that the listed points have already been proved to be extreme. Each has a strictly exposing horizontal functional. The statement takes arbitrary real third coordinates and nonempty interior. It proves that the thirteen labels are distinct and are exactly the extreme points, then excludes exactly one strict local distance maximum on the frontier. The centroid used there is explicitly the vector integral divided by three-dimensional volume.
+
 ## Verification
 
 Use the parent's pinned Mathlib cache and run `lake env bash heights/replay.sh` there. See [dependencies and hashes](sources.sha256) and [author checks](verification.txt). Modules were checked in fresh output directories with the earlier dependencies checked by source hash. No independent review, platform acceptance or exact global minimum is claimed.
