@@ -1,0 +1,12 @@
+import ThirtyBipartitionsProof
+
+#print axioms QuquintThirtyBipartitions.sum_weylPow_axis_line
+#print axioms QuquintThirtyBipartitions.bipartPurity_eq_weyl_sum
+#print axioms QuquintThirtyBipartitions.sum_bipartPurity_line
+#print axioms QuquintThirtyBipartitions.sum_lineMarg
+#print axioms QuquintThirtyBipartitions.purity_ge_four_term_pythagorean
+#print axioms QuquintThirtyBipartitions.four_term_deficit_of_lt_49_625
+#print axioms QuquintThirtyBipartitions.lineMarg_window_of_lt_49_625
+#print axioms QuquintThirtyBipartitions.thirty_bipart_sphere_of_lt_49_625
+#print axioms QuquintThirtyBipartitions.four_term_tight_splitAlltop
+#print axioms QuquintThirtyBipartitions.four_term_tight_irredCubic
