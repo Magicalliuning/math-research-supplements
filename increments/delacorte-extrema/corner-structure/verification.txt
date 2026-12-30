@@ -211,3 +211,9 @@ b7d60d0f0555852793db2a5269e0b38f4ccf5a1af892f46f6a75227abf2ba45c  Upper9.lean
 DelacorteRadialBound.Nine.original_bound  [propext, Classical.choice, Quot.sound]
 DelacorteRadialBound.Nine.large_placement  [propext, Classical.choice, Quot.sound]
 leanchecker replayed Upper9
+
+e7e40cb827667d24e82ac40692ce9342721f61ce156762b6ee9723a7ed6ec455  RestrictedCover.lean
+DelacorteFilter.Test.restricted  [propext, Classical.choice, Quot.sound]
+DelacorteFilter.no_support  [propext, Classical.choice, Quot.sound]
+DelacorteFilter.Test.both  [propext, Classical.choice, Quot.sound]
+leanchecker replayed RestrictedCover

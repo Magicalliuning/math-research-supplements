@@ -151,3 +151,7 @@ With 60 at seat 0 and 72 at seat 8, the new [seat 1](NearAll1.lean) and [seat 9]
 | [0,80,8](Opposite.lean) | 298,976 |
 
 The theorem `large_placement` also shows that any score above 298,986 must come from the middle row after a board isometry. This does not settle any of the three frames at 298,864.
+
+## Exact integral prices on a restricted set of edges
+
+[RestrictedCover.lean](RestrictedCover.lean) turns a weighted matching exclusion into an equivalent integer price inequality for **any** set of permitted positions. The two finite types have equal cardinality. Weights and target are signed integers. The graph need not contain a perfect matching. A single penalty larger than the sum of all absolute gains plus the absolute target converts it to the complete assignment problem. The resulting theorem also tests a particular label and seat by forcing one row. Its proof uses the Hall duality lemma from the [original reduction](https://github.com/lefttosolve2/open-math-agents/pull/399861). This exact criterion refers to a given linear test.
