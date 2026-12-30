@@ -1,0 +1,11 @@
+F382 downstream Lean formalizations
+Copyright 2026 Liuning Peng (Magicalliuning)
+
+Includes modified mathematical definitions and theorem signatures from
+OpenAI, openai/math, revision 0a7d702ba75db81ba09de7600adeefcd637588c1
+and google-deepmind/formal-conjectures, revision afa871bc41c37d66121cea679f4e2c3553ac5e7a.
+Copyright 2025 The Formal Conjectures Authors.
+Copyright 2026 The Formal Conjectures Authors.
+Licensed under the Apache License, Version 2.0. See LICENSE.
+We changed the namespaces, turned upstream claims into explicit premises
+and supplied downstream proofs. No compiled dependencies are included.
