@@ -1,0 +1,8 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2a2098f5b2c909929492e7cc4aeb9ae1e4144f87609259c8512d9725b1a75a1b  Fill.lean
+c6cd4c4c85c5d8c23cde2141c6c520aeffb98c4891540be41cfeffea32b58005  SevenEight.lean
+2fc564cfeb749e875cd43fd630fd24778e4940229cc0bd0ca08a7b7061ec1f20  SevenCheck.lean
+'SevenEight.counts7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenEight.counts8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenEight.solve_L7_n3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenEight.solve_L8_n3' depends on axioms: [propext, Classical.choice, Quot.sound]

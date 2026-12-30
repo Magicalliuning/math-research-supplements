@@ -1,5 +1,7 @@
 # Equal-size equal-sum integer blocks
 
+**Triples of sums seven and eight.** [Integer formulas for unrestricted multiplicities](seven.md) · [Lean proof](SevenEight.lean).
+
 **Sparse initial intervals.** [A sufficient criterion with fewer than m copies at each required label](banks.md) · [Lean proof](BankRange.lean).
 
 **Interior cuts.** [A criterion using y at c−r for every 1≤r<n with 2r≤c](interior.md) · [Lean theorem](InteriorRange.lean).
