@@ -54,3 +54,20 @@ PrefixPrices.Grid.joint  [propext, Classical.choice, Quot.sound]
 PrefixPrices.Grid.values  [propext, Classical.choice, Quot.sound]
 PrefixPrices.Grid.tight  [propext, Classical.choice, Quot.sound]
 leanchecker replayed NestedGap
+
+bfd15af1845cac54408ced9b57714fa5829093045d2a394b7e75dfbbd8bc4d20  AnchorFormula.lean
+AnchorFormula.formula  [propext, Classical.choice, Quot.sound]
+leanchecker replayed AnchorFormula
+3f69819671deb04c37ccef2d84105b12aab69c613d782b96ca81634c19518b8a  AnchorReduction.lean
+AnchorFormula.relocate  [propext, Classical.choice, Quot.sound]
+AnchorFormula.six_iff  [propext, Classical.choice, Quot.sound]
+leanchecker replayed AnchorReduction
+8d8f38fc1a7faff01e1fb89225cddce301953c7727c6b90f06a8c649ab239de0  OneAnchor.lean
+AnchorFormula.endpoints  [propext, Classical.choice, Quot.sound]
+AnchorFormula.one_reference  [propext, Classical.choice, Quot.sound]
+leanchecker replayed OneAnchor
+683622b56b417a6eb6f06c21cc1dca5a29fb28c14d5f6bc839fe66c2562b5cc4  RankedCorners.lean
+DelacorteRadialBound.Nine.closed_corner  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Nine.ranked_corners  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Nine.nine_family_values  [propext, Classical.choice, Quot.sound]
+leanchecker replayed RankedCorners

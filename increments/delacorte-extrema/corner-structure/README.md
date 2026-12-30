@@ -43,3 +43,17 @@ For this optional check, use the [exact reduction file](https://github.com/Magic
 [Prefix.lean](Prefix.lean) proves both directions of the integer potential test for sequences of choices whose accumulated sum incurs costs at several steps. One can use an intermediate sum again when a larger divisor class contains the smaller one. This is related to the nested parity classes in [Cameron-Lyons' assignment implementation](https://github.com/Cameron-Lyons/open-math-agents/blob/27c99fe64c166253d922feba1ef222e762385da2/supplements/delacorte-max-a261177/Assign.cpp).
 
 [NestedGap.lean](NestedGap.lean) exhibits eight actual 5 × 5 boards. Only the two penalties for divisors 8 and 4 are being compared. The minimum of their sum is **8**, yet separate lower bounds with arbitrary real-valued individual price transfers on the two shared choices can sum to at most **0**. For divisor 8, opposite settings of the two Boolean choices give zero. For divisor 4, equal settings with an appropriate third choice give zero. Averaging these pairs cancels every additive transfer. This is a strict gap for that relaxation, not a bound on the entire order-five maximum.
+
+## One reference placement and one integer inequality
+
+[OneAnchor.lean](OneAnchor.lean) reduces the order-nine upper bound to testing a single reference placement. Put 60 at (0,0), 72 at (0,8), 80 at (8,0). These are placeholders for three roles. The inequality evaluates **all six assignments** of the three labels to the three corners.
+
+For each marked label i, sum over the other 78 labels x. Define Rᵢ as the sum of gcd(i,x) times 4 minus the row of x, with the subtraction inside each product. Define Cᵢ analogously for columns. Let B be the ordered contribution within the 78 labels, plus twice their total contribution to the three marks as if all three marks were at (0,0), plus 5,120. This is the `common` quantity in [AnchorFormula.lean](AnchorFormula.lean).
+
+For each of the three unordered pairs of marks compute
+
+    F(i,j) = Cᵢ + Rᵢ + Cⱼ + Rⱼ + 8 gcd(i,j) + |(Cᵢ − Rᵢ) − (Cⱼ − Rⱼ)|.
+
+The exact remaining test is **B + 16 max F(i,j) ≤ 597,728** on all placements of the remaining labels. The absolute value takes the better orientation of the two endpoints. The third mark goes at the bend. The [two-way transfer](AnchorReduction.lean) constructs the corresponding boards without moving any of the other 78 labels after orientation. Fixing one ordering and omitting the maximum would discard possible improvements. No bound on all remaining assignments is assumed in the proof of this equivalence.
+
+[RankedCorners.lean](RankedCorners.lean) verifies separately that all three normalized corner families allow the prime-family sorting rule.
