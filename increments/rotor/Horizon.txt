@@ -1,0 +1,20 @@
+Lean 4.33.1 • individual module results. Each listed module compiled to a fresh output directory.
+7a0d2624ce7939d6edde469eb0881ba6086e8b77562ca658d529813a116c0d84  StripMean.lean
+Lean exit 0. Linter warnings 0.
+'RotorMode.jump_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.low_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+504957ca1e99eeb72587810288af9e79f8e583fabec40fa1cdb59d43b84e9f31  BandAverage.lean
+Lean exit 0. Linter warnings 0.
+'RotorMode.outside_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.roof_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+e77795bd55b82cd2e3c856745466427a2cf7cd0a920c50e30303a869d0b7e5ca  HighBand.lean
+Lean exit 0. Linter warnings 0.
+'RotorMode.smooth_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.high_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.time_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+d83dbd98d5af5b943bbe1b7170a7459d7bcb4113309887a825268ecd88e10e9a  Horizon.lean
+Lean exit 0. Linter warnings 0.
+'RotorMode.finite_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.return_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.matched_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorMode.orbit_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
