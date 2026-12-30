@@ -22,4 +22,8 @@ The last inequality is open here. The file proves the conditional propagation an
 
 [BoundaryMain.lean](BoundaryMain.lean) proves that LastTest suffices for the entire range $nr\le 2$, where $r$ is now the smaller initial mean. At a first reversal the one-success record would have $G_m(Y^-,B)>0$ and $G_{m+1}(C,Y)>0$. Strong induction settles the case where the updated smaller prior has no more mass than the failed larger one. Otherwise the record satisfies Row with $j=0$. The coupled inequality would give $0<G_m(Y^-,B)\le G_{m+1}(Y,C)<0$. This proves the implication for arbitrary positive real priors, including unequal means. The remaining higher-mean reversal condition H3 of [the submitted reduction](../contacts/Gate.lean), together with LastTest, implies the full conjecture by `last_and_late`. No necessity claim is made for LastTest. See the [integral shift](../offset/README.md), [R3](https://github.com/lefttosolve2/open-math-agents/pull/386835) and [JonRad2001's low-mean proof](https://github.com/lefttosolve2/open-math-agents/pull/405248) for the underlying comparisons.
 
+## Resolving the terminal case
+
+[RowZero.lean](RowZero.lean) proves the stronger signed inequality $G_1(C^-,A)\le G_0(B^-,A^-)$ at the boundary whenever $j\ge1$. For $j\ge2$ both first-arm posteriors in the two-pull comparison have mean at least that of the rival. For $j=1$ the extra observation premium is bounded by the difference of the two mean shifts. Thus `last_iff_longer` removes $k=0$ from LastTest. Positive $k$ remains open.
+
 With Lean 4.33.1 and matching Mathlib on the search path run `bash check.sh fresh-directory` here. The [author replay](verification.txt) lists the exact inputs and axiom checks.

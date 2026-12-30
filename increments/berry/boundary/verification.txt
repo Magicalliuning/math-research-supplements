@@ -6,6 +6,7 @@ cfef88d7043b19679edfb1013869ab7761d3356118cae93683e0897290b19a98 Kernel30.lean
 a5a574ca36952219313ad9aa4eb2b5f6f93ec2efa639f358b5920a9fcf72ed15 OnePath.lean
 6eea3ddd601030307446135b1d094930700f57b2581b9f15fe743840539b9b8a AtLast.lean
 cd77bc43b9c2f8c09818feb1bfcfa8e183cb49ef33e207ecc3d4745925144a9b BoundaryMain.lean
+a515cfd30477f4aa73f24e3bf8bd1ce608894de344d07b7e91224089e604cd0a RowZero.lean
 
 'OMA.r3_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OMA.r3_low' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -64,4 +65,9 @@ cd77bc43b9c2f8c09818feb1bfcfa8e183cb49ef33e207ecc3d4745925144a9b BoundaryMain.le
 'BerryBuffer.restore_from_last' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BerryBuffer.early_of_last' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BerryBuffer.last_and_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryBuffer.Row.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryBuffer.Row.charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryBuffer.Row.near_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryBuffer.base_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerryBuffer.last_iff_longer' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
