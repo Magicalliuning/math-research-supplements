@@ -127,3 +127,9 @@ The starting point is the divisor variance identity used by @thehalvo and the [e
 ## One diagonal orientation cannot tie
 
 [Duo63k73.lean](Duo63k73.lean) fixes the printed labels (60,72,80,40,48) at seats (0,80,8,63,73) and proves an upper bound of **298,844**, with every other label unrestricted. Thus four of the [24 seven-label cases](CornerCases.lean) cannot tie, independently of the choices for 36 and 30. Swapping the two last positions is a different case. The integer certificate uses 20 chains for the 32 divisors from 9 through 40.
+
+## Two unrestricted exclusions in the diagonal frame
+
+[DiagonalPair.lean](DiagonalPair.lean) proves H2 of [the diagonal reduction](https://github.com/lefttosolve2/open-math-agents/pull/407095) with fewer assumptions and stronger conclusions. In row-major order, fix 60, 72 and 80 at 0, 80 and 8. Placing 30 at 62 gives **at most 298,824**. Placing 30 at 78 gives **at most 298,819**. These bounds place no restrictions on 36, 40 or 48, and exclude ties. Only the nested prefix inequalities, assignment prices and the original objective enter the proof.
+
+Earlier [order-nine diagonal work](../a9-h4r2-core) had already excluded those positions as part of the reduction to 24 cases. This version gives two short certificates for the proposed H2 target, with the stronger explicit bounds above. It does not close the diagonal H1 case. The checked parent has Git blob ID `a423937e44ee3379454f3d1cbecd76bfffdec04d`.

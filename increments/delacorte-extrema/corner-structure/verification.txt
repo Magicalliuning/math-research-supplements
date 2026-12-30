@@ -176,3 +176,12 @@ leanchecker replayed FrameTransfer
 abc01f49af5c3e8f957f721325c4b48fec115c09515474e306ec489f69311cc2  Duo63k73.lean
 DelacorteRadialBound.Pack.Duo63k73.cap  [propext, Classical.choice, Quot.sound]
 leanchecker replayed Duo63k73
+
+2ba2b56a6bd57aefd0f340b7e111ee45a272e8961caea0a91922f2a9f25b0792  DiagonalPair.lean
+OMA guard: ok oeis-a261177.R1.H1.R1.H4.R2.H1.R1.H4.R1.H2
+OMA.solution [propext, Classical.choice, Quot.sound]
+DiagonalPair.smaller [propext, Classical.choice, Quot.sound]
+DiagonalPair.Pack.Nested.cap [propext, Classical.choice, Quot.sound]
+DiagonalPair.Pack.Skip62.cap [propext, Classical.choice, Quot.sound]
+DiagonalPair.Pack.Skip78.cap [propext, Classical.choice, Quot.sound]
+leanchecker replayed the guarded source
