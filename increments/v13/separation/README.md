@@ -67,6 +67,14 @@ The first assertion follows by applying $L$ to a hypothetical difference of poin
 
 [ListedTrees](ListedTrees.lean) verifies the eleven supplied parent strings by explicit root-preserving bijections and all parent equalities. These correspond to the tree data recorded for [desk note 3182063](https://lefttosolve.com/api/desk/board?problem=fewest-vertices-homogeneous-mono-unstable-polyhedron&since=3182062). For related work see [0thomas’s interval PR](https://github.com/lefttosolve2/open-math-agents/pull/375363). The public API can roll older notes out of its response. The data and the permutations are explicit in the module. The check does not verify any external continuous exclusions, and these eleven strings together with the seven paths are not assumed to be an exhaustive list.
 
+[NamedReach](NamedReach.lean) proves the common support statement at all three scales. For any direction and any point of the hull, one supporting label can be used simultaneously at all three walk budgets. At each budget a center from the indicated row reaches that same label and gives all quadratic reach bounds in that direction. The result includes the eleven explicit permutations.
+
+## Four-step obstruction in projected space
+
+[ObservedEscape](ObservedEscape.lean) extends the [earlier four-step obstruction](../NoFour.lean) to a finite hull obtained by a linear observation of the centered solid, even a singular one. Assume the observed support inequality and a nonzero root. Some generating label cannot be reached from the root by four weak steps, even when every intermediate position in the observed hull is allowed. The proof pulls the two chart coordinates back to the original solid. Both coordinate integrals still vanish in the original volume measure. No planar area centroid is substituted.
+
+[TreeHeight](TreeHeight.lean) constructs exact integer depths and bounds the number of steps before hitting a selected set of labels containing the root by the size of its complement. This keeps track of the remaining budget outside a chosen branch.
+
 ## Scope and replay
 
 For the earlier result with eleven points and a much smaller separation threshold measured in the difference body, see [Peng, Eleven separated vertices](https://hexagonmath.org/2612.01593v1). The present proofs use the support inequality directly. They do not require a ten-label exclusion. The [earlier reach argument](../Reach.lean) and [integer pivot method](../Pivot.lean) are reused or adapted. See [the parent formalization](../README.md) and [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) for the setting. No priority claim is made.
