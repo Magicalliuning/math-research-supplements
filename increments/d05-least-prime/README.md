@@ -55,3 +55,18 @@ Run `lake build GRHLeastPrimeAP.TentReduction` for this step. The development
 check reused the compiled definitions and compiled the weight proof against
 the new primitive transfer theorem. The three axiom reports in the file
 contain only propext, Classical.choice and Quot.sound.
+
+## The three-scale Perron kernel
+
+[TentWeight.lean](GRHLeastPrimeAP/TentWeight.lean) expresses the weighted sum
+as a combination of three Riesz sums with coefficients 2, −3, 1 and
+cutoffs 16m, 4m, m. Constant terms and inverse square roots cancel exactly.
+The resulting kernel is
+
+    Eₘ(s) = (2(16m)^s − 3(4m)^s + m^s) / (2s(s+1/2)).
+
+For m ≥ 1 it has value 7m at s = 1. On the critical line
+|Eₘ(s)| ≤ 8√m/|s|². For real r ≥ 1 it satisfies |Eₘ(−r)| ≤ 12/r².
+These estimates are unconditional. Applying them at the nontrivial zeros
+requires control of the zeros. Run `lake build GRHLeastPrimeAP.TentWeight`
+for this step. The source includes six axiom checks.
