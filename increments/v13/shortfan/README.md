@@ -37,6 +37,12 @@ The 17 files from [ShortPacket0](ShortPacket0.lean) to [ShortPacket16](ShortPack
 
 If such a cover existed, support in the root direction would force the mark to have nonzero transverse coordinate. [ShortFrame](ShortFrame.lean) puts that coordinate on the positive side and supplies an equal-length orthogonal frame in the normalized domain. Both starting points have preimages in the original body. Convexity gives the triangle, the weak walks give the plane inequalities, and one-third support supplies both upper bounds. The chart is pulled back through $L$ before applying the shell integrals. In particular no planar area centroid is substituted in a singular image.
 
+## Eight true corners
+
+[ShortPath](ShortPath.lean) proves that a nonzero passing observation of a normalized list with at most eight true corners must have exactly eight. Its recovered weak path on the corners can be rooted **only at an endpoint or its immediate neighbor**, up to reflection. This does not limit the number of additional vertices hidden by a projection. The two remaining arm-length pairs are $(7,0)$ and $(6,1)$.
+
+Indeed, [the diameter restriction](../separation/PathTight.lean) forces two root paths with seven edges in total. [The four-step obstruction](../separation/ObservedEscape.lean) rules out $(4,3)$. For $(5,2)$ take the depth-two point on the longer side. Every label within depth two is reached from the root in two steps, and each deeper one is reached from that mark within three steps. This contradicts the new exclusion. For arbitrary weak trees, `necessary` requires that each depth-at-most-two label miss a label of depth at least three as a descendant within three steps.
+
 ## Verification
 
 Use the parent's pinned Mathlib revision and run `lake env bash shortfan/replay.sh` from the parent directory. The [manifest](sources.sha256) includes the transitive dependencies. [Author checks](verification.txt) record successful modules from fresh output directories using hash-checked earlier dependencies. Some successful modules were built alongside unrelated attempts and then imported in a separate audit. No independent acceptance or priority claim is made. For context see [the previous diameter restriction](../separation/PathTight.lean), [Bozóki et al.](https://arxiv.org/abs/2401.17906v2) and [the earlier computational lower-bound submission](https://github.com/lefttosolve2/open-math-agents/pull/375363).
