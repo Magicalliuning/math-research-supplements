@@ -161,3 +161,7 @@ The theorem `large_placement` also shows that any score above 298,986 must come 
 [FilterCore.lean](FilterCore.lean) starts with a finite set of allowed label–cell pairs. Retain a pair if each test has an acceptable assignment containing it, using only current pairs. The witness can depend on the test. A removed pair has an exact restricted integer price certificate for at least one test. Repetition stabilizes in at most the starting number of pairs and finds the greatest stable subset. A single test needs only one pass.
 
 [NestedTests.lean](NestedTests.lean) applies the rule at every positive order to any family of checked nested charges. With the pins enforced, every board above the cutoff passes each associated assignment test. It follows that imposing the final set of positions preserves the original universal upper-bound question in both directions. Acceptance by these separate tests is only necessary for a higher score.
+
+## Why tests must sometimes be combined
+
+[SplitTests.lean](SplitTests.lean) gives two integral assignment tests on four rows. One demands at least two fixed points, the other at most one. Every possible edge is supported in each test, so their separate stable set is the entire graph. No assignment satisfies both. Adding the two inequalities gives a valid further test that immediately deletes every edge. This is a counterexample about the filtering method alone.

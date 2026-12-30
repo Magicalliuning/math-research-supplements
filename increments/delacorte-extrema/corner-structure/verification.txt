@@ -229,3 +229,9 @@ DelacorteRadialBound.Pack.Nested.Projection.necessary  [propext, Classical.choic
 DelacorteRadialBound.Pack.Nested.survive  [propext, Classical.choice, Quot.sound]
 DelacorteRadialBound.Pack.Nested.reduce  [propext, Classical.choice, Quot.sound]
 leanchecker replayed NestedTests
+
+96fac16f0184af0b4063ede67d33e012b6260ec29bd3fd1a224a90ac2b2d667c  SplitTests.lean
+DelacorteFilter.Four.full_core  [propext, Classical.choice, Quot.sound]
+DelacorteFilter.Four.incompatible  [propext, Classical.choice, Quot.sound]
+DelacorteFilter.Four.zero  [propext, Classical.choice, Quot.sound]
+leanchecker replayed SplitTests
