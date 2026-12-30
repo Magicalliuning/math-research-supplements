@@ -40,3 +40,17 @@ Completion.free_permutation  [propext, Quot.sound]
 Completion.maximum  [propext, Classical.choice, Quot.sound]
 Completion.return_cost  [propext, Classical.choice, Quot.sound]
 leanchecker replayed Completion
+
+7eaeda634faff0f86a6302999893dc1640d816d82a11c59f14412dcd5be508df  Prefix.lean
+PrefixPrices.hits  [propext, Classical.choice, Quot.sound]
+PrefixPrices.sound  [propext, Classical.choice, Quot.sound]
+PrefixPrices.complete  [propext, Classical.choice, Quot.sound]
+PrefixPrices.criterion  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Prefix
+4e79abdccbdb3577a856912da022aef7820336a10d2dd668b492b82875cba692  NestedGap.lean
+PrefixPrices.Grid.shape  [propext, Classical.choice, Quot.sound]
+PrefixPrices.Grid.independent  [propext, Classical.choice, Quot.sound]
+PrefixPrices.Grid.joint  [propext, Classical.choice, Quot.sound]
+PrefixPrices.Grid.values  [propext, Classical.choice, Quot.sound]
+PrefixPrices.Grid.tight  [propext, Classical.choice, Quot.sound]
+leanchecker replayed NestedGap
