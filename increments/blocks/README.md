@@ -1,5 +1,7 @@
 # Equal-size equal-sum integer blocks
 
+**Triples of sum nine.** [All m, with explicit integer multiplicities](nine.md) · [Lean proof](Nine.lean).
+
 **Two sufficient tests.** [Complete batches and a dense interval](pairs.md) · [Lean theorem](PairReserves.lean).
 
 **Dense rows.** [A truncated multiplicity bound for all m](cyclic.md) · [Lean theorem](CyclicRows.lean).

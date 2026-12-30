@@ -1,0 +1,7 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2a2098f5b2c909929492e7cc4aeb9ae1e4144f87609259c8512d9725b1a75a1b  Fill.lean
+Nine.lean produced 12 tactic-style warnings at lines 179–188. No elaboration errors.
+161ab6124c51a53ac95e40320f6ae99ae2ea18577b39c5c1e0b8e0c4823e7562  Nine.lean
+1442819212d146c66277ce30d65d64ac7e44a0b219d7e68dd4bc0ab890a46559  NineCheck.lean
+'Nine.nine_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.solve_L9_n3' depends on axioms: [propext, Classical.choice, Quot.sound]
