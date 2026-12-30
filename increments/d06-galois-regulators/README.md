@@ -28,3 +28,7 @@ In `src/Separation.lean` the row recovers the subgroup fixing K ∩ ℝ. Convers
 In `src/Pair.lean`, `family_test` reduces joint algebraic independence to linear independence of these rational rows for a finite family inside a common Galois extension. The pair specialization `pair_of_logarithms` gives the exact equivalence from Theorem 1.1 with one explicit premise, `RegulatorRelations.LogarithmTheorem`. This is the universe-zero complex-logarithm statement of [OpenAI F382](https://math.mit.edu/~drew/schanuel/). It is stronger than the positive-real logarithm premise used in the original paper.
 
 The Lean audit in `src/CoreAudit.lean` reports only the three standard axioms for both reductions and the real-part comparison lemmas. The premise is an argument of the two reductions and remains visible in their types.
+
+## Quotient criterion
+
+`src/Ratio.lean` proves the rationality implication for equal real parts with no logarithm premise. The converse uses the same explicit input as the pair reduction. Both the irrationality and transcendence criteria apply to rank-zero cases. `src/RatioAudit.lean` checks the three signatures and their axiom lists.

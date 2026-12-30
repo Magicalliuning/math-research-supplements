@@ -14,6 +14,7 @@ variable (L : IntermediateField ℚ ℂ) [NumberField L] [IsGalois ℚ L]
   [∀ i, NumberField (K i)] [∀ i, Normal ℚ (K i)]
   (e : ∀ i, Contains L (K i))
 
+omit [NumberField L] [IsGalois ℚ L] [∀ i, Normal ℚ (K i)] in
 theorem on_plain (i : ι) (g : L ≃ₐ[ℚ] L) :
     vector L (fun i => ↥(K i)) e (plain i) (some (promote L g)) =
     weights L (K i) (e i) g := by
@@ -35,6 +36,7 @@ theorem plain_eq_iff (i j : ι) :
   | some σ =>
     rw [← promote_transit L σ, on_plain, on_plain, h]
 
+omit [Fintype ι] in
 theorem real_independence_iff (x : ι → ℝ) :
     AlgebraicIndependent ℚ x ↔
     AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i => (x i : ℂ)) := by
@@ -101,17 +103,17 @@ theorem pair_of_logarithms (law : LogarithmTheorem) :
     (0 < rank A ∧ 0 < rank D ∧ maximalRealPart A ≠ maximalRealPart D) ↔
       AlgebraicIndependent ℚ ![regulator A, regulator D] := by
   let P : Fin 2 → IntermediateField ℚ ℂ := ![A,D]
-  letI : ∀ i, NumberField (P i) := by
+  let : ∀ i, NumberField (P i) := by
     intro i; fin_cases i
     · exact (inferInstance : NumberField A)
     · exact (inferInstance : NumberField D)
-  letI : ∀ i, Normal ℚ (P i) := by
+  let : ∀ i, Normal ℚ (P i) := by
     intro i; fin_cases i
     · exact (inferInstance : Normal ℚ A)
     · exact (inferInstance : Normal ℚ D)
   let M := A ⊔ D
-  letI : NumberField M := NumberField.of_module_finite ℚ M
-  letI : IsGalois ℚ M := ⟨⟩
+  let : NumberField M := NumberField.of_module_finite ℚ M
+  let : IsGalois ℚ M := ⟨⟩
   have he (i : Fin 2) : Contains M (P i) := by
     apply contains_of_le
     fin_cases i

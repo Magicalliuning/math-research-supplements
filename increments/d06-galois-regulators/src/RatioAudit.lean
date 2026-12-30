@@ -1,0 +1,7 @@
+import Ratio
+#check GaloisRegulators.rational_of_real_eq
+#print axioms GaloisRegulators.rational_of_real_eq
+#check GaloisRegulators.ratio_of_logarithms
+#print axioms GaloisRegulators.ratio_of_logarithms
+#check GaloisRegulators.irrational_of_logarithms
+#print axioms GaloisRegulators.irrational_of_logarithms
