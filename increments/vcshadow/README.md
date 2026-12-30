@@ -4,6 +4,18 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## A linear bound on the size of an obstruction and a cost for exact exchanges
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+Fix $m>d$ as a lower bound on member sizes and let $U$ be the members strictly larger than $m$. For every coordinate set $Q$ satisfying the double-trace condition below, [CoreRank](CoreRank.lean) proves that the constant column and the $|Q|$ coordinate columns are linearly independent **on $U$**. Subtracting two witnessing rows reads one coefficient. Thus $m+1\le |Q|\le |U|-1$. In particular the inequality and equality classification hold for $|U|\le m+1$ in every dimension.
+
+Suppose $d=k+1\ge2$ and $x,y$ occur together in $A\in U$. In an exact exchange the full exchange layer must have rank at least $|A|-1$. Otherwise its support contains the rest of $A$ and the layer would yield a proper submember of $A$. [ExactUpper](ExactUpper.lean) and [UpperLiftCount](UpperLiftCount.lean) therefore force
+
+$$2\binom{|A|-1+k}{k}\le |U|.$$
+
+If $|U|<2(m+1)$, every exchange family satisfies the lower-dimensional conjecture by the column bound and the two disjoint lifts of each larger exchange. Hence whenever $|F|\ge |H_d(F)|$, [SmallUpperCuts](SmallUpperCuts.lean) forces **every** pair inside any one larger member to have strictly more projected family traces than projected shadow traces. A minimal such projection gives a double-trace obstruction avoiding both points. No minimality of $F$ is required.
+
 ## Testing only larger members on faces of one fixed size
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
