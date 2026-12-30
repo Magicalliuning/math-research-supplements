@@ -61,9 +61,13 @@ TermDensityDichotomy
 LocalResidue
 BlockApproximation
 AuditBlockApproximation
+TenPairs
+BoundaryCost
+AuditBoundaryCost
 Displacement
 AuditDisplacement
-TenPairs
 TenGrowth
+TenCriterion
+AuditTenCriterion
 AuditTenGrowth
 AuditTenPairs

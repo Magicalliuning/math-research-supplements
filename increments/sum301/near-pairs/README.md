@@ -50,3 +50,23 @@ then H(n) ≥ 10ⁿ / 10¹²¹. The constant is deliberately loose. Neither a po
 Choose m with 10ᵐ ≤ J(n) < 10ᵐ⁺¹. The seed supplies the pair (1,8). When m ≤ n, combine the two-level estimate above with A(j+1) ≤ A(j) + 9(H(j)+1). They give H(n) ≤ 30 · (31/10)ⁿ⁻ᵐ · 10ᵐ. Squaring and using the displayed bound would give 1000ʳ ≤ 9900 · 961ʳ for r = n−m. Thus r < 240. When J(n) is already larger than the cutoff the conclusion follows directly.
 
 The [displacement audit](AuditDisplacement.lean) and [growth audit](AuditTenGrowth.lean) check three and five more results respectively. The proof of the near-pair inequality alone does not establish that the required cutoffs occur.
+
+## A single criterion with no growth assumption
+
+[TenCriterion.lean](TenCriterion.lean) proves that the original permutation statement is equivalent to the following one condition on the attained values. For every positive integer L there are arbitrarily large n with
+
+    L · 10ⁿ J(n) ≤ (10L+1) H(n)².
+
+Equivalently, the lower limit of 10ⁿ J(n) / H(n)² is at most 10. The right endpoint of a pair need not be below 10ⁿ. Both endpoints must occur somewhere on the actual infinite trajectory. The coefficient is sharp for a permutation, since then H(n) = 10ⁿ−1 and J(n) = 10 H(n). This does not establish the condition.
+
+The single-scale sparse estimate forces H(n) ≥ 10ⁿ / 10¹²¹ at any such cutoff with L ≥ 1 and n > 0. The displacement theorem gives 10 H(n) − J(n) = o(10ⁿ) without a density assumption. If m never appears, all sufficiently large scales have a positive fraction missing by the [decimal cone obstruction](../TermDensityDichotomy.lean). This makes the normalized pair count eventually larger than 10 by a fixed positive margin, a contradiction.
+
+## A quantitative boundary estimate
+
+[BoundaryCost.lean](BoundaryCost.lean) applies to **every** stream satisfying the guarded-cut rule from index 12. Let B(n) count post-seed prefixes x below 10ⁿ with x+1 absent from that prefix dictionary. The nonnegative potential G(n) = 153 A(n) + 13 B(n) + 26 satisfies
+
+    G(0) ≤ 192,      G(n+1) + 10 H(n) − J(n) ≤ 10 G(n).
+
+A lost neighbour either crosses a prefix boundary or belongs to a parent with a missing extension. The initial twelve values and the upper endpoint contribute bounded errors. Dividing by 10ⁿ and summing bounds the total normalized deficit by 1920.
+
+The [correlation audit](AuditTenCriterion.lean) and [boundary audit](AuditBoundaryCost.lean) record the theorem checks.
