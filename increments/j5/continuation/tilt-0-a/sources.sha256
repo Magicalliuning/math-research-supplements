@@ -1,0 +1,4 @@
+9ebce2cd3e7c98d3327814d07eb575d95d39e7f6bbafaa9ea59f854795c94750  ../../../2026-12-30/two-qutrits/TiltChecker.lean
+def4f1c470259b7e9fe3953b46a3429a7c9f8f596d8bc547334391d61a2cd3a3  TiltLiterals.lean
+2ba0964ff6e57fefe284e40d22de284ce9fa3db54dfffc029e1db7e1be823bbc  TiltCert0Header.lean
+01357d963ba3b95410c33bea5acbd3486eecfa82de9c970d0617cc3ecdea927d  TiltCert0Leaf00.lean
