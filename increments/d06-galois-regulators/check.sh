@@ -15,6 +15,8 @@ run_lean() {
 }
 for m in Regulators FixedCounts Fields; do run_lean "$PROOF" "$m"; done
 for m in Defs RealRows RowAudit Separation Pair CoreAudit Ratio RatioAudit; do run_lean src "$m"; done
+run_lean src Boundary | tee "$out/boundary.log"
+python3 audit.py "$out/boundary.log" GaloisRegulators.rank_hypotheses_essential
 case "${1:-export}" in
   core) exit 0 ;;
   export)
@@ -35,7 +37,9 @@ case "${1:-export}" in
   *) echo 'use core, export, or source' >&2; exit 2 ;;
 esac
 run_lean src Audit | tee "$out/audit.log"
+run_lean src Finite | tee -a "$out/audit.log"
 python3 audit.py "$out/audit.log" OAI.NumberTheory.Transcendence.MixedTate.algebraicIndependent_logarithms \
                GaloisRegulators.galois_pair_regulators_algebraicIndependent_iff \
                GaloisRegulators.galois_pair_regulator_ratio_transcendental_iff \
+               GaloisRegulators.finite_galois_regulators_iff \
                GaloisRegulators.galois_pair_regulator_ratio_irrational_iff

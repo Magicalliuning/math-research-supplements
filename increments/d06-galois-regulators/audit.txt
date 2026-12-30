@@ -36,3 +36,11 @@ theorem GaloisRegulators.galois_pair_regulator_ratio_irrational_iff : ∀ (K₁ 
 fun K₁ K₂ [NumberField ↥K₁] [NumberField ↥K₂] [IsGalois ℚ ↥K₁] [IsGalois ℚ ↥K₂] =>
   irrational_of_logarithms K₁ K₂ logarithms
 'GaloisRegulators.galois_pair_regulator_ratio_irrational_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaloisRegulators.finite_galois_regulators_iff {ι : Type} [Fintype ι] (L : IntermediateField ℚ ℂ) [NumberField ↥L]
+  [IsGalois ℚ ↥L] (K : ι → IntermediateField ℚ ℂ) [∀ (i : ι), NumberField ↥(K i)] [∀ (i : ι), IsGalois ℚ ↥(K i)]
+  (hle : ∀ (i : ι), K i ≤ L) :
+  (AlgebraicIndependent ℚ fun i => regulator ↥(K i)) ↔
+    LinearIndependent ℚ fun i g =>
+      if g ∈ (IntermediateField.comap L.val (maximalRealPart (K i))).fixingSubgroup then ↑(rank ↥(K i)) else -1
+'GaloisRegulators.finite_galois_regulators_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisRegulators.rank_hypotheses_essential' depends on axioms: [propext, Classical.choice, Quot.sound]
