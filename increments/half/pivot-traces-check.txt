@@ -1,0 +1,35 @@
+Author clean build. Fresh output directory. All local imports compiled from source.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+20 Lean sources, 63 distinct declarations reporting dependencies. Exit code 0.
+
+Source SHA-256 in build order
+8295ff23ff17bb44a2d867964c6993efe611749ee0fcc33e2b84d802c4fc6456  Core.lean
+9061fdca1dfe3952504c92e5d9b14b4947e5150612b936ba19a506346b37b0d8  OriginalHalf.lean
+4f6c61d03fbb027052b70cfa9fcebdb89efb91681c90bcab089ea4a7f7e18a25  Assembly.lean
+6f1d0756c0a444204d194699b3e7e0d56bc11a4343057bb56b690028d641b7a0  Prune.lean
+33b8dfa6fc2674cd98d0b1f15cb52f0275f773350cec6d08484a9028ac4a252e  EdgeBundle.lean
+d08f29e61d38967942bcce7d992149c23bb3664ade0fd6a2a6a4188c841d09f2  PartitionColors.lean
+b02f9cb95a67cc1f7f4da4f4261cb2f05c4344bc70f6b92a0a338dec24a61ae8  StarExtension.lean
+a66b7abcbeaaa9c86640cb2823c1ebd2a0f0938c7b4825f7d69af2028641b9b9  ColorResidue.lean
+0a84dd8e745c71c71f9b4c56c40a2ec3e0997fda8a81eea572912aa355e51f03  StarWeights.lean
+aede266c673b68f9deea555063c48454cb3246467ce49c6683c05df59ecb3eec  ColorBudget.lean
+aff51448ec2c0db52fb1dc7d96fe09536e51c11887c0c1f282b1a4533f19ed36  FactorCost.lean
+3f8118ed589679441761ee7c1bda6100de060756bb43385adafeb90c69356492  FirstBit.lean
+c46cc8300a27bffe07f2e9d408bc4ee6abb2408f09bf0f83c9212c83c8254e4c  StarFormula.lean
+ad42f823531ce790b60271a9348ca830544b90ee5161d46a009c5bee91b4e67c  ThreePhases.lean
+22eb99b34713d7ea23521bad2cb575eb7111c7df2b8ec2ff7b82a7e01710c8d2  SpinScore.lean
+4f0ea0568bbfee59f5f0dc968d3945a4bc8128824d62e4236ef5e73ad79bb20e  AlternatingCut.lean
+deffe4fbd87e21c6eb9aa1004761fa2a34c80f011aeec23fe86d1979b3a4c471  Spoke.lean
+6334b2b0a320260580edd5f370f141ac0320ade82c4656251fe637caaf50313a  PivotRecursion.lean
+9175c1d2d95110268e921d1c0333479628c200a4d90ab3120e1562fc377c7ba6  PairForms.lean
+6659f506980554a6c7448b5f0e7d9c92fd8a1836c06164cd22599bb4949cba8b  PivotTrace.lean
+
+Axiom audit for the added files
+OMA.S_half_connected_spanning_subgraphs.Phase.presentation  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Phase.total_perm  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Phase.exists_evaluation  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Phase.Evaluation.exact_sum  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Phase.Evaluation.congruence  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Phase.Evaluation.normalized  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Phase.Evaluation.necessary  [propext, Classical.choice, Quot.sound]
+OMA.S_half_connected_spanning_subgraphs.Phase.Evaluation.unique_mod  [propext, Classical.choice, Quot.sound]
