@@ -1,1 +1,2 @@
 import SatoTateElliptic.PlaceTransfer
+import SatoTateElliptic.Conductor

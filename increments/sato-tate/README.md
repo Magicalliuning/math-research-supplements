@@ -11,6 +11,12 @@ This directory does not prove the full conjecture.
 * `SatoTateElliptic/PlaceTransfer.lean` takes a complex continuous-test law on places indexed by residue norm, with the cutoff and finite-set sums of [OpenAI family 387](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/RegularLaw.lean#L46-L54). It proves the reindexing at the real cutoff N − 1 for every natural N. The limit holds for any continuous real statistic that agrees with the samples outside a finite set, without a bound at the exceptional primes.
 * `elliptic_of_class_law` specializes this to the precise affine point count, half-trace normalization and closed-form CDF of the target. The relevant definitions in `Defs.lean` are extracted from Formal Conjectures. The proof takes the class law, the trace comparison and the pushforward interval mass as hypotheses. It does not establish these for all curves outside the thirteen CM values.
 
+## Arithmetic restrictions on CM orders
+
+`QuadFormReduction.lean` treats small discriminants and reduces primitive forms for the thirteen listed absolute discriminants. `Conductor.lean` uses only inequalities on the separate prime-power indices and one additional unit condition modulo six. At absolute field discriminant 3, the conductor 6 passes every prime-power test. The pair (1, 2) has norm 7 in Eisenstein coordinates and its second coordinate is neither zero nor a unit modulo six. This excludes the mixed case when the covering property holds.
+
+The conductor theorem assumes the field list, the local bounds and the stated covering property. Proving these inputs from complex multiplication, and evaluating the singular moduli, are separate tasks.
+
 ## Reproduction
 
 Use Lean 4.34.1 and the Mathlib revision in `lakefile.toml`. Run the following in this directory.
@@ -20,6 +26,7 @@ lake update
 lake exe cache get
 lake build
 lake env lean AuditTransfer.lean
+lake env lean AuditConductor.lean
 ```
 
 The local check used direct single-threaded Lean invocations with pinned Mathlib artifacts. The audit lists the theorem dependencies on axioms. The checked declarations use only `propext`, `Classical.choice`, and `Quot.sound`. The Mathlib-only build does not import the F387 proof.

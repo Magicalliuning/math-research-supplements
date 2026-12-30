@@ -1,0 +1,8 @@
+import SatoTateElliptic.Conductor
+open SatoTateElliptic.QuadFormReduction
+#print axioms small_disc_has_split_prime
+#print axioms PosQuadForm.exists_sl2z_equiv_tauNeg_of_cm13
+#print axioms prime_pow_conductor_bound
+#print axioms six_passes_local_tests
+#print axioms mod_six_obstruction
+#print axioms cm13_of_local_bounds
