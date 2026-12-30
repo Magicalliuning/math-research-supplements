@@ -1,0 +1,11 @@
+Lean 4.33.1 • individual module results. Each listed module compiled to a fresh output directory.
+66c6d7134fe20ef8a9c0ac126598c5f57362cdc0b1b5c38ef0468c0b5db45940  OrbitLift.lean
+Lean exit 0. Linter warnings 0.
+'RotorAscent.finite_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorAscent.bounded_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorAscent.one_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+577d2da970ae6fc3974532b98677d8d1dbc896efa430059317c545e5090b3bd0  Fold.lean
+Lean exit 0. Linter warnings 0.
+'RotorFold.actual_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorFold.forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorFold.seam' depends on axioms: [propext, Classical.choice, Quot.sound]
