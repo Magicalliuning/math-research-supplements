@@ -8,3 +8,4 @@ import SatoTateElliptic.MomentLaw
 import SatoTateElliptic.HaarTrace
 import SatoTateElliptic.GoodModel
 import SatoTateElliptic.CofinitePrincipal
+import SatoTateElliptic.PeriodIdentity
