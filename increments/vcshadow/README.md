@@ -4,6 +4,18 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## An exponential restriction from distinct two-point covers
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+Let $m>d\ge2$ and suppose all sizes belong to $\{m,m+1\}$. An unordered pair is a cover if every upper member meets it. Let $t$ count any collection of distinct such pairs and let $u$ count the upper members. [**FieldProof.Covers.failure**](CoverPacking.lean) proves that a nonlayer family with $|F|\ge |H_d|$ must satisfy both
+
+$$t+3\le d,\qquad u\ge 2^t(2(m-t)+3).$$
+
+Thus $d-2$ distinct covers suffice for both conclusions in every dimension $d\ge2$. A single cover suffices whenever $u\le4m+1$. In addition, [**two_covers_shadow**](CoverChain.lean) proves both conclusions when two distinct covers have a common endpoint, with no count assumption. One cover suffices if at most $2m$ upper members avoid one of its endpoints.
+
+Indeed any nonlayer failure [descends](CoverLifts.lean) to a nonlayer failure of the exchange family at the first pair. Each upper exchange uses two distinct upper rows and has a lift avoiding either specified endpoint. Any other pair cover is inherited by using a lift at a point outside it. When the two covers meet, one of the remaining points covers the entire upper exchange rank, so the single-point theorem applies. Otherwise iterate and use the $2m+2$ theorem at the last step.
+
 ## Successively deleting all members through a point of one rank
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
