@@ -4,6 +4,20 @@ Liuning Peng · 29 December 2026 · AI-assisted research and Lean formalization.
 
 We study [Zhao and Ge, Conjecture 4.1](https://arxiv.org/pdf/2611.24505#page=7). Write $r=d+1$, let $Q$ contain the union of the family, and let $H_j$ denote its actual shadow of order $j$. The family is a nonempty antichain of VC dimension at most $d$ and minimum size at least $r$, with $d\ge1$. Equality in the question allows the complete layer on a proper subset of the ambient ground set. The full question remains open here.
 
+## Two smaller members with exponentially many common larger neighbors
+
+Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
+
+Put $k=d-1$ and suppose $|A\setminus B|\ge k$ whenever $|A|<|B|$. With all sizes at least $m>d$, [**FieldProof.few_close_lower**](LastDistance.lean) proves both conclusions of [Zhao–Ge 4.1](https://arxiv.org/pdf/2611.24505#page=7) if at most $m-k$ members $A$ have a strictly larger neighbor $B$ with $|A\setminus B|=k$. There is no limit on the number of other members.
+
+A separate [**partner_shadow**](LastDistance.lean) criterion is the contrapositive of the following necessary condition. A nonlayer failure requires distinct $A,B$ with $|A|\le|B|$ and $|A\setminus B|\le d$, and at least $2^k$ different members $C$ of size greater than $|B|$ such that
+
+$$|A\setminus C|=|B\setminus C|=k,\qquad |(A\cap C)\setminus(B\cap C)|=1.$$
+
+Indeed the earlier pattern has exactly $k$ double coordinates $I$. Inside a negative trace $X$, the negative witnesses belonging to different points must be distinct. Otherwise those two coordinates together with $I$ would be shattered. [PatternLow](PatternLow.lean) counts these witnesses together with the row supplying $X$.
+
+Now choose a smallest such negative row $A$ with trace $X$. Among the points of $X$, choose $i$ maximizing the number of traces missing it that support all patterns on $I$. Its negative trace $Y$ must contain $X\setminus\{i\}$. Otherwise a further missing point $j\in X$ gives a strictly larger class of omitted traces, since shattering $I\cup\{i,j\}$ is forbidden. See [ModePair](ModePair.lean). Take the corresponding row $B$. The positive traces $Y\cup\{i\}$ supply the $2^k$ larger rows. The separation bound [forces their intersections](ClosePartners.lean) with $A,B$ to be exactly $X,Y$.
+
 ## Exponentially many larger members under cross-rank separation
 
 Liuning Peng · 30 December 2026 · AI-assisted work with OpenAI Codex.
