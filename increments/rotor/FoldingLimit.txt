@@ -1,0 +1,5 @@
+Lean 4.33.1 • individual module results. Each listed module compiled to a fresh output directory.
+7c3b63dbc16c28a7226bec145eb873f232e5d20819234d3482a88bf14fd54557  FoldBarrier.lean
+Lean exit 0. Linter warnings 0.
+'RotorFold.weak_rough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorFold.loss_of_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
