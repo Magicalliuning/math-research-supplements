@@ -624,3 +624,235 @@ OMA guard: ok oeis-a261177.R1.H1.R1.H4.R2.H1.R1.H3.R1.H4.R1.H1
 OMA.solution [propext, Classical.choice, Quot.sound]
 OneEdge.Pack.NearAll1.cap [propext, Classical.choice, Quot.sound]
 leanchecker replayed the guarded source
+
+9a72f97a5f8abcaeaa00a43dd01f57d74d3fa6ff44d806a1592e26c0ff2e2ef4  Ceiling10Data.lean
+DelacorteRadialBound.Pack.Ceiling10.different  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling10.unpinned  [Quot.sound]
+DelacorteRadialBound.Pack.Ceiling10.wcheck  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling10Data
+2665de4ae82af4b84442d307ce0313043fd1ff7e45903c55d876a8e4c018e6cc  Ceiling10Checks0.lean
+DelacorteRadialBound.Pack.Ceiling10.pass0  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling10.pass1  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling10.pass2  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling10.pass3  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling10.pass4  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling10.pass5  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling10.pass6  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling10Checks0
+c634b63a9249002ecf755785c27c6a6ce05b6696c3cf4f1935c7404353c24f37  Ceiling10Checks1.lean
+DelacorteRadialBound.Pack.Ceiling10.pass7  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling10.pass8  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling10.pass9  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling10.pass10  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling10.pass11  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling10.pass12  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling10.pass13  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling10Checks1
+108bbdb6069c387eca5681b93cd7211d5d7c11801f39064c8e82db171d2e768b  Ceiling10Checks2.lean
+DelacorteRadialBound.Pack.Ceiling10.pass14  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling10.pass15  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling10.pass16  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling10.pass17  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling10.pass18  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling10.pass19  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling10.pass20  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling10Checks2
+a08d94d9d6d4d86d6cabf8f9cfc1dcdee60fdd9797ecc9af6b6f26f58d5c0bd7  Ceiling10Checks3.lean
+DelacorteRadialBound.Pack.Ceiling10.pass21  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling10.pass22  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling10.pass23  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling10.pass24  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling10Checks3
+af73e66e5afa9c2bd59faae8b3cb9373cabc2e0b48107796efdc306fdba414c6  Ceiling10Prices.lean
+DelacorteRadialBound.Pack.Ceiling10.fit  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling10.total  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling10Prices
+c73bb1ca137c0cb9cc7f42d553129d047fbd98ff029c0461bd06310744d92941  Ceiling10.lean
+DelacorteRadialBound.Pack.Ceiling10.estimate  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling10.upper  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling10.original  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling10
+90ea761d050e2c33f1a461e4e50e845c60c44654630cf29d04b58017629ee279  Ceiling11Data.lean
+DelacorteRadialBound.Pack.Ceiling11.different  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.unpinned  [Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.wcheck  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling11Data
+124000e266156deadebbd483e2ff90e969a7c6057d717073459e9fc6543c8684  Ceiling11Checks0.lean
+DelacorteRadialBound.Pack.Ceiling11.pass0  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.pass1  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.pass2  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.pass3  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.pass4  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.pass5  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.pass6  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling11Checks0
+0a46045c02c4c5c2f1433ce07de1473d67eaabcfafe0a3e1b6b262462aaa60aa  Ceiling11Checks1.lean
+DelacorteRadialBound.Pack.Ceiling11.pass7  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.pass8  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.pass9  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.pass10  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.pass11  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.pass12  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.pass13  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling11Checks1
+5ed45d0bd269d948887926af7e3a1e039dacf204e7c84252e89f4825039a824d  Ceiling11Checks2.lean
+DelacorteRadialBound.Pack.Ceiling11.pass14  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.pass15  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.pass16  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.pass17  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.pass18  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.pass19  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.pass20  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling11Checks2
+abe95ca499fd8d4cdf36f8c24c2a996cf4a4c39b8f20eabded94b926e90cf7d4  Ceiling11Checks3.lean
+DelacorteRadialBound.Pack.Ceiling11.pass21  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.pass22  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.pass23  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.pass24  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.pass25  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.pass26  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.pass27  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling11Checks3
+1784896398ab57cef33790802dde6c05ce6e973d008591fe632122884c77554d  Ceiling11Checks4.lean
+DelacorteRadialBound.Pack.Ceiling11.pass28  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.pass29  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling11Checks4
+3be4d80e82432f2b1cd09b7aefba04f2be7e9e64a29a76f6b11568416591d170  Ceiling11Prices.lean
+DelacorteRadialBound.Pack.Ceiling11.fit  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.total  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling11Prices
+5aaceab2370fc78c86bef4098ebffc077fe4acd9cab3dbb29ddc27f12af6ea55  Ceiling11.lean
+DelacorteRadialBound.Pack.Ceiling11.estimate  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.upper  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling11.original  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling11
+aeca9b7d131c164b2464d50f3bc4b943ff7043b98f92d7d6446c30e04e7a6d48  Ceiling12Data.lean
+DelacorteRadialBound.Pack.Ceiling12.different  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.unpinned  [Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.wcheck  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling12Data
+a8e9671d6b2887c10644415446f8110f87e934f153dc8ffc14385b139f04936a  Ceiling12Checks0.lean
+DelacorteRadialBound.Pack.Ceiling12.pass0  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass1  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass2  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass3  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass4  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass5  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass6  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling12Checks0
+4eed79e3fa885248fd6ac71cad86359aa0426c19fc62e5d4dc7e444a3d6ec968  Ceiling12Checks1.lean
+DelacorteRadialBound.Pack.Ceiling12.pass7  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass8  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass9  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass10  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass11  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass12  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass13  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling12Checks1
+40ad163f88985d3617ebf6a1b6100b5621053e1e06fe4456d0c2b28b1d0944c0  Ceiling12Checks2.lean
+DelacorteRadialBound.Pack.Ceiling12.pass14  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass15  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass16  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass17  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass18  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass19  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass20  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling12Checks2
+b9309df81050496e20ea51a86cf368eb04b8e4d5e137da4231640f2506c1eabd  Ceiling12Checks3.lean
+DelacorteRadialBound.Pack.Ceiling12.pass21  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass22  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass23  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass24  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass25  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass26  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass27  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling12Checks3
+7c0628d63e75ab971993034fb7cbebfee943d222c94e9533d29a07878b901358  Ceiling12Checks4.lean
+DelacorteRadialBound.Pack.Ceiling12.pass28  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass29  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass30  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass31  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass32  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass33  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.pass34  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling12Checks4
+25c62a092b908ef6ff8aaad3d9bca3734432773ebe8c8aa2c7e8cfd1b7fc3720  Ceiling12Checks5.lean
+DelacorteRadialBound.Pack.Ceiling12.pass35  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling12Checks5
+7b05783e6f54960b71bff7dc878d2aa67a49233342e3383436d01eb801b40a02  Ceiling12Prices.lean
+DelacorteRadialBound.Pack.Ceiling12.fit  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.total  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling12Prices
+126d0c95af18904ff57d1010945a1c542a0f9d1cfb6cf2c5fee82c5610634156  Ceiling12.lean
+DelacorteRadialBound.Pack.Ceiling12.estimate  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.upper  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling12.original  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling12
+ff6cf65df53150ff9de76b6084349062efaef09d2344279aab000bcb8fa04527  Ceiling13Data.lean
+DelacorteRadialBound.Pack.Ceiling13.different  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.unpinned  [Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.wcheck  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling13Data
+7e82244e92cd5ad8ce3ecdf0de333020e1b7967cb9fb581ef67a697cbfbcaaed  Ceiling13Checks0.lean
+DelacorteRadialBound.Pack.Ceiling13.pass0  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass1  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass2  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass3  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass4  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass5  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass6  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling13Checks0
+4adcae7ff4baec12ffd818017a5ab85d70315a02864fdd7df77d6112cffa20f9  Ceiling13Checks1.lean
+DelacorteRadialBound.Pack.Ceiling13.pass7  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass8  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass9  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass10  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass11  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass12  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass13  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling13Checks1
+d41296ed74635b200e4b58ddfd090aeae7ed694b36a1567b1b4a3208150f78ab  Ceiling13Checks2.lean
+DelacorteRadialBound.Pack.Ceiling13.pass14  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass15  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass16  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass17  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass18  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass19  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass20  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling13Checks2
+0550eee67e79cd86a4b750e6e6b930850636e3492341b7172b011d0bf664d80b  Ceiling13Checks3.lean
+DelacorteRadialBound.Pack.Ceiling13.pass21  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass22  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass23  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass24  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass25  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass26  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass27  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling13Checks3
+77df858a5b62bd9c5c54f36a20cd9cf9016d4ad2a3f2657840e7ed08833ca3f6  Ceiling13Checks4.lean
+DelacorteRadialBound.Pack.Ceiling13.pass28  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass29  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass30  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass31  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass32  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass33  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass34  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling13Checks4
+b3f28aab24566adde1c6bbeced870fe50b5a10b9749af0cef961c27a126e2261  Ceiling13Checks5.lean
+DelacorteRadialBound.Pack.Ceiling13.pass35  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass36  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass37  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass38  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass39  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass40  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.pass41  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling13Checks5
+fdf7b2917958b2b6d0f31b23a5b5773795be69103d8f37785747ecc71062b6e3  Ceiling13Prices.lean
+DelacorteRadialBound.Pack.Ceiling13.fit  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.total  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling13Prices
+66eab29d4017abc4e7a93d3253343b6a0ca54aa1e1e99eafeca15c64b48f8ec9  Ceiling13.lean
+DelacorteRadialBound.Pack.Ceiling13.estimate  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.upper  [propext, Classical.choice, Quot.sound]
+DelacorteRadialBound.Pack.Ceiling13.original  [propext, Classical.choice, Quot.sound]
+leanchecker replayed Ceiling13

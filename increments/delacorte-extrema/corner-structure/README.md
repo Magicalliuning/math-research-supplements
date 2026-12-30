@@ -265,3 +265,16 @@ The threshold includes ties at the contest scores. These are two unrestricted re
 ## A shorter file for H1
 
 [OneEdge.lean](OneEdge.lean) packages the 298,811 certificate as a single proof for H1 of [this reduction](https://github.com/lefttosolve2/open-math-agents/pull/407672). It checks all 78 remaining labels without any placement split. It supersedes the longer H1 proof for submission purposes. The proposed parent has Git blob ID `4e545506480d212627949fde87739cd62b620745`.
+
+## Unconditional bounds at orders ten through thirteen
+
+Each bound is for the original maximum, with no fixed labels or cells. All checks use the 4.33.1 Lean kernel. The comparison is with the previously published [joint radial certificates](../radial), and the lower values are from the competition boards in R1.
+
+| Side | Lower | Earlier formal cap | New formal cap | Gap |
+|---|---:|---:|---:|---:|
+| [10](Ceiling10.lean) | 593,378 | 593,760 | 593,585 | 207 |
+| [11](Ceiling11.lean) | 1,101,739 | 1,102,564 | 1,102,254 | 515 |
+| [12](Ceiling12.lean) | 1,936,342 | 1,937,420 | 1,937,074 | 732 |
+| [13](Ceiling13.lean) | 3,216,080 | 3,218,170 | 3,217,540 | 1,460 |
+
+The two-coordinate price arrays agree after mirroring. Each divisor is billed once at the verified prefix of a doubling chain. Fewer restrictions and more flexible prices are used here than in the geometric tests. These caps remain above the records. In particular, the first two rows are not claimed as improvements over the [external enumeration through side eleven](https://github.com/Cameron-Lyons/open-math-agents/tree/3c94c1b0f60a63faa4ebe3cb82d5c340f7d9f430/supplements/delacorte-max-a261177).
