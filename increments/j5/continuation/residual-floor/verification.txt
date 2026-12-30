@@ -1,0 +1,71 @@
+Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Author checks. Build, replay and axiom lines extracted from successful module runs.
+
+Building ConeQuadratic
+39a7de9a3d5dec81c27bf0cac0f8624c49e918cf24c5e9fc17681f0b214a8cda  ConeQuadratic.lean
+'Qutrit.Residual.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Residual.safe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Residual.extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ConeQuadratic
+replaying ConeQuadratic
+verified ConeQuadratic
+Building ResidualEliminate
+fe98d8cf7d53addc44a06bbc8863f8c9659b61afa40f6251527e4937bc009c1c  ResidualEliminate.lean
+'Qutrit.Residual.value_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Residual.Blocks.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Residual.Blocks.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Residual.Blocks.raise_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Residual.Blocks.raise_s' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Residual.Blocks.paid_s' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Residual.Blocks.slope_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ResidualEliminate
+replaying ResidualEliminate
+verified ResidualEliminate
+Building WideResidual
+94181d9f2849b3db911b82baf211d4f422433abe75a90814593d6913b3f6a2bf  WideResidual.lean
+'Qutrit.WideResidual.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WideResidual.loss_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WideResidual.joint_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.WideResidual.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying WideResidual
+replaying WideResidual
+verified WideResidual
+Building ResidualCaps
+2e721aee723a3ef3e49ce513402703c49720cef65e16f136064374781e34dd26  ResidualCaps.lean
+'Qutrit.Residual.large_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Residual.large_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Residual.Blocks.small_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Residual.Blocks.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ResidualCaps
+replaying ResidualCaps
+verified ResidualCaps
+Building ResidualOpt
+c9414450cdf49b409acda064bca02058cc234f727a6172b81e3d2e53fa6a81bf  ResidualOpt.lean
+'Qutrit.Residual.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Residual.model_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Residual.upper_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Residual.exact_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Residual.optimal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ResidualOpt
+replaying ResidualOpt
+verified ResidualOpt
+Building ResidualSweep
+8c1d02487c92f85323fca97290b327d84fffa2002579f80490db844250bf8591  ResidualSweep.lean
+'Qutrit.Residual.pay_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Residual.recip_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Residual.pay_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Residual.interval_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Residual.interval_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ResidualSweep
+replaying ResidualSweep
+verified ResidualSweep
+Building ResidualFloor
+acaede12ca4c630232ca9c1558061ab781cb0103309d7cbe66c9950e83dcbb6b  ResidualFloor.lean
+'Qutrit.Residual.tangent_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Residual.test_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Residual.model_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Residual.model_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qutrit.Residual.no_368' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying ResidualFloor
+replaying ResidualFloor
+verified ResidualFloor
