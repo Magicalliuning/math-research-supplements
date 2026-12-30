@@ -43,6 +43,8 @@ Write $x_i$ for the coordinate of the $i$th point in the root direction, in unit
 
 Here $b$ denotes the normalized cut. The code takes its integer numerator. The earlier mark has radius at least one third of the root radius by one-third support. It cannot be axial on the second branch, including when the last step comparison is an equality. The [conditional nine-corner theorem](ArcCorner.lean) requires both full rectangle exclusions at a common cut. It is independent of any asserted census of thirteen-vertex trees.
 
+[LateComplete](LateComplete.lean) verifies the fourth-position rectangle at $b=-1/8$. It uses 54 closed cells, with 10 rejected by the path constraints, 27 by support and 17 by integrals. This rules out every eight-corner path for which the fourth position has normalized axial coordinate at least $-1/8$. The other side requires a separate cover for the third position.
+
 ## Replay
 
 Use the pinned dependencies in the parent directory and run `lake env bash arcs/replay.sh` there. [Source hashes](sources.sha256) cover the imports. [Verification](verification.txt) records successful author checks in fresh output directories against hash-checked dependencies. No platform acceptance or independent review is claimed.
