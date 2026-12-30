@@ -1,5 +1,7 @@
 # Equal-size equal-sum integer blocks
 
+**Strict-slack steps.** [Proof adapters for H1 and H2 of R2.H2.R1.H2.R1](strict-steps/README.md) · [PR 409570](https://github.com/lefttosolve2/open-math-agents/pull/409570).
+
 **Triples of sums seven and eight.** [Integer formulas for unrestricted multiplicities](seven.md) · [Lean proof](SevenEight.lean).
 
 **Sparse initial intervals.** [A sufficient criterion with fewer than m copies at each required label](banks.md) · [Lean proof](BankRange.lean).

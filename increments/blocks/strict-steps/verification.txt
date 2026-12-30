@@ -1,0 +1,8 @@
+Lean 4.33.1, Mathlib. Author-side replay.
+Parent blob cd8d5481543e60ae31f6f43211251793ce226214
+9eedc0f1acaea9e5d886b48a751a44828033ad400c91d4c4d94ed5e14e675879  H1.lean
+OMA guard: ok
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+2b89b2debca37730f698a9a936c328012230e4fa3315eb983d5620ed6bc8aad8  H2.lean
+OMA guard: ok
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
