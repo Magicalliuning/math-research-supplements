@@ -26,6 +26,10 @@ This extends the [short-walk tests](../shortfan/README.md). Background on the ho
 
 [ArcScene](ArcScene.lean) specifies the inputs for using these certificates on constrained arcs. It includes a rule for deducing a known chart point from two path inequalities at a common intermediate position. This follows by inclusion in the triangle formed by the origin, the root, and the intermediate point. The hypotheses for a particular arc must still be supplied.
 
+## Six steps on one arm, one on the other
+
+The D3Shell modules check the integral part of a proposed cover for an observed path with arm lengths six and one. The terminal mark is at depth three on the longer side. The [first file](D3Shell0.lean) illustrates the data format and the [last file](D3Shell22.lean) ends at case 136. All 137 implications have been checked with the Lean kernel. There are 427 marked polynomial groups and 1,420 squared terms. These implications assume the listed support bounds and marked points. They do not by themselves rule out the path. Clarabel was used to propose the inequalities.
+
 ## Replay
 
 Use the pinned dependencies in the parent directory and run `lake env bash arcs/replay.sh` there. [Source hashes](sources.sha256) cover the imports. [Verification](verification.txt) records successful author checks in fresh output directories against hash-checked dependencies. No platform acceptance or independent review is claimed.
