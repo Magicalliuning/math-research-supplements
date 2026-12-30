@@ -1,0 +1,11 @@
+import SectionDescent.FiniteDescent
+
+#print axioms SectionDescent.finiteEtaleDescentDatum_equiv_section
+#print axioms SectionDescent.section_exists_iff_ratPoint_exists
+#print axioms SectionDescent.no_section_of_no_ratPoint
+#print axioms SectionDescent.finiteEtaleDescent_complete_for_hyperbolic_curves
+#print axioms SectionDescent.isEmpty_ratPoint_iff_not_hasFiniteEtaleDescent
+#print axioms SectionDescent.section_unique_ratPoint
+#print axioms SectionDescent.ratPoint_eq_of_isGeometricallyConjugate
+#print axioms SectionDescent.exists_galois_fixed_point_of_cover_lift
+#print axioms SectionDescent.hasse_principle_failure_explained_by_finite_descent
