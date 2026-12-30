@@ -28,8 +28,12 @@ if len(sys.argv) > 1:
         key = 'OMA' + ('Reductions/R_' if suffix else 'Statements/S_') + stem.replace('-','_').replace('.','_')
         sources[key] = text
     sources['OldIncident'] = (base / ('proofs/' + problem + '.' + suffixes[4] + '.H1.lean')).read_text()
-for name in ['ProjectedMatching', 'Certify'] + (['MainLink','FullAudit'] if len(sys.argv)>1 else []):
-    sources[name] = (here / (name+'.lean')).read_text()
+for name in ['ProjectedMatching', 'Certify'] + (['MainLink','FullAudit'] + (['WordBase','WordRealize','Converse','FurtherAudit'] if '--equivalence' in sys.argv else []) if len(sys.argv)>1 else []):
+    if name == 'WordBase':
+        from assemble import word_source
+        sources[name] = word_source(Path(os.environ.get('FOREST_WORDS', here.parent)))
+    else:
+        sources[name] = (here / (name+'.lean')).read_text()
 for name,text in sources.items():
     if any(k in text for k in ('sorry','admit','native_decide','axiom ')):
         raise ValueError(name)
