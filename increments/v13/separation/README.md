@@ -38,6 +38,35 @@ In each check the assumed comparisons would make the weighted form nonpositive. 
 
 [TrueCorners](TrueCorners.lean) handles weak projections with duplicate and non-extreme labels. Every strict exposing radial functional traps its fiber. Rank descent forces such a fiber to contain the root. Keeping only true corners preserves the support condition and produces a weak tree on those corners. The argument for this step requires no ambient interior of the projected hull.
 
+## Returning to the uncentered labels
+
+[CornerSpread](CornerSpread.lean) proves the preceding-hull separation explicitly for every point of the preceding convex hull. [Observation](Observation.lean) applies this to a linear observation $L$ of a normalized three-dimensional list, centered by the **original** spatial centroid. Suppose $L\ne0$ and the observed vectors pass the weak inequalities of a rooted map. There is an ordered choice of eight original labels beginning with the root, all projecting to true corners of the image. For each new label $i$, let $z$ be any point in the convex hull of the previously chosen **original** positions. For the original hull $K$ and its uncentered coordinates one has
+
+$$
+2000(v_i-z)\notin K-K,\qquad
+\|v_i-z\|_1>1/2000.
+$$
+
+The first assertion follows by applying $L$ to a hypothetical difference of points in $K$, whose image has norm at most twice the observed root radius. For the second assertion use that the origin and all three unit axes occur in the original list. The image of each coordinate unit vector has norm at most twice the same radius.
+
+[ProjectionCount](ProjectionCount.lean) gives a necessary restriction in the count problem, valid for every rooted map. For all seven paths it can be imposed on the uncentered coordinates before a metric is selected. A feasible planar projection of a thirteen-label list must have at least eight distinct extreme points, so at most five labels can remain after choosing one representative per projected corner. This holds even if the projection fails the full-rank lift test. [SpacingFilter](SpacingFilter.lean) preserves a pairwise version with a $6\delta$ error allowance when every coordinate is perturbed by at most $\delta$.
+
+## Short walks from a few centers
+
+[FanCover](FanCover.lean) and [MarkedReach](MarkedReach.lean) prove a directed covering rule. On $n$ labels one can mark the root and at most $\lfloor(n-1)/(k+1)\rfloor$ additional centers. Every label has one of these centers among itself and its first $k$ ancestors. The construction takes disjoint sets of $k+1$ consecutive labels avoiding the root, marking the top of each. Choose a set with highest top rank at each stage. Every intersecting set still eligible at that stage contains that top. The formula therefore counts disjoint sets even though the resulting reachable regions may overlap.
+
+[SupportCover](SupportCover.lean) transfers the reach inequalities to the whole hull by selecting a support-maximizing label. For up to thirteen labels the root and at most two additional centers suffice at four steps. Each additional center can be reached from the root within eight steps. For up to eight labels the analogous numbers are one additional center, three steps per region and four steps to the additional center. This is a necessary geometric restriction. It imposes no hypothesis about previously excluded trees.
+
+[LongAxis](LongAxis.lean) checks fixed centers for all seven root placements on a thirteen-label path up to reversal and each tested twelve-label path with a single extra leaf. The spine is numbered starting at zero, and the spare leaf is label 12. The extra leaf joins one of spine positions 1 through 5, allowing reflection. There are no requirements on coordinate symmetry.
+
+| Walk budget | Thirteen-label path, in addition to the root | Twelve-label spine and one leaf, in addition to the root |
+| --- | --- | --- |
+| 3 | 3, 6, 9 | 3, 6, 8 |
+| 4 | 4, 8 | 4, 7 |
+| 6 | 6 | 6 |
+
+[ListedTrees](ListedTrees.lean) verifies the eleven supplied parent strings by explicit root-preserving bijections and all parent equalities. These correspond to the tree data recorded for [desk note 3182063](https://lefttosolve.com/api/desk/board?problem=fewest-vertices-homogeneous-mono-unstable-polyhedron&since=3182062). For related work see [0thomas’s interval PR](https://github.com/lefttosolve2/open-math-agents/pull/375363). The public API can roll older notes out of its response. The data and the permutations are explicit in the module. The check does not verify any external continuous exclusions, and these eleven strings together with the seven paths are not assumed to be an exhaustive list.
+
 ## Scope and replay
 
 For the earlier result with eleven points and a much smaller separation threshold measured in the difference body, see [Peng, Eleven separated vertices](https://hexagonmath.org/2612.01593v1). The present proofs use the support inequality directly. They do not require a ten-label exclusion. The [earlier reach argument](../Reach.lean) and [integer pivot method](../Pivot.lean) are reused or adapted. See [the parent formalization](../README.md) and [Bozóki, Domokos, Papp and Regős](https://arxiv.org/abs/2401.17906v2) for the setting. No priority claim is made.
