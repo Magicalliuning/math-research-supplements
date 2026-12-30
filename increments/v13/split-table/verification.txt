@@ -1,0 +1,6 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Author checks, selected SHA-256 and transitive axioms from staged builds.
+c05c19116c7672e0aa3f5d0e12a7d593e4b973a2d9f68b44b0dd78a02c8a9709  SplitTable.lean
+'V13.TenTable.checkRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.TenTable.allSlices' depends on axioms: [propext, Classical.choice, Quot.sound]
