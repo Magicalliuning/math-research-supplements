@@ -12,6 +12,8 @@ while read -r f; do
   mkdir -p "$temp/src/$(dirname "$f")" "$temp/out/$(dirname "$f")"
   if test "$f" = LocalResidue; then
     sed '1s/^import OMAReductions.R_oeis_a301743_R1_H2_R1_H2_R1$/import Window/' "$here/../dec30-residue/ResidueEscape.lean" >"$temp/src/$f.lean"
+  elif [[ "$f" = CesaroDensityBridge || "$f" = HarmonicLogDensity || "$f" = SigPartClosure ]]; then
+    cp "$here/../../2026-12-30/a301743/$f.lean" "$temp/src/$f.lean"
   elif test -f "$here/$f.lean"; then
     cp "$here/$f.lean" "$temp/src/$f.lean"
   else

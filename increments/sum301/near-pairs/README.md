@@ -116,3 +116,9 @@ When H(n) ≤ 13 J(n), the discrepancy is charged directly to the short-pair def
 [PairLimit.lean](PairLimit.lean) proves that a single number δ in [0,1] is simultaneously the limit of A(n)/10ⁿ, H(n)/10ⁿ and 10 H(n)²/(10ⁿ J(n)). The latter two sequences differ by an absolutely summable error. If δ > 0 then the normalized pair count 10ⁿ J(n)/H(n)² tends to 10/δ. If δ = 0 then it tends to positive infinity.
 
 These are limits at decimal cutoffs. No convergence at every integer cutoff is presumed. The proof identifies δ as the infimum of the prefix densities. One has δ = 1 exactly when the original permutation conjecture holds. The [audit](AuditPairLimit.lean) checks these implications. The value of δ for A301743 is still undetermined.
+
+## Reciprocal mass on each decimal scale
+
+[HarmonicShell.lean](HarmonicShell.lean) proves that the sum of 1/x over attained values in [10ⁿ,10ⁿ⁺¹) converges as n tends to infinity. Its limit equals the infimum of the analogous shell sums over the post-seed prefix dictionary. The cumulative sum over all attained positive x below 10ᴺ, divided by N, has the same limit. These statements do not assume a lower bound on the number of hits.
+
+For each prefix p, the ten possible children have total reciprocal weight at most 1/p. This makes the prefix shell masses nonincreasing. Seed exceptions and losses charged to missing children change the mass by a summable error. See [the audit](AuditHarmonicShell.lean) and the [earlier harmonic estimates](../../2026-12-30/a301743/HarmonicLogDensity.lean) by Liuning Peng with Antigravity.
