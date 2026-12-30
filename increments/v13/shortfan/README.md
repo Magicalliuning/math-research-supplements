@@ -43,6 +43,10 @@ If such a cover existed, support in the root direction would force the mark to h
 
 Indeed, [the diameter restriction](../separation/PathTight.lean) forces two root paths with seven edges in total. [The four-step obstruction](../separation/ObservedEscape.lean) rules out $(4,3)$. For $(5,2)$ take the depth-two point on the longer side. Every label within depth two is reached from the root in two steps, and each deeper one is reached from that mark within three steps. This contradicts the new exclusion. For arbitrary weak trees, `necessary` requires that each depth-at-most-two label miss a label of depth at least three as a descendant within three steps.
 
+## Application to thirteen labels
+
+[ShortVolume](ShortVolume.lean) returns to the [compact volume criterion](../extreme/VolumeGoal.lean). On the zero set of the three unnormalized first moments, any controls producing a covered pair have zero volume. This test permits intermediate points in the full hull even when no corresponding parent edge is chosen in the generation. The theorem `remaining13` gives an equivalence for $V_U=14$ with just the uncovered controls left to consider. It does not assert that they have zero volume.
+
 ## Verification
 
 Use the parent's pinned Mathlib revision and run `lake env bash shortfan/replay.sh` from the parent directory. The [manifest](sources.sha256) includes the transitive dependencies. [Author checks](verification.txt) record successful modules from fresh output directories using hash-checked earlier dependencies. Some successful modules were built alongside unrelated attempts and then imported in a separate audit. No independent acceptance or priority claim is made. For context see [the previous diameter restriction](../separation/PathTight.lean), [Bozóki et al.](https://arxiv.org/abs/2401.17906v2) and [the earlier computational lower-bound submission](https://github.com/lefttosolve2/open-math-agents/pull/375363).
