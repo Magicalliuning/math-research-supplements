@@ -4,6 +4,20 @@ Liuning Peng · 30 December 2026 · Lean 4.33.1 · AI-assisted with OpenAI Codex
 
 These lemmas concern the [homogeneous mono-unstable vertex problem](https://lefttosolve.com/physics/p/fewest-vertices-homogeneous-mono-unstable-polyhedron). They develop a route to a height-independent test on a prescribed list of projected points. The minimum vertex count remains open.
 
+## A bound for every spatial lift of a projected list
+
+[**ScreenLift.allHeights**](ScreenLift.lean) takes any finite list $v_i$ whose convex hull in three-space has nonempty interior. Fix a label $r$ and linear functionals $x,y$. The data for the test are just $p_i=(x(v_i-v_r),y(v_i-v_r))$. Assume no three distinct labels give collinear projected positions. The projection may have any number of interior labels.
+
+For a real number $b$, find two real unknowns per projected label, collected as vectors $u_i$. Use the pair expression below. If the projected line through $p_i,p_j$ has labels strictly on both sides, require $S_{ij}\ge 0$. Otherwise require $S_{ij}\le0$. These are linear inequalities in the unknowns, including $b$ if it too is optimized. Then the **uniform spatial volume centroid** $G$ satisfies
+
+$$
+ x(G)\ge x(v_r)+b.
+$$
+
+This is a sufficient lower-bound certificate. It uses no height coordinates, no supplied triangulation and no assumed stress graph. The condition on triples is explicit. An infeasible certificate search would not establish a realizable lift.
+
+[ScreenPair](ScreenPair.lean) proves the sign of the contribution summed over the tetrahedra incident with each pair. [ScreenCell](ScreenCell.lean) sums over ordered pairs inside one cell, counting each unordered pair twice. [ScreenLift](ScreenLift.lean) exchanges the two finite sums and applies the determinant formula for the actual volume centroid. Translation removes the condition that one input label is the origin.
+
 ## A single tetrahedron
 
 Write $[p,q]$ for the planar determinant and $A(p,q,r)=[p,q]+[q,r]+[r,p]$ for oriented double area. Assign arbitrary vectors $u_i$ to the projected labels and put

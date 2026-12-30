@@ -46,3 +46,15 @@ fa65cbf44e04751f5e0c892e58eb98f2107e797aff33459747759990b57b026f  ScreenSign.lea
 'V13.Screen.termIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Screen.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'V13.Screen.nonpositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+ba7b67ab3516cbcbc8bfdb9af8180cba44d4e252c42c1906678d1a04dc0338af  ScreenPair.lean
+'V13.Screen.turnArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Screen.starEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Screen.sumAtPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+73ed46c04558a9f99b7190fbced8c03dd88fd5356628cc6e0f395e4b54e2f1ba  ScreenCell.lean
+'V13.Screen.tetraSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Screen.atCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+7c43ea152a54d44ac6635d4e6b880e1ad4be6a8b1396be0ca1b5a912c18a0a68  ScreenLift.lean
+'V13.Screen.determinantBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Screen.atOrigin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Screen.allHeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V13.Screen.rejectCenter' depends on axioms: [propext, Classical.choice, Quot.sound]
